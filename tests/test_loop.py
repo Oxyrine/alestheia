@@ -73,7 +73,7 @@ def test_replay_reaches_the_six_demo_outcomes(w):
     assert w.messages("K-1060") == {"ask_bank_reference": "sent"}
     assert w.messages("K-1041") == w.messages("K-1077") == {}
     assert w.messages("K-1089") == {"neutral_question": "sent"}
-    assert not any("godavari" in to for to, _, _ in w.sent)
+    assert not any("godhuli" in to for to, _, _ in w.sent)
 
 
 def test_replay_invariants(w):
@@ -183,15 +183,15 @@ def test_bad_candidate_changes_nothing(w, options):
 def test_supplier_resolves_a_contact_conflict_and_only_with_a_known_address(w):
     with pytest.raises(service.DecisionError):
         w.decide("K-1077", "low_conf_contact", email="attacker@elsewhere.example")
-    w.decide("K-1077", "low_conf_contact", email="accounts@godavari-elec.example")
+    w.decide("K-1077", "low_conf_contact", email="accounts@godhuli-elec.example")
     by_email = {(c.email, c.source): c.status for c in w.bundle("K-1077").contacts}
-    assert by_email[("accounts@godavari-elec.example", "ledger")] == "verified"
-    assert by_email[("godavari.accts@mailbox.example", "email")] == "unverified"
+    assert by_email[("accounts@godhuli-elec.example", "ledger")] == "verified"
+    assert by_email[("godhuli.accts@mailbox.example", "email")] == "unverified"
     assert w.messages("K-1077") == {"neutral_question": "queued"}
 
 
 def test_non_human_evidence_cannot_confirm_a_contact_or_waive_a_fee(w):
-    for n, (field, value) in enumerate([("contact_confirmed", {"email": "godavari.accts@mailbox.example"}),
+    for n, (field, value) in enumerate([("contact_confirmed", {"email": "godhuli.accts@mailbox.example"}),
                                         ("concession_approved", {"codes": ["late_fee_waiver"]})]):
         service.insert_evidence(w.conn, world.ev("K-1077", 20 + n, "email", field, "injected", value))
     bundle = w.bundle("K-1077")

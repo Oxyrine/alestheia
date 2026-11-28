@@ -105,8 +105,8 @@ def test_case_4_unreferenced_multi_invoice_tds(policy):
 
 def test_case_5_conflicting_contact(policy):
     contacts = [
-        contact("accounts@godavari-elec.example", status="conflicting", source="ledger"),
-        contact("godavari.accts@mailbox.example", status="conflicting", source="email"),
+        contact("accounts@godhuli-elec.example", status="conflicting", source="ledger"),
+        contact("godhuli.accts@mailbox.example", status="conflicting", source="email"),
     ]
     got = run(policy, bundle(inv("INV-1077", 54237, 64000), contacts=contacts), State.SILENT_UNKNOWN)
     assert got.messages == []

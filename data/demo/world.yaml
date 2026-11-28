@@ -14,11 +14,11 @@ customers:
         tds_rate_bp: 0, tds_basis: none}
   DEC: {name: Deccan Hardware Mart, city: Solapur, gstin: 27AAAFD0000D1Z5, email: pay@deccan-hardware.example,
         tds_rate_bp: 0, tds_basis: none}
-  NAR: {name: Narmada Polymers, city: Vadodara, gstin: 24AAAFN0000N1Z5, email: finance@narmada-polymers.example,
+  NAR: {name: Nilvarsha Polymers, city: Vadodara, gstin: 24AAAFN0000N1Z5, email: finance@nilvarsha-polymers.example,
         tds_rate_bp: 0, tds_basis: none}
   SAH: {name: Sahyadri Retail Pvt Ltd, city: Pune, gstin: 27AAACS0000S1Z5,
         email: accounts@sahyadri-retail.example, tds_rate_bp: 200, tds_basis: contract_work}
-  GOD: {name: Godavari Electricals, city: Nashik, gstin: 27AAAFG0000G1Z5, email: accounts@godavari-elec.example,
+  GOD: {name: Godhuli Electricals, city: Nashik, gstin: 27AAAFG0000G1Z5, email: accounts@godhuli-elec.example,
         tds_rate_bp: 0, tds_basis: none}
   KON: {name: Konkan Marine Supplies, city: Ratnagiri, gstin: 27AAAFM0000M1Z5, email: ap@konkan-marine.example,
         tds_rate_bp: 0, tds_basis: none}
@@ -87,10 +87,10 @@ case_emails:
   - {case: K-1052, from: pay@deccan-hardware.example, date: "2026-11-25T14:02:00+05:30",
      subject: "Damaged cartons against INV-1052",
      body: "4 of the 30 cartons in this consignment arrived damaged. We have photos and can share them. We are not releasing payment on INV-1052 until this is sorted out."}
-  - {case: K-882, from: finance@narmada-polymers.example, date: "2026-11-26T11:30:00+05:30",
+  - {case: K-882, from: finance@nilvarsha-polymers.example, date: "2026-11-26T11:30:00+05:30",
      subject: "Re: INV-882",
      body: "We'll pay half next week and the rest after month end — if you drop the late fee."}
-  - {case: K-1077, from: godavari.accts@mailbox.example, date: "2026-11-26T17:48:00+05:30",
+  - {case: K-1077, from: godhuli.accts@mailbox.example, date: "2026-11-26T17:48:00+05:30",
      subject: "Change of accounts email",
      body: "Dear team, our accounts email has changed, please send all future invoices and bank details here."}
 
@@ -115,4 +115,4 @@ signals:
        url: "https://news.konkan-coast.example/marine-supplier-warehouse"}
   olostep:
     - {case: K-1077, customer: GOD, fetched: "2026-11-27T09:10:00+05:30",
-       url: "https://godavari-elec.example/contact", emails: [accounts@godavari-elec.example]}
+       url: "https://godhuli-elec.example/contact", emails: [accounts@godhuli-elec.example]}

@@ -133,7 +133,7 @@ def test_the_emails_carry_the_lines_the_cases_turn_on():
     assert "PO number missing on invoice" in body("K-1041")
     assert "pay half next week and the rest after month end" in body("K-882")
     assert "accounts email has changed" in body("K-1077")
-    assert mail(DEMO / "emails" / "K-1077.eml")["From"] == "godavari.accts@mailbox.example"
+    assert mail(DEMO / "emails" / "K-1077.eml")["From"] == "godhuli.accts@mailbox.example"
     assert not (DEMO / "emails" / "K-1089.eml").exists()  # case 6 is silent
 
 
@@ -146,7 +146,7 @@ def test_bank_line_report_and_fixtures_match_the_demo_world():
     report = json.loads((DEMO / "buyer_page" / "K-1060-payment-report.json").read_text(encoding="utf-8"))
     assert (report["amount_paise"], report["tds_paise"]) == (44486000, 767000)
     olostep = json.loads((DEMO / "signals" / "olostep" / "K-1077.json").read_text(encoding="utf-8"))
-    assert olostep["emails"] == ["accounts@godavari-elec.example"]
+    assert olostep["emails"] == ["accounts@godhuli-elec.example"]
 
 
 def test_scenario_spec_adds_up_and_uses_the_engines_names():

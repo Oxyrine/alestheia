@@ -3,8 +3,8 @@ from conftest import contact, evidence
 from dlra.gates import g_contact, g_diag, g_pay, resolve_contacts
 from dlra.models import Allocation, Diagnosis
 
-LEDGER = "accounts@godavari-elec.example"
-NEW = "godavari.accts@mailbox.example"
+LEDGER = "accounts@godhuli-elec.example"
+NEW = "godhuli.accts@mailbox.example"
 
 
 def statuses(contacts, **kw):

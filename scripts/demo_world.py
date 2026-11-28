@@ -77,9 +77,9 @@ def seed(conn) -> None:
     _invoice(conn, "INV-1052", "DEC", 73220, 86400)
     _case(conn, "K-1052", "INV-1052", "pay@deccan-hardware.example")
 
-    _customer(conn, "NAR", "Narmada Polymers", "finance@narmada-polymers.example")
+    _customer(conn, "NAR", "Nilvarsha Polymers", "finance@nilvarsha-polymers.example")
     _invoice(conn, "INV-882", "NAR", 355932, 420000)
-    _case(conn, "K-882", "INV-882", "finance@narmada-polymers.example")
+    _case(conn, "K-882", "INV-882", "finance@nilvarsha-polymers.example")
 
     _customer(conn, "SAH", "Sahyadri Retail Pvt Ltd", "accounts@sahyadri-retail.example", 200, "contract_work",
               {"tds_deducted_ratio": 1.0, "n_payments": 6})
@@ -88,11 +88,11 @@ def seed(conn) -> None:
         _invoice(conn, number, "SAH", taxable, gross)
     _case(conn, "K-1060", "INV-1060", "accounts@sahyadri-retail.example")
 
-    _customer(conn, "GOD", "Godavari Electricals", "accounts@godavari-elec.example")
-    _contact(conn, "GOD", "godavari.accts@mailbox.example", "email")
-    _contact(conn, "GOD", "accounts@godavari-elec.example", "olostep")
+    _customer(conn, "GOD", "Godhuli Electricals", "accounts@godhuli-elec.example")
+    _contact(conn, "GOD", "godhuli.accts@mailbox.example", "email")
+    _contact(conn, "GOD", "accounts@godhuli-elec.example", "olostep")
     _invoice(conn, "INV-1077", "GOD", 54237, 64000)
-    _case(conn, "K-1077", "INV-1077", "accounts@godavari-elec.example")
+    _case(conn, "K-1077", "INV-1077", "accounts@godhuli-elec.example")
 
     _customer(conn, "KON", "Konkan Marine Supplies", "ap@konkan-marine.example",
               history={"on_time_ratio": 0.92, "n_payments": 36})
