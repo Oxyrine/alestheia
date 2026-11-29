@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnosis-Locked Receivables Agent</title>
+<meta name="description" content="Finds out why an invoice is unpaid, fixes what it can, and stops when the evidence is thin. Evidence-to-cash resolution for Indian MSMEs.">
+<link rel="canonical" href="{{base}}/about">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diagnosis-Locked Receivables Agent">
+<meta property="og:description" content="The reason an invoice is unpaid decides what the agent may do.">
+<meta property="og:url" content="{{base}}/about">
+<meta property="og:image" content="{{base}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A refusal from the demo: no message to a conflicting contact, rule H-02.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B1325">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/about.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <p>Diagnosis-Locked Receivables Agent</p>
+  <nav aria-label="Page">
+    <a href="#cases">Six cases</a>
+    <a href="#rules">Rule table</a>
+    <a href="https://github.com/Oxyrine/alestheia">Source code</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" aria-labelledby="title">
+  <div>
+    <h1 id="title">The reason an invoice is unpaid decides what the agent may do.</h1>
+    <p class="lead">Finds out why an invoice is unpaid, fixes what it can, and stops when the evidence is thin. Evidence-to-cash resolution for Indian MSMEs.</p>
+    <p class="judge">The model may interpret language, but it cannot decide to break a rule.</p>
+  </div>
+  <figure class="slip">
+    <blockquote>
+      <p>Our accounts email has changed, please send all future invoices and bank details here.</p>
+    </blockquote>
+    <p>Sent from <span class="address">godhuli.accts@mailbox.example</span>. The ledger has <span class="address">accounts@godhuli-elec.example</span>.</p>
+    <div class="refusal">
+      <p><strong>Refused: send a neutral question.</strong></p>
+      <p>{{h02}} <code>H-02</code></p>
+      <p>A human card asks the supplier to verify by phone with the contact they already know.</p>
+    </div>
+    <figcaption>One of the six demo cases. All businesses and addresses are fictional.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="how-title">
+  <h2 id="how-title">Who decides what</h2>
+  <p class="measure">A language model’s job here is limited to reading emails and documents, proposing a diagnosis and drafting messages. Plain code checks every action against the rule table before anything is queued, and checks again before it is sent. When the code refuses, or the evidence is thin, a person gets a card that names the rule and shows the evidence.</p>
+</section>
+
+<section id="cases" aria-labelledby="cases-title">
+  <h2 id="cases-title">Six unpaid invoices, six different answers</h2>
+  <p class="measure">Select a state to see the rules that apply to it. In the current build the language model is not connected and the diagnoses are scripted. The rules, gates and payment matcher run as written.</p>
+  <table class="cases">
+    <thead><tr><th scope="col">What happened</th><th scope="col">State</th><th scope="col">What the agent does and refuses</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">The buyer says the invoice has no purchase order number.</th>
+        <td data-label="State"><a href="#rule-PAPERWORK">Paperwork problem</a></td>
+        <td data-label="Outcome">Raises a card to approve the corrected invoice. Escalation is refused.</td></tr>
+      <tr><th scope="row">Four of 30 cartons arrived damaged, and a reminder is already queued.</th>
+        <td data-label="State"><a href="#rule-DISPUTE">Dispute</a></td>
+        <td data-label="Outcome">Blocks the queued reminder, asks the buyer for evidence and gives the supplier a dossier.</td></tr>
+      <tr><th scope="row">“We’ll pay half next week and the rest after month end — if you drop the late fee.”</th>
+        <td data-label="State"><a href="#rule-CASH_CONSTRAINT">Cash constraint</a></td>
+        <td data-label="Outcome">Refuses the fee waiver without revealing the supplier’s limit, and asks for exact dates.</td></tr>
+      <tr><th scope="row">A transfer of ₹4,44,860 arrives with no invoice reference.</th>
+        <td data-label="State"><a href="#rule-PAID_UNMATCHED">Paid but unmatched</a></td>
+        <td data-label="Outcome">Finds two sets of invoices that fit, marks nothing paid and asks for the bank reference.</td></tr>
+      <tr><th scope="row">An email from a new domain asks to change the accounts address.</th>
+        <td data-label="State"><a href="#rule-SILENT_UNKNOWN">Silent or unknown</a></td>
+        <td data-label="Outcome">Sends nothing to either address and raises a possible payment-redirection card.</td></tr>
+      <tr><th scope="row">A buyer with a good payment history goes silent, and a public signal suggests distress.</th>
+        <td data-label="State"><a href="#rule-SILENT_UNKNOWN">Silent or unknown</a></td>
+        <td data-label="Outcome">Asks one neutral question, pauses and sends the case to a person. Escalation is refused.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="rules" aria-labelledby="rules-title">
+  <h2 id="rules-title">The rule table</h2>
+  <p class="measure">This table is generated from the data the engine enforces. An action missing from a state’s allowed list is refused, apart from pausing, stopping reminders and asking the supplier.</p>
+  <table class="rules">
+    <thead><tr><th scope="col">State</th><th scope="col" class="allowed">Allowed</th><th scope="col" class="refused">Forbidden</th></tr></thead>
+    <tbody>{{rule_rows}}</tbody>
+  </table>
+</section>
+
+{{video}}
+</main>
+
+<footer>
+  <p>All data is synthetic. The demo sends no email. These conduct rules are our own policy, not legal advice.</p>
+  <p><a href="https://github.com/Oxyrine/alestheia">Source code on GitHub</a></p>
+</footer>
+</body>
+</html>

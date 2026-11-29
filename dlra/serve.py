@@ -9,7 +9,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
-from dlra import api, mailer, scheduler, service
+from dlra import about, api, mailer, scheduler, service
 from dlra.db import connect
 from dlra.policy import load_policy
 from scripts import demo_world as world
@@ -37,6 +37,7 @@ def create_app(db_path: str | None = None) -> FastAPI:
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.include_router(api.build_router(db_path, deps))
+    about.install(app)
 
     @app.get("/healthz")
     async def healthz():

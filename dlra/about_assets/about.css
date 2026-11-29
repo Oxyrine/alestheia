@@ -1,0 +1,89 @@
+/* Palette 3. Celadon means allowed, gold means refused or the rule that fired. */
+:root {
+  --indigo: #0b1325;
+  --celadon: #a9cdbe;
+  --gold: #f2b53a;
+  --text: color-mix(in srgb, var(--celadon) 18%, white);
+  --line: color-mix(in srgb, var(--celadon) 28%, var(--indigo));
+  --raised: color-mix(in srgb, var(--celadon) 7%, var(--indigo));
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--indigo); color: var(--text); font: 1.0625rem/1.55 system-ui, sans-serif; }
+header.top, main, footer { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+h1, h2 { line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; margin: 0 0 1rem; }
+h1 { font-size: clamp(2.25rem, 1.2rem + 4vw, 4rem); }
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem); }
+a { color: var(--celadon); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 3px; }
+a:active { color: var(--gold); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+code { font-size: 0.8em; color: color-mix(in srgb, var(--text) 75%, var(--indigo)); white-space: nowrap; }
+.measure { max-width: 40rem; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--indigo); padding: 0.5rem 1rem; z-index: 1; }
+
+header.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
+  padding-block: 1.25rem; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+header.top p { margin: 0; font-weight: 650; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+nav a { display: inline-block; min-height: 1.75rem; }
+
+section { padding-block: clamp(3rem, 7vw, 6rem) 0; scroll-margin-top: 1rem; }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+.lead { font-size: 1.2rem; max-width: 34rem; }
+.judge { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 30rem;
+  font-size: 1.35rem; line-height: 1.35; color: var(--celadon); }
+
+.slip { margin: 0; padding: 1.5rem; background: var(--raised); border: 1px solid var(--line); border-radius: 4px; }
+.slip blockquote { margin: 0; font-size: 1.25rem; line-height: 1.4; }
+.slip blockquote p { margin-top: 0; }
+.address { overflow-wrap: anywhere; font-weight: 650; }
+.refusal { margin-block: 1.25rem; padding: 1rem 1.25rem; background: var(--gold); color: var(--indigo);
+  border-radius: 4px; }
+.refusal p { margin: 0.25rem 0; }
+.refusal code { color: var(--indigo); font-weight: 700; }
+figcaption { font-size: 0.875rem; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+th, td { text-align: left; vertical-align: top; padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); }
+thead th { font-size: 0.9rem; }
+tbody th { font-weight: 600; }
+.cases tbody th { width: 38%; }
+.cases td:nth-of-type(1) { width: 20%; }
+.rules tbody th { width: 18%; padding-left: 0.75rem; }
+.rules td { width: 41%; }
+.rules ul { margin: 0; padding: 0; list-style: none; }
+.rules li + li { margin-top: 0.6rem; }
+th.allowed { color: var(--celadon); }
+th.refused { color: var(--gold); }
+td.refused { color: color-mix(in srgb, var(--gold) 45%, white); }
+
+/* A link from a case lights the row that governs it. */
+.rules tr { scroll-margin-top: 1rem; }
+.rules tr:target { background: var(--raised); outline: 2px solid var(--gold); }
+.rules tr:target > th { color: var(--gold); }
+
+iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); }
+footer { margin-top: clamp(3rem, 7vw, 6rem); padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line);
+  font-size: 0.95rem; }
+
+.plain { min-height: 100vh; display: grid; place-content: center; padding: 1.25rem; }
+
+@media (max-width: 52rem) {
+  .hero { grid-template-columns: 1fr; }
+  /* each row becomes a block; column names move beside their cells */
+  table, tbody, tr, tbody th, td { display: block; }
+  .cases tbody th, .cases td:nth-of-type(1), .rules tbody th, .rules td { width: auto; }
+  thead { position: absolute; left: -999rem; }
+  tr { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+  th, td { border: 0; padding: 0.25rem 0.75rem; }
+  td::before { content: attr(data-label) ": "; font-weight: 700; font-size: 0.875rem; }
+  .rules td::before { display: block; margin-block: 0.5rem 0.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  :root { --indigo: white; --text: black; --celadon: #234; --gold: #740; --raised: white; --line: #999; }
+  nav, .skip, iframe { display: none; }
+}

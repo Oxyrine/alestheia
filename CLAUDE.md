@@ -9,6 +9,7 @@ uvx ruff check dlra tests
 uv run python -m dlra.cli case.json     # {"bundle": CaseBundle, "diagnosis": Diagnosis, "now": ISO+offset}
 uv run python -m scripts.replay_demo    # six demo cases end to end (scripted diagnosis, no mail)
 uv run python -m scripts.make_demo_data # rebuild data/demo/ from data/demo/world.yaml
+uv run python -m scripts.render_rules_md # rebuild the README rule table from rules.py
 ```
 
 ## Lanes
@@ -30,6 +31,10 @@ uv run python -m scripts.make_demo_data # rebuild data/demo/ from data/demo/worl
   Supplier decisions go through `service.decide_card`.
 - `scripts/demo_world.py` is a stand-in for `diagnose.py` and for reading `data/demo/` (nothing parses those
   files yet). `tests/test_demo_data.py` keeps the two in agreement.
+- Public pages: `dlra/about.py` and `dlra/about_assets/` (`/about`, 404, robots.txt, security headers). The web app
+  calls `about.install(app)`. Its CSP is `default-src 'self'`: pages that load htmx from cdnjs must widen it.
+- README: the rule table is generated; `tests/test_readme.py` fails if it drifts. Update "Build status" when a part lands.
+- Holdout procedure: `eval/cases/holdout/README.md`. AI assistants working on this repo must not write or label cases.
 - Demo sources: edit `data/demo/world.yaml`, rerun the generator, commit the output. Never edit generated files.
 - `eval/scenario_spec.yaml` is draft 1, for B to review. The holdout set is written by hand after the freeze,
   by a person who wrote neither the rules nor the prompts.

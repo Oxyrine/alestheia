@@ -6,3 +6,5 @@ __pycache__/
 # internal planning docs: local only (public repo)
 *Spec.md
 Ready for review.txt
+# delivery drafts (video script, posts, submission notes): local only
+delivery/

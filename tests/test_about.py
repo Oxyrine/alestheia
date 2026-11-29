@@ -1,0 +1,66 @@
+"""The public pages: no token needed, rule text comes from rules.py, nothing else is exposed."""
+from html import escape
+
+import pytest
+from fastapi.testclient import TestClient
+
+from dlra.rules import RULE_TABLE, rule_text
+from dlra.serve import create_app
+
+
+@pytest.fixture
+def client(tmp_path, monkeypatch):
+    monkeypatch.delenv("ABOUT_VIDEO_URL", raising=False)
+    monkeypatch.setenv("BASE_URL", "https://dlra.example/")
+    return TestClient(create_app(str(tmp_path / "about.db")))
+
+
+def test_about_is_public_and_renders_every_rule(client):
+    page = client.get("/about")
+    assert page.status_code == 200
+    for state, row in RULE_TABLE.items():
+        assert f'id="rule-{state}"' in page.text
+        for rule in (*row.allowed.values(), *row.forbidden.values()):
+            assert rule.id in page.text and escape(rule.text) in page.text
+    assert escape(rule_text("H-02")) in page.text
+    assert "{{" not in page.text
+
+
+def test_case_links_point_at_rows_that_exist(client):
+    text = client.get("/about").text
+    targets = {part.split('"')[0] for part in text.split('href="#')[1:]}
+    assert all(f'id="{target}"' in text for target in targets)
+
+
+def test_meta_uses_the_base_url(client):
+    text = client.get("/about").text
+    assert 'content="https://dlra.example/og.png"' in text
+    assert 'href="https://dlra.example/about"' in text
+
+
+def test_video_section_appears_only_for_an_https_url(client, monkeypatch):
+    assert "<iframe" not in client.get("/about").text
+    monkeypatch.setenv("ABOUT_VIDEO_URL", "javascript:alert(1)")
+    assert "<iframe" not in client.get("/about").text
+    monkeypatch.setenv("ABOUT_VIDEO_URL", "https://video.example/embed/1")
+    assert '<iframe src="https://video.example/embed/1"' in client.get("/about").text
+
+
+@pytest.mark.parametrize("path", ["/about.css", "/og.png", "/favicon.svg", "/robots.txt"])
+def test_assets_are_served(client, path):
+    assert client.get(path).status_code == 200
+
+
+def test_security_headers(client):
+    headers = client.get("/about").headers
+    assert headers["x-content-type-options"] == "nosniff"
+    assert headers["referrer-policy"] == "no-referrer"
+    assert "default-src 'self'" in headers["content-security-policy"]
+
+
+def test_unknown_pages_get_html_and_the_api_keeps_json(client):
+    missing = client.get("/nope")
+    assert missing.status_code == 404 and "<h1>" in missing.text
+    api = client.get("/api/nope")
+    assert api.status_code == 404 and api.json() == {"detail": "Not Found"}
+    assert client.get("/api/cases").status_code == 401
