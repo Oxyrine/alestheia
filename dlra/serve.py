@@ -8,6 +8,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 
 from dlra import about, api, mailer, scheduler, service
 from dlra.db import connect
@@ -38,6 +39,11 @@ def create_app(db_path: str | None = None) -> FastAPI:
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
     app.include_router(api.build_router(db_path, deps))
     about.install(app)
+
+    # Temporary (307), so browsers don't cache it: the dashboard will take over "/".
+    @app.api_route("/", methods=["GET", "HEAD"])
+    async def root():
+        return RedirectResponse("/about")
 
     @app.get("/healthz")
     async def healthz():

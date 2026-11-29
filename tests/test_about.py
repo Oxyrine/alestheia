@@ -64,3 +64,9 @@ def test_unknown_pages_get_html_and_the_api_keeps_json(client):
     api = client.get("/api/nope")
     assert api.status_code == 404 and api.json() == {"detail": "Not Found"}
     assert client.get("/api/cases").status_code == 401
+
+
+@pytest.mark.parametrize("method", ["GET", "HEAD"])
+def test_root_redirects_to_about(client, method):
+    response = client.request(method, "/", follow_redirects=False)
+    assert response.status_code == 307 and response.headers["location"] == "/about"

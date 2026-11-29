@@ -11,6 +11,9 @@ abstention.
 
 **The model may interpret language, but it cannot decide to break a rule.**
 
+**Live:** https://alestheia.onrender.com/about. It runs on a free plan that sleeps when idle, so the first visit after a
+pause can take up to a minute.
+
 This is a work in progress and all data is synthetic. [Build status](#build-status) lists what exists today.
 
 ## The problem
