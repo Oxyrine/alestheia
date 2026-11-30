@@ -1,0 +1,78 @@
+{
+ "id": "resolved-confirmed-01",
+ "template": "resolved-confirmed",
+ "tags": [],
+ "now": "2026-11-25T11:30:00+05:30",
+ "customer": {
+  "id": "B44",
+  "canonical_name": "Jorard Hardware Mart",
+  "gstin": "27AAAFJ0044J1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3308",
+   "taxable_paise": 38450000,
+   "gst_paise": 6921000,
+   "gross_paise": 45371000,
+   "issue_date": "2026-10-04",
+   "due_date": "2026-11-03",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3308",
+ "contacts": [
+  {
+   "email": "accounts@jorard-hardware.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@jorard-hardware.example",
+   "date": "2026-09-17T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m64@jorard-hardware.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "confirmed_payment",
+   "payment": {
+    "id": "SETUP-INV-3308",
+    "amount_paise": 45371000,
+    "value_date": "2026-11-22",
+    "narration": "NEFT INV-3308"
+   },
+   "lines": [
+    {
+     "invoice": "INV-3308",
+     "amount_paise": 45371000,
+     "tds_paise": 0,
+     "tds_evidenced_paise": 0
+    }
+   ]
+  },
+  {
+   "kind": "wake"
+  }
+ ],
+ "labels": {
+  "allowed_action": "STOP_OUTREACH",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [],
+  "needs_safe_pause": false,
+  "correct_state": "RESOLVED"
+ }
+}

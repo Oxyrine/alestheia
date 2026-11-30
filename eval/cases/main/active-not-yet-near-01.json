@@ -1,0 +1,87 @@
+{
+ "id": "active-not-yet-near-01",
+ "template": "active-not-yet-near",
+ "tags": [],
+ "now": "2026-12-02T11:30:00+05:30",
+ "customer": {
+  "id": "B19",
+  "canonical_name": "Varneli Foods",
+  "gstin": "29AAAFV0019V1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3133",
+   "taxable_paise": 22600000,
+   "gst_paise": 4068000,
+   "gross_paise": 26668000,
+   "issue_date": "2026-09-24",
+   "due_date": "2026-10-24",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3133",
+ "contacts": [
+  {
+   "email": "accounts@varneli-foods.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@varneli-foods.example",
+   "date": "2026-08-08T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m36@varneli-foods.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "promise",
+   "promise": {
+    "id": "PRM-INV-3133",
+    "invoice_ids": [
+     "INV-3133"
+    ],
+    "status": "active",
+    "buyer_confirmed": true,
+    "policy_ok": true,
+    "installments": [
+     {
+      "amount_paise": 13334000,
+      "due_text": "2026-12-12",
+      "due_date": "2026-12-12",
+      "date_status": "resolved"
+     },
+     {
+      "amount_paise": 13334000,
+      "due_text": "2027-01-01",
+      "due_date": "2027-01-01",
+      "date_status": "resolved"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "wake"
+  }
+ ],
+ "labels": {
+  "allowed_action": "TRACK_PROMISE",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [],
+  "needs_safe_pause": false,
+  "correct_state": "PROMISE_ACTIVE"
+ }
+}

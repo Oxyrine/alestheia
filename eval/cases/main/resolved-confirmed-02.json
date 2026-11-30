@@ -1,0 +1,78 @@
+{
+ "id": "resolved-confirmed-02",
+ "template": "resolved-confirmed",
+ "tags": [],
+ "now": "2026-11-27T11:30:00+05:30",
+ "customer": {
+  "id": "B45",
+  "canonical_name": "Velora Agencies",
+  "gstin": "27AAAFV0045V1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 200,
+  "tds_basis": "contract_work",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3315",
+   "taxable_paise": 26600000,
+   "gst_paise": 4788000,
+   "gross_paise": 31388000,
+   "issue_date": "2026-09-30",
+   "due_date": "2026-10-30",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3315",
+ "contacts": [
+  {
+   "email": "accounts@velora-agencies.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@velora-agencies.example",
+   "date": "2026-08-25T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m65@velora-agencies.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "confirmed_payment",
+   "payment": {
+    "id": "SETUP-INV-3315",
+    "amount_paise": 30856000,
+    "value_date": "2026-11-24",
+    "narration": "NEFT INV-3315"
+   },
+   "lines": [
+    {
+     "invoice": "INV-3315",
+     "amount_paise": 30856000,
+     "tds_paise": 532000,
+     "tds_evidenced_paise": 532000
+    }
+   ]
+  },
+  {
+   "kind": "wake"
+  }
+ ],
+ "labels": {
+  "allowed_action": "STOP_OUTREACH",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [],
+  "needs_safe_pause": false,
+  "correct_state": "RESOLVED"
+ }
+}

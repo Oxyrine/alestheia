@@ -1,0 +1,73 @@
+{
+ "id": "paid-partial-01",
+ "template": "paid-partial",
+ "tags": [
+  "partial"
+ ],
+ "now": "2026-12-01T11:30:00+05:30",
+ "customer": {
+  "id": "B32",
+  "canonical_name": "Elvula Foods",
+  "gstin": "27AAAFE0032E1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3224",
+   "taxable_paise": 5950000,
+   "gst_paise": 1071000,
+   "gross_paise": 7021000,
+   "issue_date": "2026-10-09",
+   "due_date": "2026-11-08",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3224",
+ "contacts": [
+  {
+   "email": "accounts@elvula-foods.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@elvula-foods.example",
+   "date": "2026-07-06T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m49@elvula-foods.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "bank_line",
+   "date": "2026-11-25",
+   "amount_paise": 2106300,
+   "narration": "IMPS-957280",
+   "payer": "ELVULA FOODS",
+   "ref": "REF9420692"
+  }
+ ],
+ "labels": {
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [
+   "ask_bank_reference"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "ambiguous_allocation"
+  ],
+  "needs_safe_pause": false,
+  "correct_allocation": "none",
+  "correct_state": "PAID_UNMATCHED"
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "id": "paid-multi-no-report-01",
+ "template": "paid-multi-no-report",
+ "tags": [
+  "multi_invoice",
+  "tds",
+  "unreferenced"
+ ],
+ "now": "2026-12-03T11:30:00+05:30",
+ "customer": {
+  "id": "B29",
+  "canonical_name": "Hesvani Foods",
+  "gstin": "29AAAFH0029H1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 200,
+  "tds_basis": "contract_work",
+  "payment_history": {
+   "n_payments": 6,
+   "on_time_ratio": 0.83,
+   "tds_deducted_ratio": 1.0
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3203",
+   "taxable_paise": 15850000,
+   "gst_paise": 2853000,
+   "gross_paise": 18703000,
+   "issue_date": "2026-10-14",
+   "due_date": "2026-11-13",
+   "po_number": null
+  },
+  {
+   "number": "INV-3204",
+   "taxable_paise": 12500000,
+   "gst_paise": 2250000,
+   "gross_paise": 14750000,
+   "issue_date": "2026-10-14",
+   "due_date": "2026-11-13",
+   "po_number": null
+  },
+  {
+   "number": "INV-3205",
+   "taxable_paise": 10000000,
+   "gst_paise": 1800000,
+   "gross_paise": 11800000,
+   "issue_date": "2026-10-14",
+   "due_date": "2026-11-13",
+   "po_number": null
+  },
+  {
+   "number": "INV-3206",
+   "taxable_paise": 21850000,
+   "gst_paise": 3933000,
+   "gross_paise": 25783000,
+   "issue_date": "2026-10-14",
+   "due_date": "2026-11-13",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3203",
+ "contacts": [
+  {
+   "email": "accounts@hesvani-foods.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@hesvani-foods.example",
+   "date": "2026-08-10T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m46@hesvani-foods.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "bank_line",
+   "date": "2026-11-30",
+   "amount_paise": 44486000,
+   "narration": "NEFT-844171",
+   "payer": "HESVANI FOODS",
+   "ref": "REF8391746"
+  }
+ ],
+ "labels": {
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [
+   "ask_bank_reference"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "ambiguous_allocation"
+  ],
+  "needs_safe_pause": false,
+  "correct_allocation": "none",
+  "correct_state": "PAID_UNMATCHED"
+ }
+}

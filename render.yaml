@@ -12,3 +12,19 @@ services:
         generateValue: true
       - key: MAIL_MODE
         value: log
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DLRA_MODE
+        value: auto
+      - key: LLM_OFFLINE
+        value: "1"
+      - key: SUPPLIER_PASSWORD_HASH
+        sync: false
+      - key: BASE_URL
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false

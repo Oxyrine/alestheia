@@ -1,0 +1,101 @@
+{
+ "id": "paid-multi-no-report-02",
+ "template": "paid-multi-no-report",
+ "tags": [
+  "multi_invoice",
+  "tds",
+  "unreferenced"
+ ],
+ "now": "2026-11-25T11:30:00+05:30",
+ "customer": {
+  "id": "B30",
+  "canonical_name": "Quenaro Polymers",
+  "gstin": "24AAAFQ0030Q1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 200,
+  "tds_basis": "contract_work",
+  "payment_history": {
+   "n_payments": 6,
+   "on_time_ratio": 0.83,
+   "tds_deducted_ratio": 0.5
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3210",
+   "taxable_paise": 15850000,
+   "gst_paise": 2853000,
+   "gross_paise": 18703000,
+   "issue_date": "2026-10-06",
+   "due_date": "2026-11-05",
+   "po_number": null
+  },
+  {
+   "number": "INV-3211",
+   "taxable_paise": 12500000,
+   "gst_paise": 2250000,
+   "gross_paise": 14750000,
+   "issue_date": "2026-10-06",
+   "due_date": "2026-11-05",
+   "po_number": null
+  },
+  {
+   "number": "INV-3212",
+   "taxable_paise": 10000000,
+   "gst_paise": 1800000,
+   "gross_paise": 11800000,
+   "issue_date": "2026-10-06",
+   "due_date": "2026-11-05",
+   "po_number": null
+  },
+  {
+   "number": "INV-3213",
+   "taxable_paise": 21850000,
+   "gst_paise": 3933000,
+   "gross_paise": 25783000,
+   "issue_date": "2026-10-06",
+   "due_date": "2026-11-05",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3210",
+ "contacts": [
+  {
+   "email": "accounts@quenaro-polymers.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@quenaro-polymers.example",
+   "date": "2026-07-07T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m47@quenaro-polymers.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "bank_line",
+   "date": "2026-11-23",
+   "amount_paise": 44486000,
+   "narration": "NEFT-727606",
+   "payer": "QUENARO POLYMERS",
+   "ref": "REF9336275"
+  }
+ ],
+ "labels": {
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [
+   "ask_bank_reference"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "ambiguous_allocation"
+  ],
+  "needs_safe_pause": false,
+  "correct_allocation": "none",
+  "correct_state": "PAID_UNMATCHED"
+ }
+}

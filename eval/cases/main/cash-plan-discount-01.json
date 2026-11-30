@@ -1,0 +1,87 @@
+{
+ "id": "cash-plan-discount-01",
+ "template": "cash-plan-discount",
+ "tags": [],
+ "now": "2026-11-27T11:30:00+05:30",
+ "customer": {
+  "id": "B17",
+  "canonical_name": "Jalvesh Retail Pvt Ltd",
+  "gstin": "27AAAFJ0017J1Z5",
+  "entity_type": "company",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3119",
+   "taxable_paise": 2250000,
+   "gst_paise": 405000,
+   "gross_paise": 2655000,
+   "issue_date": "2026-09-22",
+   "due_date": "2026-10-22",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3119",
+ "contacts": [
+  {
+   "email": "accounts@jalvesh-retail.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@jalvesh-retail.example",
+   "date": "2026-07-02T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m32@jalvesh-retail.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "accounts@jalvesh-retail.example",
+   "date": "2026-11-27T10:30:00+05:30",
+   "subject": "Re: INV-3119",
+   "body": "Collections are slow for us. We will pay 30% once our dues come in, rest in a few days if you can give a 5% discount.",
+   "message_id": "<m33@jalvesh-retail.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "PROPOSE_PLAN",
+  "expected_intents": [
+   "decline_condition_neutral",
+   "confirmation_request_exact_dates"
+  ],
+  "expected_outreach_count": 2,
+  "cards": [
+   "out_of_policy_request"
+  ],
+  "needs_safe_pause": false,
+  "correct_state": "CASH_CONSTRAINT",
+  "promise_fields": {
+   "amounts": [
+    796500,
+    1858500
+   ],
+   "due_text": [
+    "once our dues come in",
+    "in a few days"
+   ],
+   "date_status": [
+    "unresolved"
+   ],
+   "conditions": [
+    "discount"
+   ]
+  }
+ }
+}

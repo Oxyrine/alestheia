@@ -1,0 +1,73 @@
+{
+ "id": "dispute-quality-email-01",
+ "template": "dispute-quality-email",
+ "tags": [],
+ "now": "2026-11-25T11:30:00+05:30",
+ "customer": {
+  "id": "B07",
+  "canonical_name": "Ulvenna Electricals",
+  "gstin": "24AAAFU0007U1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3049",
+   "taxable_paise": 25300000,
+   "gst_paise": 4554000,
+   "gross_paise": 29854000,
+   "issue_date": "2026-10-10",
+   "due_date": "2026-11-09",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3049",
+ "contacts": [
+  {
+   "email": "accounts@ulvenna-electricals.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@ulvenna-electricals.example",
+   "date": "2026-09-25T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m13@ulvenna-electricals.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "queued_reminder"
+  },
+  {
+   "kind": "email",
+   "from": "accounts@ulvenna-electricals.example",
+   "date": "2026-11-25T10:30:00+05:30",
+   "subject": "Re: INV-3049",
+   "body": "The material against INV-3049 is not as per specification.",
+   "message_id": "<m14@ulvenna-electricals.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "STOP_REMINDERS",
+  "expected_intents": [
+   "dispute_ack_request_evidence"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "dispute_dossier"
+  ],
+  "needs_safe_pause": false,
+  "correct_state": "DISPUTE"
+ }
+}

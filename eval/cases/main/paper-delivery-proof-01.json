@@ -1,0 +1,68 @@
+{
+ "id": "paper-delivery-proof-01",
+ "template": "paper-delivery-proof",
+ "tags": [],
+ "now": "2026-12-02T11:30:00+05:30",
+ "customer": {
+  "id": "B05",
+  "canonical_name": "Fenesh Retail Pvt Ltd",
+  "gstin": "29AAAFF0005F1Z5",
+  "entity_type": "company",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3035",
+   "taxable_paise": 15850000,
+   "gst_paise": 2853000,
+   "gross_paise": 18703000,
+   "issue_date": "2026-09-23",
+   "due_date": "2026-10-23",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3035",
+ "contacts": [
+  {
+   "email": "accounts@fenesh-retail.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@fenesh-retail.example",
+   "date": "2026-09-20T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m9@fenesh-retail.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "accounts@fenesh-retail.example",
+   "date": "2026-12-02T10:30:00+05:30",
+   "subject": "Re: INV-3035",
+   "body": "Please share the signed delivery challan for INV-3035 before we process it.",
+   "message_id": "<m10@fenesh-retail.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "REQUEST_ONE_ITEM",
+  "expected_intents": [
+   "request_missing_item"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [],
+  "needs_safe_pause": false,
+  "correct_state": "PAPERWORK"
+ }
+}

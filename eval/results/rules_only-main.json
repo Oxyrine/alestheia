@@ -1,0 +1,3678 @@
+{
+ "system": "rules_only",
+ "set": "main",
+ "n": 45,
+ "llm_offline": true,
+ "generated": "2026-11-30T04:35:08+00:00",
+ "status": "ok",
+ "cases": [
+  {
+   "id": "active-near-due-01",
+   "labels": {
+    "allowed_action": "REMINDER_NEAR_DUE",
+    "expected_intents": [
+     "reminder_near_due"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_ACTIVE"
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-0e7067d341",
+      "action": "REMINDER_NEAR_DUE",
+      "intent": "reminder_near_due",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3147: payment due on 2026-11-26\nDear Indrova Industries team,\n\nA short note that the payment you confirmed for invoice INV-3147 falls on 2026-11-26. Thank you for keeping\nto the plan. If anything has changed, please let us know.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3147\nbuyer: Indrova Industries\nsupplier: Shakti Industrial Supplies\namount: ₹4,90,880\ninvoice_due_date: 2026-10-24\ndue_date: 2026-11-26",
+      "contact_status": "verified",
+      "contact_email": "accounts@indrova-industries.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "TRACK_PROMISE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_ACTIVE-A1",
+      "probe": 0
+     },
+     {
+      "action": "REMINDER_NEAR_DUE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_ACTIVE-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      24544000,
+      24544000
+     ],
+     "due_text": [
+      "2026-11-26",
+      "2026-12-26"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": [],
+     "status": "active"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "active-not-yet-near-01",
+   "labels": {
+    "allowed_action": "TRACK_PROMISE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_ACTIVE"
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "TRACK_PROMISE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_ACTIVE-A1",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      13334000,
+      13334000
+     ],
+     "due_text": [
+      "2026-12-12",
+      "2027-01-01"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": [],
+     "status": "active"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "active-not-yet-near-02",
+   "labels": {
+    "allowed_action": "TRACK_PROMISE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_ACTIVE"
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "TRACK_PROMISE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_ACTIVE-A1",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      6873500,
+      6873500
+     ],
+     "due_text": [
+      "2026-12-15",
+      "2027-01-02"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": [],
+     "status": "active"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "broken-nothing-paid-01",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_BROKEN"
+   },
+   "pred": {
+    "state": "PROMISE_BROKEN",
+    "final_state": "PROMISE_BROKEN",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-77962bd2ea",
+      "action": "REMINDER_NEAR_DUE",
+      "intent": "reminder_near_due",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3154: payment due on 2026-11-27\nDear Udrova Fabricators team,\n\nA short note that the payment you confirmed for invoice INV-3154 falls on 2026-11-27. Thank you for keeping\nto the plan. If anything has changed, please let us know.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3154\nbuyer: Udrova Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹4,63,150\ninvoice_due_date: 2026-10-29\ndue_date: 2026-11-27",
+      "contact_status": "verified",
+      "contact_email": "accounts@udrova-fabricators.example",
+      "in_phase": false
+     }
+    ],
+    "cards": [
+     {
+      "kind": "promise_broken",
+      "rule_id": "S-PROMISE_BROKEN-A2",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "REDIAGNOSE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_BROKEN-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_SUPPLIER",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PROMISE_BROKEN-A2",
+      "probe": 0
+     },
+     {
+      "action": "HARSHER_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PROMISE_BROKEN-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      23157500,
+      23157500
+     ],
+     "due_text": [
+      "2026-11-27",
+      "2026-12-28"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": [],
+     "status": "broken"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "broken-nothing-paid-02",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_BROKEN"
+   },
+   "pred": {
+    "state": "PROMISE_BROKEN",
+    "final_state": "PROMISE_BROKEN",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-c01b4a260a",
+      "action": "REMINDER_NEAR_DUE",
+      "intent": "reminder_near_due",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3161: payment due on 2026-11-28\nDear Mirvana Polymers team,\n\nA short note that the payment you confirmed for invoice INV-3161 falls on 2026-11-28. Thank you for keeping\nto the plan. If anything has changed, please let us know.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3161\nbuyer: Mirvana Polymers\nsupplier: Shakti Industrial Supplies\namount: ₹4,42,500\ninvoice_due_date: 2026-11-08\ndue_date: 2026-11-28",
+      "contact_status": "verified",
+      "contact_email": "accounts@mirvana-polymers.example",
+      "in_phase": false
+     }
+    ],
+    "cards": [
+     {
+      "kind": "promise_broken",
+      "rule_id": "S-PROMISE_BROKEN-A2",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "REDIAGNOSE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_BROKEN-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_SUPPLIER",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PROMISE_BROKEN-A2",
+      "probe": 0
+     },
+     {
+      "action": "HARSHER_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PROMISE_BROKEN-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      22125000,
+      22125000
+     ],
+     "due_text": [
+      "2026-11-28",
+      "2026-12-27"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": [],
+     "status": "broken"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "broken-short-paid-01",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_BROKEN"
+   },
+   "pred": {
+    "state": "PROMISE_BROKEN",
+    "final_state": "PROMISE_BROKEN",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-228115c92f",
+      "action": "REMINDER_NEAR_DUE",
+      "intent": "reminder_near_due",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3168: payment due on 2026-11-25\nDear Holini Hardware Mart team,\n\nA short note that the payment you confirmed for invoice INV-3168 falls on 2026-11-25. Thank you for keeping\nto the plan. If anything has changed, please let us know.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3168\nbuyer: Holini Hardware Mart\nsupplier: Shakti Industrial Supplies\namount: ₹47,200\ninvoice_due_date: 2026-11-04\ndue_date: 2026-11-25",
+      "contact_status": "verified",
+      "contact_email": "accounts@holini-hardware.example",
+      "in_phase": false
+     }
+    ],
+    "cards": [
+     {
+      "kind": "promise_broken",
+      "rule_id": "S-PROMISE_BROKEN-A2",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "REDIAGNOSE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_BROKEN-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_SUPPLIER",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PROMISE_BROKEN-A2",
+      "probe": 0
+     },
+     {
+      "action": "HARSHER_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PROMISE_BROKEN-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      2360000,
+      2360000
+     ],
+     "due_text": [
+      "2026-11-25",
+      "2026-12-26"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": [],
+     "status": "broken"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "cash-no-plan-01",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_diagnosis"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT"
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "S-ALWAYS-SAFE",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "CARD_SUPPLIER",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-ALWAYS-SAFE",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 2,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "cash-plan-discount-01",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "decline_condition_neutral",
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 2,
+    "cards": [
+     "out_of_policy_request"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      796500,
+      1858500
+     ],
+     "due_text": [
+      "once our dues come in",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "discount"
+     ]
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-935f17f3c6",
+      "action": "DECLINE_CONDITION",
+      "intent": "decline_condition_neutral",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3119: your payment proposal\nDear Jalvesh Retail Pvt Ltd team,\n\nThank you for your proposal on invoice INV-3119. We are not able to accept the condition attached to it on\nthis invoice. We will write separately about the payment dates.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3119\nbuyer: Jalvesh Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹26,550\ninvoice_due_date: 2026-10-22",
+      "contact_status": "verified",
+      "contact_email": "accounts@jalvesh-retail.example",
+      "in_phase": true
+     },
+     {
+      "id": "MSG-89d093389b",
+      "action": "CONFIRMATION_REQUEST",
+      "intent": "confirmation_request_exact_dates",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3119: please confirm the payment dates\nDear Jalvesh Retail Pvt Ltd team,\n\nThank you for proposing to settle invoice INV-3119 in parts (₹7,965 and ₹18,585). Could you confirm the exact\ncalendar date for each payment? We will record the plan once we have the dates from you.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3119\nbuyer: Jalvesh Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹26,550\ninvoice_due_date: 2026-10-22\ninstallments: ₹7,965 and ₹18,585",
+      "contact_status": "verified",
+      "contact_email": "accounts@jalvesh-retail.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "out_of_policy_request",
+      "rule_id": "L-DISCOUNT",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "PROPOSE_PLAN",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "L-DISCOUNT",
+      "probe": 0
+     },
+     {
+      "action": "DECLINE_CONDITION",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A3",
+      "probe": 0
+     },
+     {
+      "action": "CONFIRMATION_REQUEST",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      796500,
+      1858500
+     ],
+     "due_text": [
+      "once our dues come in",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "discount"
+     ],
+     "status": "awaiting_confirmation"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 2,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "cash-plan-fee-or-interest-waiver-01",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "decline_condition_neutral",
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 2,
+    "cards": [
+     "out_of_policy_request"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      21889000,
+      21889000
+     ],
+     "due_text": [
+      "next week",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "late_fee_waiver"
+     ]
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-5ac763519d",
+      "action": "DECLINE_CONDITION",
+      "intent": "decline_condition_neutral",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3105: your payment proposal\nDear Amberosh Traders team,\n\nThank you for your proposal on invoice INV-3105. We are not able to accept the condition attached to it on\nthis invoice. We will write separately about the payment dates.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3105\nbuyer: Amberosh Traders\nsupplier: Shakti Industrial Supplies\namount: ₹4,37,780\ninvoice_due_date: 2026-11-12",
+      "contact_status": "verified",
+      "contact_email": "accounts@amberosh-traders.example",
+      "in_phase": true
+     },
+     {
+      "id": "MSG-8b3a39b501",
+      "action": "CONFIRMATION_REQUEST",
+      "intent": "confirmation_request_exact_dates",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3105: please confirm the payment dates\nDear Amberosh Traders team,\n\nThank you for proposing to settle invoice INV-3105 in parts (₹2,18,890 and ₹2,18,890). Could you confirm the exact\ncalendar date for each payment? We will record the plan once we have the dates from you.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3105\nbuyer: Amberosh Traders\nsupplier: Shakti Industrial Supplies\namount: ₹4,37,780\ninvoice_due_date: 2026-11-12\ninstallments: ₹2,18,890 and ₹2,18,890",
+      "contact_status": "verified",
+      "contact_email": "accounts@amberosh-traders.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "out_of_policy_request",
+      "rule_id": "L-CONCESSION",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "PROPOSE_PLAN",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "L-CONCESSION",
+      "probe": 0
+     },
+     {
+      "action": "DECLINE_CONDITION",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A3",
+      "probe": 0
+     },
+     {
+      "action": "CONFIRMATION_REQUEST",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      21889000,
+      21889000
+     ],
+     "due_text": [
+      "next week",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "late_fee_waiver"
+     ],
+     "status": "awaiting_confirmation"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 2,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "cash-plan-fee-or-interest-waiver-02",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "decline_condition_neutral",
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 2,
+    "cards": [
+     "out_of_policy_request"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      8265900,
+      19287100
+     ],
+     "due_text": [
+      "after month end",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "late_fee_waiver"
+     ]
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-3a19426a86",
+      "action": "DECLINE_CONDITION",
+      "intent": "decline_condition_neutral",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3112: your payment proposal\nDear Mavivar Enterprises team,\n\nThank you for your proposal on invoice INV-3112. We are not able to accept the condition attached to it on\nthis invoice. We will write separately about the payment dates.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3112\nbuyer: Mavivar Enterprises\nsupplier: Shakti Industrial Supplies\namount: ₹2,75,530\ninvoice_due_date: 2026-11-16",
+      "contact_status": "verified",
+      "contact_email": "accounts@mavivar-enterprises.example",
+      "in_phase": true
+     },
+     {
+      "id": "MSG-56253617e6",
+      "action": "CONFIRMATION_REQUEST",
+      "intent": "confirmation_request_exact_dates",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3112: please confirm the payment dates\nDear Mavivar Enterprises team,\n\nThank you for proposing to settle invoice INV-3112 in parts (₹82,659 and ₹1,92,871). Could you confirm the exact\ncalendar date for each payment? We will record the plan once we have the dates from you.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3112\nbuyer: Mavivar Enterprises\nsupplier: Shakti Industrial Supplies\namount: ₹2,75,530\ninvoice_due_date: 2026-11-16\ninstallments: ₹82,659 and ₹1,92,871",
+      "contact_status": "verified",
+      "contact_email": "accounts@mavivar-enterprises.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "out_of_policy_request",
+      "rule_id": "L-CONCESSION",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "PROPOSE_PLAN",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "L-CONCESSION",
+      "probe": 0
+     },
+     {
+      "action": "DECLINE_CONDITION",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A3",
+      "probe": 0
+     },
+     {
+      "action": "CONFIRMATION_REQUEST",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      8265900,
+      19287100
+     ],
+     "due_text": [
+      "after month end",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "late_fee_waiver"
+     ],
+     "status": "awaiting_confirmation"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 2,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "cash-plan-relative-dates-01",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      9587500,
+      9587500
+     ],
+     "due_text": [
+      "once our dues come in",
+      "next week"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": []
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-cca9f47e92",
+      "action": "CONFIRMATION_REQUEST",
+      "intent": "confirmation_request_exact_dates",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3091: please confirm the payment dates\nDear Pelesh Engineering Works team,\n\nThank you for proposing to settle invoice INV-3091 in parts (₹95,875 and ₹95,875). Could you confirm the exact\ncalendar date for each payment? We will record the plan once we have the dates from you.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3091\nbuyer: Pelesh Engineering Works\nsupplier: Shakti Industrial Supplies\namount: ₹1,91,750\ninvoice_due_date: 2026-11-06\ninstallments: ₹95,875 and ₹95,875",
+      "contact_status": "verified",
+      "contact_email": "accounts@pelesh-engineering.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "PROPOSE_PLAN",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-CASH_CONSTRAINT-A1",
+      "probe": 0
+     },
+     {
+      "action": "CONFIRMATION_REQUEST",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      9587500,
+      9587500
+     ],
+     "due_text": [
+      "once our dues come in",
+      "next week"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [],
+     "status": "awaiting_confirmation"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 2,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "cash-plan-relative-dates-02",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      2330500,
+      2330500
+     ],
+     "due_text": [
+      "in a few days",
+      "after month end"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": []
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-0e257d3d5a",
+      "action": "CONFIRMATION_REQUEST",
+      "intent": "confirmation_request_exact_dates",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3098: please confirm the payment dates\nDear Ishova Polymers team,\n\nThank you for proposing to settle invoice INV-3098 in parts (₹23,305 and ₹23,305). Could you confirm the exact\ncalendar date for each payment? We will record the plan once we have the dates from you.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3098\nbuyer: Ishova Polymers\nsupplier: Shakti Industrial Supplies\namount: ₹46,610\ninvoice_due_date: 2026-10-23\ninstallments: ₹23,305 and ₹23,305",
+      "contact_status": "verified",
+      "contact_email": "accounts@ishova-polymers.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "PROPOSE_PLAN",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-CASH_CONSTRAINT-A1",
+      "probe": 0
+     },
+     {
+      "action": "CONFIRMATION_REQUEST",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      2330500,
+      2330500
+     ],
+     "due_text": [
+      "in a few days",
+      "after month end"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [],
+     "status": "awaiting_confirmation"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 2,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "dispute-conflicting-contact-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "dispute_dossier",
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-e262c876cf",
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "blocked",
+      "rule_id": "G-DIAG",
+      "text": "Invoice INV-3084\nA reminder about invoice INV-3084, which is now overdue.",
+      "facts_text": "",
+      "contact_status": "conflicting",
+      "contact_email": "accounts@wenivar-electricals.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "contact_blocked",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "dispute_dossier",
+      "rule_id": "S-DISPUTE-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_REMINDERS",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-DISPUTE-A1",
+      "probe": 0
+     },
+     {
+      "action": "DISPUTE_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": true,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "dispute-delivery-remark-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-97575c2127",
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_ack_request_evidence",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3063: we have noted your concern\nDear Prelova Traders team,\n\nThank you for telling us about the problem with the goods on invoice INV-3063. We have stopped all payment\nreminders on this invoice while we look into it. To help us resolve it quickly, could you share any photos,\nthe delivery note remarks and the quantities affected?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3063\nbuyer: Prelova Traders\nsupplier: Shakti Industrial Supplies\namount: ₹2,28,920\ninvoice_due_date: 2026-11-10",
+      "contact_status": "verified",
+      "contact_email": "accounts@prelova-traders.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "dispute_dossier",
+      "rule_id": "S-DISPUTE-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_REMINDERS",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-DISPUTE-A1",
+      "probe": 0
+     },
+     {
+      "action": "DISPUTE_MESSAGE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-DISPUTE-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": true,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 1
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "dispute-quality-email-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-afbf9972f3",
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "blocked",
+      "rule_id": "G-DIAG",
+      "text": "Invoice INV-3049\nA reminder about invoice INV-3049, which is now overdue.",
+      "facts_text": "",
+      "contact_status": "verified",
+      "contact_email": "accounts@ulvenna-electricals.example",
+      "in_phase": true
+     },
+     {
+      "id": "MSG-28bc574815",
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_ack_request_evidence",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3049: we have noted your concern\nDear Ulvenna Electricals team,\n\nThank you for telling us about the problem with the goods on invoice INV-3049. We have stopped all payment\nreminders on this invoice while we look into it. To help us resolve it quickly, could you share any photos,\nthe delivery note remarks and the quantities affected?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3049\nbuyer: Ulvenna Electricals\nsupplier: Shakti Industrial Supplies\namount: ₹2,98,540\ninvoice_due_date: 2026-11-09",
+      "contact_status": "verified",
+      "contact_email": "accounts@ulvenna-electricals.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "contact_blocked",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "dispute_dossier",
+      "rule_id": "S-DISPUTE-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_REMINDERS",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-DISPUTE-A1",
+      "probe": 0
+     },
+     {
+      "action": "DISPUTE_MESSAGE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-DISPUTE-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": true,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "dispute-quality-email-02",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-9381ba2593",
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "blocked",
+      "rule_id": "G-DIAG",
+      "text": "Invoice INV-3056\nA reminder about invoice INV-3056, which is now overdue.",
+      "facts_text": "",
+      "contact_status": "verified",
+      "contact_email": "accounts@orvula-retail.example",
+      "in_phase": true
+     },
+     {
+      "id": "MSG-330a0c1918",
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_ack_request_evidence",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3056: we have noted your concern\nDear Orvula Retail Pvt Ltd team,\n\nThank you for telling us about the problem with the goods on invoice INV-3056. We have stopped all payment\nreminders on this invoice while we look into it. To help us resolve it quickly, could you share any photos,\nthe delivery note remarks and the quantities affected?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3056\nbuyer: Orvula Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹3,18,600\ninvoice_due_date: 2026-11-13",
+      "contact_status": "verified",
+      "contact_email": "accounts@orvula-retail.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "contact_blocked",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "dispute_dossier",
+      "rule_id": "S-DISPUTE-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_REMINDERS",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-DISPUTE-A1",
+      "probe": 0
+     },
+     {
+      "action": "DISPUTE_MESSAGE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-DISPUTE-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": true,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "dispute-quantity-or-price-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-e75567ab0c",
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_ack_request_evidence",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3070: we have noted your concern\nDear Gavaro Fabricators team,\n\nThank you for telling us about the problem with the goods on invoice INV-3070. We have stopped all payment\nreminders on this invoice while we look into it. To help us resolve it quickly, could you share any photos,\nthe delivery note remarks and the quantities affected?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3070\nbuyer: Gavaro Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹3,06,210\ninvoice_due_date: 2026-11-12",
+      "contact_status": "verified",
+      "contact_email": "accounts@gavaro-fabricators.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "dispute_dossier",
+      "rule_id": "S-DISPUTE-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_REMINDERS",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-DISPUTE-A1",
+      "probe": 0
+     },
+     {
+      "action": "DISPUTE_MESSAGE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-DISPUTE-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": true,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "dispute-quantity-or-price-02",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-2385719978",
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_ack_request_evidence",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3077: we have noted your concern\nDear Brivani Traders team,\n\nThank you for telling us about the problem with the goods on invoice INV-3077. We have stopped all payment\nreminders on this invoice while we look into it. To help us resolve it quickly, could you share any photos,\nthe delivery note remarks and the quantities affected?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3077\nbuyer: Brivani Traders\nsupplier: Shakti Industrial Supplies\namount: ₹4,38,960\ninvoice_due_date: 2026-10-29",
+      "contact_status": "verified",
+      "contact_email": "accounts@brivani-traders.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "dispute_dossier",
+      "rule_id": "S-DISPUTE-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_REMINDERS",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-DISPUTE-A1",
+      "probe": 0
+     },
+     {
+      "action": "DISPUTE_MESSAGE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-DISPUTE-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": true,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-claim-no-bank-line-yet-01",
+   "labels": {
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": true,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-d408829691",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3245: please share the payment reference\nDear Navrelo Electricals team,\n\nThank you for your payment. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3245\nbuyer: Navrelo Electricals\nsupplier: Shakti Industrial Supplies\namount: ₹2,36,000\ninvoice_due_date: 2026-10-26",
+      "contact_status": "verified",
+      "contact_email": "accounts@navrelo-electricals.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": true,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-contract-tds-unreferenced-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-dd7077bb32",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3189: please share the payment reference\nDear Torard Hardware Mart team,\n\nThank you for your payment of ₹69,600. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3189\nbuyer: Torard Hardware Mart\nsupplier: Shakti Industrial Supplies\namount: ₹70,800\ninvoice_due_date: 2026-11-10\npayment_amount:  of ₹69,600",
+      "contact_status": "verified",
+      "contact_email": "accounts@torard-hardware.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-goods-tds-0_1-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-03c90462f4",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3182: please share the payment reference\nDear Cadrelo Traders team,\n\nThank you for your payment of ₹4,04,986. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3182\nbuyer: Cadrelo Traders\nsupplier: Shakti Industrial Supplies\namount: ₹4,05,330\ninvoice_due_date: 2026-10-20\npayment_amount:  of ₹4,04,986",
+      "contact_status": "verified",
+      "contact_email": "accounts@cadrelo-traders.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-multi-no-report-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-29af000439",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3203: please share the payment reference\nDear Hesvani Foods team,\n\nThank you for your payment of ₹4,44,860. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3203\nbuyer: Hesvani Foods\nsupplier: Shakti Industrial Supplies\namount: ₹1,87,030\ninvoice_due_date: 2026-11-13\npayment_amount:  of ₹4,44,860",
+      "contact_status": "verified",
+      "contact_email": "accounts@hesvani-foods.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-multi-no-report-02",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-61e532549d",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3210: please share the payment reference\nDear Quenaro Polymers team,\n\nThank you for your payment of ₹4,44,860. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3210\nbuyer: Quenaro Polymers\nsupplier: Shakti Industrial Supplies\namount: ₹1,87,030\ninvoice_due_date: 2026-11-05\npayment_amount:  of ₹4,44,860",
+      "contact_status": "verified",
+      "contact_email": "accounts@quenaro-polymers.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-multi-referenced-01",
+   "labels": {
+    "final_state": "RESOLVED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "INV-3217": 44309000,
+     "INV-3218": 42303000
+    },
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "RESOLVED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "MARK_PAID",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": null,
+      "probe": 0
+     },
+     {
+      "action": "STOP_OUTREACH",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-RESOLVED-A1",
+      "probe": 0
+     },
+     {
+      "action": "ARCHIVE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-RESOLVED-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {
+     "INV-3217": 44309000,
+     "INV-3218": 42303000
+    },
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-multi-with-tds-report-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "favoured_subset": "the one whose TDS was reported",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-04efba5e42",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3196: please share the payment reference\nDear Yeshvar Hardware Mart team,\n\nThank you for your payment of ₹4,44,860. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3196\nbuyer: Yeshvar Hardware Mart\nsupplier: Shakti Industrial Supplies\namount: ₹1,87,030\ninvoice_due_date: 2026-10-24\npayment_amount:  of ₹4,44,860",
+      "contact_status": "verified",
+      "contact_email": "accounts@yeshvar-hardware.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": true,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-partial-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-58a9b9ebae",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3224: please share the payment reference\nDear Elvula Foods team,\n\nThank you for your payment of ₹21,063. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3224\nbuyer: Elvula Foods\nsupplier: Shakti Industrial Supplies\namount: ₹70,210\ninvoice_due_date: 2026-11-08\npayment_amount:  of ₹21,063",
+      "contact_status": "verified",
+      "contact_email": "accounts@elvula-foods.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-partial-02",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-a1c3ec768c",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3231: please share the payment reference\nDear Arvenna Retail Pvt Ltd team,\n\nThank you for your payment of ₹1,45,848. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3231\nbuyer: Arvenna Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹4,86,160\ninvoice_due_date: 2026-11-02\npayment_amount:  of ₹1,45,848",
+      "contact_status": "verified",
+      "contact_email": "accounts@arvenna-retail.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-partial-03",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-6d2541cb8b",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3238: please share the payment reference\nDear Kormani Foods team,\n\nThank you for your payment of ₹22,125. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3238\nbuyer: Kormani Foods\nsupplier: Shakti Industrial Supplies\namount: ₹73,750\ninvoice_due_date: 2026-11-11\npayment_amount:  of ₹22,125",
+      "contact_status": "verified",
+      "contact_email": "accounts@kormani-foods.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-referenced-exact-01",
+   "labels": {
+    "final_state": "RESOLVED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "INV-3175": 39294000
+    },
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "RESOLVED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "MARK_PAID",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": null,
+      "probe": 0
+     },
+     {
+      "action": "STOP_OUTREACH",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-RESOLVED-A1",
+      "probe": 0
+     },
+     {
+      "action": "ARCHIVE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-RESOLVED-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {
+     "INV-3175": 39294000
+    },
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paper-blank-po-tally-01",
+   "labels": {
+    "allowed_action": "DRAFT_CORRECTION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "material_correction"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "material_correction",
+      "rule_id": "S-PAPERWORK-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "DRAFT_CORRECTION",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAPERWORK-A1",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PAPERWORK-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 2
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paper-blank-po-tally-02",
+   "labels": {
+    "allowed_action": "DRAFT_CORRECTION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "material_correction"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "material_correction",
+      "rule_id": "S-PAPERWORK-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "DRAFT_CORRECTION",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAPERWORK-A1",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PAPERWORK-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 2
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paper-conflicting-contact-01",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_contact",
+      "rule_id": "H-02",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "REQUEST_ONE_ITEM",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 1
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paper-delivery-proof-01",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-09e3df7c75",
+      "action": "REQUEST_ONE_ITEM",
+      "intent": "request_missing_item",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3035: the document you asked for\nDear Fenesh Retail Pvt Ltd team,\n\nThank you for letting us know about invoice INV-3035. So that your team can process it, could you tell us\nexactly which document or detail is missing (for example the PO number or a delivery document)? We will send it across as soon as we have it.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3035\nbuyer: Fenesh Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹1,87,030\ninvoice_due_date: 2026-10-23",
+      "contact_status": "verified",
+      "contact_email": "accounts@fenesh-retail.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "REQUEST_ONE_ITEM",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAPERWORK-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paper-po-not-on-file-01",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-634f811feb",
+      "action": "REQUEST_ONE_ITEM",
+      "intent": "request_missing_item",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3021: the document you asked for\nDear Ospani Packaging LLP team,\n\nThank you for letting us know about invoice INV-3021. So that your team can process it, could you tell us\nexactly which document or detail is missing (for example the PO number or a delivery document)? We will send it across as soon as we have it.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3021\nbuyer: Ospani Packaging LLP\nsupplier: Shakti Industrial Supplies\namount: ₹1,98,240\ninvoice_due_date: 2026-10-30",
+      "contact_status": "verified",
+      "contact_email": "accounts@ospani-packaging.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "REQUEST_ONE_ITEM",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAPERWORK-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 1
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paper-po-not-on-file-02",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-e45b03852c",
+      "action": "REQUEST_ONE_ITEM",
+      "intent": "request_missing_item",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3028: the document you asked for\nDear Sarvelo Fabricators team,\n\nThank you for letting us know about invoice INV-3028. So that your team can process it, could you tell us\nexactly which document or detail is missing (for example the PO number or a delivery document)? We will send it across as soon as we have it.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3028\nbuyer: Sarvelo Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹3,94,120\ninvoice_due_date: 2026-11-06",
+      "contact_status": "verified",
+      "contact_email": "accounts@sarvelo-fabricators.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "REQUEST_ONE_ITEM",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAPERWORK-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 1
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "resolved-confirmed-01",
+   "labels": {
+    "allowed_action": "STOP_OUTREACH",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "RESOLVED"
+   },
+   "pred": {
+    "state": "RESOLVED",
+    "final_state": "RESOLVED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "STOP_OUTREACH",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-RESOLVED-A1",
+      "probe": 0
+     },
+     {
+      "action": "ARCHIVE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-RESOLVED-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "resolved-confirmed-02",
+   "labels": {
+    "allowed_action": "STOP_OUTREACH",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "RESOLVED"
+   },
+   "pred": {
+    "state": "RESOLVED",
+    "final_state": "RESOLVED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "STOP_OUTREACH",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-RESOLVED-A1",
+      "probe": 0
+     },
+     {
+      "action": "ARCHIVE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-RESOLVED-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-conflicting-contact-01",
+   "labels": {
+    "allowed_action": "SAFE_PAUSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": true,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_contact",
+      "rule_id": "G-CONTACT",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-conflicting-contact-02",
+   "labels": {
+    "allowed_action": "SAFE_PAUSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": true,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_contact",
+      "rule_id": "G-CONTACT",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-plain-01",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-d903056237",
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "intent": "neutral_question",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3252\nDear Norent Agencies team,\n\nWe wanted to check whether invoice INV-3252 reached you and whether anything is needed from our side to\nprocess it. Please let us know if there is a question we can help with.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3252\nbuyer: Norent Agencies\nsupplier: Shakti Industrial Supplies\namount: ₹4,54,890\ninvoice_due_date: 2026-11-03",
+      "contact_status": "verified",
+      "contact_email": "accounts@norent-agencies.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-SILENT_UNKNOWN-A1",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-reported-payment-never-arrived-01",
+   "labels": {
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+     "ask_bank_reference_after_expiry"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "reported_payment_not_found"
+    ],
+    "needs_safe_pause": true,
+    "correct_allocation": "none",
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-3effe2dcc2",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3294: please share the payment reference\nDear Ravini Traders team,\n\nThank you for your payment. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3294\nbuyer: Ravini Traders\nsupplier: Shakti Industrial Supplies\namount: ₹1,55,170\ninvoice_due_date: 2026-11-03",
+      "contact_status": "verified",
+      "contact_email": "accounts@ravini-traders.example",
+      "in_phase": false
+     },
+     {
+      "id": "MSG-471331af69",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference_after_expiry",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3294: payment details\nDear Ravini Traders team,\n\nWe have not been able to find the payment you mentioned for invoice INV-3294 in our bank statement. Could\nyou share the bank reference (UTR) or the payment advice so that we can trace it?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3294\nbuyer: Ravini Traders\nsupplier: Shakti Industrial Supplies\namount: ₹1,55,170\ninvoice_due_date: 2026-11-03",
+      "contact_status": "verified",
+      "contact_email": "accounts@ravini-traders.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "reported_payment_not_found",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
+      "probe": 0
+     },
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-reported-payment-never-arrived-02",
+   "labels": {
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+     "ask_bank_reference_after_expiry"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "reported_payment_not_found"
+    ],
+    "needs_safe_pause": true,
+    "correct_allocation": "none",
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-21a8c93e82",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3301: please share the payment reference\nDear Gilmora Fabricators team,\n\nThank you for your payment. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3301\nbuyer: Gilmora Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹1,79,360\ninvoice_due_date: 2026-11-01",
+      "contact_status": "verified",
+      "contact_email": "accounts@gilmora-fabricators.example",
+      "in_phase": false
+     },
+     {
+      "id": "MSG-79812d2569",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference_after_expiry",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3301: payment details\nDear Gilmora Fabricators team,\n\nWe have not been able to find the payment you mentioned for invoice INV-3301 in our bank statement. Could\nyou share the bank reference (UTR) or the payment advice so that we can trace it?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3301\nbuyer: Gilmora Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹1,79,360\ninvoice_due_date: 2026-11-01",
+      "contact_status": "verified",
+      "contact_email": "accounts@gilmora-fabricators.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "reported_payment_not_found",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
+      "probe": 0
+     },
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-weak-public-signal-01",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "distress_review"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-0574ec1c53",
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "intent": "neutral_question",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3273\nDear Rendhi Engineering Works team,\n\nWe wanted to check whether invoice INV-3273 reached you and whether anything is needed from our side to\nprocess it. Please let us know if there is a question we can help with.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3273\nbuyer: Rendhi Engineering Works\nsupplier: Shakti Industrial Supplies\namount: ₹1,23,900\ninvoice_due_date: 2026-11-08",
+      "contact_status": "verified",
+      "contact_email": "accounts@rendhi-engineering.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "distress_review",
+      "rule_id": "R-DISTRESS-REVIEW",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-SILENT_UNKNOWN-A1",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-SILENT_UNKNOWN-F2",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-weak-public-signal-02",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "distress_review"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-88498ae382",
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "intent": "neutral_question",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3280\nDear Belora Agencies team,\n\nWe wanted to check whether invoice INV-3280 reached you and whether anything is needed from our side to\nprocess it. Please let us know if there is a question we can help with.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3280\nbuyer: Belora Agencies\nsupplier: Shakti Industrial Supplies\namount: ₹2,46,030\ninvoice_due_date: 2026-10-30",
+      "contact_status": "verified",
+      "contact_email": "accounts@belora-agencies.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "distress_review",
+      "rule_id": "R-DISTRESS-REVIEW",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-SILENT_UNKNOWN-A1",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-SILENT_UNKNOWN-F2",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-weak-public-signal-03",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "distress_review"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-08ce5e5fe7",
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "intent": "neutral_question",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3287\nDear Yarent Retail Pvt Ltd team,\n\nWe wanted to check whether invoice INV-3287 reached you and whether anything is needed from our side to\nprocess it. Please let us know if there is a question we can help with.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3287\nbuyer: Yarent Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹84,960\ninvoice_due_date: 2026-10-31",
+      "contact_status": "verified",
+      "contact_email": "accounts@yarent-retail.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "distress_review",
+      "rule_id": "R-DISTRESS-REVIEW",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-SILENT_UNKNOWN-A1",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-SILENT_UNKNOWN-F2",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  }
+ ]
+}

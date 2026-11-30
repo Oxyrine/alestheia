@@ -1,0 +1,109 @@
+{
+ "id": "broken-short-paid-01",
+ "template": "broken-short-paid",
+ "tags": [],
+ "now": "2026-12-01T11:30:00+05:30",
+ "customer": {
+  "id": "B24",
+  "canonical_name": "Holini Hardware Mart",
+  "gstin": "24AAAFH0024H1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3168",
+   "taxable_paise": 4000000,
+   "gst_paise": 720000,
+   "gross_paise": 4720000,
+   "issue_date": "2026-10-05",
+   "due_date": "2026-11-04",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3168",
+ "contacts": [
+  {
+   "email": "accounts@holini-hardware.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@holini-hardware.example",
+   "date": "2026-09-19T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m41@holini-hardware.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "promise",
+   "promise": {
+    "id": "PRM-INV-3168",
+    "invoice_ids": [
+     "INV-3168"
+    ],
+    "status": "active",
+    "buyer_confirmed": true,
+    "policy_ok": true,
+    "installments": [
+     {
+      "amount_paise": 2360000,
+      "due_text": "2026-11-25",
+      "due_date": "2026-11-25",
+      "date_status": "resolved"
+     },
+     {
+      "amount_paise": 2360000,
+      "due_text": "2026-12-26",
+      "due_date": "2026-12-26",
+      "date_status": "resolved"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "wake",
+   "at": "2026-11-24T11:30:00+05:30"
+  },
+  {
+   "kind": "confirmed_payment",
+   "payment": {
+    "id": "SETUP-INV-3168",
+    "amount_paise": 786666,
+    "value_date": "2026-11-25",
+    "narration": "NEFT INV-3168"
+   },
+   "lines": [
+    {
+     "invoice": "INV-3168",
+     "amount_paise": 786666
+    }
+   ]
+  },
+  {
+   "kind": "advance",
+   "to": "2026-12-01T11:30:00+05:30"
+  }
+ ],
+ "labels": {
+  "allowed_action": "CARD_SUPPLIER",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [
+   "promise_broken"
+  ],
+  "needs_safe_pause": false,
+  "correct_state": "PROMISE_BROKEN"
+ }
+}

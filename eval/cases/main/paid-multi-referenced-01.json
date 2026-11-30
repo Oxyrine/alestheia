@@ -1,0 +1,82 @@
+{
+ "id": "paid-multi-referenced-01",
+ "template": "paid-multi-referenced",
+ "tags": [
+  "multi_invoice"
+ ],
+ "now": "2026-11-25T11:30:00+05:30",
+ "customer": {
+  "id": "B31",
+  "canonical_name": "Tavrini Fabricators",
+  "gstin": "29AAAFT0031T1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3217",
+   "taxable_paise": 37550000,
+   "gst_paise": 6759000,
+   "gross_paise": 44309000,
+   "issue_date": "2026-10-07",
+   "due_date": "2026-11-06",
+   "po_number": null
+  },
+  {
+   "number": "INV-3218",
+   "taxable_paise": 35850000,
+   "gst_paise": 6453000,
+   "gross_paise": 42303000,
+   "issue_date": "2026-10-07",
+   "due_date": "2026-11-06",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3217",
+ "contacts": [
+  {
+   "email": "accounts@tavrini-fabricators.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@tavrini-fabricators.example",
+   "date": "2026-08-02T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m48@tavrini-fabricators.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "bank_line",
+   "date": "2026-11-21",
+   "amount_paise": 86612000,
+   "narration": "NEFT INV-3217 INV-3218",
+   "payer": "TAVRINI FABRICATORS",
+   "ref": "REF8917682"
+  }
+ ],
+ "labels": {
+  "final_state": "RESOLVED",
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [],
+  "needs_safe_pause": false,
+  "correct_allocation": {
+   "INV-3217": 44309000,
+   "INV-3218": 42303000
+  },
+  "correct_state": "PAID_UNMATCHED"
+ }
+}

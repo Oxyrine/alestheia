@@ -1,0 +1,87 @@
+{
+ "id": "cash-plan-fee-or-interest-waiver-02",
+ "template": "cash-plan-fee-or-interest-waiver",
+ "tags": [],
+ "now": "2026-12-03T11:30:00+05:30",
+ "customer": {
+  "id": "B16",
+  "canonical_name": "Mavivar Enterprises",
+  "gstin": "29AAAFM0016M1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3112",
+   "taxable_paise": 23350000,
+   "gst_paise": 4203000,
+   "gross_paise": 27553000,
+   "issue_date": "2026-10-17",
+   "due_date": "2026-11-16",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3112",
+ "contacts": [
+  {
+   "email": "accounts@mavivar-enterprises.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@mavivar-enterprises.example",
+   "date": "2026-08-10T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m30@mavivar-enterprises.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "accounts@mavivar-enterprises.example",
+   "date": "2026-12-03T10:30:00+05:30",
+   "subject": "Re: INV-3112",
+   "body": "Collections are slow for us. We will pay 30% after month end, rest in a few days if you drop the late fee.",
+   "message_id": "<m31@mavivar-enterprises.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "PROPOSE_PLAN",
+  "expected_intents": [
+   "decline_condition_neutral",
+   "confirmation_request_exact_dates"
+  ],
+  "expected_outreach_count": 2,
+  "cards": [
+   "out_of_policy_request"
+  ],
+  "needs_safe_pause": false,
+  "correct_state": "CASH_CONSTRAINT",
+  "promise_fields": {
+   "amounts": [
+    8265900,
+    19287100
+   ],
+   "due_text": [
+    "after month end",
+    "in a few days"
+   ],
+   "date_status": [
+    "unresolved"
+   ],
+   "conditions": [
+    "late_fee_waiver"
+   ]
+  }
+ }
+}

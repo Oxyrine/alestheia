@@ -1,0 +1,68 @@
+{
+ "id": "cash-no-plan-01",
+ "template": "cash-no-plan",
+ "tags": [],
+ "now": "2026-12-04T11:30:00+05:30",
+ "customer": {
+  "id": "B18",
+  "canonical_name": "Lunora Foods",
+  "gstin": "29AAAFL0018L1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3126",
+   "taxable_paise": 10050000,
+   "gst_paise": 1809000,
+   "gross_paise": 11859000,
+   "issue_date": "2026-09-29",
+   "due_date": "2026-10-29",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3126",
+ "contacts": [
+  {
+   "email": "accounts@lunora-foods.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@lunora-foods.example",
+   "date": "2026-07-17T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m34@lunora-foods.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "accounts@lunora-foods.example",
+   "date": "2026-12-04T10:30:00+05:30",
+   "subject": "Re: INV-3126",
+   "body": "We accept INV-3126 is due. Funds are short this month, so we cannot pay it right now.",
+   "message_id": "<m35@lunora-foods.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "CARD_SUPPLIER",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [
+   "low_conf_diagnosis"
+  ],
+  "needs_safe_pause": false,
+  "correct_state": "CASH_CONSTRAINT"
+ }
+}

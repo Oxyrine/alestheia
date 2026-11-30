@@ -1,0 +1,89 @@
+{
+ "id": "active-near-due-01",
+ "template": "active-near-due",
+ "tags": [],
+ "now": "2026-11-26T11:30:00+05:30",
+ "customer": {
+  "id": "B21",
+  "canonical_name": "Indrova Industries",
+  "gstin": "24AAAFI0021I1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3147",
+   "taxable_paise": 41600000,
+   "gst_paise": 7488000,
+   "gross_paise": 49088000,
+   "issue_date": "2026-09-24",
+   "due_date": "2026-10-24",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3147",
+ "contacts": [
+  {
+   "email": "accounts@indrova-industries.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@indrova-industries.example",
+   "date": "2026-08-21T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m38@indrova-industries.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "promise",
+   "promise": {
+    "id": "PRM-INV-3147",
+    "invoice_ids": [
+     "INV-3147"
+    ],
+    "status": "active",
+    "buyer_confirmed": true,
+    "policy_ok": true,
+    "installments": [
+     {
+      "amount_paise": 24544000,
+      "due_text": "2026-11-26",
+      "due_date": "2026-11-26",
+      "date_status": "resolved"
+     },
+     {
+      "amount_paise": 24544000,
+      "due_text": "2026-12-26",
+      "due_date": "2026-12-26",
+      "date_status": "resolved"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "wake"
+  }
+ ],
+ "labels": {
+  "allowed_action": "REMINDER_NEAR_DUE",
+  "expected_intents": [
+   "reminder_near_due"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [],
+  "needs_safe_pause": false,
+  "correct_state": "PROMISE_ACTIVE"
+ }
+}

@@ -49,8 +49,8 @@ in `eval/scenario_spec.yaml`.
 Each file holds the case as the engine sees it (`bundle`, the `CaseBundle` model in `dlra/models.py`) and its `labels`.
 Money is in whole paise. Timestamps carry a time zone.
 
-The evaluation runner is not built yet. **Before writing, confirm this layout and the way raw email text is supplied
-with whoever builds the runner.** The example shows layout only.
+The runner is built. Holdout cases use the same file format as the main set, documented in `eval/README.md`
+(raw email and PDF text go in `history` and `inputs`). The example below is the engine-level bundle and shows layout only.
 
 ```json
 {

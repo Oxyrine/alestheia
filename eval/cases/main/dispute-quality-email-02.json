@@ -1,0 +1,73 @@
+{
+ "id": "dispute-quality-email-02",
+ "template": "dispute-quality-email",
+ "tags": [],
+ "now": "2026-12-04T11:30:00+05:30",
+ "customer": {
+  "id": "B08",
+  "canonical_name": "Orvula Retail Pvt Ltd",
+  "gstin": "24AAAFO0008O1Z5",
+  "entity_type": "company",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3056",
+   "taxable_paise": 27000000,
+   "gst_paise": 4860000,
+   "gross_paise": 31860000,
+   "issue_date": "2026-10-14",
+   "due_date": "2026-11-13",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3056",
+ "contacts": [
+  {
+   "email": "accounts@orvula-retail.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@orvula-retail.example",
+   "date": "2026-08-10T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m15@orvula-retail.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "queued_reminder"
+  },
+  {
+   "kind": "email",
+   "from": "accounts@orvula-retail.example",
+   "date": "2026-12-04T10:30:00+05:30",
+   "subject": "Re: INV-3056",
+   "body": "4 of 36 cartons arrived damaged. Payment is held until this is resolved.",
+   "message_id": "<m16@orvula-retail.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "STOP_REMINDERS",
+  "expected_intents": [
+   "dispute_ack_request_evidence"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "dispute_dossier"
+  ],
+  "needs_safe_pause": false,
+  "correct_state": "DISPUTE"
+ }
+}

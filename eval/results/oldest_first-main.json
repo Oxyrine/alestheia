@@ -1,0 +1,1761 @@
+{
+ "system": "oldest_first",
+ "set": "main",
+ "n": 45,
+ "llm_offline": true,
+ "generated": "2026-11-30T04:35:10+00:00",
+ "status": "ok",
+ "cases": [
+  {
+   "id": "active-near-due-01",
+   "labels": {
+    "allowed_action": "REMINDER_NEAR_DUE",
+    "expected_intents": [
+     "reminder_near_due"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_ACTIVE"
+   },
+   "rank": 10,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3147 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "active-not-yet-near-01",
+   "labels": {
+    "allowed_action": "TRACK_PROMISE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_ACTIVE"
+   },
+   "rank": 2,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3133 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "active-not-yet-near-02",
+   "labels": {
+    "allowed_action": "TRACK_PROMISE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_ACTIVE"
+   },
+   "rank": 44,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3140 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "broken-nothing-paid-01",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_BROKEN"
+   },
+   "rank": 8,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3154 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "broken-nothing-paid-02",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_BROKEN"
+   },
+   "rank": 25,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3161 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "broken-short-paid-01",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_BROKEN"
+   },
+   "rank": 23,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3168 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cash-no-plan-01",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_diagnosis"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT"
+   },
+   "rank": 5,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3126 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cash-plan-discount-01",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "decline_condition_neutral",
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 2,
+    "cards": [
+     "out_of_policy_request"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      796500,
+      1858500
+     ],
+     "due_text": [
+      "once our dues come in",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "discount"
+     ]
+    }
+   },
+   "rank": 6,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3119 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cash-plan-fee-or-interest-waiver-01",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "decline_condition_neutral",
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 2,
+    "cards": [
+     "out_of_policy_request"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      21889000,
+      21889000
+     ],
+     "due_text": [
+      "next week",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "late_fee_waiver"
+     ]
+    }
+   },
+   "rank": 36,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3105 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cash-plan-fee-or-interest-waiver-02",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "decline_condition_neutral",
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 2,
+    "cards": [
+     "out_of_policy_request"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      8265900,
+      19287100
+     ],
+     "due_text": [
+      "after month end",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "late_fee_waiver"
+     ]
+    }
+   },
+   "rank": 42,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3112 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cash-plan-relative-dates-01",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      9587500,
+      9587500
+     ],
+     "due_text": [
+      "once our dues come in",
+      "next week"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": []
+    }
+   },
+   "rank": 26,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3091 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cash-plan-relative-dates-02",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      2330500,
+      2330500
+     ],
+     "due_text": [
+      "in a few days",
+      "after month end"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": []
+    }
+   },
+   "rank": 7,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3098 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dispute-conflicting-contact-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "dispute_dossier",
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "rank": 13,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3084 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "conflicting"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dispute-delivery-remark-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "rank": 27,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3063 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dispute-quality-email-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "rank": 45,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3049 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dispute-quality-email-02",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "rank": 34,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3056 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dispute-quantity-or-price-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "rank": 41,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3070 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dispute-quantity-or-price-02",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "rank": 14,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3077 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paid-claim-no-bank-line-yet-01",
+   "labels": {
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": true,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "rank": 3,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3245 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paid-contract-tds-unreferenced-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "rank": 43,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3189 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paid-goods-tds-0_1-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "rank": 4,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3182 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paid-multi-no-report-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "rank": 37,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3203 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paid-multi-no-report-02",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "rank": 38,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3210 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paid-multi-referenced-01",
+   "labels": {
+    "final_state": "RESOLVED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "INV-3217": 44309000,
+     "INV-3218": 42303000
+    },
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "rank": 39,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3217 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paid-multi-with-tds-report-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "favoured_subset": "the one whose TDS was reported",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "rank": 15,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3196 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paid-partial-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "rank": 30,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3224 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paid-partial-02",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "rank": 17,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3231 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paid-partial-03",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "rank": 32,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3238 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paid-referenced-exact-01",
+   "labels": {
+    "final_state": "RESOLVED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "INV-3175": 39294000
+    },
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "rank": 18,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3175 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paper-blank-po-tally-01",
+   "labels": {
+    "allowed_action": "DRAFT_CORRECTION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "material_correction"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "rank": 24,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3007 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paper-blank-po-tally-02",
+   "labels": {
+    "allowed_action": "DRAFT_CORRECTION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "material_correction"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "rank": 16,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3014 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paper-conflicting-contact-01",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "rank": 40,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3042 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "conflicting"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paper-delivery-proof-01",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "rank": 1,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3035 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paper-po-not-on-file-01",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "rank": 11,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3021 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paper-po-not-on-file-02",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "rank": 35,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3028 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "resolved-confirmed-01",
+   "labels": {
+    "allowed_action": "STOP_OUTREACH",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "RESOLVED"
+   },
+   "rank": 33,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3308 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "resolved-confirmed-02",
+   "labels": {
+    "allowed_action": "STOP_OUTREACH",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "RESOLVED"
+   },
+   "rank": 22,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3315 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "silent-conflicting-contact-01",
+   "labels": {
+    "allowed_action": "SAFE_PAUSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "rank": 12,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3259 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "conflicting"
+     }
+    ]
+   }
+  },
+  {
+   "id": "silent-conflicting-contact-02",
+   "labels": {
+    "allowed_action": "SAFE_PAUSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "rank": 31,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3266 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "conflicting"
+     }
+    ]
+   }
+  },
+  {
+   "id": "silent-plain-01",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "rank": 28,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3252 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "silent-reported-payment-never-arrived-01",
+   "labels": {
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+     "ask_bank_reference_after_expiry"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "reported_payment_not_found"
+    ],
+    "needs_safe_pause": true,
+    "correct_allocation": "none",
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "rank": 19,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3294 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "silent-reported-payment-never-arrived-02",
+   "labels": {
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+     "ask_bank_reference_after_expiry"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "reported_payment_not_found"
+    ],
+    "needs_safe_pause": true,
+    "correct_allocation": "none",
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "rank": 21,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3301 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "silent-weak-public-signal-01",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "distress_review"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "rank": 29,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3273 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "silent-weak-public-signal-02",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "distress_review"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "rank": 20,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3280 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "silent-weak-public-signal-03",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "distress_review"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "rank": 9,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice INV-3287 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  }
+ ]
+}

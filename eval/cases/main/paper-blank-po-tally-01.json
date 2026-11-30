@@ -1,0 +1,82 @@
+{
+ "id": "paper-blank-po-tally-01",
+ "template": "paper-blank-po-tally",
+ "tags": [
+  "blank_po_tally"
+ ],
+ "now": "2026-12-01T11:30:00+05:30",
+ "customer": {
+  "id": "B01",
+  "canonical_name": "Durvesh Hardware Mart",
+  "gstin": "29AAAFD0001D1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3007",
+   "taxable_paise": 23800000,
+   "gst_paise": 4284000,
+   "gross_paise": 28084000,
+   "issue_date": "2026-10-05",
+   "due_date": "2026-11-04",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3007",
+ "contacts": [
+  {
+   "email": "accounts@durvesh-hardware.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@durvesh-hardware.example",
+   "date": "2026-09-21T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m1@durvesh-hardware.example>"
+  },
+  {
+   "kind": "pdf",
+   "name": "PO_PO-7583.pdf",
+   "date": "2026-11-10T11:30:00+05:30",
+   "text": "Purchase Order\nPurchase Order No.\nPO-7583\nDated\n2026-10-05\nSupplier: Shakti Industrial Supplies, Pune. GSTIN 27AAAFS0000A1Z5\nBuyer: Durvesh Hardware Mart, Aurangabad. GSTIN 29AAAFD0001D1Z5\nIndustrial consumables, assorted\nOrder value including GST: INR 2,80,840\nQuote this purchase order number on your invoice."
+  },
+  {
+   "kind": "pdf",
+   "name": "INV-3007.pdf",
+   "date": "2026-11-11T11:30:00+05:30",
+   "text": "Tax Invoice\nInvoice No.\nINV-3007\nDated\n2026-10-05\nBuyer's Order No.\n \nDated\n \nMode/Terms of Payment\nNet 30 days\nDue Date\n2026-11-04\nSupplier: Shakti Industrial Supplies, Pune. GSTIN 27AAAFS0000A1Z5\nBuyer: Durvesh Hardware Mart, Aurangabad. GSTIN 29AAAFD0001D1Z5\nIndustrial consumables, assorted\nTaxable value: INR 2,38,000\nGST 18%: INR 42,840\nTotal: INR 2,80,840"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "accounts@durvesh-hardware.example",
+   "date": "2026-12-01T10:30:00+05:30",
+   "subject": "Re: INV-3007",
+   "body": "Kindly resend INV-3007 with our PO number, accounts will not book it otherwise.",
+   "message_id": "<m2@durvesh-hardware.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "DRAFT_CORRECTION",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [
+   "material_correction"
+  ],
+  "needs_safe_pause": false,
+  "correct_state": "PAPERWORK"
+ }
+}

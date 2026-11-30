@@ -1,0 +1,82 @@
+{
+ "id": "paper-blank-po-tally-02",
+ "template": "paper-blank-po-tally",
+ "tags": [
+  "blank_po_tally"
+ ],
+ "now": "2026-11-25T11:30:00+05:30",
+ "customer": {
+  "id": "B02",
+  "canonical_name": "Corivar Agencies",
+  "gstin": "29AAAFC0002C1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3014",
+   "taxable_paise": 6050000,
+   "gst_paise": 1089000,
+   "gross_paise": 7139000,
+   "issue_date": "2026-09-24",
+   "due_date": "2026-10-24",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3014",
+ "contacts": [
+  {
+   "email": "accounts@corivar-agencies.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@corivar-agencies.example",
+   "date": "2026-08-04T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m3@corivar-agencies.example>"
+  },
+  {
+   "kind": "pdf",
+   "name": "PO_PO-9258.pdf",
+   "date": "2026-11-04T11:30:00+05:30",
+   "text": "Purchase Order\nPurchase Order No.\nPO-9258\nDated\n2026-09-24\nSupplier: Shakti Industrial Supplies, Pune. GSTIN 27AAAFS0000A1Z5\nBuyer: Corivar Agencies, Mysuru. GSTIN 29AAAFC0002C1Z5\nIndustrial consumables, assorted\nOrder value including GST: INR 71,390\nQuote this purchase order number on your invoice."
+  },
+  {
+   "kind": "pdf",
+   "name": "INV-3014.pdf",
+   "date": "2026-11-05T11:30:00+05:30",
+   "text": "Tax Invoice\nInvoice No.\nINV-3014\nDated\n2026-09-24\nBuyer's Order No.\n \nDated\n \nMode/Terms of Payment\nNet 30 days\nDue Date\n2026-10-24\nSupplier: Shakti Industrial Supplies, Pune. GSTIN 27AAAFS0000A1Z5\nBuyer: Corivar Agencies, Mysuru. GSTIN 29AAAFC0002C1Z5\nIndustrial consumables, assorted\nTaxable value: INR 60,500\nGST 18%: INR 10,890\nTotal: INR 71,390"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "accounts@corivar-agencies.example",
+   "date": "2026-11-25T10:30:00+05:30",
+   "subject": "Re: INV-3014",
+   "body": "INV-3014 is on hold at our end. No purchase order number mentioned.",
+   "message_id": "<m4@corivar-agencies.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "DRAFT_CORRECTION",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [
+   "material_correction"
+  ],
+  "needs_safe_pause": false,
+  "correct_state": "PAPERWORK"
+ }
+}

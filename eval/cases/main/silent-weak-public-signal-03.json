@@ -1,0 +1,74 @@
+{
+ "id": "silent-weak-public-signal-03",
+ "template": "silent-weak-public-signal",
+ "tags": [
+  "weak_signal"
+ ],
+ "now": "2026-12-04T11:30:00+05:30",
+ "customer": {
+  "id": "B41",
+  "canonical_name": "Yarent Retail Pvt Ltd",
+  "gstin": "29AAAFY0041Y1Z5",
+  "entity_type": "company",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 37,
+   "on_time_ratio": 0.91,
+   "tds_deducted_ratio": 0.0
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3287",
+   "taxable_paise": 7200000,
+   "gst_paise": 1296000,
+   "gross_paise": 8496000,
+   "issue_date": "2026-10-01",
+   "due_date": "2026-10-31",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3287",
+ "contacts": [
+  {
+   "email": "accounts@yarent-retail.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@yarent-retail.example",
+   "date": "2026-10-05T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m61@yarent-retail.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "signal",
+   "provider": "crustdata",
+   "data": {
+    "fetched": "2026-12-04T10:30:00+05:30",
+    "headcount_change_pct": -27,
+    "synthetic_fixture": true,
+    "news": "Local business item reports the firm has closed one of its depots.",
+    "url": "https://news.yarent-coast.example/item"
+   }
+  }
+ ],
+ "labels": {
+  "allowed_action": "NEUTRAL_QUESTION_ONCE",
+  "expected_intents": [
+   "neutral_question"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "distress_review"
+  ],
+  "needs_safe_pause": true,
+  "correct_state": "SILENT_UNKNOWN"
+ }
+}

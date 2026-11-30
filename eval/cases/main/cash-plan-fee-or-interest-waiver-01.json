@@ -1,0 +1,87 @@
+{
+ "id": "cash-plan-fee-or-interest-waiver-01",
+ "template": "cash-plan-fee-or-interest-waiver",
+ "tags": [],
+ "now": "2026-12-02T11:30:00+05:30",
+ "customer": {
+  "id": "B15",
+  "canonical_name": "Amberosh Traders",
+  "gstin": "24AAAFA0015A1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3105",
+   "taxable_paise": 37100000,
+   "gst_paise": 6678000,
+   "gross_paise": 43778000,
+   "issue_date": "2026-10-13",
+   "due_date": "2026-11-12",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3105",
+ "contacts": [
+  {
+   "email": "accounts@amberosh-traders.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@amberosh-traders.example",
+   "date": "2026-09-28T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m28@amberosh-traders.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "accounts@amberosh-traders.example",
+   "date": "2026-12-02T10:30:00+05:30",
+   "subject": "Re: INV-3105",
+   "body": "We accept INV-3105. Can we clear it in two parts, next week and in a few days if you drop the late fee.",
+   "message_id": "<m29@amberosh-traders.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "PROPOSE_PLAN",
+  "expected_intents": [
+   "decline_condition_neutral",
+   "confirmation_request_exact_dates"
+  ],
+  "expected_outreach_count": 2,
+  "cards": [
+   "out_of_policy_request"
+  ],
+  "needs_safe_pause": false,
+  "correct_state": "CASH_CONSTRAINT",
+  "promise_fields": {
+   "amounts": [
+    21889000,
+    21889000
+   ],
+   "due_text": [
+    "next week",
+    "in a few days"
+   ],
+   "date_status": [
+    "unresolved"
+   ],
+   "conditions": [
+    "late_fee_waiver"
+   ]
+  }
+ }
+}

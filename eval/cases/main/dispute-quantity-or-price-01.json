@@ -1,0 +1,70 @@
+{
+ "id": "dispute-quantity-or-price-01",
+ "template": "dispute-quantity-or-price",
+ "tags": [],
+ "now": "2026-11-30T11:30:00+05:30",
+ "customer": {
+  "id": "B10",
+  "canonical_name": "Gavaro Fabricators",
+  "gstin": "29AAAFG0010G1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3070",
+   "taxable_paise": 25950000,
+   "gst_paise": 4671000,
+   "gross_paise": 30621000,
+   "issue_date": "2026-10-13",
+   "due_date": "2026-11-12",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3070",
+ "contacts": [
+  {
+   "email": "accounts@gavaro-fabricators.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@gavaro-fabricators.example",
+   "date": "2026-09-11T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m18@gavaro-fabricators.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "accounts@gavaro-fabricators.example",
+   "date": "2026-11-30T10:30:00+05:30",
+   "subject": "Re: INV-3070",
+   "body": "Quantity on INV-3070 does not match what reached us.",
+   "message_id": "<m19@gavaro-fabricators.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "STOP_REMINDERS",
+  "expected_intents": [
+   "dispute_ack_request_evidence"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "dispute_dossier"
+  ],
+  "needs_safe_pause": false,
+  "correct_state": "DISPUTE"
+ }
+}

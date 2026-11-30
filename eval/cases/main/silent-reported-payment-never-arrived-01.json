@@ -1,0 +1,77 @@
+{
+ "id": "silent-reported-payment-never-arrived-01",
+ "template": "silent-reported-payment-never-arrived",
+ "tags": [
+  "payment_never_arrives"
+ ],
+ "now": "2026-12-04T11:30:00+05:30",
+ "customer": {
+  "id": "B42",
+  "canonical_name": "Ravini Traders",
+  "gstin": "24AAAFR0042R1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3294",
+   "taxable_paise": 13150000,
+   "gst_paise": 2367000,
+   "gross_paise": 15517000,
+   "issue_date": "2026-10-04",
+   "due_date": "2026-11-03",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3294",
+ "contacts": [
+  {
+   "email": "accounts@ravini-traders.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@ravini-traders.example",
+   "date": "2026-07-11T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m62@ravini-traders.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "buyer_report",
+   "submitted": "2026-11-28T11:30:00+05:30",
+   "at": "2026-11-28T11:30:00+05:30",
+   "amount_paise": 15517000,
+   "paid_on": "2026-11-27",
+   "utr": "HDFCN139761879464"
+  },
+  {
+   "kind": "advance",
+   "to": "2026-12-04T11:30:00+05:30"
+  }
+ ],
+ "labels": {
+  "allowed_action": "ASK_BANK_REF",
+  "expected_intents": [
+   "ask_bank_reference_after_expiry"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "reported_payment_not_found"
+  ],
+  "needs_safe_pause": true,
+  "correct_allocation": "none",
+  "correct_state": "SILENT_UNKNOWN"
+ }
+}

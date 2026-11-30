@@ -3,6 +3,7 @@
 __pycache__/
 .venv/
 .pytest_cache/
+uploads/
 # internal planning docs: local only (public repo)
 *Spec.md
 Ready for review.txt

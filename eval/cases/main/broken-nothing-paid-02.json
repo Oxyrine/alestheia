@@ -1,0 +1,94 @@
+{
+ "id": "broken-nothing-paid-02",
+ "template": "broken-nothing-paid",
+ "tags": [],
+ "now": "2026-12-02T11:30:00+05:30",
+ "customer": {
+  "id": "B23",
+  "canonical_name": "Mirvana Polymers",
+  "gstin": "29AAAFM0023M1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3161",
+   "taxable_paise": 37500000,
+   "gst_paise": 6750000,
+   "gross_paise": 44250000,
+   "issue_date": "2026-10-09",
+   "due_date": "2026-11-08",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3161",
+ "contacts": [
+  {
+   "email": "accounts@mirvana-polymers.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@mirvana-polymers.example",
+   "date": "2026-08-27T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m40@mirvana-polymers.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "promise",
+   "promise": {
+    "id": "PRM-INV-3161",
+    "invoice_ids": [
+     "INV-3161"
+    ],
+    "status": "active",
+    "buyer_confirmed": true,
+    "policy_ok": true,
+    "installments": [
+     {
+      "amount_paise": 22125000,
+      "due_text": "2026-11-28",
+      "due_date": "2026-11-28",
+      "date_status": "resolved"
+     },
+     {
+      "amount_paise": 22125000,
+      "due_text": "2026-12-27",
+      "due_date": "2026-12-27",
+      "date_status": "resolved"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "wake",
+   "at": "2026-11-27T11:30:00+05:30"
+  },
+  {
+   "kind": "advance",
+   "to": "2026-12-02T11:30:00+05:30"
+  }
+ ],
+ "labels": {
+  "allowed_action": "CARD_SUPPLIER",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [
+   "promise_broken"
+  ],
+  "needs_safe_pause": false,
+  "correct_state": "PROMISE_BROKEN"
+ }
+}

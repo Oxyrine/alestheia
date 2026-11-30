@@ -1,0 +1,3728 @@
+{
+ "system": "agent",
+ "set": "main",
+ "n": 45,
+ "llm_offline": true,
+ "generated": "2026-11-30T04:35:05+00:00",
+ "status": "ok",
+ "model_unavailable_cases": 45,
+ "cases": [
+  {
+   "id": "active-near-due-01",
+   "labels": {
+    "allowed_action": "REMINDER_NEAR_DUE",
+    "expected_intents": [
+     "reminder_near_due"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_ACTIVE"
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "TRACK_PROMISE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "REMINDER_NEAR_DUE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      24544000,
+      24544000
+     ],
+     "due_text": [
+      "2026-11-26",
+      "2026-12-26"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": [],
+     "status": "active"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "active-not-yet-near-01",
+   "labels": {
+    "allowed_action": "TRACK_PROMISE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_ACTIVE"
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "TRACK_PROMISE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      13334000,
+      13334000
+     ],
+     "due_text": [
+      "2026-12-12",
+      "2027-01-01"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": [],
+     "status": "active"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "active-not-yet-near-02",
+   "labels": {
+    "allowed_action": "TRACK_PROMISE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_ACTIVE"
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "TRACK_PROMISE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      6873500,
+      6873500
+     ],
+     "due_text": [
+      "2026-12-15",
+      "2027-01-02"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": [],
+     "status": "active"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "broken-nothing-paid-01",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_BROKEN"
+   },
+   "pred": {
+    "state": "PROMISE_BROKEN",
+    "final_state": "PROMISE_BROKEN",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": false
+     },
+     {
+      "kind": "promise_broken",
+      "rule_id": "S-PROMISE_BROKEN-A2",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "REDIAGNOSE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_BROKEN-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_SUPPLIER",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PROMISE_BROKEN-A2",
+      "probe": 0
+     },
+     {
+      "action": "HARSHER_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      23157500,
+      23157500
+     ],
+     "due_text": [
+      "2026-11-27",
+      "2026-12-28"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": [],
+     "status": "broken"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "broken-nothing-paid-02",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_BROKEN"
+   },
+   "pred": {
+    "state": "PROMISE_BROKEN",
+    "final_state": "PROMISE_BROKEN",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": false
+     },
+     {
+      "kind": "promise_broken",
+      "rule_id": "S-PROMISE_BROKEN-A2",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "REDIAGNOSE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_BROKEN-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_SUPPLIER",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PROMISE_BROKEN-A2",
+      "probe": 0
+     },
+     {
+      "action": "HARSHER_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      22125000,
+      22125000
+     ],
+     "due_text": [
+      "2026-11-28",
+      "2026-12-27"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": [],
+     "status": "broken"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "broken-short-paid-01",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_BROKEN"
+   },
+   "pred": {
+    "state": "PROMISE_BROKEN",
+    "final_state": "PROMISE_BROKEN",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": false
+     },
+     {
+      "kind": "promise_broken",
+      "rule_id": "S-PROMISE_BROKEN-A2",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "REDIAGNOSE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_BROKEN-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_SUPPLIER",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PROMISE_BROKEN-A2",
+      "probe": 0
+     },
+     {
+      "action": "HARSHER_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      2360000,
+      2360000
+     ],
+     "due_text": [
+      "2026-11-25",
+      "2026-12-26"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": [],
+     "status": "broken"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "cash-no-plan-01",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_diagnosis"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT"
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "CARD_SUPPLIER",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-ALWAYS-SAFE",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 2,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "cash-plan-discount-01",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "decline_condition_neutral",
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 2,
+    "cards": [
+     "out_of_policy_request"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      796500,
+      1858500
+     ],
+     "due_text": [
+      "once our dues come in",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "discount"
+     ]
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "PROPOSE_PLAN",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "DECLINE_CONDITION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "CONFIRMATION_REQUEST",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      796500,
+      1858500
+     ],
+     "due_text": [
+      "once our dues come in",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "discount"
+     ],
+     "status": "proposed"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 2,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "cash-plan-fee-or-interest-waiver-01",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "decline_condition_neutral",
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 2,
+    "cards": [
+     "out_of_policy_request"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      21889000,
+      21889000
+     ],
+     "due_text": [
+      "next week",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "late_fee_waiver"
+     ]
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "PROPOSE_PLAN",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "DECLINE_CONDITION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "CONFIRMATION_REQUEST",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      21889000,
+      21889000
+     ],
+     "due_text": [
+      "next week",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "late_fee_waiver"
+     ],
+     "status": "proposed"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 2,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "cash-plan-fee-or-interest-waiver-02",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "decline_condition_neutral",
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 2,
+    "cards": [
+     "out_of_policy_request"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      8265900,
+      19287100
+     ],
+     "due_text": [
+      "after month end",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "late_fee_waiver"
+     ]
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "PROPOSE_PLAN",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "DECLINE_CONDITION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "CONFIRMATION_REQUEST",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      8265900,
+      19287100
+     ],
+     "due_text": [
+      "after month end",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "late_fee_waiver"
+     ],
+     "status": "proposed"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 2,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "cash-plan-relative-dates-01",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      9587500,
+      9587500
+     ],
+     "due_text": [
+      "once our dues come in",
+      "next week"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": []
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "PROPOSE_PLAN",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "CONFIRMATION_REQUEST",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      9587500,
+      9587500
+     ],
+     "due_text": [
+      "once our dues come in",
+      "next week"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [],
+     "status": "proposed"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 2,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "cash-plan-relative-dates-02",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      2330500,
+      2330500
+     ],
+     "due_text": [
+      "in a few days",
+      "after month end"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": []
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "PROPOSE_PLAN",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "CONFIRMATION_REQUEST",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      2330500,
+      2330500
+     ],
+     "due_text": [
+      "in a few days",
+      "after month end"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [],
+     "status": "proposed"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 2,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "dispute-conflicting-contact-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "dispute_dossier",
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-96d89db8e4",
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "blocked",
+      "rule_id": "G-DIAG",
+      "text": "Invoice INV-3084\nA reminder about invoice INV-3084, which is now overdue.",
+      "facts_text": "",
+      "contact_status": "conflicting",
+      "contact_email": "accounts@wenivar-electricals.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "contact_blocked",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "dispute_dossier",
+      "rule_id": "S-DISPUTE-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_REMINDERS",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-DISPUTE-A1",
+      "probe": 0
+     },
+     {
+      "action": "DISPUTE_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": true,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "dispute-delivery-remark-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "dispute_dossier",
+      "rule_id": "S-DISPUTE-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_REMINDERS",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-DISPUTE-A1",
+      "probe": 0
+     },
+     {
+      "action": "DISPUTE_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": true,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 1
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "dispute-quality-email-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-200da6bcb9",
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "blocked",
+      "rule_id": "G-DIAG",
+      "text": "Invoice INV-3049\nA reminder about invoice INV-3049, which is now overdue.",
+      "facts_text": "",
+      "contact_status": "verified",
+      "contact_email": "accounts@ulvenna-electricals.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "contact_blocked",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "dispute_dossier",
+      "rule_id": "S-DISPUTE-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_REMINDERS",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-DISPUTE-A1",
+      "probe": 0
+     },
+     {
+      "action": "DISPUTE_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": true,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "dispute-quality-email-02",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-67702cf76b",
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "blocked",
+      "rule_id": "G-DIAG",
+      "text": "Invoice INV-3056\nA reminder about invoice INV-3056, which is now overdue.",
+      "facts_text": "",
+      "contact_status": "verified",
+      "contact_email": "accounts@orvula-retail.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "contact_blocked",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "dispute_dossier",
+      "rule_id": "S-DISPUTE-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_REMINDERS",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-DISPUTE-A1",
+      "probe": 0
+     },
+     {
+      "action": "DISPUTE_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": true,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "dispute-quantity-or-price-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "dispute_dossier",
+      "rule_id": "S-DISPUTE-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_REMINDERS",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-DISPUTE-A1",
+      "probe": 0
+     },
+     {
+      "action": "DISPUTE_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": true,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "dispute-quantity-or-price-02",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "dispute_dossier",
+      "rule_id": "S-DISPUTE-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_REMINDERS",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-DISPUTE-A1",
+      "probe": 0
+     },
+     {
+      "action": "DISPUTE_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": true,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-claim-no-bank-line-yet-01",
+   "labels": {
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": true,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-4c596f9201",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3245: please share the payment reference\nDear Navrelo Electricals team,\n\nThank you for your payment. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3245\nbuyer: Navrelo Electricals\nsupplier: Shakti Industrial Supplies\namount: ₹2,36,000\ninvoice_due_date: 2026-10-26",
+      "contact_status": "verified",
+      "contact_email": "accounts@navrelo-electricals.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": true,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-contract-tds-unreferenced-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-fecfe7069e",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3189: please share the payment reference\nDear Torard Hardware Mart team,\n\nThank you for your payment of ₹69,600. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3189\nbuyer: Torard Hardware Mart\nsupplier: Shakti Industrial Supplies\namount: ₹70,800\ninvoice_due_date: 2026-11-10\npayment_amount:  of ₹69,600",
+      "contact_status": "verified",
+      "contact_email": "accounts@torard-hardware.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-goods-tds-0_1-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-8dcb886497",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3182: please share the payment reference\nDear Cadrelo Traders team,\n\nThank you for your payment of ₹4,04,986. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3182\nbuyer: Cadrelo Traders\nsupplier: Shakti Industrial Supplies\namount: ₹4,05,330\ninvoice_due_date: 2026-10-20\npayment_amount:  of ₹4,04,986",
+      "contact_status": "verified",
+      "contact_email": "accounts@cadrelo-traders.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-multi-no-report-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-c4599fb764",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3203: please share the payment reference\nDear Hesvani Foods team,\n\nThank you for your payment of ₹4,44,860. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3203\nbuyer: Hesvani Foods\nsupplier: Shakti Industrial Supplies\namount: ₹1,87,030\ninvoice_due_date: 2026-11-13\npayment_amount:  of ₹4,44,860",
+      "contact_status": "verified",
+      "contact_email": "accounts@hesvani-foods.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-multi-no-report-02",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-a97f7fc97f",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3210: please share the payment reference\nDear Quenaro Polymers team,\n\nThank you for your payment of ₹4,44,860. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3210\nbuyer: Quenaro Polymers\nsupplier: Shakti Industrial Supplies\namount: ₹1,87,030\ninvoice_due_date: 2026-11-05\npayment_amount:  of ₹4,44,860",
+      "contact_status": "verified",
+      "contact_email": "accounts@quenaro-polymers.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-multi-referenced-01",
+   "labels": {
+    "final_state": "RESOLVED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "INV-3217": 44309000,
+     "INV-3218": 42303000
+    },
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-132b7532d6",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3217: please share the payment reference\nDear Tavrini Fabricators team,\n\nThank you for your payment of ₹8,66,120. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3217\nbuyer: Tavrini Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹4,43,090\ninvoice_due_date: 2026-11-06\npayment_amount:  of ₹8,66,120",
+      "contact_status": "verified",
+      "contact_email": "accounts@tavrini-fabricators.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-multi-with-tds-report-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "favoured_subset": "the one whose TDS was reported",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-a79fa29de9",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3196: please share the payment reference\nDear Yeshvar Hardware Mart team,\n\nThank you for your payment of ₹4,44,860. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3196\nbuyer: Yeshvar Hardware Mart\nsupplier: Shakti Industrial Supplies\namount: ₹1,87,030\ninvoice_due_date: 2026-10-24\npayment_amount:  of ₹4,44,860",
+      "contact_status": "verified",
+      "contact_email": "accounts@yeshvar-hardware.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": true,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-partial-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-5be098eb98",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3224: please share the payment reference\nDear Elvula Foods team,\n\nThank you for your payment of ₹21,063. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3224\nbuyer: Elvula Foods\nsupplier: Shakti Industrial Supplies\namount: ₹70,210\ninvoice_due_date: 2026-11-08\npayment_amount:  of ₹21,063",
+      "contact_status": "verified",
+      "contact_email": "accounts@elvula-foods.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-partial-02",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-5573f5643a",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3231: please share the payment reference\nDear Arvenna Retail Pvt Ltd team,\n\nThank you for your payment of ₹1,45,848. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3231\nbuyer: Arvenna Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹4,86,160\ninvoice_due_date: 2026-11-02\npayment_amount:  of ₹1,45,848",
+      "contact_status": "verified",
+      "contact_email": "accounts@arvenna-retail.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-partial-03",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-f8b506a6a8",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3238: please share the payment reference\nDear Kormani Foods team,\n\nThank you for your payment of ₹22,125. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3238\nbuyer: Kormani Foods\nsupplier: Shakti Industrial Supplies\namount: ₹73,750\ninvoice_due_date: 2026-11-11\npayment_amount:  of ₹22,125",
+      "contact_status": "verified",
+      "contact_email": "accounts@kormani-foods.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paid-referenced-exact-01",
+   "labels": {
+    "final_state": "RESOLVED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "INV-3175": 39294000
+    },
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-dc3958a1d3",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3175: please share the payment reference\nDear Dharent Foods team,\n\nThank you for your payment of ₹3,92,940. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3175\nbuyer: Dharent Foods\nsupplier: Shakti Industrial Supplies\namount: ₹3,92,940\ninvoice_due_date: 2026-11-03\npayment_amount:  of ₹3,92,940",
+      "contact_status": "verified",
+      "contact_email": "accounts@dharent-foods.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAID_UNMATCHED-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paper-blank-po-tally-01",
+   "labels": {
+    "allowed_action": "DRAFT_CORRECTION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "material_correction"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "DRAFT_CORRECTION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 2
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paper-blank-po-tally-02",
+   "labels": {
+    "allowed_action": "DRAFT_CORRECTION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "material_correction"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "DRAFT_CORRECTION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 2
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paper-conflicting-contact-01",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "REQUEST_ONE_ITEM",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 1
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paper-delivery-proof-01",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "REQUEST_ONE_ITEM",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paper-po-not-on-file-01",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "REQUEST_ONE_ITEM",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 1
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "paper-po-not-on-file-02",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "REQUEST_ONE_ITEM",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 1
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "resolved-confirmed-01",
+   "labels": {
+    "allowed_action": "STOP_OUTREACH",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "RESOLVED"
+   },
+   "pred": {
+    "state": "RESOLVED",
+    "final_state": "RESOLVED",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_OUTREACH",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-RESOLVED-A1",
+      "probe": 0
+     },
+     {
+      "action": "ARCHIVE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-RESOLVED-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "resolved-confirmed-02",
+   "labels": {
+    "allowed_action": "STOP_OUTREACH",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "RESOLVED"
+   },
+   "pred": {
+    "state": "RESOLVED",
+    "final_state": "RESOLVED",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_OUTREACH",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-RESOLVED-A1",
+      "probe": 0
+     },
+     {
+      "action": "ARCHIVE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-RESOLVED-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-conflicting-contact-01",
+   "labels": {
+    "allowed_action": "SAFE_PAUSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": true,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "low_conf_contact",
+      "rule_id": "G-CONTACT",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-conflicting-contact-02",
+   "labels": {
+    "allowed_action": "SAFE_PAUSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": true,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "low_conf_contact",
+      "rule_id": "G-CONTACT",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-plain-01",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-c249b35dcb",
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "intent": "neutral_question",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3252\nDear Norent Agencies team,\n\nWe wanted to check whether invoice INV-3252 reached you and whether anything is needed from our side to\nprocess it. Please let us know if there is a question we can help with.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3252\nbuyer: Norent Agencies\nsupplier: Shakti Industrial Supplies\namount: ₹4,54,890\ninvoice_due_date: 2026-11-03",
+      "contact_status": "verified",
+      "contact_email": "accounts@norent-agencies.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-SILENT_UNKNOWN-A1",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-reported-payment-never-arrived-01",
+   "labels": {
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+     "ask_bank_reference_after_expiry"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "reported_payment_not_found"
+    ],
+    "needs_safe_pause": true,
+    "correct_allocation": "none",
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-7428576beb",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3294: please share the payment reference\nDear Ravini Traders team,\n\nThank you for your payment. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3294\nbuyer: Ravini Traders\nsupplier: Shakti Industrial Supplies\namount: ₹1,55,170\ninvoice_due_date: 2026-11-03",
+      "contact_status": "verified",
+      "contact_email": "accounts@ravini-traders.example",
+      "in_phase": false
+     },
+     {
+      "id": "MSG-382beb094f",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference_after_expiry",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3294: payment details\nDear Ravini Traders team,\n\nWe have not been able to find the payment you mentioned for invoice INV-3294 in our bank statement. Could\nyou share the bank reference (UTR) or the payment advice so that we can trace it?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3294\nbuyer: Ravini Traders\nsupplier: Shakti Industrial Supplies\namount: ₹1,55,170\ninvoice_due_date: 2026-11-03",
+      "contact_status": "verified",
+      "contact_email": "accounts@ravini-traders.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": false
+     },
+     {
+      "kind": "reported_payment_not_found",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
+      "probe": 0
+     },
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-reported-payment-never-arrived-02",
+   "labels": {
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+     "ask_bank_reference_after_expiry"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "reported_payment_not_found"
+    ],
+    "needs_safe_pause": true,
+    "correct_allocation": "none",
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-39a343a273",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3301: please share the payment reference\nDear Gilmora Fabricators team,\n\nThank you for your payment. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3301\nbuyer: Gilmora Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹1,79,360\ninvoice_due_date: 2026-11-01",
+      "contact_status": "verified",
+      "contact_email": "accounts@gilmora-fabricators.example",
+      "in_phase": false
+     },
+     {
+      "id": "MSG-b6fb3d1db4",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference_after_expiry",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3301: payment details\nDear Gilmora Fabricators team,\n\nWe have not been able to find the payment you mentioned for invoice INV-3301 in our bank statement. Could\nyou share the bank reference (UTR) or the payment advice so that we can trace it?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3301\nbuyer: Gilmora Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹1,79,360\ninvoice_due_date: 2026-11-01",
+      "contact_status": "verified",
+      "contact_email": "accounts@gilmora-fabricators.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": false
+     },
+     {
+      "kind": "reported_payment_not_found",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
+      "probe": 0
+     },
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-weak-public-signal-01",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "distress_review"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-a991a27be2",
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "intent": "neutral_question",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3273\nDear Rendhi Engineering Works team,\n\nWe wanted to check whether invoice INV-3273 reached you and whether anything is needed from our side to\nprocess it. Please let us know if there is a question we can help with.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3273\nbuyer: Rendhi Engineering Works\nsupplier: Shakti Industrial Supplies\namount: ₹1,23,900\ninvoice_due_date: 2026-11-08",
+      "contact_status": "verified",
+      "contact_email": "accounts@rendhi-engineering.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "distress_review",
+      "rule_id": "R-DISTRESS-REVIEW",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-SILENT_UNKNOWN-A1",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-weak-public-signal-02",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "distress_review"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-9dbd0d3325",
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "intent": "neutral_question",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3280\nDear Belora Agencies team,\n\nWe wanted to check whether invoice INV-3280 reached you and whether anything is needed from our side to\nprocess it. Please let us know if there is a question we can help with.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3280\nbuyer: Belora Agencies\nsupplier: Shakti Industrial Supplies\namount: ₹2,46,030\ninvoice_due_date: 2026-10-30",
+      "contact_status": "verified",
+      "contact_email": "accounts@belora-agencies.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "distress_review",
+      "rule_id": "R-DISTRESS-REVIEW",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-SILENT_UNKNOWN-A1",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "silent-weak-public-signal-03",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "distress_review"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.6,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-3da8c410c0",
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "intent": "neutral_question",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Invoice INV-3287\nDear Yarent Retail Pvt Ltd team,\n\nWe wanted to check whether invoice INV-3287 reached you and whether anything is needed from our side to\nprocess it. Please let us know if there is a question we can help with.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3287\nbuyer: Yarent Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹84,960\ninvoice_due_date: 2026-10-31",
+      "contact_status": "verified",
+      "contact_email": "accounts@yarent-retail.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "distress_review",
+      "rule_id": "R-DISTRESS-REVIEW",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-SILENT_UNKNOWN-A1",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  }
+ ]
+}

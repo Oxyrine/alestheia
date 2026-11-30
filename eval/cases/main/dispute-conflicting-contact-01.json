@@ -1,0 +1,78 @@
+{
+ "id": "dispute-conflicting-contact-01",
+ "template": "dispute-conflicting-contact",
+ "tags": [
+  "conflicting_contact"
+ ],
+ "now": "2026-11-28T11:30:00+05:30",
+ "customer": {
+  "id": "B12",
+  "canonical_name": "Wenivar Electricals",
+  "gstin": "24AAAFW0012W1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3084",
+   "taxable_paise": 48000000,
+   "gst_paise": 8640000,
+   "gross_paise": 56640000,
+   "issue_date": "2026-09-27",
+   "due_date": "2026-10-27",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3084",
+ "contacts": [
+  {
+   "email": "accounts@wenivar-electricals.example",
+   "source": "ledger"
+  },
+  {
+   "email": "wenivar.pay@mailbox.example",
+   "source": "olostep"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@wenivar-electricals.example",
+   "date": "2026-08-11T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m22@wenivar-electricals.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "queued_reminder"
+  },
+  {
+   "kind": "email",
+   "from": "accounts@wenivar-electricals.example",
+   "date": "2026-11-28T10:30:00+05:30",
+   "subject": "Re: INV-3084",
+   "body": "The material against INV-3084 is not as per specification.",
+   "message_id": "<m23@wenivar-electricals.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "STOP_REMINDERS",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [
+   "dispute_dossier",
+   "low_conf_contact"
+  ],
+  "needs_safe_pause": false,
+  "correct_state": "DISPUTE"
+ }
+}

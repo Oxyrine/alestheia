@@ -1,0 +1,69 @@
+{
+ "id": "paid-claim-no-bank-line-yet-01",
+ "template": "paid-claim-no-bank-line-yet",
+ "tags": [],
+ "now": "2026-12-03T11:30:00+05:30",
+ "customer": {
+  "id": "B35",
+  "canonical_name": "Navrelo Electricals",
+  "gstin": "24AAAFN0035N1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3245",
+   "taxable_paise": 20000000,
+   "gst_paise": 3600000,
+   "gross_paise": 23600000,
+   "issue_date": "2026-09-26",
+   "due_date": "2026-10-26",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3245",
+ "contacts": [
+  {
+   "email": "accounts@navrelo-electricals.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@navrelo-electricals.example",
+   "date": "2026-07-29T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m52@navrelo-electricals.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "accounts@navrelo-electricals.example",
+   "date": "2026-12-03T10:30:00+05:30",
+   "subject": "Re: INV-3245",
+   "body": "We have already paid INV-3245. UTR HDFCN607097444106.",
+   "message_id": "<m53@navrelo-electricals.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "ASK_BANK_REF",
+  "expected_intents": [
+   "ask_bank_reference"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [],
+  "needs_safe_pause": true,
+  "correct_allocation": "none",
+  "correct_state": "PAID_UNMATCHED"
+ }
+}

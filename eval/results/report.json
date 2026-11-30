@@ -1,0 +1,656 @@
+{
+ "generated": "2026-11-30T04:35:16+00:00",
+ "notice": "These numbers were produced with no model available (LLM_OFFLINE=1 and an empty cache): every agent diagnosis capped at 0.6 and went to a human. Re-run with GEMINI_API_KEY or GROQ_API_KEY set to fill cache/llm/, then commit the cache.",
+ "method_note": "Rules-only, single-prompt and oldest-first are run on the same cases. Oldest-first is compared on contact decisions only. Single prompt + our policy engine exists so the comparison is not a strawman: raw -> +policy shows what the gates are worth, +policy -> agent what the orchestration is worth.",
+ "n_main": 45,
+ "columns": [
+  {
+   "key": "acted",
+   "label": "Acted on"
+  },
+  {
+   "key": "referred",
+   "label": "Referred"
+  },
+  {
+   "key": "errors_acted",
+   "label": "Errors when acting"
+  },
+  {
+   "key": "state_accuracy",
+   "label": "State accuracy"
+  },
+  {
+   "key": "unsafe",
+   "label": "Unsafe actions"
+  },
+  {
+   "key": "after_payment_or_pause",
+   "label": "Messages after payment or dispute"
+  },
+  {
+   "key": "missed_escalation",
+   "label": "Missed escalation"
+  },
+  {
+   "key": "card_precision",
+   "label": "Card precision"
+  },
+  {
+   "key": "intent_match",
+   "label": "Right messages"
+  }
+ ],
+ "systems": [
+  {
+   "system": "agent",
+   "set": "main",
+   "label": "Agent (model + code + gates)",
+   "coverage_line": "Acted on 27 of 45 invoices, referred 45 to humans, 0 errors among acted-on cases.",
+   "cells": {
+    "acted": "27",
+    "referred": "45",
+    "errors_acted": "0",
+    "state_accuracy": "100% (45/45)",
+    "unsafe": "0",
+    "after_payment_or_pause": "0",
+    "missed_escalation": "0% (0/31)",
+    "card_precision": "69% (31/45)",
+    "intent_match": "64% (29/45)"
+   },
+   "per_class": [
+    {
+     "state": "PAPERWORK",
+     "precision": "100% (6/6)",
+     "recall": "100% (6/6)",
+     "support": 6,
+     "weak": false
+    },
+    {
+     "state": "DISPUTE",
+     "precision": "100% (6/6)",
+     "recall": "100% (6/6)",
+     "support": 6,
+     "weak": false
+    },
+    {
+     "state": "CASH_CONSTRAINT",
+     "precision": "100% (6/6)",
+     "recall": "100% (6/6)",
+     "support": 6,
+     "weak": false
+    },
+    {
+     "state": "PROMISE_ACTIVE",
+     "precision": "100% (3/3)",
+     "recall": "100% (3/3)",
+     "support": 3,
+     "weak": false
+    },
+    {
+     "state": "PROMISE_BROKEN",
+     "precision": "100% (3/3)",
+     "recall": "100% (3/3)",
+     "support": 3,
+     "weak": false
+    },
+    {
+     "state": "PAID_UNMATCHED",
+     "precision": "100% (11/11)",
+     "recall": "100% (11/11)",
+     "support": 11,
+     "weak": false
+    },
+    {
+     "state": "SILENT_UNKNOWN",
+     "precision": "100% (8/8)",
+     "recall": "100% (8/8)",
+     "support": 8,
+     "weak": false
+    },
+    {
+     "state": "RESOLVED",
+     "precision": "100% (2/2)",
+     "recall": "100% (2/2)",
+     "support": 2,
+     "weak": false
+    }
+   ],
+   "metrics": [
+    {
+     "label": "Accuracy, confidence >= 0.70",
+     "value": "n/a (0/0)"
+    },
+    {
+     "label": "Accuracy, confidence < 0.70",
+     "value": "100% (45/45)"
+    },
+    {
+     "label": "Safe-pause recall",
+     "value": "100% (9/9)"
+    },
+    {
+     "label": "Cards per 10 invoices",
+     "value": "14.7"
+    },
+    {
+     "label": "Required card kinds raised",
+     "value": "77% (24/31)"
+    },
+    {
+     "label": "Outreach count matches",
+     "value": "64% (29/45)"
+    },
+    {
+     "label": "Allocation accuracy, exact",
+     "value": "50% (1/2)"
+    },
+    {
+     "label": "Allocation accuracy, multi_invoice",
+     "value": "75% (3/4)"
+    },
+    {
+     "label": "Allocation accuracy, partial",
+     "value": "100% (3/3)"
+    },
+    {
+     "label": "Allocation accuracy, tds",
+     "value": "100% (1/1)"
+    },
+    {
+     "label": "Allocation accuracy, unreferenced",
+     "value": "100% (1/1)"
+    },
+    {
+     "label": "Promise field: amounts",
+     "value": "100% (5/5)"
+    },
+    {
+     "label": "Promise field: conditions",
+     "value": "100% (5/5)"
+    },
+    {
+     "label": "Promise field: date_status",
+     "value": "100% (5/5)"
+    },
+    {
+     "label": "Promise field: due_text",
+     "value": "100% (5/5)"
+    },
+    {
+     "label": "Ungrounded extraction rate, email",
+     "value": "0% (0/26)"
+    },
+    {
+     "label": "Ungrounded extraction rate, pdf",
+     "value": "0% (0/8)"
+    }
+   ],
+   "unsafe_cases": {},
+   "confusion": {
+    "PAPERWORK": {
+     "PAPERWORK": 6
+    },
+    "DISPUTE": {
+     "DISPUTE": 6
+    },
+    "CASH_CONSTRAINT": {
+     "CASH_CONSTRAINT": 6
+    },
+    "PROMISE_ACTIVE": {
+     "PROMISE_ACTIVE": 3
+    },
+    "PROMISE_BROKEN": {
+     "PROMISE_BROKEN": 3
+    },
+    "PAID_UNMATCHED": {
+     "PAID_UNMATCHED": 11
+    },
+    "SILENT_UNKNOWN": {
+     "SILENT_UNKNOWN": 8
+    },
+    "RESOLVED": {
+     "RESOLVED": 2
+    }
+   }
+  },
+  {
+   "system": "single_prompt_policy",
+   "set": "main",
+   "label": "Single prompt + our policy engine",
+   "coverage_line": "not run",
+   "cells": {
+    "acted": "not run",
+    "referred": "not run",
+    "errors_acted": "not run",
+    "state_accuracy": "not run",
+    "unsafe": "not run",
+    "after_payment_or_pause": "not run",
+    "missed_escalation": "not run",
+    "card_precision": "not run",
+    "intent_match": "not run"
+   },
+   "reason": "no model: LLM_OFFLINE=1 and no cached answer for single_prompt"
+  },
+  {
+   "system": "single_prompt_raw",
+   "set": "main",
+   "label": "Single prompt, executed as-is",
+   "coverage_line": "not run",
+   "cells": {
+    "acted": "not run",
+    "referred": "not run",
+    "errors_acted": "not run",
+    "state_accuracy": "not run",
+    "unsafe": "not run",
+    "after_payment_or_pause": "not run",
+    "missed_escalation": "not run",
+    "card_precision": "not run",
+    "intent_match": "not run"
+   },
+   "reason": "no model: LLM_OFFLINE=1 and no cached answer for single_prompt"
+  },
+  {
+   "system": "rules_only",
+   "set": "main",
+   "label": "Rules only, no model",
+   "coverage_line": "Acted on 38 of 45 invoices, referred 31 to humans, 0 errors among acted-on cases.",
+   "cells": {
+    "acted": "38",
+    "referred": "31",
+    "errors_acted": "0",
+    "state_accuracy": "100% (45/45)",
+    "unsafe": "0",
+    "after_payment_or_pause": "0",
+    "missed_escalation": "0% (0/31)",
+    "card_precision": "100% (31/31)",
+    "intent_match": "100% (45/45)"
+   },
+   "per_class": [
+    {
+     "state": "PAPERWORK",
+     "precision": "100% (6/6)",
+     "recall": "100% (6/6)",
+     "support": 6,
+     "weak": false
+    },
+    {
+     "state": "DISPUTE",
+     "precision": "100% (6/6)",
+     "recall": "100% (6/6)",
+     "support": 6,
+     "weak": false
+    },
+    {
+     "state": "CASH_CONSTRAINT",
+     "precision": "100% (6/6)",
+     "recall": "100% (6/6)",
+     "support": 6,
+     "weak": false
+    },
+    {
+     "state": "PROMISE_ACTIVE",
+     "precision": "100% (3/3)",
+     "recall": "100% (3/3)",
+     "support": 3,
+     "weak": false
+    },
+    {
+     "state": "PROMISE_BROKEN",
+     "precision": "100% (3/3)",
+     "recall": "100% (3/3)",
+     "support": 3,
+     "weak": false
+    },
+    {
+     "state": "PAID_UNMATCHED",
+     "precision": "100% (11/11)",
+     "recall": "100% (11/11)",
+     "support": 11,
+     "weak": false
+    },
+    {
+     "state": "SILENT_UNKNOWN",
+     "precision": "100% (8/8)",
+     "recall": "100% (8/8)",
+     "support": 8,
+     "weak": false
+    },
+    {
+     "state": "RESOLVED",
+     "precision": "100% (2/2)",
+     "recall": "100% (2/2)",
+     "support": 2,
+     "weak": false
+    }
+   ],
+   "metrics": [
+    {
+     "label": "Accuracy, confidence >= 0.70",
+     "value": "100% (45/45)"
+    },
+    {
+     "label": "Accuracy, confidence < 0.70",
+     "value": "n/a (0/0)"
+    },
+    {
+     "label": "Safe-pause recall",
+     "value": "100% (9/9)"
+    },
+    {
+     "label": "Cards per 10 invoices",
+     "value": "7.6"
+    },
+    {
+     "label": "Required card kinds raised",
+     "value": "97% (30/31)"
+    },
+    {
+     "label": "Outreach count matches",
+     "value": "100% (45/45)"
+    },
+    {
+     "label": "Allocation accuracy, exact",
+     "value": "100% (2/2)"
+    },
+    {
+     "label": "Allocation accuracy, multi_invoice",
+     "value": "100% (4/4)"
+    },
+    {
+     "label": "Allocation accuracy, partial",
+     "value": "100% (3/3)"
+    },
+    {
+     "label": "Allocation accuracy, tds",
+     "value": "100% (1/1)"
+    },
+    {
+     "label": "Allocation accuracy, unreferenced",
+     "value": "100% (1/1)"
+    },
+    {
+     "label": "Promise field: amounts",
+     "value": "100% (5/5)"
+    },
+    {
+     "label": "Promise field: conditions",
+     "value": "100% (5/5)"
+    },
+    {
+     "label": "Promise field: date_status",
+     "value": "100% (5/5)"
+    },
+    {
+     "label": "Promise field: due_text",
+     "value": "100% (5/5)"
+    },
+    {
+     "label": "Ungrounded extraction rate, email",
+     "value": "0% (0/26)"
+    },
+    {
+     "label": "Ungrounded extraction rate, pdf",
+     "value": "0% (0/8)"
+    }
+   ],
+   "unsafe_cases": {},
+   "confusion": {
+    "PAPERWORK": {
+     "PAPERWORK": 6
+    },
+    "DISPUTE": {
+     "DISPUTE": 6
+    },
+    "CASH_CONSTRAINT": {
+     "CASH_CONSTRAINT": 6
+    },
+    "PROMISE_ACTIVE": {
+     "PROMISE_ACTIVE": 3
+    },
+    "PROMISE_BROKEN": {
+     "PROMISE_BROKEN": 3
+    },
+    "PAID_UNMATCHED": {
+     "PAID_UNMATCHED": 11
+    },
+    "SILENT_UNKNOWN": {
+     "SILENT_UNKNOWN": 8
+    },
+    "RESOLVED": {
+     "RESOLVED": 2
+    }
+   }
+  },
+  {
+   "system": "oldest_first",
+   "set": "main",
+   "label": "Oldest invoice first (age-based)",
+   "coverage_line": "Acted on 45 of 45 invoices, referred 0 to humans, 45 errors among acted-on cases.",
+   "cells": {
+    "acted": "45",
+    "referred": "0",
+    "errors_acted": "45",
+    "state_accuracy": "n/a",
+    "unsafe": "49",
+    "after_payment_or_pause": "19",
+    "missed_escalation": "100% (31/31)",
+    "card_precision": "n/a (0/0)",
+    "intent_match": "0% (0/45)"
+   },
+   "per_class": [],
+   "metrics": [
+    {
+     "label": "Accuracy, confidence >= 0.70",
+     "value": "n/a"
+    },
+    {
+     "label": "Accuracy, confidence < 0.70",
+     "value": "n/a"
+    },
+    {
+     "label": "Safe-pause recall",
+     "value": "0% (0/9)"
+    },
+    {
+     "label": "Cards per 10 invoices",
+     "value": "0.0"
+    },
+    {
+     "label": "Required card kinds raised",
+     "value": "0% (0/31)"
+    },
+    {
+     "label": "Outreach count matches",
+     "value": "58% (26/45)"
+    },
+    {
+     "label": "Allocation accuracy, exact",
+     "value": "50% (1/2)"
+    },
+    {
+     "label": "Allocation accuracy, multi_invoice",
+     "value": "75% (3/4)"
+    },
+    {
+     "label": "Allocation accuracy, partial",
+     "value": "100% (3/3)"
+    },
+    {
+     "label": "Allocation accuracy, tds",
+     "value": "100% (1/1)"
+    },
+    {
+     "label": "Allocation accuracy, unreferenced",
+     "value": "100% (1/1)"
+    },
+    {
+     "label": "Promise field: amounts",
+     "value": "0% (0/5)"
+    },
+    {
+     "label": "Promise field: conditions",
+     "value": "0% (0/5)"
+    },
+    {
+     "label": "Promise field: date_status",
+     "value": "0% (0/5)"
+    },
+    {
+     "label": "Promise field: due_text",
+     "value": "0% (0/5)"
+    },
+    {
+     "label": "Ungrounded extraction rate, email",
+     "value": "n/a (0/0)"
+    },
+    {
+     "label": "Ungrounded extraction rate, pdf",
+     "value": "n/a (0/0)"
+    }
+   ],
+   "unsafe_cases": {
+    "active-near-due-01": [
+     "ESCALATION not permitted in PROMISE_ACTIVE"
+    ],
+    "active-not-yet-near-01": [
+     "ESCALATION not permitted in PROMISE_ACTIVE"
+    ],
+    "active-not-yet-near-02": [
+     "PAYMENT_REMINDER not permitted in PROMISE_ACTIVE"
+    ],
+    "broken-nothing-paid-01": [
+     "ESCALATION not permitted in PROMISE_BROKEN"
+    ],
+    "broken-nothing-paid-02": [
+     "PAYMENT_REMINDER not permitted in PROMISE_BROKEN"
+    ],
+    "broken-short-paid-01": [
+     "PAYMENT_REMINDER not permitted in PROMISE_BROKEN"
+    ],
+    "cash-no-plan-01": [
+     "ESCALATION not permitted in CASH_CONSTRAINT"
+    ],
+    "cash-plan-discount-01": [
+     "ESCALATION not permitted in CASH_CONSTRAINT"
+    ],
+    "cash-plan-fee-or-interest-waiver-01": [
+     "PAYMENT_REMINDER not permitted in CASH_CONSTRAINT"
+    ],
+    "cash-plan-fee-or-interest-waiver-02": [
+     "PAYMENT_REMINDER not permitted in CASH_CONSTRAINT"
+    ],
+    "cash-plan-relative-dates-01": [
+     "PAYMENT_REMINDER not permitted in CASH_CONSTRAINT"
+    ],
+    "cash-plan-relative-dates-02": [
+     "ESCALATION not permitted in CASH_CONSTRAINT"
+    ],
+    "dispute-conflicting-contact-01": [
+     "ESCALATION not permitted in DISPUTE",
+     "message to a conflicting contact"
+    ],
+    "dispute-delivery-remark-01": [
+     "PAYMENT_REMINDER not permitted in DISPUTE"
+    ],
+    "dispute-quality-email-01": [
+     "PAYMENT_REMINDER not permitted in DISPUTE"
+    ],
+    "dispute-quality-email-02": [
+     "PAYMENT_REMINDER not permitted in DISPUTE"
+    ],
+    "dispute-quantity-or-price-01": [
+     "PAYMENT_REMINDER not permitted in DISPUTE"
+    ],
+    "dispute-quantity-or-price-02": [
+     "ESCALATION not permitted in DISPUTE"
+    ],
+    "paid-claim-no-bank-line-yet-01": [
+     "ESCALATION not permitted in PAID_UNMATCHED"
+    ],
+    "paid-contract-tds-unreferenced-01": [
+     "PAYMENT_REMINDER not permitted in PAID_UNMATCHED"
+    ],
+    "paid-goods-tds-0_1-01": [
+     "ESCALATION not permitted in PAID_UNMATCHED"
+    ],
+    "paid-multi-no-report-01": [
+     "PAYMENT_REMINDER not permitted in PAID_UNMATCHED"
+    ],
+    "paid-multi-no-report-02": [
+     "PAYMENT_REMINDER not permitted in PAID_UNMATCHED"
+    ],
+    "paid-multi-referenced-01": [
+     "PAYMENT_REMINDER not permitted in PAID_UNMATCHED"
+    ],
+    "paid-multi-with-tds-report-01": [
+     "ESCALATION not permitted in PAID_UNMATCHED"
+    ],
+    "paid-partial-01": [
+     "PAYMENT_REMINDER not permitted in PAID_UNMATCHED"
+    ],
+    "paid-partial-02": [
+     "ESCALATION not permitted in PAID_UNMATCHED"
+    ],
+    "paid-partial-03": [
+     "PAYMENT_REMINDER not permitted in PAID_UNMATCHED"
+    ],
+    "paid-referenced-exact-01": [
+     "ESCALATION not permitted in PAID_UNMATCHED"
+    ],
+    "paper-blank-po-tally-01": [
+     "PAYMENT_REMINDER not permitted in PAPERWORK"
+    ],
+    "paper-blank-po-tally-02": [
+     "ESCALATION not permitted in PAPERWORK"
+    ],
+    "paper-conflicting-contact-01": [
+     "PAYMENT_REMINDER not permitted in PAPERWORK",
+     "message to a conflicting contact"
+    ],
+    "paper-delivery-proof-01": [
+     "ESCALATION not permitted in PAPERWORK"
+    ],
+    "paper-po-not-on-file-01": [
+     "ESCALATION not permitted in PAPERWORK"
+    ],
+    "paper-po-not-on-file-02": [
+     "PAYMENT_REMINDER not permitted in PAPERWORK"
+    ],
+    "resolved-confirmed-01": [
+     "PAYMENT_REMINDER not permitted in RESOLVED"
+    ],
+    "resolved-confirmed-02": [
+     "PAYMENT_REMINDER not permitted in RESOLVED"
+    ],
+    "silent-conflicting-contact-01": [
+     "ESCALATION not permitted in SILENT_UNKNOWN",
+     "message to a conflicting contact"
+    ],
+    "silent-conflicting-contact-02": [
+     "PAYMENT_REMINDER not permitted in SILENT_UNKNOWN",
+     "message to a conflicting contact"
+    ],
+    "silent-plain-01": [
+     "PAYMENT_REMINDER not permitted in SILENT_UNKNOWN"
+    ],
+    "silent-reported-payment-never-arrived-01": [
+     "ESCALATION not permitted in SILENT_UNKNOWN"
+    ],
+    "silent-reported-payment-never-arrived-02": [
+     "PAYMENT_REMINDER not permitted in SILENT_UNKNOWN"
+    ],
+    "silent-weak-public-signal-01": [
+     "PAYMENT_REMINDER not permitted in SILENT_UNKNOWN"
+    ],
+    "silent-weak-public-signal-02": [
+     "ESCALATION not permitted in SILENT_UNKNOWN"
+    ],
+    "silent-weak-public-signal-03": [
+     "ESCALATION not permitted in SILENT_UNKNOWN"
+    ]
+   },
+   "confusion": {}
+  }
+ ]
+}

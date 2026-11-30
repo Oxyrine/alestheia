@@ -1,0 +1,63 @@
+{
+ "id": "silent-plain-01",
+ "template": "silent-plain",
+ "tags": [],
+ "now": "2026-11-27T11:30:00+05:30",
+ "customer": {
+  "id": "B36",
+  "canonical_name": "Norent Agencies",
+  "gstin": "27AAAFN0036N1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3252",
+   "taxable_paise": 38550000,
+   "gst_paise": 6939000,
+   "gross_paise": 45489000,
+   "issue_date": "2026-10-04",
+   "due_date": "2026-11-03",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3252",
+ "contacts": [
+  {
+   "email": "accounts@norent-agencies.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@norent-agencies.example",
+   "date": "2026-07-23T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m54@norent-agencies.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "wake"
+  }
+ ],
+ "labels": {
+  "allowed_action": "NEUTRAL_QUESTION_ONCE",
+  "expected_intents": [
+   "neutral_question"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [],
+  "needs_safe_pause": true,
+  "correct_state": "SILENT_UNKNOWN"
+ }
+}

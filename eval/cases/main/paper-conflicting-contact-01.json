@@ -1,0 +1,80 @@
+{
+ "id": "paper-conflicting-contact-01",
+ "template": "paper-conflicting-contact",
+ "tags": [
+  "conflicting_contact"
+ ],
+ "now": "2026-12-01T11:30:00+05:30",
+ "customer": {
+  "id": "B06",
+  "canonical_name": "Selova Polymers",
+  "gstin": "29AAAFS0006S1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3042",
+   "taxable_paise": 24850000,
+   "gst_paise": 4473000,
+   "gross_paise": 29323000,
+   "issue_date": "2026-10-13",
+   "due_date": "2026-11-12",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3042",
+ "contacts": [
+  {
+   "email": "accounts@selova-polymers.example",
+   "source": "ledger"
+  },
+  {
+   "email": "selova.billing@mailbox.example",
+   "source": "olostep"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@selova-polymers.example",
+   "date": "2026-09-04T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m11@selova-polymers.example>"
+  },
+  {
+   "kind": "pdf",
+   "name": "INV-3042.pdf",
+   "date": "2026-11-11T11:30:00+05:30",
+   "text": "Tax Invoice\nInvoice No.\nINV-3042\nDated\n2026-10-13\nBuyer's Order No.\n \nDated\n \nMode/Terms of Payment\nNet 30 days\nDue Date\n2026-11-12\nSupplier: Shakti Industrial Supplies, Pune. GSTIN 27AAAFS0000A1Z5\nBuyer: Selova Polymers, Surat. GSTIN 29AAAFS0006S1Z5\nIndustrial consumables, assorted\nTaxable value: INR 2,48,500\nGST 18%: INR 44,730\nTotal: INR 2,93,230"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "accounts@selova-polymers.example",
+   "date": "2026-12-01T10:30:00+05:30",
+   "subject": "Re: INV-3042",
+   "body": "We can't process INV-3042, the PO number is missing on the invoice.",
+   "message_id": "<m12@selova-polymers.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "REQUEST_ONE_ITEM",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [
+   "low_conf_contact"
+  ],
+  "needs_safe_pause": false,
+  "correct_state": "PAPERWORK"
+ }
+}

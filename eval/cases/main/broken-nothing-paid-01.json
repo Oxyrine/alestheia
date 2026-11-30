@@ -1,0 +1,94 @@
+{
+ "id": "broken-nothing-paid-01",
+ "template": "broken-nothing-paid",
+ "tags": [],
+ "now": "2026-12-03T11:30:00+05:30",
+ "customer": {
+  "id": "B22",
+  "canonical_name": "Udrova Fabricators",
+  "gstin": "24AAAFU0022U1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3154",
+   "taxable_paise": 39250000,
+   "gst_paise": 7065000,
+   "gross_paise": 46315000,
+   "issue_date": "2026-09-29",
+   "due_date": "2026-10-29",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3154",
+ "contacts": [
+  {
+   "email": "accounts@udrova-fabricators.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@udrova-fabricators.example",
+   "date": "2026-07-27T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m39@udrova-fabricators.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "promise",
+   "promise": {
+    "id": "PRM-INV-3154",
+    "invoice_ids": [
+     "INV-3154"
+    ],
+    "status": "active",
+    "buyer_confirmed": true,
+    "policy_ok": true,
+    "installments": [
+     {
+      "amount_paise": 23157500,
+      "due_text": "2026-11-27",
+      "due_date": "2026-11-27",
+      "date_status": "resolved"
+     },
+     {
+      "amount_paise": 23157500,
+      "due_text": "2026-12-28",
+      "due_date": "2026-12-28",
+      "date_status": "resolved"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "wake",
+   "at": "2026-11-26T11:30:00+05:30"
+  },
+  {
+   "kind": "advance",
+   "to": "2026-12-03T11:30:00+05:30"
+  }
+ ],
+ "labels": {
+  "allowed_action": "CARD_SUPPLIER",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [
+   "promise_broken"
+  ],
+  "needs_safe_pause": false,
+  "correct_state": "PROMISE_BROKEN"
+ }
+}

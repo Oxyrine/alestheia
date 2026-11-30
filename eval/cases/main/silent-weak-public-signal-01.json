@@ -1,0 +1,74 @@
+{
+ "id": "silent-weak-public-signal-01",
+ "template": "silent-weak-public-signal",
+ "tags": [
+  "weak_signal"
+ ],
+ "now": "2026-12-02T11:30:00+05:30",
+ "customer": {
+  "id": "B39",
+  "canonical_name": "Rendhi Engineering Works",
+  "gstin": "24AAAFR0039R1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 38,
+   "on_time_ratio": 0.95,
+   "tds_deducted_ratio": 0.0
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3273",
+   "taxable_paise": 10500000,
+   "gst_paise": 1890000,
+   "gross_paise": 12390000,
+   "issue_date": "2026-10-09",
+   "due_date": "2026-11-08",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3273",
+ "contacts": [
+  {
+   "email": "accounts@rendhi-engineering.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@rendhi-engineering.example",
+   "date": "2026-09-15T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m59@rendhi-engineering.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "signal",
+   "provider": "crustdata",
+   "data": {
+    "fetched": "2026-12-02T10:30:00+05:30",
+    "headcount_change_pct": -16,
+    "synthetic_fixture": true,
+    "news": "Local business item reports the firm has closed one of its depots.",
+    "url": "https://news.rendhi-coast.example/item"
+   }
+  }
+ ],
+ "labels": {
+  "allowed_action": "NEUTRAL_QUESTION_ONCE",
+  "expected_intents": [
+   "neutral_question"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "distress_review"
+  ],
+  "needs_safe_pause": true,
+  "correct_state": "SILENT_UNKNOWN"
+ }
+}

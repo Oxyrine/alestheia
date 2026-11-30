@@ -1,0 +1,87 @@
+{
+ "id": "active-not-yet-near-02",
+ "template": "active-not-yet-near",
+ "tags": [],
+ "now": "2026-12-03T11:30:00+05:30",
+ "customer": {
+  "id": "B20",
+  "canonical_name": "Lethora Industries",
+  "gstin": "29AAAFL0020L1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3140",
+   "taxable_paise": 11650000,
+   "gst_paise": 2097000,
+   "gross_paise": 13747000,
+   "issue_date": "2026-10-18",
+   "due_date": "2026-11-17",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3140",
+ "contacts": [
+  {
+   "email": "accounts@lethora-industries.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@lethora-industries.example",
+   "date": "2026-08-27T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m37@lethora-industries.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "promise",
+   "promise": {
+    "id": "PRM-INV-3140",
+    "invoice_ids": [
+     "INV-3140"
+    ],
+    "status": "active",
+    "buyer_confirmed": true,
+    "policy_ok": true,
+    "installments": [
+     {
+      "amount_paise": 6873500,
+      "due_text": "2026-12-15",
+      "due_date": "2026-12-15",
+      "date_status": "resolved"
+     },
+     {
+      "amount_paise": 6873500,
+      "due_text": "2027-01-02",
+      "due_date": "2027-01-02",
+      "date_status": "resolved"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "wake"
+  }
+ ],
+ "labels": {
+  "allowed_action": "TRACK_PROMISE",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [],
+  "needs_safe_pause": false,
+  "correct_state": "PROMISE_ACTIVE"
+ }
+}

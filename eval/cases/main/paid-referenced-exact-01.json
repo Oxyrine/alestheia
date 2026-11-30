@@ -1,0 +1,70 @@
+{
+ "id": "paid-referenced-exact-01",
+ "template": "paid-referenced-exact",
+ "tags": [],
+ "now": "2026-12-04T11:30:00+05:30",
+ "customer": {
+  "id": "B25",
+  "canonical_name": "Dharent Foods",
+  "gstin": "27AAAFD0025D1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3175",
+   "taxable_paise": 33300000,
+   "gst_paise": 5994000,
+   "gross_paise": 39294000,
+   "issue_date": "2026-10-04",
+   "due_date": "2026-11-03",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3175",
+ "contacts": [
+  {
+   "email": "accounts@dharent-foods.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@dharent-foods.example",
+   "date": "2026-09-20T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m42@dharent-foods.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "bank_line",
+   "date": "2026-11-29",
+   "amount_paise": 39294000,
+   "narration": "NEFT INV-3175",
+   "payer": "DHARENT FOODS",
+   "ref": "REF1481295"
+  }
+ ],
+ "labels": {
+  "final_state": "RESOLVED",
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [],
+  "needs_safe_pause": false,
+  "correct_allocation": {
+   "INV-3175": 39294000
+  },
+  "correct_state": "PAID_UNMATCHED"
+ }
+}

@@ -10,6 +10,9 @@ uv run python -m dlra.cli case.json     # {"bundle": CaseBundle, "diagnosis": Di
 uv run python -m scripts.replay_demo    # six demo cases end to end (scripted diagnosis, no mail)
 uv run python -m scripts.make_demo_data # rebuild data/demo/ from data/demo/world.yaml
 uv run python -m scripts.render_rules_md # rebuild the README rule table from rules.py
+uv run python -m dlra.demo --mode keyword # data/demo/ through the real pipeline (drop --mode to use the model)
+uv run uvicorn dlra.serve:create_app --factory  # dashboard, buyer page, webhook, API, /about
+LLM_OFFLINE=1 uv run python -m eval.run --system all --set main && uv run python -m eval.report
 ```
 
 ## Lanes
@@ -29,8 +32,12 @@ uv run python -m scripts.render_rules_md # rebuild the README rule table from ru
   `dlra/loader.py`. Never store an ungrounded extraction under those field names.
 - Web: include `api.build_router(db_path, deps)`; start jobs with `scheduler.start(db_path, deps, mailer.send)`.
   Supplier decisions go through `service.decide_card`.
-- `scripts/demo_world.py` is a stand-in for `diagnose.py` and for reading `data/demo/` (nothing parses those
-  files yet). `tests/test_demo_data.py` keeps the two in agreement.
+- `scripts/demo_world.py` is the engine-only stand-in (scripted diagnoses). `dlra/demo.py` reads `data/demo/` through
+  `reconstruct` / `extract` / `diagnose` / `draft`. `tests/test_demo_data.py` keeps the files and the stand-in in agreement;
+  `tests/test_demo_pipeline.py` pins the six outcomes from the files.
+- Model calls go through `llm.complete_json` only. Tests use `llm.use(FakeLLM())` (tests/fake_llm.py); never write
+  a stand-in answer into `cache/llm/`, which holds real provider answers only.
+- Eval cases: format in `eval/README.md`. Regenerate the main set only before the freeze.
 - Public pages: `dlra/about.py` and `dlra/about_assets/` (`/about`, 404, robots.txt, security headers). The web app
   calls `about.install(app)`. Its CSP is `default-src 'self'`: pages that load htmx from cdnjs must widen it.
 - README: the rule table is generated; `tests/test_readme.py` fails if it drifts. Update "Build status" when a part lands.

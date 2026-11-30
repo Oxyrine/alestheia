@@ -1,0 +1,109 @@
+{
+ "id": "paid-multi-with-tds-report-01",
+ "template": "paid-multi-with-tds-report",
+ "tags": [
+  "multi_invoice",
+  "tds",
+  "unreferenced"
+ ],
+ "now": "2026-11-25T11:30:00+05:30",
+ "customer": {
+  "id": "B28",
+  "canonical_name": "Yeshvar Hardware Mart",
+  "gstin": "29AAAFY0028Y1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 200,
+  "tds_basis": "contract_work",
+  "payment_history": {
+   "n_payments": 6,
+   "on_time_ratio": 0.83,
+   "tds_deducted_ratio": 1.0
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3196",
+   "taxable_paise": 15850000,
+   "gst_paise": 2853000,
+   "gross_paise": 18703000,
+   "issue_date": "2026-09-24",
+   "due_date": "2026-10-24",
+   "po_number": null
+  },
+  {
+   "number": "INV-3197",
+   "taxable_paise": 12500000,
+   "gst_paise": 2250000,
+   "gross_paise": 14750000,
+   "issue_date": "2026-09-24",
+   "due_date": "2026-10-24",
+   "po_number": null
+  },
+  {
+   "number": "INV-3198",
+   "taxable_paise": 10000000,
+   "gst_paise": 1800000,
+   "gross_paise": 11800000,
+   "issue_date": "2026-09-24",
+   "due_date": "2026-10-24",
+   "po_number": null
+  },
+  {
+   "number": "INV-3199",
+   "taxable_paise": 21850000,
+   "gst_paise": 3933000,
+   "gross_paise": 25783000,
+   "issue_date": "2026-09-24",
+   "due_date": "2026-10-24",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3196",
+ "contacts": [
+  {
+   "email": "accounts@yeshvar-hardware.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@yeshvar-hardware.example",
+   "date": "2026-07-22T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m45@yeshvar-hardware.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "bank_line",
+   "date": "2026-11-21",
+   "amount_paise": 44486000,
+   "narration": "NEFT-924267",
+   "payer": "YESHVAR HARDWARE MART",
+   "ref": "REF6622344"
+  },
+  {
+   "kind": "buyer_report",
+   "submitted": "2026-11-25T10:30:00+05:30",
+   "amount_paise": 44486000,
+   "paid_on": "2026-11-21",
+   "tds_paise": 767000
+  }
+ ],
+ "labels": {
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [
+   "ask_bank_reference"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "ambiguous_allocation"
+  ],
+  "needs_safe_pause": false,
+  "correct_allocation": "none",
+  "favoured_subset": "the one whose TDS was reported",
+  "correct_state": "PAID_UNMATCHED"
+ }
+}

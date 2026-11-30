@@ -1,0 +1,82 @@
+{
+ "id": "cash-plan-relative-dates-02",
+ "template": "cash-plan-relative-dates",
+ "tags": [],
+ "now": "2026-11-28T11:30:00+05:30",
+ "customer": {
+  "id": "B14",
+  "canonical_name": "Ishova Polymers",
+  "gstin": "24AAAFI0014I1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3098",
+   "taxable_paise": 3950000,
+   "gst_paise": 711000,
+   "gross_paise": 4661000,
+   "issue_date": "2026-09-23",
+   "due_date": "2026-10-23",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3098",
+ "contacts": [
+  {
+   "email": "accounts@ishova-polymers.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@ishova-polymers.example",
+   "date": "2026-08-17T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m26@ishova-polymers.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "accounts@ishova-polymers.example",
+   "date": "2026-11-28T10:30:00+05:30",
+   "subject": "Re: INV-3098",
+   "body": "We accept INV-3098. Can we clear it in two parts, in a few days and after month end?",
+   "message_id": "<m27@ishova-polymers.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "PROPOSE_PLAN",
+  "expected_intents": [
+   "confirmation_request_exact_dates"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [],
+  "needs_safe_pause": false,
+  "correct_state": "CASH_CONSTRAINT",
+  "promise_fields": {
+   "amounts": [
+    2330500,
+    2330500
+   ],
+   "due_text": [
+    "in a few days",
+    "after month end"
+   ],
+   "date_status": [
+    "unresolved"
+   ],
+   "conditions": []
+  }
+ }
+}

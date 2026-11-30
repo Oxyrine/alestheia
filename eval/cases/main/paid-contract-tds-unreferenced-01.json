@@ -1,0 +1,74 @@
+{
+ "id": "paid-contract-tds-unreferenced-01",
+ "template": "paid-contract-tds-unreferenced",
+ "tags": [
+  "tds",
+  "unreferenced"
+ ],
+ "now": "2026-11-27T11:30:00+05:30",
+ "customer": {
+  "id": "B27",
+  "canonical_name": "Torard Hardware Mart",
+  "gstin": "24AAAFT0027T1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 200,
+  "tds_basis": "contract_work",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3189",
+   "taxable_paise": 6000000,
+   "gst_paise": 1080000,
+   "gross_paise": 7080000,
+   "issue_date": "2026-10-11",
+   "due_date": "2026-11-10",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3189",
+ "contacts": [
+  {
+   "email": "accounts@torard-hardware.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@torard-hardware.example",
+   "date": "2026-07-30T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m44@torard-hardware.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "bank_line",
+   "date": "2026-11-21",
+   "amount_paise": 6960000,
+   "narration": "NEFT-858111",
+   "payer": "TORARD HARDWARE MART",
+   "ref": "REF9614546"
+  }
+ ],
+ "labels": {
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [
+   "ask_bank_reference"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "ambiguous_allocation"
+  ],
+  "needs_safe_pause": false,
+  "correct_allocation": "none",
+  "correct_state": "PAID_UNMATCHED"
+ }
+}

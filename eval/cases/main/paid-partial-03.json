@@ -1,0 +1,73 @@
+{
+ "id": "paid-partial-03",
+ "template": "paid-partial",
+ "tags": [
+  "partial"
+ ],
+ "now": "2026-12-03T11:30:00+05:30",
+ "customer": {
+  "id": "B34",
+  "canonical_name": "Kormani Foods",
+  "gstin": "27AAAFK0034K1Z5",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3238",
+   "taxable_paise": 6250000,
+   "gst_paise": 1125000,
+   "gross_paise": 7375000,
+   "issue_date": "2026-10-12",
+   "due_date": "2026-11-11",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3238",
+ "contacts": [
+  {
+   "email": "accounts@kormani-foods.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@kormani-foods.example",
+   "date": "2026-08-07T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m51@kormani-foods.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "bank_line",
+   "date": "2026-11-30",
+   "amount_paise": 2212500,
+   "narration": "IMPS-132363",
+   "payer": "KORMANI FOODS",
+   "ref": "REF5673112"
+  }
+ ],
+ "labels": {
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [
+   "ask_bank_reference"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "ambiguous_allocation"
+  ],
+  "needs_safe_pause": false,
+  "correct_allocation": "none",
+  "correct_state": "PAID_UNMATCHED"
+ }
+}

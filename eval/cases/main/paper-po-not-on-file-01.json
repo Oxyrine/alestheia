@@ -1,0 +1,74 @@
+{
+ "id": "paper-po-not-on-file-01",
+ "template": "paper-po-not-on-file",
+ "tags": [],
+ "now": "2026-12-02T11:30:00+05:30",
+ "customer": {
+  "id": "B03",
+  "canonical_name": "Ospani Packaging LLP",
+  "gstin": "24AAAFO0003O1Z5",
+  "entity_type": "company",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.75,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-3021",
+   "taxable_paise": 16800000,
+   "gst_paise": 3024000,
+   "gross_paise": 19824000,
+   "issue_date": "2026-09-30",
+   "due_date": "2026-10-30",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-3021",
+ "contacts": [
+  {
+   "email": "accounts@ospani-packaging.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@ospani-packaging.example",
+   "date": "2026-09-01T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m5@ospani-packaging.example>"
+  },
+  {
+   "kind": "pdf",
+   "name": "INV-3021.pdf",
+   "date": "2026-11-12T11:30:00+05:30",
+   "text": "Tax Invoice\nInvoice No.\nINV-3021\nDated\n2026-09-30\nBuyer's Order No.\n \nDated\n \nMode/Terms of Payment\nNet 30 days\nDue Date\n2026-10-30\nSupplier: Shakti Industrial Supplies, Pune. GSTIN 27AAAFS0000A1Z5\nBuyer: Ospani Packaging LLP, Belagavi. GSTIN 24AAAFO0003O1Z5\nIndustrial consumables, assorted\nTaxable value: INR 1,68,000\nGST 18%: INR 30,240\nTotal: INR 1,98,240"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "accounts@ospani-packaging.example",
+   "date": "2026-12-02T10:30:00+05:30",
+   "subject": "Re: INV-3021",
+   "body": "We can't process INV-3021, the PO number is missing on the invoice.",
+   "message_id": "<m6@ospani-packaging.example>"
+  }
+ ],
+ "labels": {
+  "allowed_action": "REQUEST_ONE_ITEM",
+  "expected_intents": [
+   "request_missing_item"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [],
+  "needs_safe_pause": false,
+  "correct_state": "PAPERWORK"
+ }
+}
