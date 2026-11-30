@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Invoice {{ v.invoice.number }} from {{ supplier.name }}</title>
+<meta name="description" content="Invoice {{ v.invoice.number }}: documents, status, and a way to tell {{ supplier.name }} about a problem or a payment.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main class="buyer" id="content">
+  <div class="sender">
+    <p><strong>This page was sent by {{ supplier.name }}</strong> ({{ supplier.city }}, GSTIN {{ supplier.gstin }}) about invoice {{ v.invoice.number }}.
+       Questions: <a href="mailto:{{ supplier.email }}">{{ supplier.email }}</a>.</p>
+    <p class="muted">Use it to see the invoice and its documents, tell us if something is wrong, ask for a document, or report a payment so that we stop sending reminders. There is no login, and we will never ask for a password, an OTP or bank login details.</p>
+  </div>
+
+  <h1>Invoice {{ v.invoice.number }}</h1>
+  <p class="muted">For {{ v.buyer }}</p>
+  <dl class="fields">
+    <div><dt>Invoice date</dt><dd>{{ v.invoice.issue_date }}</dd></div>
+    <div><dt>Amount</dt><dd>{{ inr(v.invoice.gross_paise) }}</dd></div>
+    <div><dt>Due date</dt><dd>{{ v.invoice.due_date }}</dd></div>
+    <div><dt>Balance</dt><dd>{{ inr(v.balance) }}</dd></div>
+  </dl>
+  <p class="status" role="status">{{ v.status }}</p>
+
+  {% if done %}<p class="done" role="status">Thank you. We have received this and the status above is up to date. You do not need to send it again.</p>{% endif %}
+
+  {% if v.documents %}
+  <h2>Documents</h2>
+  <ul>{% for d in v.documents %}<li><a href="/b/{{ token }}/doc/{{ d.id }}">{{ d.value.file }}</a></li>{% endfor %}</ul>
+  {% endif %}
+
+  <h2>Tell us</h2>
+  <div class="actions">
+    <details>
+      <summary>Acknowledge the invoice</summary>
+      <form method="post" action="/b/{{ token }}/acknowledge">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="nonce" value="{{ nonce }}">
+        <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p>We have received this invoice and agree it is payable.</p>
+        <button type="submit">Acknowledge</button>
+      </form>
+    </details>
+    <details{% if errors.document %} open{% endif %}>
+      <summary>Request a document</summary>
+      <form method="post" action="/b/{{ token }}/document">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="nonce" value="{{ nonce }}">
+        <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label for="document">Document</label>
+        <select id="document" name="document" required><option value="">Choose</option>{% for k, label in documents.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select>
+        {% if errors.document %}<p class="error">{{ errors.document }}</p>{% endif %}
+        <label for="doc-note">Note (optional)</label><textarea id="doc-note" name="note" rows="2" maxlength="300"></textarea>
+        <p><button type="submit">Send request</button></p>
+      </form>
+    </details>
+    <details{% if errors.reason or errors.text %} open{% endif %}>
+      <summary>Raise a dispute</summary>
+      <form method="post" action="/b/{{ token }}/dispute">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="nonce" value="{{ nonce }}">
+        <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label for="reason">Reason</label>
+        <select id="reason" name="reason" required><option value="">Choose</option>{% for k, label in reasons.items() %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select>
+        {% if errors.reason %}<p class="error">{{ errors.reason }}</p>{% endif %}
+        <label for="text">What is wrong</label><textarea id="text" name="text" rows="4" maxlength="1000" required></textarea>
+        {% if errors.text %}<p class="error">{{ errors.text }}</p>{% endif %}
+        <p><button type="submit">Raise dispute</button></p>
+      </form>
+    </details>
+    <details{% if errors.amount or errors.utr or errors.paid_on or errors.remittance or errors.tds %} open{% endif %}>
+      <summary>Report a payment</summary>
+      <form method="post" action="/b/{{ token }}/payment" enctype="multipart/form-data">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="nonce" value="{{ nonce }}">
+        <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <label for="amount">Amount paid (₹)</label><input id="amount" name="amount" inputmode="decimal" required>
+        {% if errors.amount %}<p class="error">{{ errors.amount }}</p>{% endif %}
+        <label for="paid_on">Date paid</label><input id="paid_on" name="paid_on" type="date" max="{{ today }}" required>
+        {% if errors.paid_on %}<p class="error">{{ errors.paid_on }}</p>{% endif %}
+        <label for="utr">UTR / bank reference</label><input id="utr" name="utr" required pattern="[A-Za-z0-9]{12,22}" autocapitalize="characters">
+        {% if errors.utr %}<p class="error">{{ errors.utr }}</p>{% endif %}
+        <label for="tds">TDS withheld (₹, optional)</label><input id="tds" name="tds" inputmode="decimal">
+        {% if errors.tds %}<p class="error">{{ errors.tds }}</p>{% endif %}
+        <label for="remittance">Remittance note (PDF, PNG or JPG, up to 2 MB, optional)</label><input id="remittance" name="remittance" type="file" accept=".pdf,.png,.jpg,.jpeg">
+        {% if errors.remittance %}<p class="error">{{ errors.remittance }}</p>{% endif %}
+        <p><button type="submit">Report payment</button></p>
+      </form>
+    </details>
+    <details{% if errors.date0 %} open{% endif %}>
+      <summary>{{ "Confirm your payment dates" if v.awaiting else "Propose a payment date" }}</summary>
+      <form method="post" action="/b/{{ token }}/date">
+        <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="nonce" value="{{ nonce }}">
+        <div class="hp" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        {% if v.awaiting %}
+          {% for i in v.awaiting.installments %}
+          <label for="date{{ loop.index0 }}">Date for {{ inr(i.amount_paise) }} (you said “{{ i.due_text }}”)</label>
+          <input id="date{{ loop.index0 }}" name="dates" type="date" min="{{ today }}" required>
+          {% endfor %}
+        {% else %}
+          <label for="pd-amount">Amount (₹)</label><input id="pd-amount" name="amount" inputmode="decimal" required>
+          {% if errors.amount %}<p class="error">{{ errors.amount }}</p>{% endif %}
+          <label for="date0">Date</label><input id="date0" name="dates" type="date" min="{{ today }}" required>
+        {% endif %}
+        {% if errors.date0 %}<p class="error">{{ errors.date0 }}</p>{% endif %}
+        <p><button type="submit">Send</button></p>
+      </form>
+    </details>
+  </div>
+  <p class="muted">Synthetic demo: every business and number on this page is fictional.</p>
+</main>
+</body>
+</html>

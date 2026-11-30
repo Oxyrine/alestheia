@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Event log{% endblock %}
+{% block content %}
+<h1>Event log</h1>
+<p>Append-only: the database refuses updates and deletes. Events the agent produces never trigger a run.</p>
+<form method="get" class="row">
+  <label for="kind">Kind</label>
+  <select id="kind" name="kind"><option value="">all</option>{% for k in kinds %}<option{% if k == kind %} selected{% endif %}>{{ k }}</option>{% endfor %}</select>
+  <label for="case">Case</label><input id="case" name="case" value="{{ case }}" placeholder="K-1060">
+  <button type="submit" class="secondary">Filter</button>
+</form>
+<table class="wide-table"><thead><tr><th>Time</th><th>Kind</th><th>Source</th><th>Case</th><th>Triggers a run</th><th>Dedup key</th><th>Payload</th></tr></thead><tbody>
+{% for e in rows %}
+<tr><td>{{ e.ts|ist }}</td><td>{{ e.kind }}</td><td>{{ e.source }}</td><td>{% if e.case_id %}<a href="/cases/{{ e.case_id }}">{{ e.case_id }}</a>{% endif %}</td>
+<td>{{ "yes" if e.triggers_run else "no" }}{% if e.produced_by_agent %} (agent){% endif %}</td><td><code>{{ e.dedup_key[:40] }}</code></td><td class="mono">{{ payload(e.payload) }}</td></tr>
+{% else %}<tr><td colspan="7">No events match.</td></tr>
+{% endfor %}
+</tbody></table>
+{% endblock %}

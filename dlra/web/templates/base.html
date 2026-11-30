@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{% block title %}Receivables{% endblock %} · Diagnosis-Locked Receivables Agent</title>
+<meta name="description" content="Supplier dashboard: why each overdue invoice is unpaid, what the rules permit, and what was refused.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+{% block chrome %}
+<header class="bar">
+  <a class="brand" href="/">Diagnosis-Locked Receivables</a>
+  <nav aria-label="Main">
+    <a href="/">Invoices</a><a href="/ops">Cards</a><a href="/rules">Rules</a><a href="/events">Event log</a><a href="/results">Results</a>
+  </nav>
+  <span class="badge" title="{{ mode_label }}">{{ "Model + code" if mode == "llm" else "No model" }}</span>
+  {% if test_mode() %}<span class="badge test">TEST MODE</span>{% endif %}
+  <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link" type="submit">Log out</button></form>
+</header>
+{% endblock %}
+<main id="content">
+{% block content %}{% endblock %}
+</main>
+<footer>Synthetic data: every business, person and number here is fictional. Buyer replies in the demo are simulated.</footer>
+</body>
+</html>

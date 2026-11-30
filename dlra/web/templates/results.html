@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<h1>Evaluation results</h1>
+{% if not report %}
+<p>No results yet. Run <code>uv run python -m eval.run --system all --set main</code>, then <code>uv run python -m eval.report</code>.</p>
+{% else %}
+{% if report.notice %}<p class="refusal">{{ report.notice }}</p>{% endif %}
+{% for s in report.systems if s.system == "agent" and s.set == "main" %}
+<p class="coverage">{{ s.coverage_line }}</p>
+{% endfor %}
+<h2>Baseline comparison <span class="muted">(main set, {{ report.n_main }} cases)</span></h2>
+<table class="wide-table">
+  <thead><tr><th>System</th>{% for col in report.columns %}<th class="num">{{ col.label }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for s in report.systems if s.set == "main" %}
+  <tr><th scope="row">{{ s.label }}</th>{% for col in report.columns %}<td class="num">{{ s.cells[col.key] }}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="muted">{{ report.method_note }}</p>
+{% for s in report.systems if s.system == "agent" and s.set == "main" %}
+<h2>Agent: per-state precision and recall</h2>
+<table><thead><tr><th>State</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">Support</th></tr></thead><tbody>
+{% for row in s.per_class %}<tr{% if row.weak %} class="cited"{% endif %}><th scope="row">{{ row.state }}{% if row.weak %} <span class="badge refused">weak</span>{% endif %}</th><td class="num">{{ row.precision }}</td><td class="num">{{ row.recall }}</td><td class="num">{{ row.support }}</td></tr>{% endfor %}
+</tbody></table>
+<h2>Agent: other metrics</h2>
+<ul>{% for m in s.metrics %}<li>{{ m.label }}: <strong>{{ m.value }}</strong></li>{% endfor %}</ul>
+{% endfor %}
+<h2>Holdout</h2>
+{% for s in report.systems if s.set == "holdout" %}
+<p><strong>{{ s.label }}</strong>: {{ s.coverage_line }}</p>
+{% else %}<p class="muted">Not run yet. It runs only after the rules freeze, on cases written by someone who did not write the rules or prompts.</p>{% endfor %}
+<p class="muted">Generated {{ report.generated }}. Reliability evidence on synthetic cases, not proof of real-world recovery.</p>
+{% endif %}
+{% endblock %}

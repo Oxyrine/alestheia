@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ v.invoice.number }}{% endblock %}
+{% block content %}
+<p class="muted"><a href="/">Invoices</a> / {{ v.invoice.number }} · last updated <span data-updated>{{ now|ist }}</span></p>
+<h1>{{ v.invoice.number }} · {{ v.customer.canonical_name }}</h1>
+{% if flash %}<p class="flash" role="status">{{ flash }}</p>{% endif %}
+<div class="case-grid">
+  <div>
+    <div data-refresh="/cases/{{ v.case.id }}/panels">{% include "_case_panels.html" %}</div>
+
+    <section class="panel" id="links">
+      <h2>Buyer page link</h2>
+      {% if new_link %}
+      <p>Copy this link now: it is shown once and only its hash is stored.</p>
+      <div class="copy-row"><input id="new-link" value="{{ new_link.url }}" readonly aria-label="Magic link"><button type="button" data-copy-from="new-link">Copy</button></div>
+      <details><summary>Intro email to send with it</summary><pre class="mono">{{ new_link.intro }}</pre></details>
+      {% endif %}
+      <form method="post" action="/cases/{{ v.case.id }}/link"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit" class="secondary">Create a 30-day link</button></form>
+      {% if links %}
+      <table><thead><tr><th>Created</th><th>Expires</th><th></th></tr></thead><tbody>
+      {% for l in links %}<tr><td>{{ l.created_at|ist }}</td><td>{{ l.expires_at|ist }}</td><td>{% if l.revoked %}<span class="badge">revoked</span>{% else %}
+        <form method="post" action="/cases/{{ v.case.id }}/link/{{ l.token_sha256 }}/revoke"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="warn" type="submit">Revoke</button></form>{% endif %}</td></tr>{% endfor %}
+      </tbody></table>
+      {% endif %}
+      {% if v.promise and v.promise.status == "active" %}
+      <form method="post" action="/cases/{{ v.case.id }}/payment-link"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit" class="secondary">Create a test-mode payment link for the next instalment</button></form>
+      {% endif %}
+    </section>
+  </div>
+
+  <aside class="rules-side panel" aria-label="Rule table">
+    <h2>Rule table</h2>
+    <p class="muted">What each state allows and forbids. Gold marks a rule that fired in the last run.</p>
+    {% for state, row in rules.table.items() %}
+    <div class="rule-state{% if v.case.state == state %} current{% endif %}">
+      <h3>{{ row.label }}{% if v.case.state == state %} · current{% endif %}</h3>
+      <ul>
+        {% for r in row.allowed.values() %}<li class="allowed{% if r.id in v.firing %} firing{% endif %}">{{ r.text }} <code>{{ r.id }}</code></li>{% endfor %}
+        {% for r in row.forbidden.values() %}<li class="forbidden{% if r.id in v.firing %} firing{% endif %}">{{ r.text }} <code>{{ r.id }}</code></li>{% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+    <h3>Other rules that fired</h3>
+    <ul class="rule-list">
+      {% for rid in v.firing|sort if not rid.startswith("S-") %}<li class="firing"><code>{{ rid }}</code> {{ rid|rule_text }}</li>{% else %}<li class="muted">none</li>{% endfor %}
+    </ul>
+  </aside>
+</div>
+{% endblock %}

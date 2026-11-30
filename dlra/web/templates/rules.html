@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Rules{% endblock %}
+{% block content %}
+<h1>Rule table</h1>
+<p>Rendered from <code>dlra/rules.py</code>, the same object the policy engine enforces. Anything not allowed in a state is refused.</p>
+<table class="wide-table"><thead><tr><th>State</th><th>Allowed</th><th>Forbidden</th></tr></thead><tbody>
+{% for state, row in rules.table.items() %}
+<tr><th scope="row">{{ row.label }}<br><code>{{ state }}</code></th>
+<td><ul>{% for r in row.allowed.values() %}<li>{{ r.text }} <code>{{ r.id }}</code></li>{% endfor %}</ul></td>
+<td><ul>{% for r in row.forbidden.values() %}<li>{{ r.text }} <code>{{ r.id }}</code></li>{% endfor %}</ul></td></tr>
+{% endfor %}
+</tbody></table>
+{% for title, group in [("Hard boundaries", rules.hard), ("Gates", rules.gates), ("Conduct (our own policy)", rules.conduct), ("Client limits", rules.limits), ("Other", rules.other)] %}
+<h2>{{ title }}</h2>
+<ul>{% for rid, text in group.items() %}<li><code>{{ rid }}</code> {{ text }}</li>{% endfor %}</ul>
+{% endfor %}
+<h2>Your limits <span class="muted">(supplier only: never sent to the model or shown to a buyer)</span></h2>
+<ul>
+  <li>At most {{ limits.max_instalments }} instalments, within {{ limits.max_tenure_days }} days</li>
+  <li>First instalment at least {{ limits.min_upfront_pct }}% of the total</li>
+  <li>Discount at most {{ limits.max_discount_pct }}%</li>
+  <li>Never: {{ limits.forbidden_concessions|join(", ") }}</li>
+  <li>Diagnosis threshold {{ policy.diag_threshold }}; weekly contact cap {{ policy.weekly_contact_cap }}; business hours {{ policy.business_hours.start }} to {{ policy.business_hours.end }} IST, {{ policy.business_hours.days|join(", ") }}</li>
+</ul>
+{% endblock %}

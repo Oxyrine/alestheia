@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Invoices{% endblock %}
+{% block content %}
+<h1>Overdue invoices</h1>
+<p class="coverage">Acted on <strong>{{ data.acted }}</strong> of {{ data.total }}, referred <strong>{{ data.referred }}</strong> to humans.</p>
+<table class="wide-table">
+  <thead><tr><th>Invoice</th><th>Buyer</th><th>State</th><th class="num">Confidence</th><th>Last run</th><th class="num">Open cards</th><th class="num">Amount</th><th>Due <span class="muted">(shown, not used for decisions)</span></th></tr></thead>
+  <tbody>
+  {% for c in data.cases %}
+    <tr>
+      <th scope="row"><a href="/cases/{{ c.id }}">{{ c.number }}</a></th>
+      <td>{{ c.buyer }}</td>
+      <td>{% if c.state %}<span class="chip {{ c.state }}">{{ c.state }}</span>{% else %}<span class="muted">not run</span>{% endif %}
+          {% if c.under_review %}<span class="badge refused">under review</span>{% endif %}</td>
+      <td class="num">{{ "%.2f"|format(c.diagnosis_confidence) if c.diagnosis_confidence is not none else "" }}</td>
+      <td>{% if c.acted %}<span class="badge allowed">acted</span>{% endif %}{% if c.refused %} <span class="badge refused">{{ c.refused }} refused</span>{% endif %}</td>
+      <td class="num">{% if c.open_cards %}<a href="/ops">{{ c.open_cards }}</a>{% else %}0{% endif %}</td>
+      <td class="num">{{ c.gross_paise|inr }}</td>
+      <td class="muted">{{ c.due_date }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="8">No cases yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

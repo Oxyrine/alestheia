@@ -1,0 +1,111 @@
+{% for d in v.refusals %}
+<div class="refusal" role="note">
+  <strong>Refused: {{ d.action }}.</strong> Rule <code>{{ d.rule_id }}</code>: {{ d.reason or d.rule_text }}
+  {% if d.card_id and d.card_id in v.cards %} · <a href="/ops#{{ d.card_id }}">Card {{ v.cards[d.card_id].kind }} raised</a>{% endif %}
+  {% if d.probe %}<span class="muted"> (what age-based chasing would have done)</span>{% endif %}
+</div>
+{% endfor %}
+
+<section class="panel">
+  <h2>Diagnosis {% if v.case.state %}<span class="chip {{ v.case.state }}">{{ v.case.state }}</span>{% endif %}</h2>
+  {% if v.diagnosis %}
+  <p>Confidence <strong>{{ "%.2f"|format(v.diagnosis.confidence) }}</strong> (computed by code{% if v.diagnosis.llm_confidence is not none %}; the model said {{ "%.2f"|format(v.diagnosis.llm_confidence) }}{% endif %}).
+     {% if v.case.under_review %}<span class="badge refused">under review: a human decides</span>{% endif %}</p>
+  <p>{{ v.diagnosis.rationale }}</p>
+  {% if v.diagnosis.signals %}<p class="muted">Rule signals: {{ v.diagnosis.signals|join("; ") }}</p>{% endif %}
+  <p class="muted">Cites: {% for i in v.diagnosis.evidence_ids %}<a href="#{{ i }}"><code>{{ i }}</code></a>{% if not loop.last %}, {% endif %}{% else %}nothing{% endfor %}</p>
+  {% else %}<p class="muted">Not diagnosed yet.</p>{% endif %}
+</section>
+
+<section class="panel">
+  <h2>Settlement</h2>
+  <dl class="fields">
+    <div><dt>Cash received</dt><dd>{{ v.settlement.cash_received_paise|inr }}</dd></div>
+    <div><dt>TDS reported by buyer</dt><dd>{{ v.settlement.tds_reported_paise|inr }}</dd></div>
+    <div><dt>TDS evidenced</dt><dd>{{ v.settlement.tds_evidenced_paise|inr }}</dd></div>
+    <div><dt>Unexplained</dt><dd>{{ v.settlement.unexplained_paise|inr }}</dd></div>
+    <div><dt>Status</dt><dd>{{ v.settlement.status.replace("_", " ") }}</dd></div>
+  </dl>
+  <p class="muted">Expected {{ v.settlement.expected_paise|inr }} (gross less credit notes). No invoice is ever marked paid on a guess.</p>
+  {% for p in v.proposed %}
+  <h3>Favoured candidate C1 for <code>{{ p.payment_id }}</code>: {{ p.invoices|join(", ") }}</h3>
+  <dl class="fields">
+    <div><dt>Cash received</dt><dd>{{ p.cash|inr }}</dd></div>
+    <div><dt>TDS reported by buyer</dt><dd>{{ p.tds_reported|inr }}</dd></div>
+    <div><dt>TDS evidenced</dt><dd>{{ p.tds_evidenced|inr }}</dd></div>
+    <div><dt>Unexplained</dt><dd>{{ p.unexplained|inr }}</dd></div>
+    <div><dt>Status</dt><dd>{{ p.status }}</dd></div>
+  </dl>
+  {% endfor %}
+  {% if v.allocations %}
+  <h3>Allocations for this buyer's payments</h3>
+  <table><thead><tr><th>Payment</th><th>Candidate</th><th>Invoice</th><th class="num">Cash</th><th class="num">Confidence</th><th>Status</th></tr></thead><tbody>
+  {% for a in v.allocations %}<tr><td><code>{{ a.payment_id }}</code></td><td>{{ "C%d"|format(a.candidate + 1) }}</td><td>{{ a.number }}</td><td class="num">{{ a.amount_paise|inr }}</td><td class="num">{{ "%.2f"|format(a.confidence or 0) }}</td><td><span class="badge {{ 'allowed' if a.status == 'confirmed' else '' }}">{{ a.status }}</span></td></tr>{% endfor %}
+  </tbody></table>
+  {% endif %}
+</section>
+
+{% if v.promise %}
+<section class="panel">
+  <h2>Promise <code>{{ v.promise.id }}</code> <span class="badge">{{ v.promise.status }}</span></h2>
+  <table><thead><tr><th class="num">Amount</th><th>Buyer's words</th><th>Date</th><th>Date status</th></tr></thead><tbody>
+  {% for i in v.promise.installments %}<tr><td class="num">{{ i.amount_paise|inr }}</td><td class="quote">{{ i.due_text }}</td><td>{{ i.due_date or "" }}</td><td><span class="badge {{ 'verified' if i.date_status == 'resolved' else 'conflicting' }}">{{ i.date_status }}</span></td></tr>{% endfor %}
+  </tbody></table>
+  <p>Conditions: {% for c in v.promise.conditions %}<span class="quote">“{{ c }}”</span>{% if not loop.last %}, {% endif %}{% else %}none{% endfor %}
+     {% if v.promise.concessions %} → <code>{{ v.promise.concessions|join(", ") }}</code>{% endif %}</p>
+  <p class="muted">Buyer confirmed: {{ "yes" if v.promise.buyer_confirmed else "no" }} · policy accepts: {{ "yes" if v.promise.policy_ok else "no" }}. Binding only when both are yes (H-06).</p>
+</section>
+{% endif %}
+
+<section class="panel">
+  <h2>Evidence <span class="muted">{{ v.evidence|length }} items</span></h2>
+  <table class="wide-table"><thead><tr><th>ID</th><th>Source</th><th>Claim</th><th>Status</th><th class="num">Conf.</th><th>Decision</th></tr></thead><tbody>
+  {% for e in v.evidence %}
+    <tr id="{{ e.id }}"{% if e.id in v.cited %} class="cited"{% endif %}>
+      <td><code>{{ e.id }}</code></td>
+      <td>{{ e.source_type }}<br><span class="muted">{{ e.ts|ist }}</span>{% if e.source_ref.startswith("https://") %}<br><a href="{{ e.source_ref }}" rel="noopener noreferrer nofollow">source</a>{% endif %}</td>
+      <td>{{ e.claim }}<br><span class="muted">{{ e.field }}</span></td>
+      <td><span class="badge {{ e.status }}">{{ "expired, not found in bank" if e.status == "expired_unverified" else e.status }}</span></td>
+      <td class="num">{{ "%.2f"|format(e.confidence) }}</td>
+      <td>{% if e.influenced_decision_id %}<code>{{ e.influenced_decision_id }}</code>{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody></table>
+  {% if v.contradictions %}
+  <h3>Contradictions</h3>
+  <ul>{% for c in v.contradictions %}<li>{% if c.claim is defined %}{{ c.claim }}{% else %}Contact {{ c.email }} ({{ c.source }}) is conflicting{% endif %}</li>{% endfor %}</ul>
+  {% endif %}
+  <h3>Contacts</h3>
+  <ul>{% for c in v.contacts %}<li>{{ c.email }} · {{ c.source }} · <span class="badge {{ c.status }}">{{ c.status }}</span>{% if c.opted_out %} <span class="badge refused">opted out</span>{% endif %}</li>{% endfor %}</ul>
+</section>
+
+<section class="panel">
+  <h2>Last run</h2>
+  <table><thead><tr><th>Action</th><th>Outcome</th><th>Rule</th></tr></thead><tbody>
+  {% for d in v.decisions %}<tr><td>{{ d.action }}</td><td><span class="badge {{ 'allowed' if d.allowed else 'refused' }}">{{ d.outcome if d.allowed else "refused" }}</span></td><td><code>{{ d.rule_id or "" }}</code> {{ d.rule_text }}</td></tr>{% else %}<tr><td colspan="3" class="muted">No run yet.</td></tr>{% endfor %}
+  </tbody></table>
+</section>
+
+<section class="panel">
+  <h2>Messages</h2>
+  {% for m in v.messages %}
+  <details>
+    <summary><span class="badge {{ m.status }}">{{ m.status }}</span> {{ m.intent }}{% if m.rule_id %} · <code>{{ m.rule_id }}</code>{% endif %}{% if m.simulated %} <span class="badge">simulated</span>{% endif %} · {{ m.subject }}</summary>
+    <pre class="mono">{{ m.body }}</pre>
+  </details>
+  {% else %}<p class="muted">Nothing drafted.</p>{% endfor %}
+</section>
+
+<section class="panel">
+  <h2>Cards</h2>
+  {% for c in v.cards.values() %}
+  <p id="card-{{ c.id }}"><span class="badge {{ 'refused' if c.status == 'open' else '' }}">{{ c.status }}</span> <strong>{{ c.kind }}</strong>{% if c.rule_id %} <code>{{ c.rule_id }}</code>{% endif %}: {{ c.reason }}{% if c.status == "open" %} · <a href="/ops#{{ c.id }}">decide</a>{% endif %}</p>
+  {% else %}<p class="muted">No cards.</p>{% endfor %}
+</section>
+
+<section class="panel">
+  <h2>Event timeline</h2>
+  <ol class="timeline">
+  {% for e in v.events %}<li><span class="muted">{{ e.ts|ist }}</span> · <strong>{{ e.kind }}</strong> from {{ e.source }}{% if e.produced_by_agent %} <span class="badge">agent, triggers nothing</span>{% endif %}</li>{% endfor %}
+  </ol>
+</section>

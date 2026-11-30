@@ -1,0 +1,137 @@
+"""The web service: supplier dashboard, buyer page, Razorpay webhook, the JSON API and the public pages.
+
+    uv run uvicorn dlra.web.app:create_app --factory --reload
+
+The SQLite file is rebuilt from data/demo/ at boot (all data is synthetic). DLRA_MODE picks the pipeline:
+  llm      the agent: model extraction, diagnosis and drafting, checked by code
+  keyword  no model at all: keyword extraction, rule signals only, template drafts
+  auto     llm when a provider key is set or LLM_OFFLINE=1 with a cache, else keyword (the default)
+The mode is shown on every page.
+"""
+import os
+import secrets
+from contextlib import asynccontextmanager
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
+from starlette.middleware.sessions import SessionMiddleware
+
+from dlra import about, api, demo, events, llm, mailer, scheduler, service
+from dlra.db import connect
+from dlra.integrations import razorpay
+from dlra.policy import load_policy
+from dlra.web import routes_buyer, routes_dashboard, views
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+IST = ZoneInfo("Asia/Kolkata")
+MODES = {"llm": "Model extraction and drafting, checked by code", "keyword": "No model: keyword rules only"}
+
+
+def pick_mode(requested: str | None = None) -> str:
+    mode = (requested or os.environ.get("DLRA_MODE") or "auto").lower()
+    if mode in MODES:
+        return mode
+    offline_cache = os.environ.get("LLM_OFFLINE") == "1" and any(llm.DEFAULT_CACHE.glob("*.json"))
+    return "llm" if llm.available() or offline_cache else "keyword"
+
+
+class Clock:
+    """Demo time while the boot replay runs, then real time."""
+
+    def __init__(self, fixed: datetime | None = None):
+        self.fixed = fixed
+
+    def __call__(self) -> datetime:
+        return self.fixed or datetime.now(IST)
+
+
+def create_app(
+    db_path: str | None = None, *, mode: str | None = None, seed: bool = True, run_scheduler: bool = True,
+    clock: Clock | None = None, docs_dir: Path | None = None, upload_dir: Path | None = None,
+) -> FastAPI:
+    db_path = db_path or os.environ.get("DB_PATH", "demo.db")
+    if Path(db_path).suffix != ".db":
+        raise ValueError("DB_PATH must end in .db: it is deleted and rebuilt at boot")
+    mode = pick_mode(mode)
+    clock = clock or Clock()
+    policy = load_policy()
+    deps = demo.make_deps(policy, clock, mode)
+    docs_dir = docs_dir or ROOT / "data" / "demo" / "pdfs"
+    upload_dir = upload_dir or Path(os.environ.get("UPLOAD_DIR", ROOT / "uploads"))
+
+    if seed:
+        Path(db_path).unlink(missing_ok=True)
+        conn = connect(db_path)
+        try:
+            restore, clock.fixed = clock.fixed, demo.NOW
+            demo.run(conn, deps, mode, say=lambda *_: None)  # boot never mails: run() hands messages to a list
+            clock.fixed = restore
+        finally:
+            conn.close()
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI):
+        jobs = scheduler.start(db_path, deps, mailer.send) if run_scheduler else None
+        yield
+        if jobs:
+            jobs.shutdown(wait=False)
+
+    app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None,
+                  title="Diagnosis-Locked Receivables Agent")
+    production = bool(os.environ.get("RENDER") or os.environ.get("BASE_URL", "").startswith("https://"))
+    app.add_middleware(SessionMiddleware, secret_key=os.environ.get("SESSION_SECRET") or secrets.token_urlsafe(32),
+                       session_cookie="dlra_session", same_site="lax", https_only=production, max_age=8 * 3600)
+
+    templates = Jinja2Templates(directory=HERE / "templates")
+    templates.env.filters.update(inr=views.inr, ist=views.ist, rule_text=views.safe_rule_text)
+    templates.env.globals.update(test_mode=razorpay.test_mode, mode=mode, mode_label=MODES[mode])
+
+    async def db():  # async so the connection is made on the handler's thread
+        conn = connect(db_path)
+        try:
+            yield conn
+        finally:
+            conn.close()
+
+    app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
+    app.include_router(api.build_router(db_path, deps, clock=clock))
+    app.include_router(routes_dashboard.build(templates, db, deps, clock))
+    app.include_router(routes_buyer.build(templates, db, deps, clock, docs_dir, upload_dir))
+
+    @app.post("/webhooks/razorpay")
+    async def razorpay_webhook(request: Request, x_razorpay_signature: str = Header(""),
+                               x_razorpay_event_id: str = Header("")):
+        body = await request.body()
+        secret = os.environ.get("RAZORPAY_WEBHOOK_SECRET", "")
+        if not secret:
+            raise HTTPException(503, "webhook not configured")
+        if not razorpay.verify_signature(body, x_razorpay_signature, secret):
+            raise HTTPException(400, "bad signature")
+        try:
+            event = razorpay.parse(body)
+            payment = razorpay.payment_from_event(event)
+        except ValueError:
+            raise HTTPException(400, "malformed event") from None
+        if payment is None:
+            return {"ok": True, "ignored": event.get("event")}
+        event_id = x_razorpay_event_id or str(event.get("id") or payment.id)
+        conn = connect(db_path)
+        try:
+            stored = service.record_payment(conn, payment, events.razorpay_key(event_id), kind="payment_received")
+            if stored is not None:
+                service.dispatch(conn, deps, clock())
+        finally:
+            conn.close()
+        return {"ok": True, "duplicate": stored is None}
+
+    @app.get("/healthz")
+    async def healthz():
+        return {"ok": True, "data": "synthetic", "mode": mode}
+
+    about.install(app)  # security headers (CSP default-src 'self': every script and style here is a file)
+    return app
