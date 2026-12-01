@@ -1,0 +1,9 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "response": {
+  "tags": [],
+  "invoice_numbers": []
+ }
+}

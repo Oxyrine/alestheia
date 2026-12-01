@@ -1,0 +1,25 @@
+{
+ "prompt_id": "extract_pdf",
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "response": {
+  "doc_type": "delivery_ack",
+  "invoice_no": {
+   "value": "INV-1052",
+   "quote": "INV-1052"
+  },
+  "po_no": {
+   "value": "DHM/PO/0457",
+   "quote": "DHM/PO/0457"
+  },
+  "total_rupees": {
+   "value": null,
+   "quote": null
+  },
+  "delivery_remarks": {
+   "value": "4 of 30 cartons damaged.",
+   "issue": "damaged",
+   "quote": "4 of 30 cartons damaged."
+  }
+ }
+}

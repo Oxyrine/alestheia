@@ -1,0 +1,25 @@
+{
+ "prompt_id": "extract_pdf",
+ "provider": "gemini",
+ "model": "gemini-3.6-flash",
+ "response": {
+  "doc_type": "invoice",
+  "invoice_no": {
+   "value": "INV-1077",
+   "quote": "INV-1077"
+  },
+  "po_no": {
+   "value": "GE-118",
+   "quote": "GE-118"
+  },
+  "total_rupees": {
+   "value": 64000,
+   "quote": "64,000"
+  },
+  "delivery_remarks": {
+   "value": null,
+   "issue": "none",
+   "quote": null
+  }
+ }
+}

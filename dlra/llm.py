@@ -106,35 +106,52 @@ def _bucket(name: str) -> _Bucket:
     return _buckets[name]
 
 
+RETRY_WAITS = (5, 15, 40)  # seconds; free tiers answer 429 and 503 under load, briefly
+
+
+_exhausted: set[str] = set()  # providers whose daily quota ran out in this process: skip them, don't wait
+
+
+def _post(name: str, url: str, **kwargs) -> httpx.Response:
+    """POST with backoff on 429 and 5xx. A daily quota or any other error fails at once."""
+    if name in _exhausted:
+        raise httpx.HTTPError(f"{name}: daily quota exhausted earlier in this run")
+    for wait in (*RETRY_WAITS, None):
+        _bucket(name).wait()
+        response = httpx.post(url, timeout=90, **kwargs)
+        if response.status_code == 429 and "PerDay" in response.text:
+            _exhausted.add(name)  # waiting minutes will not help a per-day limit
+            break
+        if response.status_code != 429 and response.status_code < 500 or wait is None:
+            break
+        time.sleep(wait)
+    response.raise_for_status()
+    return response
+
+
 def _gemini(prompt: str, schema: dict) -> tuple[str, str]:
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
-    _bucket("gemini").wait()
-    response = httpx.post(
-        GEMINI_URL.format(model=model),
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.6-flash")
+    response = _post(
+        "gemini", GEMINI_URL.format(model=model),
         headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},  # a header, so the key never lands in a URL log
         json={
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
         },
-        timeout=60,
     )
-    response.raise_for_status()
     return model, response.json()["candidates"][0]["content"]["parts"][0]["text"]
 
 
 def _groq(prompt: str, schema: dict) -> tuple[str, str]:
     model = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
-    _bucket("groq").wait()
-    response = httpx.post(
-        GROQ_URL,
+    response = _post(
+        "groq", GROQ_URL,
         headers={"Authorization": f"Bearer {os.environ['GROQ_API_KEY']}"},
         json={
             "model": model, "temperature": 0, "response_format": {"type": "json_object"},
             "messages": [{"role": "user", "content": prompt}],
         },
-        timeout=60,
     )
-    response.raise_for_status()
     return model, response.json()["choices"][0]["message"]["content"]
 
 
