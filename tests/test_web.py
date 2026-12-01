@@ -220,7 +220,14 @@ def test_razorpay_webhook_signature_and_dedup(server):
                        ).status_code == 400
     assert client.post("/webhooks/razorpay", content=raw, headers=headers).json()["duplicate"] is False
     assert client.post("/webhooks/razorpay", content=raw, headers=headers).json()["duplicate"] is True
+
+    # Razorpay also reports the same payment as payment.captured, under a different event id.
+    raw, sig = signed({**event, "event": "payment.captured"})
+    second = client.post("/webhooks/razorpay", content=raw,
+                         headers={**headers, "X-Razorpay-Signature": sig, "X-Razorpay-Event-Id": "evt_2"})
+    assert second.status_code == 200 and second.json()["duplicate"] is True
     assert connect(db).execute("SELECT COUNT(*) FROM payments WHERE id = 'RZP-pay_T1'").fetchone()[0] == 1
+    assert connect(db).execute("SELECT COUNT(*) FROM events WHERE dedup_key = 'rzp:evt_2'").fetchone()[0] == 0
 
 
 def test_security_headers_and_robots(server):

@@ -63,7 +63,11 @@ def record_payment(
     conn: sqlite3.Connection, payment: Payment, dedup_key: str, kind: str = "bank_line_added",
     now: datetime | None = None,
 ) -> sqlite3.Row | None:
+    """A payment already stored is a duplicate, even under a new dedup_key: Razorpay sends payment.captured and
+    payment_link.paid for one payment, each with its own event id."""
     with transaction(conn):
+        if conn.execute("SELECT 1 FROM payments WHERE id = ?", (payment.id,)).fetchone():
+            return None
         event = events.append(conn, kind, payment.source, {"payment_id": payment.id}, dedup_key, ts=now)
         if event:
             conn.execute(
