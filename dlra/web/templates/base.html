@@ -1,4 +1,4 @@
-<!doctype html>
+{% from "_ui.html" import tour %}<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -38,21 +38,6 @@
 {% block content %}{% endblock %}
 </main>
 <footer>Synthetic data: every business, person and number here is fictional. Buyer replies in the demo are simulated.</footer>
-{% if request.session.get("demo") %}
-<aside class="tour" id="tour" hidden aria-labelledby="tour-who">
-  <div class="tour-face" data-face="ledger">{{ mascot("ledger", "propose", "md") }}</div>
-  <div class="tour-face" data-face="gate" hidden>{{ mascot("gate", "idle", "md") }}</div>
-  <div class="tour-say" aria-live="polite">
-    <p class="tour-who" id="tour-who"></p>
-    <p class="tour-text"></p>
-  </div>
-  <div class="tour-controls">
-    <span class="tour-count"></span>
-    <button type="button" class="link" data-tour-skip>Skip tour</button>
-    <button type="button" class="secondary" data-tour-back>Back</button>
-    <button type="button" data-tour-next>Next</button>
-  </div>
-</aside>
-{% endif %}
+{% if request.session.get("demo") %}{{ tour() }}{% endif %}
 </body>
 </html>

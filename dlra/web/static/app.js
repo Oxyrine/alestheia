@@ -90,26 +90,64 @@
   });
 
   // --- guided tour (public demo only) --------------------------------------
+  // Every step says the same thing twice: in plain words, or in the terms the product uses.
+  const CASE = "/cases/K-1089"; // the invoice the visitor plays the buyer for
   const STEPS = [
     { page: "/", target: "board", who: "ledger", mood: "read",
-      text: "Each slip is an unpaid invoice. I'm Ledger. I read the emails, documents and bank lines, then propose why it's unpaid." },
+      simple: "Each box is a bill that hasn't been paid. I'm Ledger. I read the emails and papers to work out why.",
+      regular: "Each slip is an overdue invoice. I'm Ledger. I read the ledger, documents, emails and bank lines, and propose a diagnosis." },
     { page: "/", target: "board", who: "gate", mood: "wait",
-      text: "I'm Gate, plain code. Nothing goes out unless the rules for that reason allow it." },
-    { page: "/cases/K-1052", target: "rail", who: "ledger", mood: "propose",
-      text: "This buyer says goods arrived damaged. The rail shows the path: inbox, reading, diagnosis, rule gate, outcome." },
+      simple: "I'm Gate. I check a fixed list of rules. If a step isn't allowed, it doesn't happen.",
+      regular: "I'm Gate, the policy engine, written in plain code. Each action is checked against the rule table before it is queued, and again before it is sent." },
+    { page: "/cases/K-1052", target: "rail", who: "ledger", mood: "read",
+      simple: "Follow the line from left to right. News arrives, I read it, I decide why the bill is unpaid, Gate checks, and then it is done or it is your turn.",
+      regular: "The rail shows the pipeline for this invoice: inbox, reading, diagnosis, rule gate, then either done or a card for the supplier." },
+    { page: "/cases/K-1052", target: "diagnosis", who: "ledger", mood: "propose",
+      simple: "This customer says some boxes arrived damaged. So I think the bill is unpaid because they disagree with it.",
+      regular: "The buyer reports damaged cartons, so I propose Dispute. Code computes the confidence score and cites the evidence behind it." },
     { page: "/cases/K-1052", target: "gate-says", who: "gate", mood: "refuse",
-      text: "A payment reminder was already queued. A disputed invoice must not be chased, so I refused it and named the rule." },
+      simple: "A 'please pay' reminder was about to go out. You don't chase someone who is complaining, so I stopped it.",
+      regular: "An age-based payment reminder was queued. Rule H-04 bars reminders on a disputed invoice, so I refused it and recorded the rule." },
     { page: "/ops", target: "cards", who: "gate", mood: "wait",
-      text: "When I refuse something or the evidence is thin, a person gets a card with the rule and the evidence. You decide." },
-    { page: "/cases/K-1089", target: "buyer", who: "ledger", mood: "propose",
-      text: "Now be the buyer. Press Play the buyer, raise a dispute or report a payment, then come back with the button at the top." },
-    { page: "/cases/K-1089", target: "rail", who: "gate", mood: "allow",
-      text: "Every new message is read and checked again. Replay the run to watch it, and reset the demo whenever you like." },
+      simple: "When I stop something, or nobody can be sure, you get a note like these. You make the final call.",
+      regular: "Refusals and thin evidence raise a card naming the rule and the evidence. Your decision is logged as an event and the case is re-run." },
+    { id: "play", page: CASE, target: "buyer", who: "ledger", mood: "propose",
+      simple: "Now pretend to be the customer. Press Play the buyer.",
+      regular: "Now act as the buyer. Play the buyer opens this invoice's private buyer link.",
+      next: "Play the buyer" },
+    { id: "form", page: "buyer", target: "buyer-actions", who: "ledger", mood: "wait",
+      simple: "This is what your customer sees. Open Raise a dispute, pick a reason, say what is wrong, and send it.",
+      regular: "The buyer page: no login, one invoice, and none of the supplier's limits. Submit a dispute, or report a payment with a made-up UTR.",
+      next: "Skip this part" },
+    { id: "sent", page: "buyer", target: "buyer-back", who: "gate", mood: "allow",
+      simple: "Your message arrived. Press the button at the top to go back and see what happened.",
+      regular: "The submission is stored as an event and the case has been re-run. Go back to the supplier's view.",
+      next: "Go back" },
+    { id: "end", page: CASE, target: "rail", who: "gate", mood: "allow",
+      simple: "Every new message gets read and checked again. Press Replay to watch the steps. Reset lets you start over.",
+      regular: "Each new input re-runs the diagnosis and the rule checks. Replay this run to watch it, or reset the demo data.",
+      next: "Finish" },
   ];
+  const at = (id) => STEPS.findIndex((step) => step.id === id);
+  const onPage = (step) => (step.page === "buyer" ? location.pathname.startsWith("/b/") : location.pathname === step.page);
   const panel = document.getElementById("tour");
   const KEY = "dlra-tour";
-  let state = store.get(KEY);
+  let state = store.get(KEY); // { step, active, level: "simple" | "regular" | null }
   if (state && !STEPS[state.step]) state = null;
+
+  function save(change) {
+    state = { step: 0, active: true, level: null, ...state, ...change };
+    store.set(KEY, state);
+  }
+
+  function face(who, mood) {
+    panel.querySelectorAll("[data-face]").forEach((el) => {
+      el.hidden = el.dataset.face !== who;
+      const mascot = el.querySelector(".mascot");
+      mascot.className = mascot.className.replace(/mood-\w+/, `mood-${el.hidden ? "idle" : mood}`);
+    });
+    panel.querySelector(".tour-who").textContent = who === "gate" ? "Gate" : "Ledger";
+  }
 
   function show() {
     if (!panel) return;
@@ -118,67 +156,105 @@
     panel.hidden = !active;
     document.body.classList.toggle("touring", active);
     if (!active) return;
+    const choosing = !state.level;
+    panel.querySelector("[data-tour-choose]").hidden = !choosing;
+    panel.querySelector("[data-tour-walk]").hidden = choosing;
+    if (choosing) {
+      face("ledger", "propose");
+      panel.querySelector(".tour-text").textContent =
+        "Hello! Gate and I can walk you through how this works. How should we explain it?";
+      return;
+    }
     const step = STEPS[state.step];
-    const here = location.pathname === step.page;
-    panel.querySelectorAll("[data-face]").forEach((face) => {
-      face.hidden = face.dataset.face !== step.who;
-      const mascot = face.querySelector(".mascot");
-      mascot.className = mascot.className.replace(/mood-\w+/, `mood-${face.hidden ? "idle" : step.mood}`);
-    });
-    panel.querySelector(".tour-who").textContent = step.who === "gate" ? "Gate" : "Ledger";
-    panel.querySelector(".tour-text").textContent = step.text;
+    face(step.who, step.mood);
+    panel.querySelector(".tour-text").textContent = step[state.level];
     panel.querySelector(".tour-count").textContent = `Step ${state.step + 1} of ${STEPS.length}`;
+    panel.querySelector("[data-tour-switch]").textContent =
+      state.level === "simple" ? "Use business terms" : "Use plain words";
     panel.querySelector("[data-tour-back]").disabled = state.step === 0;
-    const next = panel.querySelector("[data-tour-next]");
-    next.textContent = !here ? "Show me" : state.step === STEPS.length - 1 ? "Finish" : "Next";
+    panel.querySelector("[data-tour-next]").textContent = onPage(step) ? step.next || "Next" : "Show me";
     highlight(state.step > 0);
   }
 
   function highlight(scroll) {
-    if (!panel || !state || !state.active) return;
+    if (!panel || !state || !state.active || !state.level) return;
     const step = STEPS[state.step];
-    const target = location.pathname === step.page && document.querySelector(`[data-tour="${step.target}"]`);
+    const target = onPage(step) && document.querySelector(`[data-tour="${step.target}"]`);
     if (!target) return;
     target.classList.add("tour-target");
     if (scroll) target.scrollIntoView({ block: "start", behavior: calm ? "auto" : "smooth" });
   }
 
-  function go(step, active = true) {
-    state = { step, active };
-    store.set(KEY, state);
-    if (active && location.pathname !== STEPS[step].page) location.assign(STEPS[step].page);
+  function go(step) {
+    // the buyer page has no address of its own: those steps are reached through Play the buyer
+    if (STEPS[step].page === "buyer" && !location.pathname.startsWith("/b/")) step = at("play");
+    save({ step, active: true });
+    const page = STEPS[step].page;
+    if (page !== "buyer" && location.pathname !== page) location.assign(page);
     else show();
+  }
+
+  function stop() {
+    save({ active: false });
+    show();
+  }
+
+  function advance() {
+    const step = STEPS[state.step];
+    if (!onPage(step)) go(state.step);
+    else if (step.id === "play") {
+      const form = document.querySelector("[data-play-buyer]");
+      if (form) form.requestSubmit(); else go(at("end"));
+    } else if (step.page === "buyer") go(at("end"));
+    else if (step.id === "end") stop();
+    else go(state.step + 1);
   }
 
   if (panel) {
     if (new URLSearchParams(location.search).get("tour") === "1") {
-      state = { step: 0, active: true };
-      store.set(KEY, state);
+      state = null;
+      save({});
       history.replaceState(null, "", location.pathname);
+    }
+    // keep up with what the visitor does on the buyer page
+    if (state && state.active && location.pathname.startsWith("/b/")) {
+      if (state.step === at("play")) save({ step: at("form") });
+      if (state.step === at("form") && new URLSearchParams(location.search).has("done")) save({ step: at("sent") });
     }
     show();
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && state && state.active) go(state.step, false);
+      if (event.key === "Escape" && state && state.active) stop();
+    });
+    // playing the buyer finishes that step
+    document.addEventListener("submit", (event) => {
+      if (event.target.matches("[data-play-buyer]") && state && state.active && state.step === at("play")) {
+        save({ step: at("form") });
+      }
     });
   }
 
-  // playing the buyer finishes that step: on the way back the tour shows what changed
-  document.addEventListener("submit", (event) => {
-    if (event.target.matches("[data-play-buyer]") && state && state.active && state.step === 5) {
-      store.set(KEY, { step: 6, active: true });
-    }
-  });
-
   document.addEventListener("click", (event) => {
-    if (event.target.closest("[data-tour-start]")) go(0);
-    if (panel && state) {
-      if (event.target.closest("[data-tour-skip]")) go(state.step, false);
-      if (event.target.closest("[data-tour-back]")) go(Math.max(0, state.step - 1));
-      if (event.target.closest("[data-tour-next]")) {
-        if (location.pathname !== STEPS[state.step].page) location.assign(STEPS[state.step].page);
-        else if (state.step === STEPS.length - 1) go(state.step, false);
-        else go(state.step + 1);
+    if (panel) {
+      if (event.target.closest("[data-tour-start]")) {
+        save({ step: 0, active: true, level: null });
+        show();
       }
+      const level = event.target.closest("[data-tour-level]");
+      if (level) {
+        save({ level: level.dataset.tourLevel, active: true });
+        go(state.step);
+      }
+      if (event.target.closest("[data-tour-switch]")) {
+        save({ level: state.level === "simple" ? "regular" : "simple" });
+        show();
+      }
+      if (event.target.closest("[data-tour-skip]")) stop();
+      if (event.target.closest("[data-tour-back]")) {
+        // from the last step, "back" returns to Play the buyer: the buyer page cannot be reopened by address
+        go(STEPS[state.step].id === "end" ? at("play") : Math.max(0, state.step - 1));
+      }
+      if (event.target.closest("[data-tour-next]")) advance();
+      if (event.target.closest("[data-buyer-back]") && state && state.active) save({ step: at("end") });
     }
     if (event.target.closest("[data-rail-replay]")) replay();
 

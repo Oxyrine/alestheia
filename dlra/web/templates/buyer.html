@@ -1,4 +1,4 @@
-<!doctype html>
+{% from "_ui.html" import tour %}<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9,10 +9,12 @@
 <meta name="description" content="Invoice {{ v.invoice.number }}: documents, status, and a way to tell {{ supplier.name }} about a problem or a payment.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/static/app.css">
+{% if back %}<link rel="stylesheet" href="/mascots.css">
+<script src="/static/app.js" defer></script>{% endif %}
 </head>
 <body>
 <main class="buyer" id="content">
-  {% if demo %}<div class="demo-bar"><p><strong>Public demo.</strong> You are playing the buyer, so type only made-up details.</p>{% if back %} <a class="button secondary" href="{{ back }}">Back to the supplier's view</a>{% endif %}</div>{% endif %}
+  {% if demo %}<div class="demo-bar"><p><strong>Public demo.</strong> You are playing the buyer, so type only made-up details.</p>{% if back %} <a class="button secondary" href="{{ back }}" data-tour="buyer-back" data-buyer-back>Back to the supplier's view</a>{% endif %}</div>{% endif %}
   <div class="sender">
     <p><strong>This page was sent by {{ supplier.name }}</strong> ({{ supplier.city }}, GSTIN {{ supplier.gstin }}) about invoice {{ v.invoice.number }}.
        Questions: <a href="mailto:{{ supplier.email }}">{{ supplier.email }}</a>.</p>
@@ -37,7 +39,7 @@
   {% endif %}
 
   <h2>Tell us</h2>
-  <div class="actions">
+  <div class="actions" data-tour="buyer-actions">
     <details name="action">
       <summary>Acknowledge the invoice</summary>
       <form method="post" action="/b/{{ token }}/acknowledge">
@@ -113,5 +115,7 @@
   </div>
   <p class="muted">Synthetic demo: every business and number on this page is fictional.</p>
 </main>
+{# the guide follows a demo visitor here; someone holding only the link gets no mascot and no script #}
+{% if back %}{{ tour() }}{% endif %}
 </body>
 </html>

@@ -65,6 +65,26 @@ def test_a_demo_session_dies_when_the_demo_is_switched_off(site, monkeypatch):
     assert "Supplier log in" in about and 'href="/demo' not in about
 
 
+def test_tour_offers_plain_words_or_business_terms(site):
+    client, _, _ = site
+    client.get("/demo")
+    page = client.get("/").text
+    assert 'data-tour-level="simple"' in page and 'data-tour-level="regular"' in page
+    script = client.get("/static/app.js").text
+    # every step must be written both ways
+    assert script.count("      simple: ") == script.count("      regular: ") >= 10
+
+
+def test_every_tour_target_exists(site):
+    client, _, _ = site
+    client.get("/demo")
+    pages = [client.get(p).text for p in ("/", "/cases/K-1052", "/cases/K-1089", "/ops")]
+    pages.append(client.get(play_buyer(client)).text)
+    script = client.get("/static/app.js").text
+    targets = set(re.findall(r'target: "([a-z-]+)"', script))
+    assert targets and all(any(f'data-tour="{name}"' in page for page in pages) for name in targets), targets
+
+
 def test_demo_makes_no_payment_link(site, monkeypatch):
     client, _, _ = site
     client.get("/demo")
@@ -87,8 +107,12 @@ def test_demo_buyer_can_report_a_payment_but_not_upload(site):
     assert response.status_code == 303 and not uploads.exists()
     assert connect(db).execute("SELECT COUNT(*) FROM evidence WHERE field = 'remittance_note' AND case_id = 'K-1089' "
                                "AND source_type = 'buyer_page'").fetchone()[0] == 0
-    # someone holding only the link, with no demo session, gets no way into the dashboard
-    assert 'href="/cases/' not in TestClient(client.app).get(url).text
+    # the guide follows a demo visitor here
+    assert 'id="tour"' in html and "/mascots.css" in html and 'data-tour="buyer-actions"' in html
+    # someone holding only the link, with no demo session, gets no way into the dashboard, no mascot and no script
+    stranger = TestClient(client.app).get(url).text
+    for demo_only in ('href="/cases/', 'id="tour"', "mascot", "<script"):
+        assert demo_only not in stranger, demo_only
 
 
 def test_reset_rebuilds_the_demo_data(site):

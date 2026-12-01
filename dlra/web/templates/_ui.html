@@ -9,3 +9,27 @@
   <span class="track" aria-hidden="true"><span class="token"></span></span>
 </div>
 {% endmacro %}
+
+{# The guided tour: a docked panel. Its words live in static/app.js, in plain and in business versions. #}
+{% macro tour() %}
+<aside class="tour" id="tour" hidden aria-labelledby="tour-who">
+  <div class="tour-face" data-face="ledger">{{ mascot("ledger", "propose", "md") }}</div>
+  <div class="tour-face" data-face="gate" hidden>{{ mascot("gate", "idle", "md") }}</div>
+  <div class="tour-say" aria-live="polite">
+    <p class="tour-who" id="tour-who"></p>
+    <p class="tour-text"></p>
+  </div>
+  <div class="tour-controls" data-tour-choose hidden>
+    <button type="button" class="link" data-tour-skip>No tour, I'll explore</button>
+    <button type="button" data-tour-level="simple">Plain words</button>
+    <button type="button" data-tour-level="regular">Business terms</button>
+  </div>
+  <div class="tour-controls" data-tour-walk>
+    <span class="tour-count"></span>
+    <button type="button" class="link" data-tour-switch></button>
+    <button type="button" class="link" data-tour-skip>Skip tour</button>
+    <button type="button" class="secondary" data-tour-back>Back</button>
+    <button type="button" data-tour-next>Next</button>
+  </div>
+</aside>
+{% endmacro %}

@@ -62,12 +62,21 @@ footer { width: min(90rem, 100% - 2.5rem); margin: 0 auto 2rem; padding-top: 1re
 
 /* tables: ruled like a ledger */
 table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; vertical-align: top; padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--line); }
+th, td { text-align: left; vertical-align: top; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--line); }
 thead th { font-size: 0.8rem; color: var(--muted); font-weight: 600; border-bottom: 3px double var(--line); }
 td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 tbody tr { transition: background 0.18s var(--ease); }
 tbody tr:hover { background: var(--raised); }
 tbody th a, td a { white-space: nowrap; }
+.rule-table ul { margin: 0; padding: 0; list-style: none; }
+.rule-table li { line-height: 1.45; }
+.rule-table li + li { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--line); }
+.rule-table li code { display: block; margin-top: 0.15rem; color: var(--muted); }
+.rule-table td { width: 40%; }
+td.mono, .wide-table td > code { overflow-wrap: anywhere; }
+.events-table td > code { display: inline-block; min-width: 13rem; }
+/* IDs and times read as one piece */
+td.when, .when, .evidence-table td code { white-space: nowrap; }
 
 .chip { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 3px; font-size: 0.78rem; font-weight: 650;
   background: var(--raised-2); color: var(--text); white-space: nowrap; }
@@ -171,11 +180,14 @@ pre { white-space: pre-wrap; }
 
 /* rule side panel */
 .rules-side { position: sticky; top: 4rem; max-height: calc(100vh - 5rem); overflow: auto; }
-.rule-state { border: 1px solid var(--line); border-radius: 3px; padding: 0.5rem 0.6rem; margin-bottom: 0.5rem; }
+.rule-state { border: 1px solid var(--line); border-radius: 3px; padding: 0.8rem 0.75rem; margin-bottom: 0.75rem; }
 .rule-state.current { border-color: var(--accent); background: var(--raised-2); }
-.rule-state h3 { font-size: 0.88rem; margin: 0 0 0.25rem; }
-.rule-state ul { margin: 0; padding: 0; list-style: none; font-size: 0.8rem; }
-.rule-state li { padding: 0.12rem 0.3rem; border-radius: 2px; }
+.rule-state h3 { font-size: 0.95rem; margin: 0 0 0.5rem; }
+.rule-state ul { margin: 0; padding: 0; list-style: none; font-size: 0.85rem; line-height: 1.45; }
+.rule-state li { position: relative; padding: 0.35rem 0.4rem 0.35rem 1.6rem; border-radius: 2px; }
+.rule-state li + li { margin-top: 0.3rem; }
+.rule-state li::before { position: absolute; left: 0.4rem; }
+.rule-state li code { display: block; }
 .rule-state li.allowed::before { content: "✓ "; color: var(--accent); }
 .rule-state li.forbidden::before { content: "✕ "; color: var(--refuse); }
 .rule-state li.firing, .rule-list li.firing { background: var(--refuse); color: var(--on-fill); font-weight: 650; }
@@ -206,6 +218,9 @@ input[type="checkbox"], input[type="radio"] { width: auto; margin-right: 0.4rem;
 fieldset { border: 1px solid var(--line); border-radius: 3px; margin: 0.5rem 0; }
 .error { color: var(--refuse); font-size: 0.85rem; font-weight: 650; margin: 0.25rem 0 0; }
 .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.row label { margin: 0; }
+.row input, .row select { width: auto; min-width: 11rem; }
+form.row { margin-bottom: 1.25rem; }
 .hp { position: absolute; left: -999rem; }  /* honeypot */
 .copy-row, .password-row { display: flex; gap: 0.5rem; }
 .copy-row input { flex: 1; }
@@ -318,12 +333,15 @@ body.touring { padding-bottom: 13rem; }
   main { width: calc(100% - 1.5rem); }
   .bar { position: static; }
   .wide-table thead { display: none; }
-  .wide-table td, .wide-table th { display: block; border: 0; padding: 0.15rem 0; }
+  .wide-table td, .wide-table th { display: block; width: auto; border: 0; padding: 0.3rem 0.25rem; }
   .wide-table tr { display: block; border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
+  .wide-table td[data-label] { display: flex; justify-content: space-between; gap: 1rem; text-align: right; }
+  .wide-table td[data-label]::before { content: attr(data-label); text-align: left; color: var(--muted); }
   .rail ol { font-size: 0.7rem; }
   .says .mascot { width: 2.75rem !important; }
   .tour .mascot { width: 3rem !important; }
   .tour { font-size: 0.88rem; inset: auto 0.5rem 0.5rem; width: calc(100% - 1rem); }
+  body.touring { padding-bottom: 17rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

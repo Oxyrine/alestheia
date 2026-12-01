@@ -42,9 +42,10 @@ LLM_OFFLINE=1 uv run python -m eval.run --system all --set main && uv run python
   uploads off (`tests/test_demo_mode.py`). Never add an action with an outside effect without a demo guard.
 - Colours: cobalt `#0C45B0` means allowed, terracotta `#7A3E26` means refused, sand `#DFBFA0` fills blocks, on white
   pages. Cobalt and sand surfaces re-point the CSS role tokens. Re-render `about_assets/og.png` when the hero changes.
-- UI: Ledger and Gate are `dlra.about.mascot()` (SVGs in `dlra/about_assets/mascots/`), never on the buyer page. The CSP
+- UI: Ledger and Gate are `dlra.about.mascot()` (SVGs in `dlra/about_assets/mascots/`), on the buyer page only for a demo-session visitor, never for a real buyer. The CSP
   allows no inline style or script, so state is expressed as CSS classes (see the rail, `templates/_ui.html`). The
-  guided tour in `web/static/app.js` points at demo case ids and `data-tour` attributes.
+  guided tour in `web/static/app.js` points at demo case ids and `data-tour` attributes; every step has a `simple` and a
+  `regular` wording, and both must stay true.
 - Public pages: `dlra/about.py` and `dlra/about_assets/` (`/about`, 404, robots.txt, security headers). The web app
   calls `about.install(app)`. Its CSP is `default-src 'self'`: pages that load htmx from cdnjs must widen it.
 - README: the rule table is generated; `tests/test_readme.py` fails if it drifts. Update "Build status" when a part lands.

@@ -86,15 +86,18 @@ figcaption { margin-top: 0.75rem; font-size: 0.875rem; }
 .open-case { display: inline-block; margin-top: 0.4rem; font-weight: 650; }
 
 table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
-th, td { text-align: left; vertical-align: top; padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); }
+th, td { text-align: left; vertical-align: top; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--line); }
 thead th { font-size: 0.9rem; }
 tbody th { font-weight: 600; }
 .cases tbody th { width: 38%; }
 .cases td:nth-of-type(1) { width: 20%; }
-.rules tbody th { width: 18%; padding-left: 0.75rem; }
+.rules tbody th { width: 18%; }
 .rules td { width: 41%; }
 .rules ul { margin: 0; padding: 0; list-style: none; }
-.rules li + li { margin-top: 0.6rem; }
+.rules li { line-height: 1.45; }
+.rules li + li { margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px dashed var(--line); }
+/* each rule ID on its own line, so the sentence reads cleanly */
+.rules li code { display: block; margin-top: 0.2rem; }
 th.allowed { color: var(--accent); }
 th.refused { color: var(--refuse); }
 td.refused { color: var(--terra); }
@@ -135,7 +138,7 @@ h1 { font-size: clamp(2.5rem, 1.2rem + 4.6vw, 4.5rem); }
   background: var(--cobalt); color: var(--white); font-weight: 650; text-decoration: none; }
 .cases td a:not(.open-case):hover { background: var(--terra); }
 .cases tbody tr:hover { background: color-mix(in srgb, var(--sand) 38%, white); }
-.rules thead th { padding: 0.7rem 0.75rem; }
+.rules thead th { padding-block: 0.8rem; }
 .rules thead th.allowed { background: var(--cobalt); color: var(--white); }
 .rules thead th.refused { background: var(--terra); color: var(--white); }
 .rules tbody th { background: var(--sand); }
@@ -151,7 +154,7 @@ footer { margin-top: clamp(3rem, 7vw, 6rem); border: 0; }
   .cases tbody th, .cases td:nth-of-type(1), .rules tbody th, .rules td { width: auto; }
   thead { position: absolute; left: -999rem; }
   tr { padding-block: 1rem; border-bottom: 1px solid var(--line); }
-  th, td { border: 0; padding: 0.25rem 0.75rem; }
+  th, td { border: 0; padding: 0.4rem 0.9rem; }
   td::before { content: attr(data-label) ": "; font-weight: 700; font-size: 0.875rem; }
   .rules td::before { display: block; margin-block: 0.5rem 0.25rem; }
 }

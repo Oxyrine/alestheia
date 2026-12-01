@@ -1,5 +1,5 @@
 /* Ledger reads and proposes. Gate checks the rules. Moods are classes on the wrapper; only transform,
-   opacity and colour move. Used by /about and the supplier dashboard, never the buyer page. */
+   opacity and colour move. Used by /about, the supplier dashboard and, for demo visitors only, the buyer page. */
 .mascot { display: inline-block; flex: none; line-height: 0; --ink: #0a1a3f; --sheet: #fff; --soft: #dfbfa0;
   --gate: #0c45b0; --face: #fff; --warm: #7a3e26; --edge: #0a1a3f; }
 .intro .ledger .glass, .tour .ledger .glass { stroke: #dfbfa0; }

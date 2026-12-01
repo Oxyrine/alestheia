@@ -1,6 +1,6 @@
 <i hidden data-stage data-stop="{{ v.stage.stop }}" data-gate="{{ v.stage.gate or 'idle' }}" data-who="{{ v.stage.who }}" data-run="{{ v.last_run.id if v.last_run else '' }}"></i>
 
-<section class="says says-ledger">
+<section class="says says-ledger" data-tour="diagnosis">
   {{ mascot("ledger", "propose" if v.diagnosis else "read", "md") }}
   <div class="bubble">
     <h2>Ledger proposes {% if v.case.state %}<span class="chip {{ v.case.state }}">{{ v.case.state.replace("_", " ")|capitalize }}</span>{% endif %}</h2>
@@ -79,11 +79,11 @@
 
 <section class="panel">
   <h2>Evidence <span class="muted">{{ v.evidence|length }} items</span></h2>
-  <table class="wide-table"><thead><tr><th>ID</th><th>Source</th><th>Claim</th><th>Status</th><th class="num">Conf.</th><th>Decision</th></tr></thead><tbody>
+  <table class="wide-table evidence-table"><thead><tr><th>ID</th><th>Source</th><th>Claim</th><th>Status</th><th class="num">Conf.</th><th>Decision</th></tr></thead><tbody>
   {% for e in v.evidence %}
     <tr id="{{ e.id }}"{% if e.id in v.cited %} class="cited"{% endif %}>
       <td><code>{{ e.id }}</code></td>
-      <td>{{ e.source_type }}<br><span class="muted">{{ e.ts|ist }}</span>{% if e.source_ref.startswith("https://") %}<br><a href="{{ e.source_ref }}" rel="noopener noreferrer nofollow">source</a>{% endif %}</td>
+      <td>{{ e.source_type }}<br><span class="muted when">{{ e.ts|ist }}</span>{% if e.source_ref.startswith("https://") %}<br><a href="{{ e.source_ref }}" rel="noopener noreferrer nofollow">source</a>{% endif %}</td>
       <td>{{ e.claim }}<br><span class="muted">{{ e.field }}</span></td>
       <td><span class="badge {{ e.status }}">{{ "expired, not found in bank" if e.status == "expired_unverified" else e.status }}</span></td>
       <td class="num">{{ "%.2f"|format(e.confidence) }}</td>
