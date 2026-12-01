@@ -20,8 +20,8 @@
   <nav aria-label="Main">
     {% for href, label in [("/", "Invoices"), ("/ops", "Cards"), ("/rules", "Rules"), ("/events", "Event log"), ("/results", "Results")] %}<a href="{{ href }}"{% if request.url.path == href %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
   </nav>
-  <span class="badge" title="{{ mode_label }}">{{ "Model + code" if mode == "llm" else "No model" }}</span>
-  {% if test_mode() %}<span class="badge test">TEST MODE</span>{% endif %}
+  <span class="badge" title="{{ mode_label }}">{{ "AI model on" if mode == "llm" else "AI off: keyword rules" }}</span>
+  {% if test_mode() %}<span class="badge test" title="Razorpay sandbox keys: no real money moves">Payments: TEST MODE</span>{% endif %}
   <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link" type="submit">Log out</button></form>
 </header>
 {% if demo_mode() and request.session.get("demo") %}

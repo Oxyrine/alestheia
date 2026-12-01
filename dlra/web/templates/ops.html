@@ -2,12 +2,12 @@
 {% block title %}Cards{% endblock %}
 {% block content %}
 <div class="ops">
-  <div class="says says-gate">
-    {{ mascot("gate", "wait" if cards else "allow", "md") }}
+  <div class="intro page-head">
     <div>
       <h1>Cards for you</h1>
-      <p class="muted">Every card says why the agent stopped and which rule fired. Your decision is logged as an event and the case is re-run.</p>
+      <p>Every card says why the agent stopped and which rule fired. Your decision is logged as an event and the case is re-run.</p>
     </div>
+    {{ mascot("gate", "wait" if cards else "allow", "lg") }}
   </div>
   {% if flash %}<p class="flash" role="status">{{ flash }}</p>{% endif %}
   <div data-tour="cards">

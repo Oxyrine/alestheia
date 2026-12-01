@@ -1,14 +1,17 @@
 {% extends "base.html" %}
 {% block title %}Results{% endblock %}
 {% block content %}
-<h1>Evaluation results</h1>
+<div class="intro page-head">
+  <div>
+    <h1>Evaluation results</h1>
+    {% if report %}{% for s in report.systems if s.system == "agent" and s.set == "main" %}<p class="coverage">{{ s.coverage_line }}</p>{% endfor %}{% endif %}
+  </div>
+  {{ mascot("ledger", "propose", "lg") }}
+</div>
 {% if not report %}
 <p>No results yet. Run <code>uv run python -m eval.run --system all --set main</code>, then <code>uv run python -m eval.report</code>.</p>
 {% else %}
 {% if report.notice %}<p class="refusal">{{ report.notice }}</p>{% endif %}
-{% for s in report.systems if s.system == "agent" and s.set == "main" %}
-<p class="coverage">{{ s.coverage_line }}</p>
-{% endfor %}
 <h2>Baseline comparison <span class="muted">(main set, {{ report.n_main }} cases)</span></h2>
 <table class="wide-table">
   <thead><tr><th>System</th>{% for col in report.columns %}<th class="num">{{ col.label }}</th>{% endfor %}</tr></thead>

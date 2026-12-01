@@ -341,10 +341,53 @@ body.touring { padding-bottom: 13rem; }
 .invoice-slip { background: var(--sand); }
 .status { display: inline-block; padding: 0.35rem 0.8rem; background: var(--cobalt); color: var(--white);
   border-radius: 4px; }
-.login { border-top: 6px solid var(--cobalt); }
 .tour { border: 3px solid var(--sand); }
 .tour-who { color: var(--sand); }
 .tour-target { outline: 3px solid var(--terra); }
+
+/* page header band, shared by every dashboard page */
+.page-head { flex-wrap: nowrap; margin-bottom: 1.5rem; }
+.page-head h1 { margin-bottom: 0.5rem; }
+.page-head p { margin: 0; max-width: 60ch; }
+.page-head .coverage { margin-top: 0; }
+.ops .page-head h1 { font-size: 2rem; }
+
+/* tables carry colour: filled headings, sand row names and stripes */
+thead th { background: var(--cobalt); color: var(--white); border-bottom: 0; font-size: 0.85rem; }
+thead th .muted { color: var(--white); }
+tbody tr:nth-child(even) { background: color-mix(in srgb, var(--sand) 16%, white); }
+tbody tr:hover { background: color-mix(in srgb, var(--sand) 38%, white); }
+tbody tr.cited { background: var(--raised-2); }
+tbody th { background: color-mix(in srgb, var(--sand) 62%, white); }
+.rule-table thead th:first-child { background: var(--ink); }
+.rule-table thead th:last-child { background: var(--terra); }
+.rule-table tbody tr { background: var(--white); }
+.rule-table tbody th { background: var(--sand); }
+.rule-table td:last-child { color: var(--terra); }
+.chip { background: var(--sand); color: var(--ink); }
+.chip.yes, .chip.RESOLVED { background: var(--cobalt); color: var(--white); }
+.chip.DISPUTE, .chip.PROMISE_BROKEN { background: var(--terra); color: var(--white); }
+
+/* case page sections */
+.panel > h2 { margin: -1rem -1.1rem 0.9rem; padding: 0.7rem 1.1rem; background: var(--sand); }
+.panel > h2 .muted { color: var(--ink); }
+.panel > h2 .badge { background: var(--white); }
+.rule-state.current { border: 2px solid var(--cobalt); }
+.rule-state.current h3 { color: var(--cobalt); }
+
+/* buyer actions */
+.actions { border-top: 0; display: grid; gap: 0.5rem; }
+.actions details { border: 2px solid var(--sand); border-radius: 8px; padding: 0 0.9rem; }
+.actions summary:hover { color: var(--cobalt); }
+.actions details[open] { border-color: var(--cobalt); }
+
+/* login: one white sheet on cobalt */
+body:has(.login) { background: var(--cobalt); }
+body:has(.login) footer { color: var(--white); border-color: var(--sand); }
+.login { border: 0; border-bottom: 8px solid var(--terra); border-radius: 10px; padding: 1.5rem; }
+.login form p { margin: 0.9rem 0 0; }
+main > .refusal { margin-bottom: 1.25rem; }
+.login-cast { display: flex; justify-content: center; gap: 0.75rem; margin-bottom: 0.75rem; }
 
 @keyframes settle { from { transform: translateY(8px); } }
 @keyframes rise { from { transform: translateY(1.25rem); opacity: 0.3; } }
@@ -357,6 +400,7 @@ body.touring { padding-bottom: 13rem; }
 @media (max-width: 640px) {
   main { width: calc(100% - 1.5rem); }
   .bar { position: static; }
+  .page-head .mascot { display: none; }
   .bar .brand { font-size: 1.02rem; }
   .bar nav a { padding: 0.35rem 0.6rem; }
   .wide-table thead { display: none; }

@@ -1,8 +1,13 @@
 {% extends "base.html" %}
 {% block title %}Rules{% endblock %}
 {% block content %}
-<h1>Rule table</h1>
-<p>Rendered from <code>dlra/rules.py</code>, the same object the policy engine enforces. Anything not allowed in a state is refused.</p>
+<div class="intro page-head">
+  <div>
+    <h1>Rule table</h1>
+    <p>Rendered from <code>dlra/rules.py</code>, the same object the policy engine enforces. Anything not allowed in a state is refused.</p>
+  </div>
+  {{ mascot("gate", "idle", "lg") }}
+</div>
 <table class="wide-table rule-table"><thead><tr><th>State</th><th>Allowed</th><th>Forbidden</th></tr></thead><tbody>
 {% for state, row in rules.table.items() %}
 <tr><th scope="row">{{ row.label }}<br><code>{{ state }}</code></th>
