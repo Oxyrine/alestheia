@@ -4,6 +4,7 @@
 {% block content %}
 <div class="login panel">
   <h1>Supplier log in</h1>
+  {% if demo_mode() %}<p><a class="button" href="/demo">Try the demo without a password</a></p>{% endif %}
   {% if not configured %}
   <p>No password is set. Run <code>uv run python -m dlra.web.auth</code> and put the result in <code>SUPPLIER_PASSWORD_HASH</code>.</p>
   {% endif %}

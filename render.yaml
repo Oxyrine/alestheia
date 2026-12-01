@@ -18,6 +18,8 @@ services:
         value: auto
       - key: LLM_OFFLINE
         value: "1"
+      - key: DEMO_MODE  # "1" opens the dashboard to anyone as a public demo; left unset until you set it
+        sync: false
       - key: SUPPLIER_PASSWORD_HASH
         sync: false
       - key: BASE_URL

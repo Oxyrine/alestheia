@@ -59,7 +59,9 @@ def build(templates, db, deps: service.Deps, clock: Callable[[], datetime], docs
             "v": views.buyer_view(conn, found["case_id"], clock()), "supplier": who, "token": token,
             "csrf": link_csrf(found["token_sha256"]), "errors": errors or {}, "done": done,
             "nonce": str(uuid.uuid4()), "reasons": REASONS, "documents": DOCUMENTS,
-            "today": clock().date().isoformat(), "inr": fmt_inr,
+            "today": clock().date().isoformat(), "inr": fmt_inr, "demo": auth.demo_mode(),
+            # a way back only for someone who came from the demo dashboard: a buyer never gets a supplier link
+            "back": f"/cases/{found['case_id']}" if auth.demo_mode() and request.session.get("demo") else "",
         }, status_code=status_code)
 
     @router.get("/{token}", response_class=HTMLResponse)
@@ -166,7 +168,7 @@ def build(templates, db, deps: service.Deps, clock: Callable[[], datetime], docs
             if not UTR.fullmatch(ref):
                 errors["utr"] = "A UTR is 12 to 22 capital letters and digits."
             stored = None
-            if remittance is not None and remittance.filename:
+            if remittance is not None and remittance.filename and not auth.demo_mode():
                 content = await remittance.read(MAX_UPLOAD + 1)
                 ext = next((e for magic, e in MAGIC.items() if content.startswith(magic)), None)
                 if len(content) > MAX_UPLOAD:

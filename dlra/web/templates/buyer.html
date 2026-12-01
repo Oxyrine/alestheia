@@ -12,6 +12,7 @@
 </head>
 <body>
 <main class="buyer" id="content">
+  {% if demo %}<div class="demo-bar"><p><strong>Public demo.</strong> You are playing the buyer, so type only made-up details.</p>{% if back %} <a class="button secondary" href="{{ back }}">Back to the supplier's view</a>{% endif %}</div>{% endif %}
   <div class="sender">
     <p><strong>This page was sent by {{ supplier.name }}</strong> ({{ supplier.city }}, GSTIN {{ supplier.gstin }}) about invoice {{ v.invoice.number }}.
        Questions: <a href="mailto:{{ supplier.email }}">{{ supplier.email }}</a>.</p>
@@ -20,7 +21,7 @@
 
   <h1>Invoice {{ v.invoice.number }}</h1>
   <p class="muted">For {{ v.buyer }}</p>
-  <dl class="fields">
+  <dl class="fields invoice-slip">
     <div><dt>Invoice date</dt><dd>{{ v.invoice.issue_date }}</dd></div>
     <div><dt>Amount</dt><dd>{{ inr(v.invoice.gross_paise) }}</dd></div>
     <div><dt>Due date</dt><dd>{{ v.invoice.due_date }}</dd></div>
@@ -28,7 +29,7 @@
   </dl>
   <p class="status" role="status">{{ v.status }}</p>
 
-  {% if done %}<p class="done" role="status">Thank you. We have received this and the status above is up to date. You do not need to send it again.</p>{% endif %}
+  {% if done %}<div class="done" role="status"><span class="stamp">Received</span><p>Thank you. We have received this and the status above is up to date. You do not need to send it again.</p></div>{% endif %}
 
   {% if v.documents %}
   <h2>Documents</h2>
@@ -37,7 +38,7 @@
 
   <h2>Tell us</h2>
   <div class="actions">
-    <details>
+    <details name="action">
       <summary>Acknowledge the invoice</summary>
       <form method="post" action="/b/{{ token }}/acknowledge">
         <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="nonce" value="{{ nonce }}">
@@ -46,7 +47,7 @@
         <button type="submit">Acknowledge</button>
       </form>
     </details>
-    <details{% if errors.document %} open{% endif %}>
+    <details name="action"{% if errors.document %} open{% endif %}>
       <summary>Request a document</summary>
       <form method="post" action="/b/{{ token }}/document">
         <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="nonce" value="{{ nonce }}">
@@ -58,7 +59,7 @@
         <p><button type="submit">Send request</button></p>
       </form>
     </details>
-    <details{% if errors.reason or errors.text %} open{% endif %}>
+    <details name="action"{% if errors.reason or errors.text %} open{% endif %}>
       <summary>Raise a dispute</summary>
       <form method="post" action="/b/{{ token }}/dispute">
         <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="nonce" value="{{ nonce }}">
@@ -71,7 +72,7 @@
         <p><button type="submit">Raise dispute</button></p>
       </form>
     </details>
-    <details{% if errors.amount or errors.utr or errors.paid_on or errors.remittance or errors.tds %} open{% endif %}>
+    <details name="action"{% if errors.amount or errors.utr or errors.paid_on or errors.remittance or errors.tds %} open{% endif %}>
       <summary>Report a payment</summary>
       <form method="post" action="/b/{{ token }}/payment" enctype="multipart/form-data">
         <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="nonce" value="{{ nonce }}">
@@ -84,12 +85,13 @@
         {% if errors.utr %}<p class="error">{{ errors.utr }}</p>{% endif %}
         <label for="tds">TDS withheld (₹, optional)</label><input id="tds" name="tds" inputmode="decimal">
         {% if errors.tds %}<p class="error">{{ errors.tds }}</p>{% endif %}
-        <label for="remittance">Remittance note (PDF, PNG or JPG, up to 2 MB, optional)</label><input id="remittance" name="remittance" type="file" accept=".pdf,.png,.jpg,.jpeg">
+        {% if demo %}<p class="muted">File uploads are off in the public demo. To try a payment, use a made-up reference such as DEMO000012345.</p>
+        {% else %}<label for="remittance">Remittance note (PDF, PNG or JPG, up to 2 MB, optional)</label><input id="remittance" name="remittance" type="file" accept=".pdf,.png,.jpg,.jpeg">{% endif %}
         {% if errors.remittance %}<p class="error">{{ errors.remittance }}</p>{% endif %}
         <p><button type="submit">Report payment</button></p>
       </form>
     </details>
-    <details{% if errors.date0 %} open{% endif %}>
+    <details name="action"{% if errors.date0 %} open{% endif %}>
       <summary>{{ "Confirm your payment dates" if v.awaiting else "Propose a payment date" }}</summary>
       <form method="post" action="/b/{{ token }}/date">
         <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="nonce" value="{{ nonce }}">

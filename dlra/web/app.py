@@ -10,7 +10,8 @@ The mode is shown on every page.
 """
 import os
 import secrets
-from contextlib import asynccontextmanager
+import tempfile
+from contextlib import asynccontextmanager, closing
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -24,7 +25,7 @@ from dlra import about, api, demo, events, llm, mailer, scheduler, service
 from dlra.db import connect
 from dlra.integrations import razorpay
 from dlra.policy import load_policy
-from dlra.web import routes_buyer, routes_dashboard, views
+from dlra.web import auth, routes_buyer, routes_dashboard, views
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -50,6 +51,15 @@ class Clock:
         return self.fixed or datetime.now(IST)
 
 
+def seed_demo(db_path: str, policy, mode: str) -> None:
+    """Rebuild the demo data. Built aside, then copied over the live file with SQLite's backup API, so a reset works
+    while other connections are open. Boot and reset never mail: demo.run() hands messages to a list."""
+    with tempfile.TemporaryDirectory() as tmp, closing(connect(str(Path(tmp) / "seed.db"))) as fresh:
+        demo.run(fresh, demo.make_deps(policy, lambda: demo.NOW, mode), mode, say=lambda *_: None)
+        with closing(connect(db_path)) as live:
+            fresh.backup(live)
+
+
 def create_app(
     db_path: str | None = None, *, mode: str | None = None, seed: bool = True, run_scheduler: bool = True,
     clock: Clock | None = None, docs_dir: Path | None = None, upload_dir: Path | None = None,
@@ -57,6 +67,8 @@ def create_app(
     db_path = db_path or os.environ.get("DB_PATH", "demo.db")
     if Path(db_path).suffix != ".db":
         raise ValueError("DB_PATH must end in .db: it is deleted and rebuilt at boot")
+    if auth.demo_mode() and os.environ.get("MAIL_MODE", "log") != "log":
+        raise ValueError("DEMO_MODE=1 needs MAIL_MODE=log: a public demo must never send mail")
     mode = pick_mode(mode)
     clock = clock or Clock()
     policy = load_policy()
@@ -66,13 +78,7 @@ def create_app(
 
     if seed:
         Path(db_path).unlink(missing_ok=True)
-        conn = connect(db_path)
-        try:
-            restore, clock.fixed = clock.fixed, demo.NOW
-            demo.run(conn, deps, mode, say=lambda *_: None)  # boot never mails: run() hands messages to a list
-            clock.fixed = restore
-        finally:
-            conn.close()
+        seed_demo(db_path, policy, mode)
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
@@ -89,7 +95,8 @@ def create_app(
 
     templates = Jinja2Templates(directory=HERE / "templates")
     templates.env.filters.update(inr=views.inr, ist=views.ist, rule_text=views.safe_rule_text)
-    templates.env.globals.update(test_mode=razorpay.test_mode, mode=mode, mode_label=MODES[mode])
+    templates.env.globals.update(test_mode=razorpay.test_mode, mode=mode, mode_label=MODES[mode],
+                                 demo_mode=auth.demo_mode, mascot=about.mascot)
 
     async def db():  # async so the connection is made on the handler's thread
         conn = connect(db_path)
@@ -100,7 +107,8 @@ def create_app(
 
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     app.include_router(api.build_router(db_path, deps, clock=clock))
-    app.include_router(routes_dashboard.build(templates, db, deps, clock))
+    app.include_router(routes_dashboard.build(templates, db, deps, clock,
+                                              reset=lambda: seed_demo(db_path, policy, mode)))
     app.include_router(routes_buyer.build(templates, db, deps, clock, docs_dir, upload_dir))
 
     @app.post("/webhooks/razorpay")
@@ -133,5 +141,5 @@ def create_app(
     async def healthz():
         return {"ok": True, "data": "synthetic", "mode": mode}
 
-    about.install(app)  # security headers (CSP default-src 'self': every script and style here is a file)
+    about.install(app, mode)  # security headers (CSP default-src 'self': every script and style here is a file)
     return app

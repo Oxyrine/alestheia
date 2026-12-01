@@ -1,0 +1,24 @@
+<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg" focusable="false">
+  <g class="body">
+    <!-- a folded invoice slip with a torn lower edge -->
+    <path class="sheet" d="M24 10H80L100 30V108L90.5 100L81 108L71.5 100L62 108L52.5 100L43 108L33.5 100L24 108Z"/>
+    <path class="fold" d="M80 10V30H100Z"/>
+    <path class="ink-line" d="M36 28H64M36 77H88M36 87H72"/>
+    <g class="brows"><path d="M40 40L53 40M71 40L84 40"/></g>
+    <g class="eyes">
+      <circle class="white" cx="47" cy="52" r="8.5"/>
+      <circle class="white" cx="77" cy="52" r="8.5"/>
+      <g class="pupils"><circle cx="48" cy="53" r="3.8"/><circle cx="78" cy="53" r="3.8"/></g>
+    </g>
+    <path class="mouth smile" d="M54 66Q62 72 70 66"/>
+    <path class="mouth flat" d="M55 68H69"/>
+    <circle class="mouth open" cx="62" cy="68" r="3.5"/>
+    <path class="limb arm-rest" d="M24 70Q12 78 15 90"/>
+    <path class="limb arm-up" d="M100 66Q114 60 110 40"/>
+    <g class="lens">
+      <path class="limb" d="M100 78Q108 86 112 82"/>
+      <circle class="glass" cx="108" cy="70" r="10"/>
+    </g>
+  </g>
+  <path class="feet" d="M46 108V120H38M78 108V120H86"/>
+</svg>

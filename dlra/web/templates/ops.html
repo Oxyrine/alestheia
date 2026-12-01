@@ -2,13 +2,19 @@
 {% block title %}Cards{% endblock %}
 {% block content %}
 <div class="ops">
-  <h1>Cards for you</h1>
-  <p class="muted">Every card says why the agent stopped and which rule fired. Your decision is logged as an event and the case is re-run.</p>
+  <div class="says says-gate">
+    {{ mascot("gate", "wait" if cards else "allow", "md") }}
+    <div>
+      <h1>Cards for you</h1>
+      <p class="muted">Every card says why the agent stopped and which rule fired. Your decision is logged as an event and the case is re-run.</p>
+    </div>
+  </div>
   {% if flash %}<p class="flash" role="status">{{ flash }}</p>{% endif %}
+  <div data-tour="cards">
   {% for c in cards %}
   <article class="card" id="{{ c.id }}">
-    <h2>{{ c.kind.replace("_", " ") }} · <a href="/cases/{{ c.case_id }}">{{ c.number }}</a></h2>
-    <p class="muted">{{ c.buyer }}{% if c.payload.sub_tag %} · <strong>{{ c.payload.sub_tag.replace("_", " ") }}</strong>{% endif %}</p>
+    <h2>{{ c.kind.replace("_", " ")|capitalize }} <a class="mono" href="/cases/{{ c.case_id }}">{{ c.number }}</a></h2>
+    <p class="muted">{{ c.buyer }}{% if c.payload.sub_tag %}: <strong>{{ c.payload.sub_tag.replace("_", " ") }}</strong>{% endif %}</p>
     <p>{{ c.reason }}</p>
     {% if c.rule_id %}<p class="rule"><code>{{ c.rule_id }}</code> {{ c.rule_text }}</p>{% endif %}
     {% if c.evidence %}<ul>{% for e in c.evidence %}<li><a href="/cases/{{ c.case_id }}#{{ e.id }}">{{ e.claim }}</a> <span class="badge {{ e.status }}">{{ e.status }}</span></li>{% endfor %}</ul>{% endif %}
@@ -19,7 +25,7 @@
         <fieldset><legend>Which allocation is right?</legend>
         {% for cand in c.payload.candidates %}
           <label class="check"><input type="radio" name="candidate" value="{{ loop.index0 }}"{% if loop.first %} checked{% endif %}>
-            C{{ loop.index }}: {{ cand.lines.keys()|sort|join(", ") }} · {{ cand.kind }}{% if cand.tds_paise %} · TDS {{ cand.tds_paise|inr }}{% endif %}</label>
+            C{{ loop.index }}: {{ cand.lines.keys()|sort|join(", ") }} ({{ cand.kind }}{% if cand.tds_paise %}, TDS {{ cand.tds_paise|inr }}{% endif %})</label>
         {% endfor %}
         </fieldset>
         <label class="check"><input type="checkbox" name="accept_tds" value="true">I have the TDS certificate or remittance note</label>
@@ -42,7 +48,8 @@
     </form>
   </article>
   {% else %}
-  <p>No open cards.</p>
+  <p class="empty">No open cards. When the rules refuse something or the evidence is thin, it lands here.</p>
   {% endfor %}
+  </div>
 </div>
 {% endblock %}

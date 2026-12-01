@@ -56,8 +56,18 @@ def configured_hash() -> str:
     return os.environ.get("SUPPLIER_PASSWORD_HASH", "")
 
 
+def demo_mode() -> bool:
+    """The public demo: anyone may enter the dashboard. Synthetic data, no mail, no payment links, no uploads."""
+    return os.environ.get("DEMO_MODE") == "1"
+
+
+def is_supplier(request: Request) -> bool:
+    # a demo session stops working the moment DEMO_MODE is turned off
+    return request.session.get("user") == "supplier" and (demo_mode() or not request.session.get("demo"))
+
+
 def require_supplier(request: Request) -> str:
-    if request.session.get("user") != "supplier":
+    if not is_supplier(request):
         raise HTTPException(303, headers={"Location": f"/login?next={request.url.path}"})
     return "supplier"
 

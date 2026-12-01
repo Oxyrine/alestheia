@@ -1,26 +1,63 @@
 {% extends "base.html" %}
+{% from "_ui.html" import rail %}
 {% block title %}Invoices{% endblock %}
 {% block content %}
-<h1>Overdue invoices</h1>
-<p class="coverage">Acted on <strong>{{ data.acted }}</strong> of {{ data.total }}, referred <strong>{{ data.referred }}</strong> to humans.</p>
-<table class="wide-table">
-  <thead><tr><th>Invoice</th><th>Buyer</th><th>State</th><th class="num">Confidence</th><th>Last run</th><th class="num">Open cards</th><th class="num">Amount</th><th>Due <span class="muted">(shown, not used for decisions)</span></th></tr></thead>
-  <tbody>
-  {% for c in data.cases %}
-    <tr>
-      <th scope="row"><a href="/cases/{{ c.id }}">{{ c.number }}</a></th>
-      <td>{{ c.buyer }}</td>
-      <td>{% if c.state %}<span class="chip {{ c.state }}">{{ c.state }}</span>{% else %}<span class="muted">not run</span>{% endif %}
-          {% if c.under_review %}<span class="badge refused">under review</span>{% endif %}</td>
-      <td class="num">{{ "%.2f"|format(c.diagnosis_confidence) if c.diagnosis_confidence is not none else "" }}</td>
-      <td>{% if c.acted %}<span class="badge allowed">acted</span>{% endif %}{% if c.refused %} <span class="badge refused">{{ c.refused }} refused</span>{% endif %}</td>
-      <td class="num">{% if c.open_cards %}<a href="/ops">{{ c.open_cards }}</a>{% else %}0{% endif %}</td>
-      <td class="num">{{ c.gross_paise|inr }}</td>
-      <td class="muted">{{ c.due_date }}</td>
-    </tr>
-  {% else %}
-    <tr><td colspan="8">No cases yet.</td></tr>
-  {% endfor %}
-  </tbody>
-</table>
+{% if flash %}<p class="flash" role="status">{{ flash }}</p>{% endif %}
+<div class="intro">
+  <div>
+    <h1>Why each invoice is unpaid, and what may happen next</h1>
+    <p class="coverage">Acted on <strong>{{ data.acted }}</strong> of {{ data.total }} invoices, referred <strong>{{ data.referred }}</strong> to humans.</p>
+  </div>
+  <div class="cast">
+    <figure>{{ mascot("ledger", "read", "md") }}<figcaption><strong>Ledger</strong> reads the evidence and proposes a reason.</figcaption></figure>
+    <figure>{{ mascot("gate", "idle", "md") }}<figcaption><strong>Gate</strong> is plain code. It allows or refuses each action.</figcaption></figure>
+  </div>
+</div>
+
+<div data-tour="board">
+{% for who, heading, empty in [("you", "Waiting for you", "Nothing needs your decision."), ("agent", "No decision needed", "Every invoice currently has a card for you.")] %}
+  {% set group = data.cases|selectattr("stage.who", "equalto", who)|list %}
+  <section class="lane" aria-label="{{ heading }}">
+    <h2>{{ heading }} <span class="count">{{ group|length }}</span></h2>
+    {% if group %}
+    <ul class="slips">
+    {% for c in group %}
+      <li class="slip">
+        <a class="slip-link" href="/cases/{{ c.id }}">
+          <span class="slip-head"><strong class="mono">{{ c.number }}</strong><span class="amount">{{ c.gross_paise|inr }}</span></span>
+          <span class="slip-buyer">{{ c.buyer }}</span>
+          <span class="slip-state">{% if c.state %}<span class="chip {{ c.state }}">{{ c.state.replace("_", " ")|capitalize }}</span>{% endif %}{% if c.under_review %} <span class="badge refused">under review</span>{% endif %}</span>
+        </a>
+        {{ rail(c.stage, mini=true) }}
+        <p class="slip-tally">{{ c.sent }} {{ "message" if c.sent == 1 else "messages" }} sent{% if c.refused %}, <span class="refused-count">{{ c.refused }} {{ "action" if c.refused == 1 else "actions" }} refused</span>{% endif %}{% if c.open_cards %}, <a href="/ops">{{ c.open_cards }} open {{ "card" if c.open_cards == 1 else "cards" }}</a>{% endif %}</p>
+      </li>
+    {% endfor %}
+    </ul>
+    {% else %}<p class="muted">{{ empty }}</p>{% endif %}
+  </section>
+{% endfor %}
+</div>
+
+<details class="list-view">
+  <summary>Show as a table</summary>
+  <table class="wide-table">
+    <thead><tr><th>Invoice</th><th>Buyer</th><th>State</th><th class="num">Confidence</th><th>Last run</th><th class="num">Open cards</th><th class="num">Amount</th><th>Due <span class="muted">(shown, not used for decisions)</span></th></tr></thead>
+    <tbody>
+    {% for c in data.cases %}
+      <tr>
+        <th scope="row"><a href="/cases/{{ c.id }}">{{ c.number }}</a></th>
+        <td>{{ c.buyer }}</td>
+        <td>{% if c.state %}<span class="chip {{ c.state }}">{{ c.state }}</span>{% else %}<span class="muted">not run</span>{% endif %}</td>
+        <td class="num">{{ "%.2f"|format(c.diagnosis_confidence) if c.diagnosis_confidence is not none else "" }}</td>
+        <td>{% if c.acted %}<span class="badge allowed">acted</span>{% endif %}{% if c.refused %} <span class="badge refused">{{ c.refused }} refused</span>{% endif %}</td>
+        <td class="num">{{ c.open_cards }}</td>
+        <td class="num">{{ c.gross_paise|inr }}</td>
+        <td class="muted">{{ c.due_date }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="8">No cases yet.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</details>
 {% endblock %}

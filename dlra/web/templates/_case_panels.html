@@ -1,21 +1,41 @@
+<i hidden data-stage data-stop="{{ v.stage.stop }}" data-gate="{{ v.stage.gate or 'idle' }}" data-who="{{ v.stage.who }}" data-run="{{ v.last_run.id if v.last_run else '' }}"></i>
+
+<section class="says says-ledger">
+  {{ mascot("ledger", "propose" if v.diagnosis else "read", "md") }}
+  <div class="bubble">
+    <h2>Ledger proposes {% if v.case.state %}<span class="chip {{ v.case.state }}">{{ v.case.state.replace("_", " ")|capitalize }}</span>{% endif %}</h2>
+    {% if v.diagnosis %}
+    <p>{{ v.diagnosis.rationale }}</p>
+    <p>Confidence <strong class="mono">{{ "%.2f"|format(v.diagnosis.confidence) }}</strong>, computed by code{% if v.diagnosis.llm_confidence is not none %} (the model said {{ "%.2f"|format(v.diagnosis.llm_confidence) }}){% endif %}.
+       {% if v.case.under_review %}<span class="badge refused">under review: a human decides</span>{% endif %}</p>
+    {% if v.diagnosis.signals %}<p class="muted">Rule signals: {{ v.diagnosis.signals|join("; ") }}</p>{% endif %}
+    <p class="muted">Cites: {% for i in v.diagnosis.evidence_ids %}<a href="#{{ i }}"><code>{{ i }}</code></a>{% if not loop.last %}, {% endif %}{% else %}nothing{% endfor %}</p>
+    {% else %}<p class="muted">Not diagnosed yet.</p>{% endif %}
+  </div>
+</section>
+
+<div data-tour="gate-says">
 {% for d in v.refusals %}
-<div class="refusal" role="note">
-  <strong>Refused: {{ d.action }}.</strong> Rule <code>{{ d.rule_id }}</code>: {{ d.reason or d.rule_text }}
-  {% if d.card_id and d.card_id in v.cards %} · <a href="/ops#{{ d.card_id }}">Card {{ v.cards[d.card_id].kind }} raised</a>{% endif %}
-  {% if d.probe %}<span class="muted"> (what age-based chasing would have done)</span>{% endif %}
+<div class="says says-gate" role="note">
+  {{ mascot("gate", "refuse", "sm") }}
+  <div class="bubble refusal">
+    <p><strong>Refused: {{ d.action.replace("_", " ")|lower }}.</strong> Rule <code>{{ d.rule_id }}</code>: {{ d.reason or d.rule_text }}</p>
+    {% if d.card_id and d.card_id in v.cards %}<p><a href="/ops#{{ d.card_id }}">{{ v.cards[d.card_id].kind.replace("_", " ")|capitalize }} card raised</a></p>{% endif %}
+    {% if d.probe %}<p>This is what chasing by invoice age would have done.</p>{% endif %}
+  </div>
 </div>
 {% endfor %}
-
-<section class="panel">
-  <h2>Diagnosis {% if v.case.state %}<span class="chip {{ v.case.state }}">{{ v.case.state }}</span>{% endif %}</h2>
-  {% if v.diagnosis %}
-  <p>Confidence <strong>{{ "%.2f"|format(v.diagnosis.confidence) }}</strong> (computed by code{% if v.diagnosis.llm_confidence is not none %}; the model said {{ "%.2f"|format(v.diagnosis.llm_confidence) }}{% endif %}).
-     {% if v.case.under_review %}<span class="badge refused">under review: a human decides</span>{% endif %}</p>
-  <p>{{ v.diagnosis.rationale }}</p>
-  {% if v.diagnosis.signals %}<p class="muted">Rule signals: {{ v.diagnosis.signals|join("; ") }}</p>{% endif %}
-  <p class="muted">Cites: {% for i in v.diagnosis.evidence_ids %}<a href="#{{ i }}"><code>{{ i }}</code></a>{% if not loop.last %}, {% endif %}{% else %}nothing{% endfor %}</p>
-  {% else %}<p class="muted">Not diagnosed yet.</p>{% endif %}
-</section>
+{% set allowed = v.decisions|selectattr("allowed")|list %}
+{% if allowed %}
+<div class="says says-gate">
+  {{ mascot("gate", "allow", "sm") }}
+  <div class="bubble">
+    <p><strong>Gate allowed</strong></p>
+    <ul class="allowed-list">{% for d in allowed %}<li>{{ d.action.replace("_", " ")|lower }} <code>{{ d.rule_id or "" }}</code> <span class="muted">{{ {"ACT": "queued", "PROPOSE": "proposed", "CARD": "needs your decision", "ABSTAIN": "holding"}.get(d.outcome, d.outcome|lower) }}</span></li>{% endfor %}</ul>
+  </div>
+</div>
+{% endif %}
+</div>
 
 <section class="panel">
   <h2>Settlement</h2>
@@ -52,8 +72,8 @@
   {% for i in v.promise.installments %}<tr><td class="num">{{ i.amount_paise|inr }}</td><td class="quote">{{ i.due_text }}</td><td>{{ i.due_date or "" }}</td><td><span class="badge {{ 'verified' if i.date_status == 'resolved' else 'conflicting' }}">{{ i.date_status }}</span></td></tr>{% endfor %}
   </tbody></table>
   <p>Conditions: {% for c in v.promise.conditions %}<span class="quote">“{{ c }}”</span>{% if not loop.last %}, {% endif %}{% else %}none{% endfor %}
-     {% if v.promise.concessions %} → <code>{{ v.promise.concessions|join(", ") }}</code>{% endif %}</p>
-  <p class="muted">Buyer confirmed: {{ "yes" if v.promise.buyer_confirmed else "no" }} · policy accepts: {{ "yes" if v.promise.policy_ok else "no" }}. Binding only when both are yes (H-06).</p>
+     {% if v.promise.concessions %} read as <code>{{ v.promise.concessions|join(", ") }}</code>{% endif %}</p>
+  <p class="muted">Buyer confirmed: {{ "yes" if v.promise.buyer_confirmed else "no" }}. Policy accepts: {{ "yes" if v.promise.policy_ok else "no" }}. Binding only when both are yes (H-06).</p>
 </section>
 {% endif %}
 
@@ -76,7 +96,7 @@
   <ul>{% for c in v.contradictions %}<li>{% if c.claim is defined %}{{ c.claim }}{% else %}Contact {{ c.email }} ({{ c.source }}) is conflicting{% endif %}</li>{% endfor %}</ul>
   {% endif %}
   <h3>Contacts</h3>
-  <ul>{% for c in v.contacts %}<li>{{ c.email }} · {{ c.source }} · <span class="badge {{ c.status }}">{{ c.status }}</span>{% if c.opted_out %} <span class="badge refused">opted out</span>{% endif %}</li>{% endfor %}</ul>
+  <ul>{% for c in v.contacts %}<li>{{ c.email }} <span class="muted">from {{ c.source }}</span> <span class="badge {{ c.status }}">{{ c.status }}</span>{% if c.opted_out %} <span class="badge refused">opted out</span>{% endif %}</li>{% endfor %}</ul>
 </section>
 
 <section class="panel">
@@ -90,7 +110,7 @@
   <h2>Messages</h2>
   {% for m in v.messages %}
   <details>
-    <summary><span class="badge {{ m.status }}">{{ m.status }}</span> {{ m.intent }}{% if m.rule_id %} · <code>{{ m.rule_id }}</code>{% endif %}{% if m.simulated %} <span class="badge">simulated</span>{% endif %} · {{ m.subject }}</summary>
+    <summary><span class="badge {{ m.status }}">{{ m.status }}</span> {{ m.intent }}{% if m.rule_id %} <code>{{ m.rule_id }}</code>{% endif %}{% if m.simulated %} <span class="badge">simulated</span>{% endif %} {{ m.subject }}</summary>
     <pre class="mono">{{ m.body }}</pre>
   </details>
   {% else %}<p class="muted">Nothing drafted.</p>{% endfor %}
@@ -99,13 +119,13 @@
 <section class="panel">
   <h2>Cards</h2>
   {% for c in v.cards.values() %}
-  <p id="card-{{ c.id }}"><span class="badge {{ 'refused' if c.status == 'open' else '' }}">{{ c.status }}</span> <strong>{{ c.kind }}</strong>{% if c.rule_id %} <code>{{ c.rule_id }}</code>{% endif %}: {{ c.reason }}{% if c.status == "open" %} · <a href="/ops#{{ c.id }}">decide</a>{% endif %}</p>
+  <p id="card-{{ c.id }}"><span class="badge {{ 'refused' if c.status == 'open' else '' }}">{{ c.status }}</span> <strong>{{ c.kind }}</strong>{% if c.rule_id %} <code>{{ c.rule_id }}</code>{% endif %}: {{ c.reason }}{% if c.status == "open" %} <a href="/ops#{{ c.id }}">Decide this card</a>{% endif %}</p>
   {% else %}<p class="muted">No cards.</p>{% endfor %}
 </section>
 
 <section class="panel">
   <h2>Event timeline</h2>
   <ol class="timeline">
-  {% for e in v.events %}<li><span class="muted">{{ e.ts|ist }}</span> · <strong>{{ e.kind }}</strong> from {{ e.source }}{% if e.produced_by_agent %} <span class="badge">agent, triggers nothing</span>{% endif %}</li>{% endfor %}
+  {% for e in v.events %}<li><span class="muted">{{ e.ts|ist }}</span> <strong>{{ e.kind }}</strong> from {{ e.source }}{% if e.produced_by_agent %} <span class="badge">agent, triggers nothing</span>{% endif %}</li>{% endfor %}
   </ol>
 </section>

@@ -1,0 +1,17 @@
+<svg viewBox="0 0 140 130" xmlns="http://www.w3.org/2000/svg" focusable="false">
+  <g class="body">
+    <!-- a stout turnstile post with one barrier arm -->
+    <path class="post" d="M20 118V48C20 29 34 16 50 16S80 29 80 48V118Z"/>
+    <path class="cap" d="M32 28C38 20 62 20 68 28"/>
+    <g class="brows"><path class="stern" d="M32 44L45 49M68 44L55 49"/><path class="calm" d="M33 45H44M56 45H67"/></g>
+    <g class="eyes"><circle cx="39" cy="57" r="4.5"/><circle cx="61" cy="57" r="4.5"/></g>
+    <path class="mouth smile" d="M40 71Q50 79 60 71"/>
+    <path class="mouth flat" d="M41 74H59"/>
+    <g class="barrier">
+      <rect class="arm" x="72" y="84" width="62" height="12" rx="6"/>
+      <path class="stripes" d="M92 84L84 96M108 84L100 96M124 84L116 96"/>
+      <circle class="hinge" cx="78" cy="90" r="9"/>
+    </g>
+  </g>
+  <path class="feet" d="M10 120H90"/>
+</svg>

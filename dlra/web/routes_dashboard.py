@@ -15,8 +15,17 @@ from dlra.models import Action, Diagnosis, Evidence, EvidenceStatus, PromiseStat
 from dlra.policy import ProposedAction, authorise
 from dlra.web import auth, links, views
 
+reset_limiter = auth.RateLimiter(3, 3600)
 
-def build(templates, db, deps: service.Deps, clock: Callable[[], datetime]) -> APIRouter:
+
+def local_path(target: str, fallback: str) -> str:
+    """Only a path on this site: never //host, and no backslash that a browser would read as a slash."""
+    ok = target.startswith("/") and not target.startswith("//") and "\\" not in target
+    return target if ok else fallback
+
+
+def build(templates, db, deps: service.Deps, clock: Callable[[], datetime],
+          reset: Callable[[], None]) -> APIRouter:
     router = APIRouter()
     supplier_only = [Depends(auth.require_supplier)]
 
@@ -25,13 +34,13 @@ def build(templates, db, deps: service.Deps, clock: Callable[[], datetime]) -> A
 
     @router.get("/login", response_class=HTMLResponse)
     async def login_form(request: Request, next: str = "/"):
-        return page(request, "login.html", next=next if next.startswith("/") and not next.startswith("//") else "/",
+        return page(request, "login.html", next=local_path(next, "/"),
                     configured=bool(auth.configured_hash()), error="")
 
     @router.post("/login")
     async def login(request: Request, password: str = Form(""), next: str = Form("/"), csrf: str = Form("")):
         auth.check_csrf(request, csrf)
-        target = next if next.startswith("/") and not next.startswith("//") else "/"
+        target = local_path(next, "/")
         client = request.client.host if request.client else "?"
         if not auth.login_limiter.allow(client):
             return page(request, "login.html", next=target, configured=True,
@@ -49,11 +58,39 @@ def build(templates, db, deps: service.Deps, clock: Callable[[], datetime]) -> A
         request.session.clear()
         return RedirectResponse("/login", 303)
 
+    def demo_only() -> None:
+        if not auth.demo_mode():
+            raise HTTPException(404)
+
+    @router.get("/demo", dependencies=[Depends(demo_only)])
+    async def enter_demo(request: Request, next: str = "/"):
+        """A GET so the static /about page can link here. The most a forged link can do is open the public demo."""
+        if not auth.is_supplier(request):  # a signed-in supplier keeps their own session
+            request.session.clear()
+            request.session.update(user="supplier", demo=True)
+        target = local_path(next, "/")
+        return RedirectResponse("/?tour=1" if target == "/" else target, 303)
+
+    @router.post("/demo/reset", dependencies=[Depends(demo_only), *supplier_only])
+    async def reset_demo(request: Request, csrf: str = Form("")):
+        auth.check_csrf(request, csrf)
+        if reset_limiter.allow("demo"):
+            reset()
+            request.session["flash"] = "The demo data is back to its starting point."
+        else:
+            request.session["flash"] = "The demo was reset recently. Try again later."
+        return RedirectResponse("/", 303)
+
+    @router.post("/cases/{case_id}/buyer-demo", dependencies=[Depends(demo_only), *supplier_only])
+    async def play_buyer(request: Request, case_id: str, csrf: str = Form(""), conn=Depends(db)):
+        auth.check_csrf(request, csrf)
+        return RedirectResponse(f"/b/{links.create(conn, _case(conn, case_id)['invoice'].id, clock())}", 303)
+
     @router.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
     async def overview(request: Request, conn=Depends(db)):
-        if request.session.get("user") != "supplier":  # visitors land on the public page; it links to the login
+        if not auth.is_supplier(request):  # visitors land on the public page; it links to the login
             return RedirectResponse("/about", 307)
-        return page(request, "overview.html", data=views.overview(conn))
+        return page(request, "overview.html", data=views.overview(conn), flash=request.session.pop("flash", ""))
 
     def _case(conn, case_id: str) -> dict:
         try:
@@ -96,6 +133,9 @@ def build(templates, db, deps: service.Deps, clock: Callable[[], datetime]) -> A
     async def payment_link(request: Request, case_id: str, csrf: str = Form(""), conn=Depends(db)):
         """A Razorpay test link for the next confirmed instalment, only if policy permits PAYMENT_LINK."""
         auth.check_csrf(request, csrf)
+        if auth.demo_mode():
+            request.session["flash"] = "Payment links are off in the public demo."
+            return RedirectResponse(f"/cases/{case_id}", 303)
         now = clock()
         bundle = loader.load_bundle(conn, case_id, now)
         row = conn.execute("SELECT state, diagnosis FROM cases WHERE id = ?", (case_id,)).fetchone()
@@ -153,7 +193,7 @@ def build(templates, db, deps: service.Deps, clock: Callable[[], datetime]) -> A
             raise HTTPException(404) from None
         except service.DecisionError as error:
             request.session["flash"] = f"Not recorded: {error}"
-        return RedirectResponse(back if back.startswith("/") and not back.startswith("//") else "/ops", 303)
+        return RedirectResponse(local_path(back, "/ops"), 303)
 
     @router.get("/rules", response_class=HTMLResponse, dependencies=supplier_only)
     async def rules(request: Request):

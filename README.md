@@ -274,6 +274,7 @@ Razorpay key is a test key.
 | `OPS_TOKEN` | Required for the API and the MCP tools. Render generates it. |
 | `SUPPLIER_PASSWORD_HASH` | The dashboard login, from `python -m dlra.web.auth`. Without it nobody can log in. |
 | `SESSION_SECRET` | Signs the session cookie and the buyer-page form tokens. Render generates it. |
+| `DEMO_MODE` | `1` opens the dashboard to anyone through `/demo`, with a guided tour. Mail must stay in `log` mode; payment links and uploads are off. Visitors share one set of synthetic data, which they can reset. |
 | `DLRA_MODE` | `llm`, `keyword` or `auto` (model if a key or a filled cache is present, else keyword). |
 | `GEMINI_API_KEY`, `GROQ_API_KEY`, `LLM_OFFLINE` | The model. With `LLM_OFFLINE=1` only cached answers are used. |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Test-mode payment links and the webhook at `/webhooks/razorpay`. Live keys are refused unless `ALLOW_LIVE=1`. |

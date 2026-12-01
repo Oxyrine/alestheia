@@ -38,6 +38,17 @@ def _json(value, default):
     return json.loads(value) if isinstance(value, str) and value else default
 
 
+def stage(state: str | None, decisions: list, open_cards: int) -> dict:
+    """Where a case sits on the rail (0 inbox, 1 reading, 2 diagnosis, 3 gate, 4 outcome) and who has it now."""
+    if not state:
+        return {"stop": 0, "gate": None, "who": "agent", "label": "In the inbox, not run yet"}
+    if not decisions:
+        return {"stop": 2, "gate": None, "who": "agent", "label": "Diagnosed, not checked yet"}
+    shut = any(not d["allowed"] and d["rule_id"] != "C-HOURS" for d in decisions)
+    return {"stop": 4, "gate": "shut" if shut else "open", "who": "you" if open_cards else "agent",
+            "label": "Waiting for you" if open_cards else "No decision needed from you"}
+
+
 def overview(conn: sqlite3.Connection) -> dict:
     rows = conn.execute(
         "SELECT c.id, c.state, c.diagnosis_confidence, c.under_review, c.updated_at, i.number, i.due_date, "
@@ -50,13 +61,17 @@ def overview(conn: sqlite3.Connection) -> dict:
     for row in rows:
         last_run = conn.execute("SELECT id FROM runs WHERE case_id = ? ORDER BY rowid DESC LIMIT 1",
                                 (row["id"],)).fetchone()
-        decisions = conn.execute("SELECT action, allowed, outcome, probe FROM decisions WHERE run_id = ?",
+        decisions = conn.execute("SELECT action, allowed, outcome, probe, rule_id FROM decisions WHERE run_id = ?",
                                  (last_run["id"],)).fetchall() if last_run else []
         did = any(d["allowed"] and d["outcome"] in ("ACT", "PROPOSE", "ABSTAIN") for d in decisions)
-        refused = sum(1 for d in decisions if not d["allowed"])
+        refusals = [d for d in decisions if not d["allowed"] and d["rule_id"] != "C-HOURS"]
+        sent = conn.execute("SELECT COUNT(*) FROM messages WHERE case_id = ? AND status = 'sent'",
+                            (row["id"],)).fetchone()[0]
         acted += did
         referred += row["open_cards"] > 0
-        cases.append({**dict(row), "acted": did, "refused": refused})
+        cases.append({**dict(row), "acted": did, "refused": len(refusals), "sent": sent,
+                      "refused_actions": [d["action"] for d in refusals],
+                      "stage": stage(row["state"], decisions, row["open_cards"])})
     return {"cases": cases, "acted": acted, "referred": referred, "total": len(rows)}
 
 
@@ -110,6 +125,7 @@ def case_view(conn: sqlite3.Connection, case_id: str, now: datetime) -> dict:
         "allocations": allocations, "proposed": proposed, "payments": bundle.payments, "firing": firing,
         "state_row": RULE_TABLE.get(case["state"]) if case.get("state") else None,
         "last_run": last_run, "facts": f,
+        "stage": stage(case.get("state"), decisions, sum(c["status"] == "open" for c in cards.values())),
     }
 
 

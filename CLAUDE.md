@@ -38,6 +38,11 @@ LLM_OFFLINE=1 uv run python -m eval.run --system all --set main && uv run python
 - Model calls go through `llm.complete_json` only. Tests use `llm.use(FakeLLM())` (tests/fake_llm.py); never write
   a stand-in answer into `cache/llm/`, which holds real provider answers only.
 - Eval cases: format in `eval/README.md`. Regenerate the main set only before the freeze.
+- Public demo: `DEMO_MODE=1` lets anyone into the dashboard through `/demo`. It must keep mail, payment links and
+  uploads off (`tests/test_demo_mode.py`). Never add an action with an outside effect without a demo guard.
+- UI: Ledger and Gate are `dlra.about.mascot()` (SVGs in `dlra/about_assets/mascots/`), never on the buyer page. The CSP
+  allows no inline style or script, so state is expressed as CSS classes (see the rail, `templates/_ui.html`). The
+  guided tour in `web/static/app.js` points at demo case ids and `data-tour` attributes.
 - Public pages: `dlra/about.py` and `dlra/about_assets/` (`/about`, 404, robots.txt, security headers). The web app
   calls `about.install(app)`. Its CSP is `default-src 'self'`: pages that load htmx from cdnjs must widen it.
 - README: the rule table is generated; `tests/test_readme.py` fails if it drifts. Update "Build status" when a part lands.

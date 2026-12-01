@@ -1,0 +1,11 @@
+{# The rail: where a case is, and what the gate did. Positions are classes (the CSP forbids style attributes). #}
+{% macro rail(stage, mini=false) %}
+<div class="rail at-{{ stage.stop }} gate-{{ stage.gate or 'idle' }} who-{{ stage.who }}{% if mini %} mini{% endif %}">
+  <span class="sr-only">{{ stage.label }}{% if stage.gate == 'shut' %}; the rules refused at least one action{% endif %}.</span>
+  <ol aria-hidden="true">
+    {% for name in ["Inbox", "Reading", "Diagnosis", "Rule gate"] %}<li class="stop-{{ loop.index0 }}">{{ name }}</li>{% endfor %}
+    <li class="stop-4">{{ "Your card" if stage.who == "you" else "Done" }}</li>
+  </ol>
+  <span class="track" aria-hidden="true"><span class="token"></span></span>
+</div>
+{% endmacro %}

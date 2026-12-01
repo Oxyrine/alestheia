@@ -76,7 +76,7 @@ def test_login_is_rate_limited(server):
 
 def test_case_view_shows_refusals_with_their_cards_and_the_rule_panel(supplier):
     html = supplier.get("/cases/K-1060").text
-    assert "Refused: MARK_PAID." in html and "Card ambiguous_allocation raised" in html
+    assert "Refused: mark paid." in html and "Ambiguous allocation card raised" in html
     assert 'class="rule-state current"' in html and "firing" in html
     for label in ("Cash received", "TDS reported by buyer", "TDS evidenced", "Unexplained", "Status"):
         assert label in html
