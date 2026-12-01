@@ -279,9 +279,21 @@ body.touring { padding-bottom: 13rem; }
   --raised: color-mix(in srgb, white 10%, var(--cobalt)); --raised-2: color-mix(in srgb, white 18%, var(--cobalt));
   background: var(--cobalt); color: var(--text); }
 .bar :focus-visible, .intro :focus-visible, .tour :focus-visible { outline-color: var(--sand); }
-.bar { border-bottom: 0; padding-block: 0.8rem; }
-.bar .badge { --line: color-mix(in srgb, white 45%, var(--cobalt)); }
-.bar .badge.test { background: var(--sand); border-color: var(--sand); color: var(--ink); }
+.bar { border-bottom: 6px solid var(--terra); padding-block: 0.6rem; }
+.bar .brand { display: flex; align-items: center; gap: 0.2rem; font-size: 1.2rem; font-weight: 800; }
+.bar .brand .mascot { width: 2.5rem; --edge: var(--white); --gate: var(--sand); --face: var(--ink); }
+.bar .brand span:last-child { margin-left: 0.5rem; }
+.bar nav { gap: 0.3rem 0.4rem; }
+.bar nav a { padding: 0.4rem 0.85rem; border-radius: 6px; color: var(--white); font-weight: 600;
+  transition: background 0.18s var(--ease), color 0.18s var(--ease), translate 0.18s var(--ease); }
+.bar nav a:hover { background: var(--white); color: var(--cobalt); translate: 0 -2px; }
+.bar nav a[aria-current="page"] { background: var(--sand); color: var(--ink); font-weight: 750;
+  box-shadow: 0 4px 0 var(--terra); }
+.bar form button.link { border: 2px solid var(--sand); border-radius: 6px; padding: 0.25rem 0.9rem; color: var(--sand);
+  font-weight: 700; text-decoration: none; min-height: 2.2rem; }
+.bar form button.link:hover { background: var(--sand); color: var(--ink); }
+.bar .badge { padding: 0.2rem 0.65rem; border-color: var(--white); background: var(--white); color: var(--cobalt); font-weight: 750; }
+.bar .badge.test { background: var(--terra); border-color: var(--sand); color: var(--white); }
 .demo-bar, .slip, .rail-box, .invoice-slip { --muted: color-mix(in srgb, var(--ink) 84%, var(--sand));
   --line: color-mix(in srgb, var(--ink) 30%, var(--sand)); --ground: var(--sand);
   --raised: color-mix(in srgb, white 40%, var(--sand)); --raised-2: color-mix(in srgb, white 60%, var(--sand)); }
@@ -332,6 +344,8 @@ body.touring { padding-bottom: 13rem; }
 @media (max-width: 640px) {
   main { width: calc(100% - 1.5rem); }
   .bar { position: static; }
+  .bar .brand { font-size: 1.02rem; }
+  .bar nav a { padding: 0.35rem 0.6rem; }
   .wide-table thead { display: none; }
   .wide-table td, .wide-table th { display: block; width: auto; border: 0; padding: 0.3rem 0.25rem; }
   .wide-table tr { display: block; border-bottom: 1px solid var(--line); padding: 0.5rem 0; }
