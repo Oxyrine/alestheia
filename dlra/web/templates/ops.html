@@ -17,7 +17,7 @@
     <p class="muted">{{ c.buyer }}{% if c.payload.sub_tag %}: <strong>{{ c.payload.sub_tag.replace("_", " ") }}</strong>{% endif %}</p>
     <p>{{ c.reason }}</p>
     {% if c.rule_id %}<p class="rule"><code>{{ c.rule_id }}</code> {{ c.rule_text }}</p>{% endif %}
-    {% if c.evidence %}<ul>{% for e in c.evidence %}<li><a href="/cases/{{ c.case_id }}#{{ e.id }}">{{ e.claim }}</a> <span class="badge {{ e.status }}">{{ e.status }}</span></li>{% endfor %}</ul>{% endif %}
+    {% if c.evidence %}<ul class="proof">{% for e in c.evidence %}<li><a href="/cases/{{ c.case_id }}#{{ e.id }}"><span class="claim">{{ e.claim }}</span><span class="meta"><span class="badge {{ e.status }}">{{ e.status }}</span><span class="go">View evidence</span></span></a></li>{% endfor %}</ul>{% endif %}
     {% if c.payload.addresses %}<ul>{% for a in c.payload.addresses %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %}
     <form method="post" action="/ops/cards/{{ c.id }}">
       <input type="hidden" name="csrf" value="{{ csrf }}">
