@@ -40,6 +40,8 @@ LLM_OFFLINE=1 uv run python -m eval.run --system all --set main && uv run python
 - Eval cases: format in `eval/README.md`. Regenerate the main set only before the freeze.
 - Public demo: `DEMO_MODE=1` lets anyone into the dashboard through `/demo`. It must keep mail, payment links and
   uploads off (`tests/test_demo_mode.py`). Never add an action with an outside effect without a demo guard.
+- Colours: cobalt `#0C45B0` means allowed, terracotta `#7A3E26` means refused, sand `#DFBFA0` fills blocks, on white
+  pages. Cobalt and sand surfaces re-point the CSS role tokens. Re-render `about_assets/og.png` when the hero changes.
 - UI: Ledger and Gate are `dlra.about.mascot()` (SVGs in `dlra/about_assets/mascots/`), never on the buyer page. The CSP
   allows no inline style or script, so state is expressed as CSS classes (see the rail, `templates/_ui.html`). The
   guided tour in `web/static/app.js` points at demo case ids and `data-tour` attributes.

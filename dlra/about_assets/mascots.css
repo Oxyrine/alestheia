@@ -1,7 +1,10 @@
 /* Ledger reads and proposes. Gate checks the rules. Moods are classes on the wrapper; only transform,
    opacity and colour move. Used by /about and the supplier dashboard, never the buyer page. */
-.mascot { display: inline-block; flex: none; line-height: 0; --ink: #0b1325; --sheet: #eaf3ef; --soft: #a9cdbe;
-  --gate: #a9cdbe; --warm: #f2b53a; }
+.mascot { display: inline-block; flex: none; line-height: 0; --ink: #0a1a3f; --sheet: #fff; --soft: #dfbfa0;
+  --gate: #0c45b0; --face: #fff; --warm: #7a3e26; --edge: #0a1a3f; }
+.intro .ledger .glass, .tour .ledger .glass { stroke: #dfbfa0; }
+/* on cobalt, outlines turn white and the calm gate turns sand */
+.hero .mascot, .intro .mascot, .tour .mascot { --edge: #fff; --gate: #dfbfa0; --face: #0a1a3f; }
 .mascot svg { width: 100%; height: auto; overflow: visible; }
 .mascot.m-sm { width: 3.25rem; }
 .mascot.m-md { width: 4.75rem; }
@@ -9,14 +12,16 @@
 
 .mascot path, .mascot circle, .mascot rect { stroke-linecap: round; stroke-linejoin: round; }
 .mascot .eyes circle { fill: var(--ink); }
+.gate .eyes circle { fill: var(--face); }
 .mascot .mouth, .mascot .brows path, .mascot .ink-line { fill: none; stroke: var(--ink); stroke-width: 3.5; }
 .mascot circle.mouth.open { fill: var(--ink); stroke: none; }
-.mascot .limb, .mascot .feet { fill: none; stroke: var(--soft); stroke-width: 5; }
+.gate .mouth, .gate .brows path { stroke: var(--face); }
+.mascot .limb, .mascot .feet { fill: none; stroke: var(--edge); stroke-width: 5; }
 
 /* Ledger */
-.ledger .sheet { fill: var(--sheet); }
+.ledger .sheet { fill: var(--sheet); stroke: var(--ink); stroke-width: 3; }
 .ledger .fold { fill: var(--soft); }
-.ledger .ink-line { stroke: var(--soft); stroke-width: 4; }
+.ledger .ink-line { stroke: var(--soft); stroke-width: 4.5; }
 .ledger .eyes .white { fill: #fff; stroke: var(--ink); stroke-width: 2.5; }
 .ledger .brows, .ledger .mouth.flat, .ledger .mouth.open, .ledger .lens, .ledger .arm-up { opacity: 0; }
 .ledger.mood-read .lens { opacity: 1; }
@@ -32,15 +37,15 @@
 .ledger.mood-wait .pupils { translate: 3px -2px; }
 
 /* Gate */
-.gate .post { fill: var(--gate); transition: fill 0.3s; }
-.gate .cap { fill: none; stroke: var(--ink); stroke-width: 3; opacity: 0.35; }
-.gate .arm { fill: var(--sheet, #eaf3ef); }
+.gate .post { fill: var(--gate); stroke: var(--edge); stroke-width: 3; transition: fill 0.3s; }
+.gate .cap { fill: none; stroke: var(--face); stroke-width: 3; opacity: 0.4; }
+.gate .arm { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.5; }
 .gate .stripes { fill: none; stroke: var(--gate); stroke-width: 5; stroke-linecap: butt; }
-.gate .hinge { fill: var(--ink); stroke: var(--gate); stroke-width: 4; }
+.gate .hinge { fill: var(--ink); stroke: var(--sheet); stroke-width: 3; }
 .gate .barrier { transform-box: view-box; transform-origin: 78px 90px; transition: transform 0.42s cubic-bezier(.2,.8,.2,1); }
 .gate .stern, .gate .flat { opacity: 0; }
 .gate.mood-allow .barrier, .gate.mood-propose .barrier { transform: rotate(-74deg); }
-.gate.mood-refuse { --gate: var(--warm); }
+.gate.mood-refuse, .hero .gate.mood-refuse, .tour .gate.mood-refuse { --gate: var(--warm); --face: #fff; }
 .gate.mood-refuse .stern, .gate.mood-refuse .flat, .gate.mood-wait .flat { opacity: 1; }
 .gate.mood-refuse .calm, .gate.mood-refuse .smile, .gate.mood-wait .smile { opacity: 0; }
 .gate.mood-refuse .body { animation: shake 0.42s cubic-bezier(.2,.8,.2,1) 0.2s 1; }

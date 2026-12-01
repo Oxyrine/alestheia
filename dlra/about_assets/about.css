@@ -1,28 +1,35 @@
-/* Palette 3. Celadon means allowed, gold means refused or the rule that fired. */
+/* Palette 2. Cobalt means allowed, terracotta means refused or the rule that fired.
+   Cobalt and sand bands re-point the role tokens, so their contents stay readable. */
 :root {
-  --indigo: #0b1325;
-  --celadon: #a9cdbe;
-  --gold: #f2b53a;
-  --text: color-mix(in srgb, var(--celadon) 18%, white);
-  --line: color-mix(in srgb, var(--celadon) 28%, var(--indigo));
-  --raised: color-mix(in srgb, var(--celadon) 7%, var(--indigo));
-  color-scheme: dark;
+  --cobalt: #0c45b0;
+  --sand: #dfbfa0;
+  --terra: #7a3e26;
+  --ink: #0a1a3f;
+  --white: #fff;
+  --ground: var(--white);
+  --text: var(--ink);
+  --accent: var(--cobalt);
+  --refuse: var(--terra);
+  --on-fill: var(--white);
+  --line: color-mix(in srgb, var(--cobalt) 26%, white);
+  --raised: color-mix(in srgb, var(--cobalt) 6%, white);
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--indigo); color: var(--text); font: 1.0625rem/1.55 system-ui, sans-serif; }
+body { margin: 0; overflow-x: clip; background: var(--white); color: var(--text); font: 1.0625rem/1.55 system-ui, sans-serif; }
 header.top, main, footer { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
 h1, h2 { line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; margin: 0 0 1rem; }
 h1 { font-size: clamp(2.25rem, 1.2rem + 4vw, 4rem); }
 h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem); }
-a { color: var(--celadon); text-underline-offset: 0.2em; }
+a { color: var(--accent); text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 3px; }
-a:active { color: var(--gold); }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-code { font-size: 0.8em; color: color-mix(in srgb, var(--text) 75%, var(--indigo)); white-space: nowrap; }
+a:active { color: var(--refuse); }
+:focus-visible { outline: 2px solid var(--refuse); outline-offset: 3px; }
+code { font-size: 0.8em; color: color-mix(in srgb, var(--text) 75%, var(--ground)); white-space: nowrap; }
 .measure { max-width: 40rem; }
 .skip { position: absolute; left: -999rem; }
-.skip:focus { left: 1rem; top: 1rem; background: var(--indigo); padding: 0.5rem 1rem; z-index: 1; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--ground); padding: 0.5rem 1rem; z-index: 1; }
 
 header.top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem;
   padding-block: 1.25rem; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
@@ -34,15 +41,15 @@ section { padding-block: clamp(3rem, 7vw, 6rem) 0; scroll-margin-top: 1rem; }
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 .lead { font-size: 1.2rem; max-width: 34rem; }
 .judge { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); max-width: 30rem;
-  font-size: 1.35rem; line-height: 1.35; color: var(--celadon); }
+  font-size: 1.35rem; line-height: 1.35; color: var(--accent); }
 
 .entry { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; }
-.cta { display: inline-block; padding: 0.7rem 1.4rem; border: 1px solid var(--celadon); border-radius: 3px;
-  background: var(--celadon); color: var(--indigo); font-weight: 700; text-decoration: none;
+.cta { display: inline-block; padding: 0.7rem 1.4rem; border: 1px solid var(--accent); border-radius: 3px;
+  background: var(--accent); color: var(--on-fill); font-weight: 700; text-decoration: none;
   transition: translate 0.18s cubic-bezier(.2,.8,.2,1), background 0.18s; }
-.cta:hover { background: color-mix(in srgb, var(--celadon) 76%, white); translate: 0 -2px; }
-.cta:active { color: var(--indigo); translate: 0 1px; }
-.cta.secondary { background: transparent; color: var(--celadon); }
+.cta:hover { background: color-mix(in srgb, var(--accent) 82%, white); translate: 0 -2px; }
+.cta:active { color: var(--on-fill); translate: 0 1px; }
+.cta.secondary { background: transparent; color: var(--accent); }
 .cta.secondary:hover { background: var(--raised); }
 
 /* the exchange: an email arrives, Ledger reads it, Gate refuses, a person gets a card. Plays once. */
@@ -61,13 +68,13 @@ section { padding-block: clamp(3rem, 7vw, 6rem) 0; scroll-margin-top: 1rem; }
 .says .mascot.m-lg { width: clamp(4rem, 7vw, 5.75rem); }
 .bubble { flex: 1; min-width: 0; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 4px; }
 .bubble p { margin: 0.2rem 0; }
-.refusal { background: var(--gold); border-color: var(--gold); color: var(--indigo); }
-.refusal code { color: var(--indigo); font-weight: 700; }
-.outcome { padding: 0.75rem 1rem; border: 1px dashed var(--celadon); border-radius: 4px; }
+.refusal { background: var(--refuse); border-color: var(--refuse); color: var(--on-fill); }
+.refusal code { color: var(--on-fill); font-weight: 700; }
+.outcome { padding: 0.75rem 1rem; border: 1px dashed var(--accent); border-radius: 4px; }
 .outcome p { margin: 0; }
 figcaption { margin-top: 0.75rem; font-size: 0.875rem; }
-.replay { font: inherit; padding: 0.25rem 0.7rem; margin-left: 0.5rem; background: transparent; color: var(--celadon);
-  border: 1px solid var(--celadon); border-radius: 3px; cursor: pointer; }
+.replay { font: inherit; padding: 0.25rem 0.7rem; margin-left: 0.5rem; background: transparent; color: var(--accent);
+  border: 1px solid var(--accent); border-radius: 3px; cursor: pointer; }
 .replay:hover { background: var(--raised); }
 .turn + .turn { animation: arrive 0.42s cubic-bezier(.2,.8,.2,1) backwards; }
 .turn:nth-child(2) { animation-delay: 0.7s; }
@@ -88,20 +95,54 @@ tbody th { font-weight: 600; }
 .rules td { width: 41%; }
 .rules ul { margin: 0; padding: 0; list-style: none; }
 .rules li + li { margin-top: 0.6rem; }
-th.allowed { color: var(--celadon); }
-th.refused { color: var(--gold); }
-td.refused { color: color-mix(in srgb, var(--gold) 45%, white); }
+th.allowed { color: var(--accent); }
+th.refused { color: var(--refuse); }
+td.refused { color: var(--terra); }
 
 /* A link from a case lights the row that governs it. */
 .rules tr { scroll-margin-top: 1rem; }
-.rules tr:target { background: var(--raised); outline: 2px solid var(--gold); }
-.rules tr:target > th { color: var(--gold); }
+.rules tr:target { background: var(--raised); outline: 2px solid var(--refuse); }
+.rules tr:target > th { color: var(--refuse); }
 
 iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); }
 footer { margin-top: clamp(3rem, 7vw, 6rem); padding-block: 1.5rem 2.5rem; border-top: 1px solid var(--line);
   font-size: 0.95rem; }
 
 .plain { min-height: 100vh; display: grid; place-content: center; padding: 1.25rem; }
+
+/* ---- full-width bands ---- */
+header.top, .hero, section.band, footer { box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax);
+  background: var(--band); color: var(--text); }
+header.top, .hero, footer { --band: var(--cobalt); --ground: var(--cobalt); --text: var(--white); --accent: var(--sand);
+  --on-fill: var(--ink); --line: color-mix(in srgb, white 34%, var(--cobalt));
+  --raised: color-mix(in srgb, white 12%, var(--cobalt)); }
+section.band { --band: var(--sand); --ground: var(--sand); padding-block: clamp(2.5rem, 5vw, 4rem); margin-top: 0; }
+header.top :focus-visible, .hero :focus-visible, footer :focus-visible { outline-color: var(--sand); }
+header.top { border: 0; }
+.hero { padding-block: clamp(2rem, 5vw, 4.5rem); }
+h1 { font-size: clamp(2.5rem, 1.2rem + 4.6vw, 4.5rem); }
+.judge { color: var(--sand); border-top-width: 3px; border-color: var(--sand); }
+.cta { border-width: 2px; }
+.cta.secondary { color: var(--white); border-color: var(--white); }
+.email { background: var(--white); color: var(--ink); }
+.says .bubble { background: var(--white); border: 0; color: var(--ink); }
+.says .bubble.refusal { background: var(--terra); border: 2px solid var(--white); color: var(--white); }
+.refusal code { color: var(--white); }
+.outcome { background: var(--sand); border: 0; color: var(--ink); font-weight: 650; }
+.band p { font-size: 1.25rem; max-width: 46rem; }
+.cases tbody th { font-size: 1.15rem; }
+.cases td a:not(.open-case) { display: inline-block; padding: 0.15rem 0.65rem; border-radius: 4px;
+  background: var(--cobalt); color: var(--white); font-weight: 650; text-decoration: none; }
+.cases td a:not(.open-case):hover { background: var(--terra); }
+.cases tbody tr:hover { background: color-mix(in srgb, var(--sand) 38%, white); }
+.rules thead th { padding: 0.7rem 0.75rem; }
+.rules thead th.allowed { background: var(--cobalt); color: var(--white); }
+.rules thead th.refused { background: var(--terra); color: var(--white); }
+.rules tbody th { background: var(--sand); }
+.rules tr:target > th { background: var(--terra); color: var(--white); }
+.rules tr:target { background: color-mix(in srgb, var(--sand) 38%, white); }
+footer { margin-top: clamp(3rem, 7vw, 6rem); border: 0; }
+.plain a { color: var(--cobalt); }
 
 @media (max-width: 52rem) {
   .hero { grid-template-columns: 1fr; }

@@ -40,7 +40,7 @@
 
   <aside class="rules-side panel" aria-label="Rule table">
     <h2>Rule table</h2>
-    <p class="muted">What each state allows and forbids. Gold marks a rule that fired in the last run.</p>
+    <p class="muted">What each state allows and forbids. A filled terracotta row marks a rule that fired in the last run.</p>
     {% for state, row in rules.table.items() %}
     <div class="rule-state{% if v.case.state == state %} current{% endif %}">
       <h3>{{ row.label }}{% if v.case.state == state %} (current){% endif %}</h3>
