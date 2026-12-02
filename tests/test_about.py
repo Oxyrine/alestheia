@@ -4,6 +4,8 @@ from html import escape
 import pytest
 from fastapi.testclient import TestClient
 
+from dlra.about import CASES
+from dlra.db import connect
 from dlra.rules import RULE_TABLE, rule_text
 from dlra.serve import create_app
 
@@ -12,7 +14,9 @@ from dlra.serve import create_app
 def client(tmp_path, monkeypatch):
     monkeypatch.delenv("ABOUT_VIDEO_URL", raising=False)
     monkeypatch.setenv("BASE_URL", "https://dlra.example/")
-    return TestClient(create_app(str(tmp_path / "about.db")))
+    client = TestClient(create_app(str(tmp_path / "about.db")))
+    client.db_path = str(tmp_path / "about.db")
+    return client
 
 
 def test_about_is_public_and_renders_every_rule(client):
@@ -70,3 +74,14 @@ def test_unknown_pages_get_html_and_the_api_keeps_json(client):
 def test_root_redirects_to_about(client, method):
     response = client.request(method, "/", follow_redirects=False)
     assert response.status_code == 307 and response.headers["location"] == "/about"
+
+
+def test_each_refusal_on_the_landing_page_is_one_the_engine_made(client):
+    conn = connect(client.db_path)
+    for case, *_, rule, _instead in CASES:
+        refused = {r[0] for r in conn.execute(
+            "SELECT rule_id FROM decisions WHERE case_id = ? AND allowed = 0", (case,))}
+        assert rule in refused, (case, rule, refused)
+    text = client.get("/about").text
+    assert all(f'id="case-{case}"' in text for case, *_ in CASES)
+    assert client.get("/bricolage.woff2").status_code == 200

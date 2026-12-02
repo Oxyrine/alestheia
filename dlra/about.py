@@ -31,7 +31,34 @@ MODE_NOTES = {
     "keyword": "This site runs without a language model, so keyword and rule signals read the evidence. "
                "The rules, gates and payment matcher run as written.",
 }
-DEMO_CASES = ("K-1041", "K-1052", "K-882", "K-1060", "K-1077", "K-1089")
+# (case, invoice, buyer, amount, what happened, state, the step the agent wants, rule that refuses it, what it does instead)
+# Every refusal here is one the engine records for that case; tests/test_about.py checks it against the demo database.
+CASES = (
+    ("K-1041", "INV-1041", "Kaveri Agro Foods", "₹1,18,000",
+     "The buyer says the invoice has no purchase order number.", "PAPERWORK",
+     "Escalate the overdue invoice", "S-PAPERWORK-F1",
+     "Raises a card for the supplier to approve a corrected invoice."),
+    ("K-1052", "INV-1052", "Deccan Hardware Mart", "₹86,400",
+     "Four of 30 cartons arrived damaged, and a payment reminder is already queued.", "DISPUTE",
+     "Send the queued payment reminder", "H-04",
+     "Blocks the reminder, asks the buyer for evidence and gives the supplier a dossier."),
+    ("K-882", "INV-882", "Nilvarsha Polymers", "₹4,20,000",
+     "“We’ll pay half next week and the rest after month end, if you drop the late fee.”", "CASH_CONSTRAINT",
+     "Accept the plan with the late fee waived", "L-CONCESSION",
+     "Declines the waiver without revealing the supplier’s limit, and asks for exact dates."),
+    ("K-1060", "INV-1060", "Sahyadri Retail", "₹1,87,030",
+     "A transfer of ₹4,44,860 arrives with no invoice reference, and two sets of invoices fit it.", "PAID_UNMATCHED",
+     "Mark the invoice paid", "H-03",
+     "Marks nothing paid, shows both fits and asks the buyer for the bank reference."),
+    ("K-1077", "INV-1077", "Godhuli Electricals", "₹64,000",
+     "An email from a new domain asks to change the accounts address.", "SILENT_UNKNOWN",
+     "Ask the buyer one neutral question", "H-02",
+     "Sends nothing to either address and raises a possible payment-redirection card."),
+    ("K-1089", "INV-1089", "Konkan Marine Supplies", "₹2,40,000",
+     "A buyer with a good payment history goes silent, and a public signal suggests distress.", "SILENT_UNKNOWN",
+     "Escalate to collections", "S-SILENT_UNKNOWN-F2",
+     "Asks one neutral question, pauses and sends the case to a person."),
+)
 
 
 def mascot(name: str, mood: str = "idle", size: str = "md") -> Markup:
@@ -45,7 +72,7 @@ def mascot(name: str, mood: str = "idle", size: str = "md") -> Markup:
 def _entry(demo: bool) -> str:
     primary = ('<a class="cta" href="/demo">Try the demo</a>' if demo
                else '<a class="cta" href="/login">Supplier log in</a>')
-    return primary + '<a class="cta secondary" href="#cases">See the six cases</a>'
+    return primary + '<a class="cta secondary" href="#cases">Try to break a rule</a>'
 
 
 def _rules(rules) -> str:
@@ -58,6 +85,32 @@ def _rule_rows() -> str:
         f'<td class="allowed" data-label="Allowed"><ul>{_rules(row.allowed)}</ul></td>'
         f'<td class="refused" data-label="Forbidden"><ul>{_rules(row.forbidden)}</ul></td></tr>'
         for state, row in RULE_TABLE.items()
+    )
+
+
+def _sheets(demo: bool) -> str:
+    """One sheet per demo case. Complete on its own; about.js shows one at a time."""
+    out = []
+    for case, number, buyer, amount, happened, state, step, rule, instead in CASES:
+        link = (f'<a class="open-case" href="/demo?next=/cases/{case}">Open this case in the demo</a>' if demo else "")
+        out.append(
+            f'<article class="sheet" id="case-{case}" aria-labelledby="h-{case}">'
+            f'<div class="paper"><h3 id="h-{case}"><span class="mono">{number}</span> {escape(buyer)}</h3>'
+            f'<p class="amount">{amount} unpaid</p><p class="happened">{escape(happened)}</p>'
+            f'<p class="diagnosed">Diagnosed as <a href="#rule-{state}">{escape(RULE_TABLE[state].label)}</a></p></div>'
+            f'<div class="desk"><p class="wants">The agent’s next step would be to<br><strong>{escape(step.lower())}.</strong></p>'
+            f'<button type="button" class="try">Make it try</button>'
+            f'<div class="verdict" aria-live="polite">{mascot("gate", "refuse", "md")}'
+            f'<div><p class="stamp">Refused <code>{rule}</code></p><p>{escape(rule_text(rule))}</p>'
+            f'<p class="instead"><strong>Instead:</strong> {escape(instead)}</p>{link}</div></div></div></article>'
+        )
+    return "".join(out)
+
+
+def _stubs() -> str:
+    return "".join(
+        f'<button type="button" class="stub" data-case="{c[0]}" aria-pressed="false"><span class="mono">{c[1]}</span>'
+        f'<span>{escape(c[2])}</span></button>' for c in CASES
     )
 
 
@@ -81,12 +134,11 @@ def render(base_url: str, mode: str = "keyword") -> str:
         "video": _video(),
         "entry": _entry(demo),
         "mode_note": MODE_NOTES[mode],
+        "sheets": _sheets(demo),
+        "stubs": _stubs(),
         "ledger": str(mascot("ledger", "propose", "lg")),
         "gate": str(mascot("gate", "refuse", "lg")),
     }
-    for case in DEMO_CASES:
-        link = f'<a class="open-case" href="/demo?next=/cases/{case}">Open this case in the demo</a>'
-        values["open_" + case] = link if demo else ""
     for key, value in values.items():
         page = page.replace("{{" + key + "}}", value)
     return page
@@ -105,7 +157,7 @@ def install(app: FastAPI, mode: str = "keyword") -> None:
         base = os.environ.get("BASE_URL") or os.environ.get("RENDER_EXTERNAL_URL") or str(request.base_url)
         return render(base, mode)
 
-    for name in ("about.css", "about.js", "mascots.css", "og.png", "favicon.svg"):
+    for name in ("about.css", "about.js", "mascots.css", "og.png", "favicon.svg", "bricolage.woff2"):
         app.add_api_route(f"/{name}", lambda name=name: FileResponse(ASSETS / name), methods=["GET"])
 
     @app.get("/robots.txt", response_class=PlainTextResponse)

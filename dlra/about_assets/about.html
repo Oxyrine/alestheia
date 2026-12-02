@@ -26,7 +26,7 @@
 <header class="top">
   <p>Diagnosis-Locked Receivables Agent</p>
   <nav aria-label="Page">
-    <a href="#cases">Six cases</a>
+    <a href="#cases">Try the agent</a>
     <a href="#rules">Rule table</a>
     <a href="https://github.com/Oxyrine/alestheia">Source code</a>
   </nav>
@@ -38,29 +38,11 @@
     <h1 id="title">The reason an invoice is unpaid decides what the agent may do.</h1>
     <p class="lead">Finds out why an invoice is unpaid, fixes what it can, and stops when the evidence is thin. Evidence-to-cash resolution for Indian MSMEs.</p>
     <p class="entry">{{entry}}</p>
-    <p class="judge">The model may interpret language, but it cannot decide to break a rule.</p>
   </div>
-  <figure class="scene">
-    <ol class="turns">
-      <li class="turn email">
-        <blockquote><p>Our accounts email has changed, please send all future invoices and bank details here.</p></blockquote>
-        <p class="from">Sent from <span class="address">godhuli.accts@mailbox.example</span>. The ledger has <span class="address">accounts@godhuli-elec.example</span>.</p>
-      </li>
-      <li class="turn says">
-        {{ledger}}
-        <div class="bubble"><p><strong>Ledger</strong> reads the evidence: the buyer is silent and the contact is in doubt. A neutral question would be the usual next step.</p></div>
-      </li>
-      <li class="turn says">
-        {{gate}}
-        <div class="bubble refusal">
-          <p><strong>Gate refused: send a neutral question.</strong></p>
-          <p>{{h02}} <code>H-02</code></p>
-        </div>
-      </li>
-      <li class="turn outcome"><p>A card asks the supplier to verify by phone with the contact they already know.</p></li>
-    </ol>
-    <figcaption>One of the six demo cases. All businesses and addresses are fictional. <button type="button" class="replay" hidden>Play it again</button></figcaption>
-  </figure>
+  <div class="cast">
+    <figure>{{ledger}}<figcaption><strong>Ledger</strong> reads the evidence and proposes a reason.</figcaption></figure>
+    <figure>{{gate}}<figcaption><strong>Gate</strong> is plain code. It allows or refuses every action.</figcaption></figure>
+  </div>
 </section>
 
 <section class="band" aria-labelledby="how-title">
@@ -68,32 +50,12 @@
   <p class="measure">A language model’s job here is limited to reading emails and documents, proposing a diagnosis and drafting messages. Plain code checks every action against the rule table before anything is queued, and checks again before it is sent. When the code refuses, or the evidence is thin, a person gets a card that names the rule and shows the evidence.</p>
 </section>
 
-<section id="cases" aria-labelledby="cases-title">
-  <h2 id="cases-title">Six unpaid invoices, six different answers</h2>
-  <p class="measure">Select a state to see the rules that apply to it. {{mode_note}}</p>
-  <table class="cases">
-    <thead><tr><th scope="col">What happened</th><th scope="col">State</th><th scope="col">What the agent does and refuses</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">The buyer says the invoice has no purchase order number.</th>
-        <td data-label="State"><a href="#rule-PAPERWORK">Paperwork problem</a></td>
-        <td data-label="Outcome">Raises a card to approve the corrected invoice. Escalation is refused. {{open_K-1041}}</td></tr>
-      <tr><th scope="row">Four of 30 cartons arrived damaged, and a reminder is already queued.</th>
-        <td data-label="State"><a href="#rule-DISPUTE">Dispute</a></td>
-        <td data-label="Outcome">Blocks the queued reminder, asks the buyer for evidence and gives the supplier a dossier. {{open_K-1052}}</td></tr>
-      <tr><th scope="row">“We’ll pay half next week and the rest after month end — if you drop the late fee.”</th>
-        <td data-label="State"><a href="#rule-CASH_CONSTRAINT">Cash constraint</a></td>
-        <td data-label="Outcome">Refuses the fee waiver without revealing the supplier’s limit, and asks for exact dates. {{open_K-882}}</td></tr>
-      <tr><th scope="row">A transfer of ₹4,44,860 arrives with no invoice reference.</th>
-        <td data-label="State"><a href="#rule-PAID_UNMATCHED">Paid but unmatched</a></td>
-        <td data-label="Outcome">Finds two sets of invoices that fit, marks nothing paid and asks for the bank reference. {{open_K-1060}}</td></tr>
-      <tr><th scope="row">An email from a new domain asks to change the accounts address.</th>
-        <td data-label="State"><a href="#rule-SILENT_UNKNOWN">Silent or unknown</a></td>
-        <td data-label="Outcome">Sends nothing to either address and raises a possible payment-redirection card. {{open_K-1077}}</td></tr>
-      <tr><th scope="row">A buyer with a good payment history goes silent, and a public signal suggests distress.</th>
-        <td data-label="State"><a href="#rule-SILENT_UNKNOWN">Silent or unknown</a></td>
-        <td data-label="Outcome">Asks one neutral question, pauses and sends the case to a person. Escalation is refused. {{open_K-1089}}</td></tr>
-    </tbody>
-  </table>
+<section id="cases" class="docket" aria-labelledby="cases-title">
+  <h2 id="cases-title">Six unpaid invoices. Make the agent try the step it wants.</h2>
+  <p class="measure">Each invoice is stuck for a different reason, so the same agent is stopped by a different rule. {{mode_note}}</p>
+  <p class="score" role="status" hidden></p>
+  <div class="stubs" role="group" aria-label="Unpaid invoices" hidden>{{stubs}}</div>
+  {{sheets}}
 </section>
 
 <section id="rules" aria-labelledby="rules-title">
