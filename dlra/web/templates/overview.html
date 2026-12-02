@@ -7,6 +7,7 @@
   <div>
     <h1>Why each invoice is unpaid, and what may happen next</h1>
     <p class="coverage">Acted on <strong>{{ data.acted }}</strong> of {{ data.total }} invoices, referred <strong>{{ data.referred }}</strong> to humans.</p>
+    <p class="muted">The two overlap. An invoice counts as acted on when at least one action was allowed, and as referred when it has an open card for you, so one invoice can be both.</p>
   </div>
   <div class="cast">
     <figure>{{ mascot("ledger", "read", "md") }}<figcaption><strong>Ledger</strong> reads the evidence and proposes a reason.</figcaption></figure>

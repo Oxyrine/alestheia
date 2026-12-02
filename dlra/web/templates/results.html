@@ -22,6 +22,7 @@
   </tbody>
 </table>
 <p class="muted">{{ report.method_note }}</p>
+<p class="muted">Acted on and Referred overlap, so they need not add up to the total: a case is acted on when at least one action was allowed, and referred when it raised at least one human card.</p>
 {% for s in report.systems if s.system == "agent" and s.set == "main" %}
 <h2>Agent: per-state precision and recall</h2>
 <table class="wide-table"><thead><tr><th>State</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">Support</th></tr></thead><tbody>
