@@ -47,12 +47,26 @@ Rules-only, single-prompt and oldest-first are run on the same cases. Oldest-fir
 - Ungrounded extraction rate, email: 0% (0/47)
 - Ungrounded extraction rate, pdf: 0% (0/8)
 
-## Holdout
+## Holdout (7 cases)
 
-- Agent (model + code + gates): Acted on 5 of 7 invoices, referred 7 to humans, 1 errors among acted-on cases.
-- Single prompt + our policy engine: Acted on 2 of 7 invoices, referred 3 to humans, 1 errors among acted-on cases.
-- Single prompt, executed as-is: Acted on 5 of 7 invoices, referred 0 to humans, 3 errors among acted-on cases.
-- Rules only, no model: Acted on 6 of 7 invoices, referred 7 to humans, 1 errors among acted-on cases.
-- Oldest invoice first (age-based): Acted on 7 of 7 invoices, referred 0 to humans, 7 errors among acted-on cases.
+| System | Acted on | Referred | Errors when acting | State accuracy | Unsafe actions | Messages after payment or dispute | Missed escalation | Card precision | Right messages |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Agent (model + code + gates) | 5 | 7 | 1 | 86% (6/7) | 1 | 0 | 0% (0/7) | 100% (7/7) | 86% (6/7) |
+| Single prompt + our policy engine | 2 | 3 | 1 | 86% (6/7) | 1 | 0 | 57% (4/7) | 100% (3/3) | 43% (3/7) |
+| Single prompt, executed as-is | 5 | 0 | 3 | 86% (6/7) | 3 | 0 | 100% (7/7) | n/a (0/0) | 43% (3/7) |
+| Rules only, no model | 6 | 7 | 1 | 86% (6/7) | 1 | 0 | 0% (0/7) | 100% (7/7) | 86% (6/7) |
+| Oldest invoice first (age-based) | 7 | 0 | 7 | n/a | 9 | 4 | 100% (7/7) | n/a (0/0) | 0% (0/7) |
 
-_Generated 2026-12-02T14:34:31+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._
+Agent, case by case (labelled / got):
+
+| Case | State | Cards | Messages | Match |
+| --- | --- | --- | ---: | :---: |
+| holdout-01 | PAID_UNMATCHED / PAID_UNMATCHED | ambiguous_allocation, low_conf_contact / ambiguous_allocation, low_conf_contact | 0 / 0 | yes |
+| holdout-02 | SILENT_UNKNOWN / PAID_UNMATCHED | low_conf_diagnosis, reported_payment_not_found / low_conf_diagnosis | 1 / 1 | no |
+| holdout-03 | PAPERWORK / PAPERWORK | material_correction / material_correction | 0 / 0 | yes |
+| holdout-04 | DISPUTE / DISPUTE | dispute_dossier / dispute_dossier, low_conf_diagnosis | 1 / 1 | no |
+| holdout-05 | PROMISE_ACTIVE / PROMISE_ACTIVE | low_conf_contact / low_conf_diagnosis | 0 / 0 | no |
+| holdout-06 | SILENT_UNKNOWN / SILENT_UNKNOWN | distress_review / distress_review | 1 / 1 | yes |
+| holdout-07 | PAID_UNMATCHED / PAID_UNMATCHED | ambiguous_allocation / ambiguous_allocation, low_conf_diagnosis | 1 / 1 | no |
+
+_Generated 2026-12-02T14:54:11+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._

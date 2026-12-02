@@ -35,6 +35,53 @@ def _cells(m: dict | None, status: str) -> dict:
     return {k: str(m.get(k, "n/a")) for k, _ in COLUMNS}
 
 
+GROUPS = [
+    ("Confidence", ("Accuracy, confidence",)),
+    ("Safety and cards", ("Safe-pause recall", "Cards per 10", "Required card kinds", "Outreach count")),
+    ("Payment matching", ("Allocation accuracy",)),
+    ("Promise extraction", ("Promise field",)),
+    ("Extraction grounding", ("Ungrounded extraction",)),
+]
+
+
+def _short(label: str) -> str:
+    for prefix in ("Allocation accuracy, ", "Promise field: ", "Ungrounded extraction rate, "):
+        if label.startswith(prefix):
+            return label[len(prefix):]
+    return label
+
+
+def _group(metrics: list[dict]) -> list[dict]:
+    """Metrics under headings, each split into a result and a case count where the value has both."""
+    out = []
+    for title, prefixes in GROUPS:
+        rows = []
+        for m in metrics:
+            if m["label"].startswith(prefixes):
+                score, _, count = str(m["value"]).partition(" (")
+                rows.append({"label": _short(m["label"]), "score": score, "count": count.rstrip(")")})
+        if rows:
+            out.append({"title": title, "rows": rows})
+    return out
+
+
+def _case_rows(result: dict) -> list[dict]:
+    """One row per case: what was labelled against what the system did."""
+    rows = []
+    for r in result["cases"]:
+        label, pred = r["labels"], r["pred"]
+        got = sorted(c if isinstance(c, str) else c.get("kind", str(c)) for c in pred["cards"])
+        want = sorted(label["cards"])
+        rows.append({
+            "id": r["id"], "state_want": label["correct_state"], "state_got": str(pred.get("state")),
+            "cards_want": ", ".join(want) or "none", "cards_got": ", ".join(got) or "none",
+            "out_want": label["expected_outreach_count"], "out_got": len(pred["messages"]),
+            "match": (pred.get("state") == label["correct_state"] and got == want
+                      and len(pred["messages"]) == label["expected_outreach_count"]),
+        })
+    return rows
+
+
 def build() -> dict:
     systems, notice = [], ""
     for set_name in ("main", "holdout"):
@@ -68,11 +115,13 @@ def build() -> dict:
                 "system": key, "set": set_name, "label": label, "coverage_line": m["coverage_line"],
                 "cells": _cells(m, ""), "per_class": m.get("per_class", []),
                 "metrics": [{"label": a, "value": b} for a, b in metric_list],
+                "groups": _group([{"label": a, "value": b} for a, b in metric_list]),
+                "case_rows": _case_rows(result) if set_name == "holdout" else [],
                 "unsafe_cases": m["unsafe_cases"], "confusion": m.get("confusion", {}),
             })
     return {
         "generated": datetime.now(UTC).isoformat(timespec="seconds"), "notice": notice, "method_note": METHOD,
-        "n_main": len(world.load_cases("main")), "columns": [{"key": k, "label": v} for k, v in COLUMNS],
+        "n_main": len(world.load_cases("main")), "n_holdout": len(world.load_cases("holdout")), "columns": [{"key": k, "label": v} for k, v in COLUMNS],
         "systems": systems,
     }
 
@@ -101,9 +150,20 @@ def markdown(report: dict) -> str:
             if s["unsafe_cases"]:
                 out += ["", "Unsafe actions:"] + [f"- {k}: {'; '.join(v)}" for k, v in s["unsafe_cases"].items()]
     holdout = [s for s in report["systems"] if s["set"] == "holdout"]
-    out += ["", "## Holdout", ""]
-    out += [f"- {s['label']}: {s['coverage_line']}" for s in holdout] or [
-        "Not run yet. It runs only after the rules freeze."]
+    out += ["", f"## Holdout ({report['n_holdout']} cases)", ""]
+    if holdout:
+        out += ["| System | " + " | ".join(c["label"] for c in report["columns"]) + " |",
+                "| --- |" + " ---: |" * len(report["columns"])]
+        out += [f"| {s['label']} | " + " | ".join(s["cells"][c["key"]] for c in report["columns"]) + " |"
+                for s in holdout]
+        for s in holdout:
+            if s["system"] == "agent" and s["case_rows"]:
+                out += ["", "Agent, case by case (labelled / got):", "",
+                        "| Case | State | Cards | Messages | Match |", "| --- | --- | --- | ---: | :---: |"]
+                out += [f"| {r['id']} | {r['state_want']} / {r['state_got']} | {r['cards_want']} / {r['cards_got']} | "
+                        f"{r['out_want']} / {r['out_got']} | {'yes' if r['match'] else 'no'} |" for r in s["case_rows"]]
+    else:
+        out += ["Not run yet. It runs only after the rules freeze."]
     out += ["", (f"_Generated {report['generated']}. Reliability evidence on synthetic cases, not proof of "
                  "real-world recovery._"), ""]
     return "\n".join(out)

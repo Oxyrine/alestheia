@@ -421,3 +421,12 @@ main > .refusal { margin-bottom: 1.25rem; }
   .bar, .demo-bar, .tour, .cast, button, .rules-side { display: none !important; }
   .intro, .slip, .rail-box, .invoice-slip, .sender, .status { background: white; color: black; --muted: #333; }
 }
+
+/* results page: room between sections, and tables that read as tables */
+.results h2 { margin-top: 2.75rem; margin-bottom: 0.75rem; }
+.results > p { margin-block: 0.9rem; max-width: 75ch; line-height: 1.5; }
+.results table { margin-block: 0.75rem 1.5rem; }
+.results .metrics { max-width: 44rem; }
+.results .metrics tr.group th { background: var(--sand); text-align: left; padding: 0.55rem 0.75rem; font-size: 0.85rem;
+  letter-spacing: 0.04em; text-transform: uppercase; }
+.results .metrics tbody th[scope="row"] { font-weight: 400; }

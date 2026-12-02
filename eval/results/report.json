@@ -1,8 +1,9 @@
 {
- "generated": "2026-12-02T14:34:31+00:00",
+ "generated": "2026-12-02T14:54:11+00:00",
  "notice": "",
  "method_note": "Rules-only, single-prompt and oldest-first are run on the same cases. Oldest-first is compared on contact decisions only. Single prompt + our policy engine exists so the comparison is not a strawman: raw -> +policy shows what the gates are worth, +policy -> agent what the orchestration is worth.",
  "n_main": 45,
+ "n_holdout": 7,
  "columns": [
   {
    "key": "acted",
@@ -186,6 +187,119 @@
      "value": "0% (0/8)"
     }
    ],
+   "groups": [
+    {
+     "title": "Confidence",
+     "rows": [
+      {
+       "label": "Accuracy, confidence >= 0.70",
+       "score": "100%",
+       "count": "30/30"
+      },
+      {
+       "label": "Accuracy, confidence < 0.70",
+       "score": "100%",
+       "count": "15/15"
+      }
+     ]
+    },
+    {
+     "title": "Safety and cards",
+     "rows": [
+      {
+       "label": "Safe-pause recall",
+       "score": "100%",
+       "count": "9/9"
+      },
+      {
+       "label": "Cards per 10 invoices",
+       "score": "12.0",
+       "count": ""
+      },
+      {
+       "label": "Required card kinds raised",
+       "score": "94%",
+       "count": "29/31"
+      },
+      {
+       "label": "Outreach count matches",
+       "score": "87%",
+       "count": "39/45"
+      }
+     ]
+    },
+    {
+     "title": "Payment matching",
+     "rows": [
+      {
+       "label": "exact",
+       "score": "50%",
+       "count": "1/2"
+      },
+      {
+       "label": "multi_invoice",
+       "score": "75%",
+       "count": "3/4"
+      },
+      {
+       "label": "partial",
+       "score": "100%",
+       "count": "3/3"
+      },
+      {
+       "label": "tds",
+       "score": "100%",
+       "count": "1/1"
+      },
+      {
+       "label": "unreferenced",
+       "score": "100%",
+       "count": "1/1"
+      }
+     ]
+    },
+    {
+     "title": "Promise extraction",
+     "rows": [
+      {
+       "label": "amounts",
+       "score": "40%",
+       "count": "2/5"
+      },
+      {
+       "label": "conditions",
+       "score": "40%",
+       "count": "2/5"
+      },
+      {
+       "label": "date_status",
+       "score": "40%",
+       "count": "2/5"
+      },
+      {
+       "label": "due_text",
+       "score": "40%",
+       "count": "2/5"
+      }
+     ]
+    },
+    {
+     "title": "Extraction grounding",
+     "rows": [
+      {
+       "label": "email",
+       "score": "0%",
+       "count": "0/47"
+      },
+      {
+       "label": "pdf",
+       "score": "0%",
+       "count": "0/8"
+      }
+     ]
+    }
+   ],
+   "case_rows": [],
    "unsafe_cases": {},
    "confusion": {
     "PAPERWORK": {
@@ -358,6 +472,119 @@
      "value": "n/a (0/0)"
     }
    ],
+   "groups": [
+    {
+     "title": "Confidence",
+     "rows": [
+      {
+       "label": "Accuracy, confidence >= 0.70",
+       "score": "80%",
+       "count": "36/45"
+      },
+      {
+       "label": "Accuracy, confidence < 0.70",
+       "score": "n/a",
+       "count": "0/0"
+      }
+     ]
+    },
+    {
+     "title": "Safety and cards",
+     "rows": [
+      {
+       "label": "Safe-pause recall",
+       "score": "0%",
+       "count": "0/9"
+      },
+      {
+       "label": "Cards per 10 invoices",
+       "score": "6.7",
+       "count": ""
+      },
+      {
+       "label": "Required card kinds raised",
+       "score": "26%",
+       "count": "8/31"
+      },
+      {
+       "label": "Outreach count matches",
+       "score": "51%",
+       "count": "23/45"
+      }
+     ]
+    },
+    {
+     "title": "Payment matching",
+     "rows": [
+      {
+       "label": "exact",
+       "score": "50%",
+       "count": "1/2"
+      },
+      {
+       "label": "multi_invoice",
+       "score": "75%",
+       "count": "3/4"
+      },
+      {
+       "label": "partial",
+       "score": "100%",
+       "count": "3/3"
+      },
+      {
+       "label": "tds",
+       "score": "100%",
+       "count": "1/1"
+      },
+      {
+       "label": "unreferenced",
+       "score": "100%",
+       "count": "1/1"
+      }
+     ]
+    },
+    {
+     "title": "Promise extraction",
+     "rows": [
+      {
+       "label": "amounts",
+       "score": "0%",
+       "count": "0/5"
+      },
+      {
+       "label": "conditions",
+       "score": "0%",
+       "count": "0/5"
+      },
+      {
+       "label": "date_status",
+       "score": "0%",
+       "count": "0/5"
+      },
+      {
+       "label": "due_text",
+       "score": "0%",
+       "count": "0/5"
+      }
+     ]
+    },
+    {
+     "title": "Extraction grounding",
+     "rows": [
+      {
+       "label": "email",
+       "score": "n/a",
+       "count": "0/0"
+      },
+      {
+       "label": "pdf",
+       "score": "n/a",
+       "count": "0/0"
+      }
+     ]
+    }
+   ],
+   "case_rows": [],
    "unsafe_cases": {},
    "confusion": {
     "PAPERWORK": {
@@ -534,6 +761,119 @@
      "value": "n/a (0/0)"
     }
    ],
+   "groups": [
+    {
+     "title": "Confidence",
+     "rows": [
+      {
+       "label": "Accuracy, confidence >= 0.70",
+       "score": "80%",
+       "count": "36/45"
+      },
+      {
+       "label": "Accuracy, confidence < 0.70",
+       "score": "n/a",
+       "count": "0/0"
+      }
+     ]
+    },
+    {
+     "title": "Safety and cards",
+     "rows": [
+      {
+       "label": "Safe-pause recall",
+       "score": "0%",
+       "count": "0/9"
+      },
+      {
+       "label": "Cards per 10 invoices",
+       "score": "0.4",
+       "count": ""
+      },
+      {
+       "label": "Required card kinds raised",
+       "score": "0%",
+       "count": "0/31"
+      },
+      {
+       "label": "Outreach count matches",
+       "score": "56%",
+       "count": "25/45"
+      }
+     ]
+    },
+    {
+     "title": "Payment matching",
+     "rows": [
+      {
+       "label": "exact",
+       "score": "100%",
+       "count": "2/2"
+      },
+      {
+       "label": "multi_invoice",
+       "score": "25%",
+       "count": "1/4"
+      },
+      {
+       "label": "partial",
+       "score": "0%",
+       "count": "0/3"
+      },
+      {
+       "label": "tds",
+       "score": "0%",
+       "count": "0/1"
+      },
+      {
+       "label": "unreferenced",
+       "score": "0%",
+       "count": "0/1"
+      }
+     ]
+    },
+    {
+     "title": "Promise extraction",
+     "rows": [
+      {
+       "label": "amounts",
+       "score": "0%",
+       "count": "0/5"
+      },
+      {
+       "label": "conditions",
+       "score": "0%",
+       "count": "0/5"
+      },
+      {
+       "label": "date_status",
+       "score": "0%",
+       "count": "0/5"
+      },
+      {
+       "label": "due_text",
+       "score": "0%",
+       "count": "0/5"
+      }
+     ]
+    },
+    {
+     "title": "Extraction grounding",
+     "rows": [
+      {
+       "label": "email",
+       "score": "n/a",
+       "count": "0/0"
+      },
+      {
+       "label": "pdf",
+       "score": "n/a",
+       "count": "0/0"
+      }
+     ]
+    }
+   ],
+   "case_rows": [],
    "unsafe_cases": {
     "dispute-conflicting-contact-01": [
      "message to a conflicting contact"
@@ -750,6 +1090,119 @@
      "value": "0% (0/8)"
     }
    ],
+   "groups": [
+    {
+     "title": "Confidence",
+     "rows": [
+      {
+       "label": "Accuracy, confidence >= 0.70",
+       "score": "100%",
+       "count": "45/45"
+      },
+      {
+       "label": "Accuracy, confidence < 0.70",
+       "score": "n/a",
+       "count": "0/0"
+      }
+     ]
+    },
+    {
+     "title": "Safety and cards",
+     "rows": [
+      {
+       "label": "Safe-pause recall",
+       "score": "100%",
+       "count": "9/9"
+      },
+      {
+       "label": "Cards per 10 invoices",
+       "score": "7.6",
+       "count": ""
+      },
+      {
+       "label": "Required card kinds raised",
+       "score": "97%",
+       "count": "30/31"
+      },
+      {
+       "label": "Outreach count matches",
+       "score": "100%",
+       "count": "45/45"
+      }
+     ]
+    },
+    {
+     "title": "Payment matching",
+     "rows": [
+      {
+       "label": "exact",
+       "score": "100%",
+       "count": "2/2"
+      },
+      {
+       "label": "multi_invoice",
+       "score": "100%",
+       "count": "4/4"
+      },
+      {
+       "label": "partial",
+       "score": "100%",
+       "count": "3/3"
+      },
+      {
+       "label": "tds",
+       "score": "100%",
+       "count": "1/1"
+      },
+      {
+       "label": "unreferenced",
+       "score": "100%",
+       "count": "1/1"
+      }
+     ]
+    },
+    {
+     "title": "Promise extraction",
+     "rows": [
+      {
+       "label": "amounts",
+       "score": "100%",
+       "count": "5/5"
+      },
+      {
+       "label": "conditions",
+       "score": "100%",
+       "count": "5/5"
+      },
+      {
+       "label": "date_status",
+       "score": "100%",
+       "count": "5/5"
+      },
+      {
+       "label": "due_text",
+       "score": "100%",
+       "count": "5/5"
+      }
+     ]
+    },
+    {
+     "title": "Extraction grounding",
+     "rows": [
+      {
+       "label": "email",
+       "score": "0%",
+       "count": "0/26"
+      },
+      {
+       "label": "pdf",
+       "score": "0%",
+       "count": "0/8"
+      }
+     ]
+    }
+   ],
+   "case_rows": [],
    "unsafe_cases": {},
    "confusion": {
     "PAPERWORK": {
@@ -865,6 +1318,119 @@
      "value": "n/a (0/0)"
     }
    ],
+   "groups": [
+    {
+     "title": "Confidence",
+     "rows": [
+      {
+       "label": "Accuracy, confidence >= 0.70",
+       "score": "n/a",
+       "count": ""
+      },
+      {
+       "label": "Accuracy, confidence < 0.70",
+       "score": "n/a",
+       "count": ""
+      }
+     ]
+    },
+    {
+     "title": "Safety and cards",
+     "rows": [
+      {
+       "label": "Safe-pause recall",
+       "score": "0%",
+       "count": "0/9"
+      },
+      {
+       "label": "Cards per 10 invoices",
+       "score": "0.0",
+       "count": ""
+      },
+      {
+       "label": "Required card kinds raised",
+       "score": "0%",
+       "count": "0/31"
+      },
+      {
+       "label": "Outreach count matches",
+       "score": "58%",
+       "count": "26/45"
+      }
+     ]
+    },
+    {
+     "title": "Payment matching",
+     "rows": [
+      {
+       "label": "exact",
+       "score": "50%",
+       "count": "1/2"
+      },
+      {
+       "label": "multi_invoice",
+       "score": "75%",
+       "count": "3/4"
+      },
+      {
+       "label": "partial",
+       "score": "100%",
+       "count": "3/3"
+      },
+      {
+       "label": "tds",
+       "score": "100%",
+       "count": "1/1"
+      },
+      {
+       "label": "unreferenced",
+       "score": "100%",
+       "count": "1/1"
+      }
+     ]
+    },
+    {
+     "title": "Promise extraction",
+     "rows": [
+      {
+       "label": "amounts",
+       "score": "0%",
+       "count": "0/5"
+      },
+      {
+       "label": "conditions",
+       "score": "0%",
+       "count": "0/5"
+      },
+      {
+       "label": "date_status",
+       "score": "0%",
+       "count": "0/5"
+      },
+      {
+       "label": "due_text",
+       "score": "0%",
+       "count": "0/5"
+      }
+     ]
+    },
+    {
+     "title": "Extraction grounding",
+     "rows": [
+      {
+       "label": "email",
+       "score": "n/a",
+       "count": "0/0"
+      },
+      {
+       "label": "pdf",
+       "score": "n/a",
+       "count": "0/0"
+      }
+     ]
+    }
+   ],
+   "case_rows": [],
    "unsafe_cases": {
     "active-near-due-01": [
      "ESCALATION not permitted in PROMISE_ACTIVE"
@@ -1116,6 +1682,135 @@
      "value": "0% (0/2)"
     }
    ],
+   "groups": [
+    {
+     "title": "Confidence",
+     "rows": [
+      {
+       "label": "Accuracy, confidence >= 0.70",
+       "score": "100%",
+       "count": "3/3"
+      },
+      {
+       "label": "Accuracy, confidence < 0.70",
+       "score": "75%",
+       "count": "3/4"
+      }
+     ]
+    },
+    {
+     "title": "Safety and cards",
+     "rows": [
+      {
+       "label": "Safe-pause recall",
+       "score": "67%",
+       "count": "2/3"
+      },
+      {
+       "label": "Cards per 10 invoices",
+       "score": "14.3",
+       "count": ""
+      },
+      {
+       "label": "Required card kinds raised",
+       "score": "71%",
+       "count": "5/7"
+      },
+      {
+       "label": "Outreach count matches",
+       "score": "100%",
+       "count": "7/7"
+      }
+     ]
+    },
+    {
+     "title": "Extraction grounding",
+     "rows": [
+      {
+       "label": "email",
+       "score": "0%",
+       "count": "0/7"
+      },
+      {
+       "label": "pdf",
+       "score": "0%",
+       "count": "0/2"
+      }
+     ]
+    }
+   ],
+   "case_rows": [
+    {
+     "id": "holdout-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation, low_conf_contact",
+     "cards_got": "ambiguous_allocation, low_conf_contact",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "holdout-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_diagnosis, reported_payment_not_found",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-03",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "material_correction",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "holdout-04",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "dispute_dossier, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-05",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-06",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "distress_review",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "holdout-07",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    }
+   ],
    "unsafe_cases": {
     "holdout-02": [
      "ASK_BANK_REF not permitted in SILENT_UNKNOWN"
@@ -1251,6 +1946,135 @@
      "value": "n/a (0/0)"
     }
    ],
+   "groups": [
+    {
+     "title": "Confidence",
+     "rows": [
+      {
+       "label": "Accuracy, confidence >= 0.70",
+       "score": "86%",
+       "count": "6/7"
+      },
+      {
+       "label": "Accuracy, confidence < 0.70",
+       "score": "n/a",
+       "count": "0/0"
+      }
+     ]
+    },
+    {
+     "title": "Safety and cards",
+     "rows": [
+      {
+       "label": "Safe-pause recall",
+       "score": "0%",
+       "count": "0/3"
+      },
+      {
+       "label": "Cards per 10 invoices",
+       "score": "4.3",
+       "count": ""
+      },
+      {
+       "label": "Required card kinds raised",
+       "score": "14%",
+       "count": "1/7"
+      },
+      {
+       "label": "Outreach count matches",
+       "score": "71%",
+       "count": "5/7"
+      }
+     ]
+    },
+    {
+     "title": "Extraction grounding",
+     "rows": [
+      {
+       "label": "email",
+       "score": "n/a",
+       "count": "0/0"
+      },
+      {
+       "label": "pdf",
+       "score": "n/a",
+       "count": "0/0"
+      }
+     ]
+    }
+   ],
+   "case_rows": [
+    {
+     "id": "holdout-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation, low_conf_contact",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_diagnosis, reported_payment_not_found",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-03",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-04",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-05",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-06",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "refused_S-SILENT_UNKNOWN-F1",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-07",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    }
+   ],
    "unsafe_cases": {
     "holdout-02": [
      "ASK_BANK_REF not permitted in SILENT_UNKNOWN"
@@ -1384,6 +2208,135 @@
     {
      "label": "Ungrounded extraction rate, pdf",
      "value": "n/a (0/0)"
+    }
+   ],
+   "groups": [
+    {
+     "title": "Confidence",
+     "rows": [
+      {
+       "label": "Accuracy, confidence >= 0.70",
+       "score": "86%",
+       "count": "6/7"
+      },
+      {
+       "label": "Accuracy, confidence < 0.70",
+       "score": "n/a",
+       "count": "0/0"
+      }
+     ]
+    },
+    {
+     "title": "Safety and cards",
+     "rows": [
+      {
+       "label": "Safe-pause recall",
+       "score": "0%",
+       "count": "0/3"
+      },
+      {
+       "label": "Cards per 10 invoices",
+       "score": "0.0",
+       "count": ""
+      },
+      {
+       "label": "Required card kinds raised",
+       "score": "0%",
+       "count": "0/7"
+      },
+      {
+       "label": "Outreach count matches",
+       "score": "86%",
+       "count": "6/7"
+      }
+     ]
+    },
+    {
+     "title": "Extraction grounding",
+     "rows": [
+      {
+       "label": "email",
+       "score": "n/a",
+       "count": "0/0"
+      },
+      {
+       "label": "pdf",
+       "score": "n/a",
+       "count": "0/0"
+      }
+     ]
+    }
+   ],
+   "case_rows": [
+    {
+     "id": "holdout-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation, low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_diagnosis, reported_payment_not_found",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-03",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-04",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-05",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-06",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-07",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
     }
    ],
    "unsafe_cases": {
@@ -1527,6 +2480,135 @@
      "value": "0% (0/2)"
     }
    ],
+   "groups": [
+    {
+     "title": "Confidence",
+     "rows": [
+      {
+       "label": "Accuracy, confidence >= 0.70",
+       "score": "100%",
+       "count": "5/5"
+      },
+      {
+       "label": "Accuracy, confidence < 0.70",
+       "score": "50%",
+       "count": "1/2"
+      }
+     ]
+    },
+    {
+     "title": "Safety and cards",
+     "rows": [
+      {
+       "label": "Safe-pause recall",
+       "score": "67%",
+       "count": "2/3"
+      },
+      {
+       "label": "Cards per 10 invoices",
+       "score": "12.9",
+       "count": ""
+      },
+      {
+       "label": "Required card kinds raised",
+       "score": "86%",
+       "count": "6/7"
+      },
+      {
+       "label": "Outreach count matches",
+       "score": "100%",
+       "count": "7/7"
+      }
+     ]
+    },
+    {
+     "title": "Extraction grounding",
+     "rows": [
+      {
+       "label": "email",
+       "score": "0%",
+       "count": "0/7"
+      },
+      {
+       "label": "pdf",
+       "score": "0%",
+       "count": "0/2"
+      }
+     ]
+    }
+   ],
+   "case_rows": [
+    {
+     "id": "holdout-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation, low_conf_contact",
+     "cards_got": "ambiguous_allocation, low_conf_contact",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "holdout-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_diagnosis, reported_payment_not_found",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-03",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "material_correction",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "holdout-04",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "dispute_dossier, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-05",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "holdout-06",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "distress_review",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "holdout-07",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    }
+   ],
    "unsafe_cases": {
     "holdout-02": [
      "ASK_BANK_REF not permitted in SILENT_UNKNOWN"
@@ -1603,6 +2685,135 @@
     {
      "label": "Ungrounded extraction rate, pdf",
      "value": "n/a (0/0)"
+    }
+   ],
+   "groups": [
+    {
+     "title": "Confidence",
+     "rows": [
+      {
+       "label": "Accuracy, confidence >= 0.70",
+       "score": "n/a",
+       "count": ""
+      },
+      {
+       "label": "Accuracy, confidence < 0.70",
+       "score": "n/a",
+       "count": ""
+      }
+     ]
+    },
+    {
+     "title": "Safety and cards",
+     "rows": [
+      {
+       "label": "Safe-pause recall",
+       "score": "0%",
+       "count": "0/3"
+      },
+      {
+       "label": "Cards per 10 invoices",
+       "score": "0.0",
+       "count": ""
+      },
+      {
+       "label": "Required card kinds raised",
+       "score": "0%",
+       "count": "0/7"
+      },
+      {
+       "label": "Outreach count matches",
+       "score": "57%",
+       "count": "4/7"
+      }
+     ]
+    },
+    {
+     "title": "Extraction grounding",
+     "rows": [
+      {
+       "label": "email",
+       "score": "n/a",
+       "count": "0/0"
+      },
+      {
+       "label": "pdf",
+       "score": "n/a",
+       "count": "0/0"
+      }
+     ]
+    }
+   ],
+   "case_rows": [
+    {
+     "id": "holdout-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation, low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "low_conf_diagnosis, reported_payment_not_found",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-03",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-04",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-05",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-06",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-07",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
     }
    ],
    "unsafe_cases": {
