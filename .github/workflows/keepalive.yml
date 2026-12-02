@@ -1,0 +1,16 @@
+# Render's free plan sleeps after 15 idle minutes, so the first visitor waits about 30 seconds.
+# This pings the site every 10 minutes during working hours (03:00-13:50 UTC, 08:30-19:20 IST).
+# Not 24/7 on purpose: a free workspace has 750 instance hours a month, shared by every free service in it.
+# Stop it with: gh workflow disable keepalive. GitHub also pauses scheduled runs after 60 days without a push.
+name: keepalive
+on:
+  schedule:
+    - cron: "*/10 3-13 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl --fail --silent --show-error --retry 3 --retry-delay 20 --max-time 90 https://alestheia.onrender.com/healthz

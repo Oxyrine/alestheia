@@ -197,3 +197,5 @@ footer .cta { --on-fill: var(--ink); }
 .foot-links a { font-weight: 650; font-size: 1.1rem; }
 .fine { grid-column: 1 / -1; margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
 @media (max-width: 52rem) { footer { grid-template-columns: 1fr; } }
+.how .sub { font-size: 1.25rem; margin: 2rem 0 0.4rem; }
+.how .sub + p { margin-top: 0; }
