@@ -5,7 +5,7 @@ The demo and the eval read frozen fixtures from data/demo/signals/crustdata/; no
 
     uv run python -m dlra.integrations.crustdata <case_id> <company domain>   # refresh one fixture (needs a key)
 
-Env: CRUSTDATA_API_KEY, CRUSTDATA_URL (the company endpoint: check it against the provider's current docs).
+Env: CRUSTDATA_API_KEY, CRUSTDATA_URL (optional override). Auth is a Bearer key plus the x-api-version header.
 """
 import json
 import os
@@ -17,7 +17,8 @@ from zoneinfo import ZoneInfo
 import httpx
 
 FIXTURES = Path(__file__).resolve().parents[2] / "data" / "demo" / "signals" / "crustdata"
-DEFAULT_URL = "https://api.crustdata.com/screener/company"
+DEFAULT_URL = "https://api.crustdata.com/company/enrich"  # 2 credits per matched company
+API_VERSION = "2025-11-01"
 
 
 def load_fixture(case_id: str) -> dict | None:
@@ -25,24 +26,31 @@ def load_fixture(case_id: str) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
-def fetch(domain: str, get=httpx.get) -> dict:
-    """Raw provider response for one company. Live only; callers freeze what they need."""
+def fetch(domain: str, post=httpx.post) -> dict:
+    """One company's headcount block for a domain, or {} when Crustdata has no match. Live only: 2 credits per match."""
     key = os.environ.get("CRUSTDATA_API_KEY")
     if not key:
         raise RuntimeError("CRUSTDATA_API_KEY is not set")
-    response = get(os.environ.get("CRUSTDATA_URL", DEFAULT_URL), params={"company_domain": domain},
-                   headers={"Authorization": f"Token {key}"}, timeout=30)
+    response = post(os.environ.get("CRUSTDATA_URL", DEFAULT_URL), timeout=30,
+                    headers={"authorization": f"Bearer {key}", "x-api-version": API_VERSION},
+                    json={"domains": [domain], "fields": ["basic_info", "headcount"], "exact_match": True})
     response.raise_for_status()
-    return response.json()
+    results = response.json()
+    for match in (results[0].get("matches") or []) if results else []:
+        data = match["company_data"]
+        info = data.get("basic_info") or {}
+        domains = {d.casefold() for d in [info.get("primary_domain"), *(info.get("all_domains") or [])] if d}
+        if domain.casefold() in domains:  # a loose match can be a different company: never attach it to a buyer
+            return data
+    return {}
 
 
-def to_fixture(case_id: str, customer: str, raw, url: str) -> dict:
-    """Keep only the fields the engine shows. Headcount change is read if the response carries it."""
-    first = raw[0] if isinstance(raw, list) and raw else raw if isinstance(raw, dict) else {}
-    change = first.get("headcount_qoq_pct") or first.get("employee_count_change_pct")
+def to_fixture(case_id: str, customer: str, raw: dict, url: str) -> dict:
+    """Keep only the fields the engine shows: the quarter-on-quarter headcount change. News is not requested."""
+    change = ((raw.get("headcount") or {}).get("growth_percent") or {}).get("qoq")
     return {"case": case_id, "customer": customer, "url": url,
             "fetched": datetime.now(ZoneInfo("Asia/Kolkata")).isoformat(timespec="seconds"),
-            "headcount_change_pct": change, "news": first.get("news_summary", "")}
+            "headcount_change_pct": change, "news": ""}
 
 
 if __name__ == "__main__":
