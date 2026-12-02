@@ -50,10 +50,11 @@
 .gate.mood-refuse .calm, .gate.mood-refuse .smile, .gate.mood-wait .smile { opacity: 0; }
 .gate.mood-refuse .body { animation: shake 0.42s cubic-bezier(.2,.8,.2,1) 0.2s 1; }
 
-.mascot .eyes { transform-box: fill-box; transform-origin: center; animation: blink 5.5s infinite; }
+.mascot .eyes { clip-path: inset(0) fill-box; animation: blink 5.5s infinite; }
 .gate .eyes { animation-delay: 1.8s; }
 
-@keyframes blink { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(0.12); } }
+/* clip-path, not scaleY: a scaled layer can stay rasterised at its squashed size, which blurred the eyes after a few blinks */
+@keyframes blink { 0%, 95%, 100% { clip-path: inset(0) fill-box; } 97.5% { clip-path: inset(44% 0) fill-box; } }
 @keyframes scan { from { translate: -4px 0; } to { translate: 4px 0; } }
 @keyframes shake { 20% { translate: -4px 0; } 45% { translate: 4px 0; } 70% { translate: -2px 0; } }
 
