@@ -12,6 +12,8 @@
 <p>No results yet. Run <code>uv run python -m eval.run --system all --set main</code>, then <code>uv run python -m eval.report</code>.</p>
 {% else %}
 {% if report.notice %}<p class="refusal">{{ report.notice }}</p>{% endif %}
+{% if llm_status().live %}<p class="muted">The model runs on free tiers (Gemini first, Groq as the fallback). If both run out the site falls back to its rules, and answers already given are reused from a saved cache.</p>
+{% endif %}
 <p class="muted">These results do not describe the case pages. The demo cases on the dashboard run the rules-only pipeline, which gives an unambiguous rule match a confidence of 0.85. The agent row below ran the model-assisted pipeline with no model available, which caps every diagnosis at 0.6 and sends it to a person.</p>
 <h2>Baseline comparison <span class="muted">(main set, {{ report.n_main }} cases)</span></h2>
 <table class="wide-table">

@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice INV-1052 - Deccan Hardware Mart",
+  "body": "Dear Deccan Hardware Mart,\n\nWe acknowledge your complaint regarding invoice INV-1052 for the amount of ₹86,400 due on 2026-11-12. Please be assured that we have stopped all payment reminders while we look into this matter.\n\nCould you please share photographs or further details of the problem you have experienced so that we can examine it and assist you properly?\n\nSincerely,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment received for invoice INV-1060",
+  "body": "Dear Sahyadri Retail Pvt Ltd team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe thank you for the payment of ₹4,44,860, which includes the amount of ₹1,87,030 towards invoice INV-1060 (due on 2026-11-19).\n\nCould you please share the bank reference (UTR) details, specify the invoices this payment covers, and provide any applicable TDS certificate at your earliest convenience for our records.\n\nThank you for your continued support.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

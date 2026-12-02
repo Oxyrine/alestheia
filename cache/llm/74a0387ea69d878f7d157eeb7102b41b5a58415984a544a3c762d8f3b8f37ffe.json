@@ -1,0 +1,17 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "paperwork_gap",
+    "item": "po_number",
+    "quote": "We can't process INV-1041, PO number missing on invoice."
+   }
+  ],
+  "invoice_numbers": [
+   "INV-1041"
+  ]
+ }
+}

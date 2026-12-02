@@ -27,7 +27,8 @@ HEADERS = {
 
 MOODS = {"idle", "read", "propose", "allow", "refuse", "wait"}
 MODE_NOTES = {
-    "llm": "A language model reads the emails and proposes diagnoses. The rules, gates and payment matcher are code.",
+    "llm": "A language model reads the emails and proposes diagnoses. The rules, gates and payment matcher are code. "
+           "The model runs on free tiers and may run out, in which case the rules carry on without it.",
     "keyword": "This site runs without a language model, so keyword and rule signals read the evidence. "
                "The rules, gates and payment matcher run as written.",
 }

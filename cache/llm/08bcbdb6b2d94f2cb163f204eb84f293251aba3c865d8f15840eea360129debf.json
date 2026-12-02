@@ -1,0 +1,32 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "promise_proposal",
+    "installments": [
+     {
+      "share": 0.5,
+      "amount_rupees": null,
+      "due_text": "next week"
+     },
+     {
+      "share": null,
+      "amount_rupees": null,
+      "due_text": "after month end"
+     }
+    ],
+    "conditions": [
+     {
+      "text": "drop the late fee",
+      "code": "late_fee_waiver"
+     }
+    ],
+    "quote": "We'll pay half next week and the rest after month end — if you drop the late fee."
+   }
+  ],
+  "invoice_numbers": []
+ }
+}

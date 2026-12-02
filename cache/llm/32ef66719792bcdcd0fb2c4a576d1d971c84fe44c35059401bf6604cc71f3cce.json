@@ -1,0 +1,25 @@
+{
+ "prompt_id": "extract_pdf",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "doc_type": "invoice",
+  "invoice_no": {
+   "value": "INV-1089",
+   "quote": "INV-1089"
+  },
+  "po_no": {
+   "value": "KMS/26/301",
+   "quote": "KMS/26/301"
+  },
+  "total_rupees": {
+   "value": 240000,
+   "quote": "INR 2,40,000"
+  },
+  "delivery_remarks": {
+   "value": null,
+   "issue": "none",
+   "quote": null
+  }
+ }
+}

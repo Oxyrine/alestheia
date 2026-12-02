@@ -1,0 +1,15 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "DISPUTE",
+  "confidence": 1.0,
+  "cited_evidence_ids": [
+   "E5",
+   "E7",
+   "E8"
+  ],
+  "rationale": "The buyer and delivery acknowledgement explicitly state that 4 out of 30 cartons arrived damaged, indicating an open contest regarding quality and quantity."
+ }
+}

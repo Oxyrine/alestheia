@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice INV-882",
+  "body": "Dear Nilvarsha Polymers,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing to you regarding invoice INV-882 for the amount of ₹4,20,000, which is due on 2026-11-15.\n\nPlease note that the condition attached to your proposal cannot be accepted on this invoice.\n\nKindly process the payment as per the standard terms of the invoice at your earliest convenience.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

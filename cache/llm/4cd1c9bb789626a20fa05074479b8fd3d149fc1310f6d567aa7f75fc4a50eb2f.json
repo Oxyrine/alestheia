@@ -1,0 +1,17 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "dispute",
+    "reason": "quality",
+    "quote": "4 of the 30 cartons in this consignment arrived damaged."
+   }
+  ],
+  "invoice_numbers": [
+   "INV-1052"
+  ]
+ }
+}

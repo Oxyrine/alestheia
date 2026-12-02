@@ -1,0 +1,15 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.9,
+  "cited_evidence_ids": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "rationale": "The buyer proposed a payment schedule without exact confirmed dates, which indicates they accept the debt but lack an immediate confirmed payment timeline."
+ }
+}

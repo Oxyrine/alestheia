@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment plan confirmation for invoice INV-1089",
+  "body": "Dear Konkan Marine Supplies,\n\nGreetings from Shakti Industrial Supplies.\n\nThank you very kindly for sharing the proposed payment plan for invoice INV-1089 amounting to ₹2,40,000, which is due on 2026-11-06.\n\nCould you please let us know the exact calendar date of each payment as per your plan so that we may update our records accordingly.\n\nWe appreciate your continued cooperation and support.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

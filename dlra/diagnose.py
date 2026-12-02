@@ -173,10 +173,23 @@ def _facts_for_model(bundle: CaseBundle, now: datetime) -> dict:
     }
 
 
+def _aliases(bundle: CaseBundle) -> dict[str, str]:
+    """E1, E2, ... in evidence order. Real ids are random per run, so showing them would give every run a new
+    prompt and no cached model answer could ever be reused."""
+    return {e.id: f"E{n}" for n, e in enumerate(_ordered(bundle), 1)}
+
+
+def _ordered(bundle: CaseBundle) -> list:
+    """By content, not arrival: rows that arrive together come back in a different order each run."""
+    return sorted(bundle.evidence, key=lambda e: (e.source_type, e.field, json.dumps(e.claim, ensure_ascii=False),
+                                                  str(e.status)))
+
+
 def _evidence_for_model(bundle: CaseBundle) -> str:
+    alias = _aliases(bundle)
     return "\n".join(
-        f"{e.id} | {e.source_type} | {e.field} | {json.dumps(e.claim, ensure_ascii=False)} | {e.status}"
-        for e in bundle.evidence
+        f"{alias[e.id]} | {e.source_type} | {e.field} | {json.dumps(e.claim, ensure_ascii=False)} | {e.status}"
+        for e in _ordered(bundle)
     ) or "(none)"
 
 
@@ -189,14 +202,15 @@ def llm_proposal(bundle: CaseBundle, now: datetime, conn=None) -> tuple[State | 
         )
     except llm.LLMUnavailable as error:
         return None, None, [], f"model unavailable: {error}"
-    ids = {e.id for e in bundle.evidence}
+    by_alias = {alias: real for real, alias in _aliases(bundle).items()}
     cited = answer.get("cited_evidence_ids")
     try:
         state, conf = State(answer.get("state")), float(answer.get("confidence"))
     except (ValueError, TypeError):
         return None, None, [], "invalid proposal: unknown state or confidence"
-    if not isinstance(cited, list) or not set(cited) <= ids:
+    if not isinstance(cited, list) or not all(isinstance(c, str) and c in by_alias for c in cited):
         return None, conf, [], "invalid proposal: cites evidence that does not exist"
+    cited = [by_alias[c] for c in cited]
     return state, max(0.0, min(conf, 1.0)), cited, str(answer.get("rationale", ""))[:300]
 
 

@@ -1,0 +1,13 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E5"
+  ],
+  "rationale": "The buyer proposed a payment schedule with unconfirmed dates ('half next week and the rest after month end'), which fits CASH_CONSTRAINT."
+ }
+}

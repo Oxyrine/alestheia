@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment plan confirmation for invoice INV-882",
+  "body": "Dear Nilvarsha Polymers, thank you for sharing the proposed payment plan of ₹2,10,000 and ₹2,10,000 for invoice INV-882 amounting to ₹4,20,000, which was due on 2026-11-15. Could you please let us know the exact calendar date for each of these payments so that we can update our records accordingly. Accounts team, Shakti Industrial Supplies"
+ }
+}

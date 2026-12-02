@@ -1,0 +1,13 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.9,
+  "cited_evidence_ids": [
+   "E3"
+  ],
+  "rationale": "The invoice is overdue and open in the ledger, but there is no communication regarding payment, paperwork issues, or disputes."
+ }
+}

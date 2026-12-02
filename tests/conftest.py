@@ -10,6 +10,12 @@ IST = ZoneInfo("Asia/Kolkata")
 NOW = datetime(2026, 11, 27, 12, 0, tzinfo=IST)  # a Friday, in business hours
 
 
+@pytest.fixture(autouse=True)
+def private_llm_cache(tmp_path, monkeypatch):
+    """Tests never read the committed cache of real model answers, so adding answers to it cannot change a result."""
+    monkeypatch.setenv("LLM_CACHE_DIR", str(tmp_path / "llm"))
+
+
 @pytest.fixture
 def policy():
     return load_policy()

@@ -8,7 +8,12 @@
   (diagnosis confidence then caps at 0.6 and drafts fall back to templates).
 - Nothing in this module decides anything. It returns JSON; code checks it.
 
-Env: GEMINI_API_KEY, GEMINI_MODEL, GROQ_API_KEY, GROQ_MODEL, LLM_OFFLINE, LLM_CACHE_DIR, LLM_RPM_GEMINI, LLM_RPM_GROQ.
+Both providers are used on free tiers, so each call is guarded: a per-day budget, a cool-down after a 429 or 5xx, a
+prompt-size limit and an output cap. A provider that is skipped is just a provider that did not answer: the next one
+is tried, and when none is left the caller falls back to the rules (LLMUnavailable).
+
+Env: GEMINI_API_KEY, GEMINI_MODEL, GROQ_API_KEY, GROQ_MODEL, LLM_OFFLINE, LLM_CACHE_DIR, LLM_RPM_GEMINI, LLM_RPM_GROQ,
+LLM_DAILY_GEMINI, LLM_DAILY_GROQ (calls a day), LLM_MAX_CHARS_GEMINI, LLM_MAX_CHARS_GROQ (prompt size), LLM_MAX_OUT.
 """
 import hashlib
 import json
@@ -19,6 +24,7 @@ import threading
 import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 
 import httpx
@@ -106,15 +112,74 @@ def _bucket(name: str) -> _Bucket:
     return _buckets[name]
 
 
+# Free-tier guardrails. Defaults sit below typical free limits; set the env vars to your own plan's numbers.
+DAILY = {"gemini": 200, "groq": 500}
+MAX_CHARS = {"gemini": 120_000, "groq": 18_000}  # Groq's free tokens-per-minute is the tight one
+_guard = threading.Lock()
+_spent: dict[str, list] = {}  # name -> [UTC date, calls made]
+_cooling: dict[str, float] = {}  # name -> monotonic time it may be tried again
+
+
+def _limit(kind: dict, prefix: str, name: str) -> int:
+    return int(os.environ.get(f"{prefix}_{name.upper()}", kind[name]))
+
+
+def _calls_today(name: str) -> int:
+    today = datetime.now(UTC).date()
+    entry = _spent.setdefault(name, [today, 0])
+    if entry[0] != today:
+        entry[:] = [today, 0]
+    return entry[1]
+
+
+def _skip_reason(name: str, prompt: str) -> str:
+    """Why this provider should not be asked right now, or an empty string. Counts the call when it may go ahead."""
+    with _guard:
+        if time.monotonic() < _cooling.get(name, 0.0):
+            return "cooling down after a rate limit"
+        if _calls_today(name) >= _limit(DAILY, "LLM_DAILY", name):
+            return "daily budget used"
+        if len(prompt) > _limit(MAX_CHARS, "LLM_MAX_CHARS", name):
+            return "prompt too large for its free tier"
+        _spent[name][1] += 1
+    return ""
+
+
+def _cool_down(name: str, error: Exception) -> None:
+    """After a 429 or 5xx, leave the provider alone for Retry-After seconds (default 60, at most 300)."""
+    if not isinstance(error, httpx.HTTPStatusError) or error.response.status_code not in (429, 500, 502, 503, 504):
+        return
+    try:
+        wait = float(error.response.headers.get("retry-after", 60))
+    except ValueError:
+        wait = 60.0
+    with _guard:
+        _cooling[name] = time.monotonic() + min(max(wait, 5.0), 300.0)
+
+
+def status() -> dict:
+    """What the page may say about the model: which providers, how much of today's budget, and whether any is left."""
+    online = not _offline()
+    rows = []
+    with _guard:
+        for name, _call in _providers():
+            used, limit = _calls_today(name), _limit(DAILY, "LLM_DAILY", name)
+            rows.append({"name": name, "used": used, "limit": limit,
+                         "cooling": time.monotonic() < _cooling.get(name, 0.0), "spent": used >= limit})
+    return {"live": online and bool(rows), "providers": rows,
+            "exhausted": online and bool(rows) and all(r["spent"] or r["cooling"] for r in rows)}
+
+
 def _gemini(prompt: str, schema: dict) -> tuple[str, str]:
-    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     _bucket("gemini").wait()
     response = httpx.post(
         GEMINI_URL.format(model=model),
         headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"]},  # a header, so the key never lands in a URL log
         json={
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
+            "generationConfig": {"temperature": 0, "responseMimeType": "application/json",
+                                 "maxOutputTokens": int(os.environ.get("LLM_MAX_OUT", "4096"))},
         },
         timeout=60,
     )
@@ -123,13 +188,14 @@ def _gemini(prompt: str, schema: dict) -> tuple[str, str]:
 
 
 def _groq(prompt: str, schema: dict) -> tuple[str, str]:
-    model = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+    model = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
     _bucket("groq").wait()
     response = httpx.post(
         GROQ_URL,
         headers={"Authorization": f"Bearer {os.environ['GROQ_API_KEY']}"},
         json={
             "model": model, "temperature": 0, "response_format": {"type": "json_object"},
+            "max_tokens": int(os.environ.get("LLM_MAX_OUT", "4096")),
             "messages": [{"role": "user", "content": prompt}],
         },
         timeout=60,
@@ -186,10 +252,14 @@ def complete_json(
 
     errors = []
     for name, call in _providers():
+        if (why := _skip_reason(name, prompt)):
+            errors.append(f"{name}: {why}")
+            continue
         try:
             model, text = call(prompt, schema)
             value = _parse(text)
         except (httpx.HTTPError, KeyError, IndexError, ValueError) as error:  # 429s included: try the next one
+            _cool_down(name, error)
             errors.append(f"{name}: {type(error).__name__}")
             continue
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -20,7 +20,9 @@
   <nav aria-label="Main">
     {% for href, label in [("/", "Invoices"), ("/ops", "Cards"), ("/rules", "Rules"), ("/events", "Event log"), ("/results", "Results"), ("/tools", "Live tools")] %}<a href="{{ href }}"{% if request.url.path == href %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
   </nav>
-  <span class="badge" title="{{ mode_label }}">{{ "AI model on" if mode == "llm" else "AI off: keyword rules" }}</span>
+  {% set model = llm_status() %}
+  {% if mode == "llm" and model.live %}<span class="badge" title="Gemini first, Groq as the fallback, both on free tiers. If they run out, the site keeps working on its rules.">{{ "AI model: free tier used up, rules only" if model.exhausted else "AI model on (free tier)" }}</span>
+  {% else %}<span class="badge" title="{{ mode_label }}">{{ "AI model on" if mode == "llm" else "AI off: keyword rules" }}</span>{% endif %}
   {% if test_mode() %}<span class="badge test" title="Razorpay sandbox keys: no real money moves">Payments: TEST MODE</span>{% endif %}
   <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link" type="submit">Log out</button></form>
 </header>

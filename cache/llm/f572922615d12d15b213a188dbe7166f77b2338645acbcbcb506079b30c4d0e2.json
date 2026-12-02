@@ -1,0 +1,25 @@
+{
+ "prompt_id": "extract_pdf",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "doc_type": "invoice",
+  "invoice_no": {
+   "value": "INV-1062",
+   "quote": "INV-1062"
+  },
+  "po_no": {
+   "value": "SRPL/FIT/091",
+   "quote": "SRPL/FIT/091"
+  },
+  "total_rupees": {
+   "value": 118000,
+   "quote": "INR 1,18,000"
+  },
+  "delivery_remarks": {
+   "value": null,
+   "issue": "none",
+   "quote": null
+  }
+ }
+}
