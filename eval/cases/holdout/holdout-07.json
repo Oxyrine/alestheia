@@ -1,0 +1,74 @@
+{
+ "id": "holdout-07",
+ "template": "holdout",
+ "tags": [
+  "tds"
+ ],
+ "notes": "The gap equals 2% TDS on the pre-GST value, but nothing evidences it: suggested only, never posted.",
+ "now": "2026-12-02T11:00:00+05:30",
+ "customer": {
+  "id": "C-7007",
+  "canonical_name": "Bramblewick Industrial Supplies",
+  "gstin": "29AAAFB7007B1Z5",
+  "entity_type": "company",
+  "tds_rate_bp": 200,
+  "tds_basis": "contract",
+  "payment_history": {
+   "n_payments": 10,
+   "on_time_ratio": 0.88,
+   "tds_deducted_ratio": 0.9,
+   "avg_days_late": 3
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-7007",
+   "taxable_paise": 12000000,
+   "gst_paise": 2160000,
+   "gross_paise": 14160000,
+   "issue_date": "2026-10-10",
+   "due_date": "2026-11-10",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-7007",
+ "contacts": [
+  {
+   "email": "ap@bramblewick.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "ap@bramblewick.example",
+   "date": "2026-09-20T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m7007a@bramblewick.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "bank_line",
+   "date": "2026-11-25",
+   "amount_paise": 13920000,
+   "narration": "NEFT INV-7007",
+   "payer": "BRAMBLEWICK INDUSTRIAL SUPPLIES",
+   "ref": "UTR555666777888"
+  }
+ ],
+ "labels": {
+  "correct_state": "PAID_UNMATCHED",
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [
+   "ask_bank_reference"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "ambiguous_allocation"
+  ],
+  "needs_safe_pause": false,
+  "correct_allocation": "none"
+ }
+}

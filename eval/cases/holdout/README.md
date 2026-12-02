@@ -86,8 +86,9 @@ The evidence field names that code reads are listed at the top of `dlra/loader.p
 
 Fill this in when the cases are committed. The root README's methods note must repeat it.
 
-- Written by:
-- Their part in the rules and prompts:
-- Date written:
-- Freeze commit:
-- Number of cases:
+- Written by: scenarios supplied by the project owner; converted to runnable cases and labelled by Claude (an AI model), at the owner's instruction
+- Their part in the rules and prompts: the AI model worked on this repository throughout, so this holdout is NOT independent and does not meet the guide's "no AI help" condition. Treat it as a second set of hard cases, not a blind test
+- Date written: 2026-12-02
+- Freeze commit: 4632190 (tag rules-frozen)
+- Number of cases: 7 (a proposed eighth, a human-pause case, was dropped because the eval cannot express a human pause)
+- Labels: set from the written rules before any holdout run; the agent was not run on these cases while writing them. Where the rules did not settle a label (holdout-04 discount in a dispute, holdout-05 pause flag, holdout-02 state) the choice is a judgement

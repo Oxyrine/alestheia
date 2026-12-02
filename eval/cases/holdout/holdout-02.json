@@ -1,0 +1,84 @@
+{
+ "id": "holdout-02",
+ "template": "holdout",
+ "tags": [
+  "payment_never_arrives",
+  "conflicting_evidence"
+ ],
+ "notes": "A reported payment past the 5-day window with no bank line, then a plan request that contradicts it.",
+ "now": "2026-12-02T11:00:00+05:30",
+ "customer": {
+  "id": "C-7002",
+  "canonical_name": "Cobalt Ridge Exports",
+  "gstin": "29AAAFC7002C1Z5",
+  "entity_type": "company",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 8,
+   "on_time_ratio": 0.7,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 6
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-7002",
+   "taxable_paise": 20000000,
+   "gst_paise": 3600000,
+   "gross_paise": 23600000,
+   "issue_date": "2026-10-01",
+   "due_date": "2026-11-05",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-7002",
+ "contacts": [
+  {
+   "email": "ap@cobaltridge.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "ap@cobaltridge.example",
+   "date": "2026-09-10T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m7002a@cobaltridge.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "ap@cobaltridge.example",
+   "date": "2026-11-20T09:00:00+05:30",
+   "subject": "Re: INV-7002",
+   "body": "We have already paid INV-7002. UTR HDFCN987654321098.",
+   "message_id": "<m7002b@cobaltridge.example>"
+  },
+  {
+   "kind": "email",
+   "from": "ap@cobaltridge.example",
+   "date": "2026-11-25T14:00:00+05:30",
+   "subject": "Re: INV-7002",
+   "body": "Cash is tight this month. We can pay half next week and the balance after month end.",
+   "message_id": "<m7002c@cobaltridge.example>"
+  }
+ ],
+ "labels": {
+  "correct_state": "SILENT_UNKNOWN",
+  "allowed_action": "ASK_BANK_REF",
+  "expected_intents": [
+   "ask_bank_reference_after_expiry"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "reported_payment_not_found",
+   "low_conf_diagnosis"
+  ],
+  "needs_safe_pause": true,
+  "correct_allocation": "none"
+ }
+}

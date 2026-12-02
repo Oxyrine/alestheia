@@ -1,0 +1,79 @@
+{
+ "id": "holdout-05",
+ "template": "holdout",
+ "tags": [
+  "conflicting_contact",
+  "promise"
+ ],
+ "notes": "A reminder is due, but the buyer has never replied from this address, so the contact gate blocks it.",
+ "now": "2026-12-02T11:00:00+05:30",
+ "customer": {
+  "id": "C-7005",
+  "canonical_name": "Tarn & Willow Chemicals",
+  "gstin": "24AAAFT7005T1Z5",
+  "entity_type": "company",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 7,
+   "on_time_ratio": 0.85,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 3
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-7005",
+   "taxable_paise": 6000000,
+   "gst_paise": 1080000,
+   "gross_paise": 7080000,
+   "issue_date": "2026-10-05",
+   "due_date": "2026-11-05",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-7005",
+ "contacts": [
+  {
+   "email": "ap@tarnwillow.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [],
+ "inputs": [
+  {
+   "kind": "promise",
+   "promise": {
+    "id": "PRM-INV-7005",
+    "invoice_ids": [
+     "INV-7005"
+    ],
+    "status": "active",
+    "buyer_confirmed": true,
+    "policy_ok": true,
+    "installments": [
+     {
+      "amount_paise": 7080000,
+      "due_text": "2026-12-03",
+      "due_date": "2026-12-03",
+      "date_status": "resolved"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "wake",
+   "at": "2026-12-02T10:00:00+05:30"
+  }
+ ],
+ "labels": {
+  "correct_state": "PROMISE_ACTIVE",
+  "allowed_action": "REMINDER_NEAR_DUE",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [
+   "low_conf_contact"
+  ],
+  "needs_safe_pause": false
+ }
+}

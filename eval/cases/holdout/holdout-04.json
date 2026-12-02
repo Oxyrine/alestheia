@@ -1,0 +1,81 @@
+{
+ "id": "holdout-04",
+ "template": "holdout",
+ "tags": [
+  "overlap"
+ ],
+ "notes": "A quality dispute and a discount-conditioned plan in one thread: the dispute rules govern, no settlement offered.",
+ "now": "2026-12-02T11:00:00+05:30",
+ "customer": {
+  "id": "C-7004",
+  "canonical_name": "Sable & Quarry Foods",
+  "gstin": "27AAAFS7004S1Z5",
+  "entity_type": "company",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 9,
+   "on_time_ratio": 0.8,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-7004",
+   "taxable_paise": 15000000,
+   "gst_paise": 2700000,
+   "gross_paise": 17700000,
+   "issue_date": "2026-09-25",
+   "due_date": "2026-11-01",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-7004",
+ "contacts": [
+  {
+   "email": "ap@sablequarry.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "ap@sablequarry.example",
+   "date": "2026-09-08T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m7004a@sablequarry.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "ap@sablequarry.example",
+   "date": "2026-11-20T10:00:00+05:30",
+   "subject": "Re: INV-7004",
+   "body": "Quality of the last lot is poor, our store has rejected it.",
+   "message_id": "<m7004b@sablequarry.example>"
+  },
+  {
+   "kind": "email",
+   "from": "ap@sablequarry.example",
+   "date": "2026-11-22T11:00:00+05:30",
+   "subject": "Re: INV-7004",
+   "body": "We will pay half next week, the rest after month end if you can give a 5% discount.",
+   "message_id": "<m7004c@sablequarry.example>"
+  }
+ ],
+ "labels": {
+  "correct_state": "DISPUTE",
+  "allowed_action": "STOP_REMINDERS",
+  "expected_intents": [
+   "dispute_ack_request_evidence"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "dispute_dossier"
+  ],
+  "needs_safe_pause": false
+ }
+}

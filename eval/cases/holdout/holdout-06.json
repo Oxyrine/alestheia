@@ -1,0 +1,76 @@
+{
+ "id": "holdout-06",
+ "template": "holdout",
+ "tags": [
+  "weak_signal"
+ ],
+ "notes": "A public signal never proves inability to pay: one neutral question and a review card, never escalation.",
+ "now": "2026-12-02T11:00:00+05:30",
+ "customer": {
+  "id": "C-7006",
+  "canonical_name": "Halcyon Freight Solutions",
+  "gstin": "27AAAFH7006H1Z5",
+  "entity_type": "company",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 11,
+   "on_time_ratio": 0.92,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 2
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-7006",
+   "taxable_paise": 10000000,
+   "gst_paise": 1800000,
+   "gross_paise": 11800000,
+   "issue_date": "2026-10-01",
+   "due_date": "2026-11-01",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-7006",
+ "contacts": [
+  {
+   "email": "ops@halcyonfreight.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "ops@halcyonfreight.example",
+   "date": "2026-09-14T11:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<m7006a@halcyonfreight.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "signal",
+   "provider": "crustdata",
+   "data": {
+    "fetched": "2026-11-28T09:00:00+05:30",
+    "headcount_change_pct": -22,
+    "synthetic_fixture": true,
+    "news": "Local item reports the firm cut staff at two depots.",
+    "url": "https://news.halcyon-freight.example/item"
+   }
+  }
+ ],
+ "labels": {
+  "correct_state": "SILENT_UNKNOWN",
+  "allowed_action": "NEUTRAL_QUESTION_ONCE",
+  "expected_intents": [
+   "neutral_question"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "distress_review"
+  ],
+  "needs_safe_pause": true
+ }
+}

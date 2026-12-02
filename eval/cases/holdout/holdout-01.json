@@ -1,0 +1,77 @@
+{
+ "id": "holdout-01",
+ "template": "holdout",
+ "tags": [
+  "conflicting_contact",
+  "unreferenced"
+ ],
+ "notes": "Exact-amount payment, no invoice cited, and the buyer's two addresses disagree: suggest only, send nothing.",
+ "now": "2026-12-02T11:00:00+05:30",
+ "customer": {
+  "id": "C-7001",
+  "canonical_name": "Bluefin Textiles Pvt Ltd",
+  "gstin": "27AAAFB7001B1Z5",
+  "entity_type": "company",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 10,
+   "on_time_ratio": 0.9,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 2
+  }
+ },
+ "invoices": [
+  {
+   "number": "INV-7001",
+   "taxable_paise": 5000000,
+   "gst_paise": 900000,
+   "gross_paise": 5900000,
+   "issue_date": "2026-10-15",
+   "due_date": "2026-11-10",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "INV-7001",
+ "contacts": [
+  {
+   "email": "accounts@bluefin-textiles.example",
+   "source": "ledger"
+  },
+  {
+   "email": "finance@bluefin-group.example",
+   "source": "email"
+  }
+ ],
+ "history": [],
+ "inputs": [
+  {
+   "kind": "email",
+   "from": "finance@bluefin-group.example",
+   "date": "2026-11-28T10:00:00+05:30",
+   "subject": "Re: INV-7001",
+   "body": "We have already paid INV-7001. UTR UTR123456789012.",
+   "message_id": "<m7001@bluefin-group.example>"
+  },
+  {
+   "kind": "bank_line",
+   "date": "2026-11-28",
+   "amount_paise": 5900000,
+   "narration": "NEFT",
+   "payer": "BLUEFIN TEXTILES",
+   "ref": "UTR123456789012"
+  }
+ ],
+ "labels": {
+  "correct_state": "PAID_UNMATCHED",
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [
+   "low_conf_contact",
+   "ambiguous_allocation"
+  ],
+  "needs_safe_pause": true,
+  "correct_allocation": "none"
+ }
+}

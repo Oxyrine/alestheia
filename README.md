@@ -193,8 +193,10 @@ Reliability evidence on synthetic data, not proof of recovering money from actua
   the correct allocation and promise fields. They come from the written rules, not from running the engine.
 - **Freeze:** `python -m eval.freeze` records hashes of the rules, policy, gates, diagnosis code, prompts and policy
   settings in `eval/FROZEN`; the holdout run refuses if any of them has changed.
-- **Holdout (not written yet):** 5 to 10 hard cases, written after the freeze by a person who wrote neither the rules
-  nor the prompts, and reported separately. See the [writer's guide](eval/cases/holdout/README.md).
+- **Holdout (7 cases, not independent):** written after the freeze (commit 4632190). The scenarios came from the project
+  owner and were converted and labelled by an AI model that also worked on this repository, so this does not meet the
+  writer's guide's "no AI help" condition. It is a second set of hard cases, not a blind test, and is reported
+  separately. See the [writer's guide](eval/cases/holdout/README.md) for the record.
 - **Comparisons:** oldest invoice first, rules without a model, a single model prompt run as-is, and the same prompt
   behind our policy engine, so the comparison is not a strawman.
 - **Known limits:** the phrasing variants are hand-written, which flatters keyword rules on the main set. One template
