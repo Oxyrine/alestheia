@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Live tools{% endblock %}
+{% block content %}
+<div class="intro page-head">
+  <div>
+    <h1>Try the data tools live</h1>
+    <p>These two lookups call Crustdata and Olostep the way a case does. Nothing is saved or added to a case. Inside a case, what they return is unverified evidence: it can raise a review card and can never cause an action (H-05). You have <strong>{{ left }}</strong> of {{ per_visitor }} lookups left on this visit.</p>
+  </div>
+  {{ mascot("ledger", "read", "lg") }}
+</div>
+
+<section aria-labelledby="crust-h">
+  <h2 id="crust-h">Company headcount, from Crustdata</h2>
+  <p>A falling headcount is the kind of signal Alestheia treats as a reason to ask a person, never as proof that a buyer cannot pay.</p>
+  {% if crust_on %}
+  <form method="post" action="/tools/crustdata">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="domain">Company domain</label>
+    <input id="domain" name="domain" value="{{ crust_domain or '' }}" placeholder="stripe.com" required maxlength="253" autocomplete="off">
+    <button type="submit">Look up headcount</button>
+  </form>
+  {% else %}<p class="muted">Crustdata is not set up on this site.</p>{% endif %}
+  {% if crust_error %}<p class="error" role="alert">{{ crust_error }}</p>{% endif %}
+  {% if crust_found %}
+  <table class="wide-table"><thead><tr><th>Company</th><th class="num">People</th><th class="num">Last quarter</th><th class="num">Six months</th><th class="num">Last year</th></tr></thead>
+  <tbody><tr><th scope="row">{{ crust.name }}</th><td class="num" data-label="People">{{ crust.total if crust.total is not none else "not given" }}</td>
+  {% for key, label in [("qoq", "Last quarter"), ("six_months", "Six months"), ("yoy", "Last year")] %}<td class="num" data-label="{{ label }}">{% if crust.growth.get(key) is not none %}{{ "%+.1f"|format(crust.growth[key]) }}%{% else %}not given{% endif %}</td>{% endfor %}</tr></tbody></table>
+  <p class="muted">Matched on the exact domain {{ crust_domain }}. Headcount change as reported by Crustdata.</p>
+  {% elif crust_found is defined and crust_found is false %}
+  <p>Crustdata has no company with the exact domain <strong>{{ crust_domain }}</strong>. Nothing is guessed.</p>
+  {% endif %}
+</section>
+
+<section aria-labelledby="olo-h">
+  <h2 id="olo-h">Contact addresses on a public page, from Olostep</h2>
+  <p>Alestheia reads a buyer's public contact page. An address that differs from the ledger makes the buyer's contact conflicting, and nothing is sent to it (H-02).</p>
+  {% if olo_on %}
+  <form method="post" action="/tools/olostep">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="url">Public page address</label>
+    <input id="url" name="url" type="url" value="{{ olo_url or '' }}" placeholder="https://example.com/contact" required maxlength="300" autocomplete="off">
+    <button type="submit">Find addresses</button>
+  </form>
+  {% else %}<p class="muted">Olostep is not set up on this site.</p>{% endif %}
+  {% if olo_error %}<p class="error" role="alert">{{ olo_error }}</p>{% endif %}
+  {% if olo_done %}
+    {% if olo_emails %}<p>Email addresses found on {{ olo_url }}:</p><ul>{% for e in olo_emails %}<li>{{ e }}</li>{% endfor %}</ul>
+    <p class="muted">These start as unverified. None is trusted until it matches the ledger.</p>
+    {% else %}<p>No email addresses were found on that page.</p>{% endif %}
+  {% endif %}
+</section>
+{% endblock %}

@@ -175,3 +175,32 @@ def test_no_page_needs_an_inline_style_or_script(site):
     for path in ["/about", "/", "/cases/K-1052", "/ops", "/rules", "/events", "/results", url]:
         html = client.get(path).text
         assert not re.search(r"\sstyle=|<style|\son\w+=|<script(?![^>]*\ssrc=)", html), path
+
+
+def test_live_tools_are_capped_and_stay_off_the_cases(site, monkeypatch):
+    from dlra.web import routes_tools as tools
+    client, db, _ = site
+    monkeypatch.setenv("CRUSTDATA_API_KEY", "k")
+    monkeypatch.setenv("OLOSTEP_API_KEY", "k")
+    monkeypatch.setitem(tools.day, "date", None)
+    calls = []
+    monkeypatch.setattr(tools.crustdata, "fetch", lambda d: calls.append(d) or {
+        "basic_info": {"name": "Acme"}, "headcount": {"total": 10, "growth_percent": {"qoq": -4.25}}})
+    monkeypatch.setattr(tools.olostep, "scrape", lambda u: calls.append(u) or "write to Sales@Acme.example")
+    assert TestClient(client.app).get("/tools", follow_redirects=False).status_code == 303  # needs a session
+    client.get("/demo")
+    before = connect(db).execute("SELECT COUNT(*) FROM events").fetchone()[0]
+
+    def post(path, **data):
+        return client.post(path, data={"csrf": csrf_of(client.get("/tools").text), **data})
+
+    assert "-4.2%" in post("/tools/crustdata", domain="https://www.Acme.com/").text and calls == ["acme.com"]
+    assert "sales@acme.example" in post("/tools/olostep", url="https://acme.com/contact").text
+    for bad in ("http://acme.com", "https://127.0.0.1/x", "https://localhost/x", "https://intranet.local/x"):
+        assert "public https address" in post("/tools/olostep", url=bad).text
+    assert "such as stripe.com" in post("/tools/crustdata", domain="not a domain").text
+    assert len(calls) == 2  # refused inputs cost nothing
+    for _ in range(3):
+        post("/tools/crustdata", domain="acme.com")
+    assert "5 live lookups" in post("/tools/crustdata", domain="acme.com").text and len(calls) == 5
+    assert connect(db).execute("SELECT COUNT(*) FROM events").fetchone()[0] == before  # no case changes

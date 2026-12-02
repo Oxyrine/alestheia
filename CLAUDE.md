@@ -40,6 +40,9 @@ LLM_OFFLINE=1 uv run python -m eval.run --system all --set main && uv run python
 - Eval cases: format in `eval/README.md`. Regenerate the main set only before the freeze.
 - Public demo: `DEMO_MODE=1` lets anyone into the dashboard through `/demo`. It must keep mail, payment links and
   uploads off (`tests/test_demo_mode.py`). Never add an action with an outside effect without a demo guard.
+- Live tools: `/tools` (`web/routes_tools.py`) lets a demo visitor run one Crustdata and one Olostep lookup. It is the one outside
+  effect the demo allows, because it only reads: a result is shown and never stored on a case. It spends the owner's credits, so
+  `PER_VISITOR` and `PER_DAY` cap it. Keep both caps, and never wire a lookup result into a case without going through `policy`.
 - Colours: cobalt `#0C45B0` means allowed, terracotta `#7A3E26` means refused, sand `#DFBFA0` fills blocks, on white
   pages. Cobalt and sand surfaces re-point the CSS role tokens. Re-render `about_assets/og.png` when the hero changes.
 - UI: Ledger and Gate are `dlra.about.mascot()` (SVGs in `dlra/about_assets/mascots/`), on the buyer page only for a demo-session visitor, never for a real buyer. The CSP

@@ -25,7 +25,7 @@ from dlra import about, api, demo, events, llm, mailer, scheduler, service
 from dlra.db import connect
 from dlra.integrations import razorpay
 from dlra.policy import load_policy
-from dlra.web import auth, routes_buyer, routes_dashboard, views
+from dlra.web import auth, routes_buyer, routes_dashboard, routes_tools, views
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -110,6 +110,7 @@ def create_app(
     app.include_router(routes_dashboard.build(templates, db, deps, clock,
                                               reset=lambda: seed_demo(db_path, policy, mode)))
     app.include_router(routes_buyer.build(templates, db, deps, clock, docs_dir, upload_dir))
+    app.include_router(routes_tools.build(templates))
 
     @app.post("/webhooks/razorpay")
     async def razorpay_webhook(request: Request, x_razorpay_signature: str = Header(""),

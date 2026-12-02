@@ -18,7 +18,7 @@
 <header class="bar">
   <a class="brand" href="/">{{ mascot("ledger", "propose", "sm") }}{{ mascot("gate", "allow", "sm") }}<span>Diagnosis-Locked Receivables</span></a>
   <nav aria-label="Main">
-    {% for href, label in [("/", "Invoices"), ("/ops", "Cards"), ("/rules", "Rules"), ("/events", "Event log"), ("/results", "Results")] %}<a href="{{ href }}"{% if request.url.path == href %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+    {% for href, label in [("/", "Invoices"), ("/ops", "Cards"), ("/rules", "Rules"), ("/events", "Event log"), ("/results", "Results"), ("/tools", "Live tools")] %}<a href="{{ href }}"{% if request.url.path == href %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
   </nav>
   <span class="badge" title="{{ mode_label }}">{{ "AI model on" if mode == "llm" else "AI off: keyword rules" }}</span>
   {% if test_mode() %}<span class="badge test" title="Razorpay sandbox keys: no real money moves">Payments: TEST MODE</span>{% endif %}
