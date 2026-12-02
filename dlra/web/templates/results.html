@@ -33,7 +33,7 @@
 {% for row in s.per_class %}<tr{% if row.weak %} class="cited"{% endif %}><th scope="row">{{ row.state }}{% if row.weak %} <span class="badge refused">weak</span>{% endif %}</th><td class="num" data-label="Precision">{{ row.precision }}</td><td class="num" data-label="Recall">{{ row.recall }}</td><td class="num" data-label="Support">{{ row.support }}</td></tr>{% endfor %}
 </tbody></table>
 <h2>Agent: other metrics</h2>
-<table class="wide-table metrics">
+<table class="metrics">
   <thead><tr><th>Metric</th><th class="num">Result</th><th class="num">Cases</th></tr></thead>
   <tbody>
   {% for g in s.groups %}

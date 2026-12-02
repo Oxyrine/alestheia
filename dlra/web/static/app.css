@@ -426,7 +426,14 @@ main > .refusal { margin-bottom: 1.25rem; }
 .results h2 { margin-top: 2.75rem; margin-bottom: 0.75rem; }
 .results > p { margin-block: 0.9rem; max-width: 75ch; line-height: 1.5; }
 .results table { margin-block: 0.75rem 1.5rem; }
-.results .metrics { max-width: 44rem; }
-.results .metrics tr.group th { background: var(--sand); text-align: left; padding: 0.55rem 0.75rem; font-size: 0.85rem;
-  letter-spacing: 0.04em; text-transform: uppercase; }
-.results .metrics tbody th[scope="row"] { font-weight: 400; }
+.results .metrics { width: 100%; max-width: 40rem; border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  border-collapse: separate; border-spacing: 0; }
+.results .metrics thead th { padding: 0.65rem 1rem; }
+.results .metrics tbody tr, .results .metrics tbody tr:nth-child(even), .results .metrics tbody tr:hover { background: var(--white); }
+.results .metrics tbody th[scope="row"] { background: var(--white); font-weight: 400; padding: 0.6rem 1rem; }
+.results .metrics td { padding: 0.6rem 1rem; }
+.results .metrics td.num:nth-of-type(1) { width: 6rem; font-weight: 700; font-size: 1.02rem; }
+.results .metrics td.num:nth-of-type(2) { width: 5.5rem; color: var(--muted); }
+.results .metrics tr.group th { background: var(--raised); color: var(--cobalt); text-align: left; padding: 0.55rem 1rem;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  border-top: 1px solid var(--line); }
