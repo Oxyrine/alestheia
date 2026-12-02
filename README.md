@@ -175,10 +175,10 @@ spreadsheets.
 ## Results
 
 The evaluation runs end to end: [`eval/results/REPORT.md`](eval/results/REPORT.md), also shown on `/results`.
-**The committed numbers were produced without a model** (no API key, empty cache), so every agent diagnosis capped at
-0.6 and went to a human, and the two single-prompt comparisons are marked not run. They are a check that the harness
-works, not the result we will report. The real run fills `cache/llm/` once with a key; after that every run is
-offline and reproducible.
+**The committed numbers were produced with the model on** (Gemini first, Groq as the fallback), on 2 December 2026:
+the 45-case main set and the 7-case holdout, for the agent, both single-prompt baselines, rules-only and oldest-first.
+The model's answers are saved in `cache/llm/`, so every later run is offline and reproducible. Two caveats: the sets are
+small, and the holdout was labelled with AI help (see the methods note below), so it is not an independent test.
 
 ## Methods note
 
