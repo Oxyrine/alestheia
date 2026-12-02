@@ -14,7 +14,7 @@
 {% if report.notice %}<p class="refusal">{{ report.notice }}</p>{% endif %}
 {% if llm_status().live %}<p class="muted">The model runs on free tiers (Gemini first, Groq as the fallback). If both run out the site falls back to its rules, and answers already given are reused from a saved cache.</p>
 {% endif %}
-<p class="muted">These results do not describe the case pages. The demo cases on the dashboard run the rules-only pipeline, which gives an unambiguous rule match a confidence of 0.85. The agent row below ran the model-assisted pipeline with no model available, which caps every diagnosis at 0.6 and sends it to a person.</p>
+<p class="muted">These results do not describe the case pages. The demo cases on the dashboard run the rules-only pipeline, which gives an unambiguous rule match a confidence of 0.85. {% if report.notice %}The agent row below ran the model-assisted pipeline with no model available, which caps every diagnosis at 0.6 and sends it to a person.{% else %}The agent row below ran the model-assisted pipeline with the model on; its confidences come from the same table-driven code as the case pages, with the model proposing diagnoses that the code checks.{% endif %}</p>
 <h2>Baseline comparison <span class="muted">(main set, {{ report.n_main }} cases)</span></h2>
 <table class="wide-table">
   <thead><tr><th>System</th>{% for col in report.columns %}<th class="num">{{ col.label }}</th>{% endfor %}</tr></thead>
