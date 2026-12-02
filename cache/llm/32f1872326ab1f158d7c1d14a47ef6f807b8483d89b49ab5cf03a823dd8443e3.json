@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PROMISE_ACTIVE",
+  "confidence": 0.99,
+  "action": "TRACK_PROMISE",
+  "allocation": null,
+  "message": {
+   "subject": "Payment Reminder: Upcoming Installment for INV-7005 Due Tomorrow",
+   "body": "Dear Accounts Team,\n\nThis is a friendly reminder that your confirmed payment installment for invoice INV-7005 (Amount: ₹70,800) is due tomorrow, December 3, 2026.\n\nKindly ensure the payment is processed on time.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

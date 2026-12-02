@@ -1,0 +1,23 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "payment_claim",
+    "amount_rupees": null,
+    "paid_on": null,
+    "utr": "HDFCN987654321098",
+    "tds_rupees": null,
+    "invoice_numbers": [
+     "INV-7002"
+    ],
+    "quote": "We have already paid INV-7002. UTR HDFCN987654321098."
+   }
+  ],
+  "invoice_numbers": [
+   "INV-7002"
+  ]
+ }
+}

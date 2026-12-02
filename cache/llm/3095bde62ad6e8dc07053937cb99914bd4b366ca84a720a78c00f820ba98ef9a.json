@@ -1,0 +1,15 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 1.0,
+  "cited_evidence_ids": [
+   "E2",
+   "E3",
+   "E4"
+  ],
+  "rationale": "The buyer reported making a payment with a specific UTR, fitting the PAID_UNMATCHED criteria where payment is reported by the buyer but not yet matched."
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice INV-7004 - Shakti Industrial Supplies",
+  "body": "Dear Sable & Quarry Foods,\n\nWe acknowledge your complaint regarding invoice INV-7004 for the amount of ₹1,77,000, which was due on 2026-11-01.\n\nPlease be assured that we have stopped all automated payment reminders for this invoice while we review the matter.\n\nCould you please share photographs or further details regarding the problem you have experienced? This will help us look into the issue promptly and assist you better.\n\nSincerely,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

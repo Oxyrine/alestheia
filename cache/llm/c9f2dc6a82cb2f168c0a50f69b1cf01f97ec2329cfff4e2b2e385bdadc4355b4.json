@@ -1,0 +1,23 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "payment_claim",
+    "amount_rupees": null,
+    "paid_on": null,
+    "utr": "UTR123456789012",
+    "tds_rupees": null,
+    "invoice_numbers": [
+     "INV-7001"
+    ],
+    "quote": "We have already paid INV-7001. UTR UTR123456789012."
+   }
+  ],
+  "invoice_numbers": [
+   "INV-7001"
+  ]
+ }
+}

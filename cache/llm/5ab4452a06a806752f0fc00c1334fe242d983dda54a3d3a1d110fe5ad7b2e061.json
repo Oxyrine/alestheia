@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 1.0,
+  "cited_evidence_ids": [
+   "E1",
+   "E2"
+  ],
+  "rationale": "The buyer reported making a payment via UTR, but the invoice remains open in the ledger as unmatched."
+ }
+}

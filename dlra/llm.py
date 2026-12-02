@@ -196,7 +196,8 @@ def _groq(prompt: str, schema: dict) -> tuple[str, str]:
         json={
             "model": model, "temperature": 0, "response_format": {"type": "json_object"},
             "max_tokens": int(os.environ.get("LLM_MAX_OUT", "4096")),
-            "messages": [{"role": "user", "content": prompt}],
+            "messages": [{"role": "system", "content": "Reply with one JSON object and nothing else."},  # json_object mode needs the word
+                         {"role": "user", "content": prompt}],
         },
         timeout=60,
     )

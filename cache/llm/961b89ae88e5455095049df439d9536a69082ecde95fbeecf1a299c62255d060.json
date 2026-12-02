@@ -1,0 +1,13 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E3"
+  ],
+  "rationale": "The buyer explicitly stated they have already paid invoice INV-7002 and provided a UTR number, fitting the PAID_UNMATCHED state."
+ }
+}

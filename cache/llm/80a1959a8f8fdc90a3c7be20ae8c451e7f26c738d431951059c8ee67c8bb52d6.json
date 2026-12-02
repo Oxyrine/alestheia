@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 1.0,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "INV-7001": 59000
+  },
+  "message": {
+   "subject": "Allocation for Payment UTR123456789012 - INV-7001",
+   "body": "Dear Bluefin Textiles Team,\n\nThank you for your payment confirmation and providing the UTR (UTR123456789012). We have matched the bank receipt of Rs. 59,000 received on 2026-11-28 against invoice INV-7001.\n\nWe are proceeding to allocate this payment to the respective invoice in our books.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

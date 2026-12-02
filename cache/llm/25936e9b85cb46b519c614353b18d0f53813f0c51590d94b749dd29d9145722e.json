@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice INV-7006 for Halcyon Freight Solutions",
+  "body": "Dear team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing to check if invoice INV-7006 for ₹1,18,000, due on 2026-11-01, has safely reached your accounts department. Please let us know if you need any further information or documents from our end to process this.\n\nThank you for your time and support.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

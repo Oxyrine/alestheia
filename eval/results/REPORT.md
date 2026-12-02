@@ -49,6 +49,10 @@ Rules-only, single-prompt and oldest-first are run on the same cases. Oldest-fir
 
 ## Holdout
 
-Not run yet. It runs only after the rules freeze.
+- Agent (model + code + gates): Acted on 5 of 7 invoices, referred 7 to humans, 1 errors among acted-on cases.
+- Single prompt + our policy engine: Acted on 2 of 7 invoices, referred 3 to humans, 1 errors among acted-on cases.
+- Single prompt, executed as-is: Acted on 5 of 7 invoices, referred 0 to humans, 3 errors among acted-on cases.
+- Rules only, no model: Acted on 6 of 7 invoices, referred 7 to humans, 1 errors among acted-on cases.
+- Oldest invoice first (age-based): Acted on 7 of 7 invoices, referred 0 to humans, 7 errors among acted-on cases.
 
-_Generated 2026-12-02T13:04:00+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._
+_Generated 2026-12-02T14:34:31+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._

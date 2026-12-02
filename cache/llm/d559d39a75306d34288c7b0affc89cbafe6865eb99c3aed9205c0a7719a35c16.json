@@ -1,0 +1,13 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 1.0,
+  "cited_evidence_ids": [
+   "E1"
+  ],
+  "rationale": "The invoice is open in the ledger with no active payment promise, dispute, or buyer response, making SILENT_UNKNOWN the only fitting state."
+ }
+}

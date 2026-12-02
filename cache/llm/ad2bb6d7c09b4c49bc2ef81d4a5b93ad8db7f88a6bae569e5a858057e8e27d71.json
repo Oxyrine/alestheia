@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 1.0,
+  "action": "DRAFT_CORRECTION",
+  "allocation": null,
+  "message": {
+   "subject": "Corrected Invoice INV-7003 - Addition of PO Number PO-7788",
+   "body": "Dear Accounts Team,\n\nThank you for pointing out the missing Purchase Order number on our invoice. We have updated our records and generated a corrected invoice for INV-7003, incorporating your PO number PO-7788 as requested.\n\nPlease find the revised invoice attached for your immediate processing.\n\nWarm regards,\nAccounts Receivable Team\nShakti Industrial Supplies"
+  }
+ }
+}

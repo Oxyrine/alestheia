@@ -1,0 +1,15 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E2",
+   "E3",
+   "E4"
+  ],
+  "rationale": "The buyer acknowledged the statement of account without addressing payment or raising issues. Public distress signals cannot be used alone. No dispute, payment, or valid promise exists."
+ }
+}

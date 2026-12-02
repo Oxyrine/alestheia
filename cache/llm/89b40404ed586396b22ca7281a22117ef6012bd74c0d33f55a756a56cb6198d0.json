@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "ASK_BANK_REF",
+  "allocation": null,
+  "message": {
+   "subject": "Clarification needed on UTR HDFCN987654321098 for INV-7002",
+   "body": "Dear Accounts Team,\n\nThank you for your update regarding invoice INV-7002 and the reference UTR HDFCN987654321098 provided on 2026-11-20. \n\nWe have checked our bank statements, but this specific UTR has not yet been matched or credited to our account. Could you please share the bank confirmation copy or verify the UTR details so we can trace the remittance and clear the invoice accordingly?\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

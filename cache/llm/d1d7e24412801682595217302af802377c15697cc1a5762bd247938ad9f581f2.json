@@ -1,0 +1,25 @@
+{
+ "prompt_id": "extract_pdf",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "doc_type": "purchase_order",
+  "invoice_no": {
+   "value": null,
+   "quote": null
+  },
+  "po_no": {
+   "value": "PO-7788",
+   "quote": "PO-7788"
+  },
+  "total_rupees": {
+   "value": 94400,
+   "quote": "INR 94,400"
+  },
+  "delivery_remarks": {
+   "value": null,
+   "issue": "none",
+   "quote": null
+  }
+ }
+}

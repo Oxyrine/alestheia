@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "DISPUTE",
+  "confidence": 0.95,
+  "action": "DISPUTE_MESSAGE",
+  "allocation": null,
+  "message": {
+   "subject": "Regarding Quality Concern and Payment for INV-7004",
+   "body": "Dear Accounts Team,\n\nWe acknowledge your email regarding the quality issue reported for the recent lot under invoice INV-7004. We take quality matters very seriously and would like to review this immediately. Could you please share the inspection report or details regarding the store rejection so we can investigate and resolve this dispute promptly?\n\nSincerely,\nAccounts Receivable Team"
+  }
+ }
+}

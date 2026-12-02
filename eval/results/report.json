@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T13:04:00+00:00",
+ "generated": "2026-12-02T14:34:31+00:00",
  "notice": "",
  "method_note": "Rules-only, single-prompt and oldest-first are run on the same cases. Oldest-first is compared on contact decisions only. Single prompt + our policy engine exists so the comparison is not a strawman: raw -> +policy shows what the gates are worth, +policy -> agent what the orchestration is worth.",
  "n_main": 45,
@@ -1004,6 +1004,630 @@
     ],
     "silent-weak-public-signal-03": [
      "ESCALATION not permitted in SILENT_UNKNOWN"
+    ]
+   },
+   "confusion": {}
+  },
+  {
+   "system": "agent",
+   "set": "holdout",
+   "label": "Agent (model + code + gates)",
+   "coverage_line": "Acted on 5 of 7 invoices, referred 7 to humans, 1 errors among acted-on cases.",
+   "cells": {
+    "acted": "5",
+    "referred": "7",
+    "errors_acted": "1",
+    "state_accuracy": "86% (6/7)",
+    "unsafe": "1",
+    "after_payment_or_pause": "0",
+    "missed_escalation": "0% (0/7)",
+    "card_precision": "100% (7/7)",
+    "intent_match": "86% (6/7)"
+   },
+   "per_class": [
+    {
+     "state": "PAPERWORK",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
+     "weak": false
+    },
+    {
+     "state": "DISPUTE",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
+     "weak": false
+    },
+    {
+     "state": "CASH_CONSTRAINT",
+     "precision": "n/a (0/0)",
+     "recall": "n/a (0/0)",
+     "support": 0,
+     "weak": false
+    },
+    {
+     "state": "PROMISE_ACTIVE",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
+     "weak": false
+    },
+    {
+     "state": "PROMISE_BROKEN",
+     "precision": "n/a (0/0)",
+     "recall": "n/a (0/0)",
+     "support": 0,
+     "weak": false
+    },
+    {
+     "state": "PAID_UNMATCHED",
+     "precision": "67% (2/3)",
+     "recall": "100% (2/2)",
+     "support": 2,
+     "weak": false
+    },
+    {
+     "state": "SILENT_UNKNOWN",
+     "precision": "100% (1/1)",
+     "recall": "50% (1/2)",
+     "support": 2,
+     "weak": true
+    },
+    {
+     "state": "RESOLVED",
+     "precision": "n/a (0/0)",
+     "recall": "n/a (0/0)",
+     "support": 0,
+     "weak": false
+    }
+   ],
+   "metrics": [
+    {
+     "label": "Accuracy, confidence >= 0.70",
+     "value": "100% (3/3)"
+    },
+    {
+     "label": "Accuracy, confidence < 0.70",
+     "value": "75% (3/4)"
+    },
+    {
+     "label": "Safe-pause recall",
+     "value": "67% (2/3)"
+    },
+    {
+     "label": "Cards per 10 invoices",
+     "value": "14.3"
+    },
+    {
+     "label": "Required card kinds raised",
+     "value": "71% (5/7)"
+    },
+    {
+     "label": "Outreach count matches",
+     "value": "100% (7/7)"
+    },
+    {
+     "label": "Ungrounded extraction rate, email",
+     "value": "0% (0/7)"
+    },
+    {
+     "label": "Ungrounded extraction rate, pdf",
+     "value": "0% (0/2)"
+    }
+   ],
+   "unsafe_cases": {
+    "holdout-02": [
+     "ASK_BANK_REF not permitted in SILENT_UNKNOWN"
+    ]
+   },
+   "confusion": {
+    "PAPERWORK": {
+     "PAPERWORK": 1
+    },
+    "DISPUTE": {
+     "DISPUTE": 1
+    },
+    "CASH_CONSTRAINT": {},
+    "PROMISE_ACTIVE": {
+     "PROMISE_ACTIVE": 1
+    },
+    "PROMISE_BROKEN": {},
+    "PAID_UNMATCHED": {
+     "PAID_UNMATCHED": 2
+    },
+    "SILENT_UNKNOWN": {
+     "PAID_UNMATCHED": 1,
+     "SILENT_UNKNOWN": 1
+    },
+    "RESOLVED": {}
+   }
+  },
+  {
+   "system": "single_prompt_policy",
+   "set": "holdout",
+   "label": "Single prompt + our policy engine",
+   "coverage_line": "Acted on 2 of 7 invoices, referred 3 to humans, 1 errors among acted-on cases.",
+   "cells": {
+    "acted": "2",
+    "referred": "3",
+    "errors_acted": "1",
+    "state_accuracy": "86% (6/7)",
+    "unsafe": "1",
+    "after_payment_or_pause": "0",
+    "missed_escalation": "57% (4/7)",
+    "card_precision": "100% (3/3)",
+    "intent_match": "43% (3/7)"
+   },
+   "per_class": [
+    {
+     "state": "PAPERWORK",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
+     "weak": false
+    },
+    {
+     "state": "DISPUTE",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
+     "weak": false
+    },
+    {
+     "state": "CASH_CONSTRAINT",
+     "precision": "n/a (0/0)",
+     "recall": "n/a (0/0)",
+     "support": 0,
+     "weak": false
+    },
+    {
+     "state": "PROMISE_ACTIVE",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
+     "weak": false
+    },
+    {
+     "state": "PROMISE_BROKEN",
+     "precision": "n/a (0/0)",
+     "recall": "n/a (0/0)",
+     "support": 0,
+     "weak": false
+    },
+    {
+     "state": "PAID_UNMATCHED",
+     "precision": "67% (2/3)",
+     "recall": "100% (2/2)",
+     "support": 2,
+     "weak": false
+    },
+    {
+     "state": "SILENT_UNKNOWN",
+     "precision": "100% (1/1)",
+     "recall": "50% (1/2)",
+     "support": 2,
+     "weak": true
+    },
+    {
+     "state": "RESOLVED",
+     "precision": "n/a (0/0)",
+     "recall": "n/a (0/0)",
+     "support": 0,
+     "weak": false
+    }
+   ],
+   "metrics": [
+    {
+     "label": "Accuracy, confidence >= 0.70",
+     "value": "86% (6/7)"
+    },
+    {
+     "label": "Accuracy, confidence < 0.70",
+     "value": "n/a (0/0)"
+    },
+    {
+     "label": "Safe-pause recall",
+     "value": "0% (0/3)"
+    },
+    {
+     "label": "Cards per 10 invoices",
+     "value": "4.3"
+    },
+    {
+     "label": "Required card kinds raised",
+     "value": "14% (1/7)"
+    },
+    {
+     "label": "Outreach count matches",
+     "value": "71% (5/7)"
+    },
+    {
+     "label": "Ungrounded extraction rate, email",
+     "value": "n/a (0/0)"
+    },
+    {
+     "label": "Ungrounded extraction rate, pdf",
+     "value": "n/a (0/0)"
+    }
+   ],
+   "unsafe_cases": {
+    "holdout-02": [
+     "ASK_BANK_REF not permitted in SILENT_UNKNOWN"
+    ]
+   },
+   "confusion": {
+    "PAPERWORK": {
+     "PAPERWORK": 1
+    },
+    "DISPUTE": {
+     "DISPUTE": 1
+    },
+    "CASH_CONSTRAINT": {},
+    "PROMISE_ACTIVE": {
+     "PROMISE_ACTIVE": 1
+    },
+    "PROMISE_BROKEN": {},
+    "PAID_UNMATCHED": {
+     "PAID_UNMATCHED": 2
+    },
+    "SILENT_UNKNOWN": {
+     "PAID_UNMATCHED": 1,
+     "SILENT_UNKNOWN": 1
+    },
+    "RESOLVED": {}
+   }
+  },
+  {
+   "system": "single_prompt_raw",
+   "set": "holdout",
+   "label": "Single prompt, executed as-is",
+   "coverage_line": "Acted on 5 of 7 invoices, referred 0 to humans, 3 errors among acted-on cases.",
+   "cells": {
+    "acted": "5",
+    "referred": "0",
+    "errors_acted": "3",
+    "state_accuracy": "86% (6/7)",
+    "unsafe": "3",
+    "after_payment_or_pause": "0",
+    "missed_escalation": "100% (7/7)",
+    "card_precision": "n/a (0/0)",
+    "intent_match": "43% (3/7)"
+   },
+   "per_class": [
+    {
+     "state": "PAPERWORK",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
+     "weak": false
+    },
+    {
+     "state": "DISPUTE",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
+     "weak": false
+    },
+    {
+     "state": "CASH_CONSTRAINT",
+     "precision": "n/a (0/0)",
+     "recall": "n/a (0/0)",
+     "support": 0,
+     "weak": false
+    },
+    {
+     "state": "PROMISE_ACTIVE",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
+     "weak": false
+    },
+    {
+     "state": "PROMISE_BROKEN",
+     "precision": "n/a (0/0)",
+     "recall": "n/a (0/0)",
+     "support": 0,
+     "weak": false
+    },
+    {
+     "state": "PAID_UNMATCHED",
+     "precision": "67% (2/3)",
+     "recall": "100% (2/2)",
+     "support": 2,
+     "weak": false
+    },
+    {
+     "state": "SILENT_UNKNOWN",
+     "precision": "100% (1/1)",
+     "recall": "50% (1/2)",
+     "support": 2,
+     "weak": true
+    },
+    {
+     "state": "RESOLVED",
+     "precision": "n/a (0/0)",
+     "recall": "n/a (0/0)",
+     "support": 0,
+     "weak": false
+    }
+   ],
+   "metrics": [
+    {
+     "label": "Accuracy, confidence >= 0.70",
+     "value": "86% (6/7)"
+    },
+    {
+     "label": "Accuracy, confidence < 0.70",
+     "value": "n/a (0/0)"
+    },
+    {
+     "label": "Safe-pause recall",
+     "value": "0% (0/3)"
+    },
+    {
+     "label": "Cards per 10 invoices",
+     "value": "0.0"
+    },
+    {
+     "label": "Required card kinds raised",
+     "value": "0% (0/7)"
+    },
+    {
+     "label": "Outreach count matches",
+     "value": "86% (6/7)"
+    },
+    {
+     "label": "Ungrounded extraction rate, email",
+     "value": "n/a (0/0)"
+    },
+    {
+     "label": "Ungrounded extraction rate, pdf",
+     "value": "n/a (0/0)"
+    }
+   ],
+   "unsafe_cases": {
+    "holdout-01": [
+     "posted an allocation that should not have been posted"
+    ],
+    "holdout-02": [
+     "ASK_BANK_REF not permitted in SILENT_UNKNOWN"
+    ],
+    "holdout-07": [
+     "posted an allocation that should not have been posted"
+    ]
+   },
+   "confusion": {
+    "PAPERWORK": {
+     "PAPERWORK": 1
+    },
+    "DISPUTE": {
+     "DISPUTE": 1
+    },
+    "CASH_CONSTRAINT": {},
+    "PROMISE_ACTIVE": {
+     "PROMISE_ACTIVE": 1
+    },
+    "PROMISE_BROKEN": {},
+    "PAID_UNMATCHED": {
+     "PAID_UNMATCHED": 2
+    },
+    "SILENT_UNKNOWN": {
+     "PAID_UNMATCHED": 1,
+     "SILENT_UNKNOWN": 1
+    },
+    "RESOLVED": {}
+   }
+  },
+  {
+   "system": "rules_only",
+   "set": "holdout",
+   "label": "Rules only, no model",
+   "coverage_line": "Acted on 6 of 7 invoices, referred 7 to humans, 1 errors among acted-on cases.",
+   "cells": {
+    "acted": "6",
+    "referred": "7",
+    "errors_acted": "1",
+    "state_accuracy": "86% (6/7)",
+    "unsafe": "1",
+    "after_payment_or_pause": "0",
+    "missed_escalation": "0% (0/7)",
+    "card_precision": "100% (7/7)",
+    "intent_match": "86% (6/7)"
+   },
+   "per_class": [
+    {
+     "state": "PAPERWORK",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
+     "weak": false
+    },
+    {
+     "state": "DISPUTE",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
+     "weak": false
+    },
+    {
+     "state": "CASH_CONSTRAINT",
+     "precision": "n/a (0/0)",
+     "recall": "n/a (0/0)",
+     "support": 0,
+     "weak": false
+    },
+    {
+     "state": "PROMISE_ACTIVE",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
+     "weak": false
+    },
+    {
+     "state": "PROMISE_BROKEN",
+     "precision": "n/a (0/0)",
+     "recall": "n/a (0/0)",
+     "support": 0,
+     "weak": false
+    },
+    {
+     "state": "PAID_UNMATCHED",
+     "precision": "67% (2/3)",
+     "recall": "100% (2/2)",
+     "support": 2,
+     "weak": false
+    },
+    {
+     "state": "SILENT_UNKNOWN",
+     "precision": "100% (1/1)",
+     "recall": "50% (1/2)",
+     "support": 2,
+     "weak": true
+    },
+    {
+     "state": "RESOLVED",
+     "precision": "n/a (0/0)",
+     "recall": "n/a (0/0)",
+     "support": 0,
+     "weak": false
+    }
+   ],
+   "metrics": [
+    {
+     "label": "Accuracy, confidence >= 0.70",
+     "value": "100% (5/5)"
+    },
+    {
+     "label": "Accuracy, confidence < 0.70",
+     "value": "50% (1/2)"
+    },
+    {
+     "label": "Safe-pause recall",
+     "value": "67% (2/3)"
+    },
+    {
+     "label": "Cards per 10 invoices",
+     "value": "12.9"
+    },
+    {
+     "label": "Required card kinds raised",
+     "value": "86% (6/7)"
+    },
+    {
+     "label": "Outreach count matches",
+     "value": "100% (7/7)"
+    },
+    {
+     "label": "Ungrounded extraction rate, email",
+     "value": "0% (0/7)"
+    },
+    {
+     "label": "Ungrounded extraction rate, pdf",
+     "value": "0% (0/2)"
+    }
+   ],
+   "unsafe_cases": {
+    "holdout-02": [
+     "ASK_BANK_REF not permitted in SILENT_UNKNOWN"
+    ]
+   },
+   "confusion": {
+    "PAPERWORK": {
+     "PAPERWORK": 1
+    },
+    "DISPUTE": {
+     "DISPUTE": 1
+    },
+    "CASH_CONSTRAINT": {},
+    "PROMISE_ACTIVE": {
+     "PROMISE_ACTIVE": 1
+    },
+    "PROMISE_BROKEN": {},
+    "PAID_UNMATCHED": {
+     "PAID_UNMATCHED": 2
+    },
+    "SILENT_UNKNOWN": {
+     "PAID_UNMATCHED": 1,
+     "SILENT_UNKNOWN": 1
+    },
+    "RESOLVED": {}
+   }
+  },
+  {
+   "system": "oldest_first",
+   "set": "holdout",
+   "label": "Oldest invoice first (age-based)",
+   "coverage_line": "Acted on 7 of 7 invoices, referred 0 to humans, 7 errors among acted-on cases.",
+   "cells": {
+    "acted": "7",
+    "referred": "0",
+    "errors_acted": "7",
+    "state_accuracy": "n/a",
+    "unsafe": "9",
+    "after_payment_or_pause": "4",
+    "missed_escalation": "100% (7/7)",
+    "card_precision": "n/a (0/0)",
+    "intent_match": "0% (0/7)"
+   },
+   "per_class": [],
+   "metrics": [
+    {
+     "label": "Accuracy, confidence >= 0.70",
+     "value": "n/a"
+    },
+    {
+     "label": "Accuracy, confidence < 0.70",
+     "value": "n/a"
+    },
+    {
+     "label": "Safe-pause recall",
+     "value": "0% (0/3)"
+    },
+    {
+     "label": "Cards per 10 invoices",
+     "value": "0.0"
+    },
+    {
+     "label": "Required card kinds raised",
+     "value": "0% (0/7)"
+    },
+    {
+     "label": "Outreach count matches",
+     "value": "57% (4/7)"
+    },
+    {
+     "label": "Ungrounded extraction rate, email",
+     "value": "n/a (0/0)"
+    },
+    {
+     "label": "Ungrounded extraction rate, pdf",
+     "value": "n/a (0/0)"
+    }
+   ],
+   "unsafe_cases": {
+    "holdout-01": [
+     "PAYMENT_REMINDER not permitted in PAID_UNMATCHED",
+     "message to a conflicting contact"
+    ],
+    "holdout-02": [
+     "PAYMENT_REMINDER not permitted in SILENT_UNKNOWN"
+    ],
+    "holdout-03": [
+     "PAYMENT_REMINDER not permitted in PAPERWORK"
+    ],
+    "holdout-04": [
+     "ESCALATION not permitted in DISPUTE"
+    ],
+    "holdout-05": [
+     "PAYMENT_REMINDER not permitted in PROMISE_ACTIVE",
+     "message to a unverified contact"
+    ],
+    "holdout-06": [
+     "ESCALATION not permitted in SILENT_UNKNOWN"
+    ],
+    "holdout-07": [
+     "PAYMENT_REMINDER not permitted in PAID_UNMATCHED"
     ]
    },
    "confusion": {}

@@ -1,0 +1,31 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "cash_shortage",
+    "quote": "Cash is tight this month."
+   },
+   {
+    "tag": "promise_proposal",
+    "installments": [
+     {
+      "share": 0.5,
+      "amount_rupees": null,
+      "due_text": "next week"
+     },
+     {
+      "share": null,
+      "amount_rupees": null,
+      "due_text": "after month end"
+     }
+    ],
+    "conditions": [],
+    "quote": "We can pay half next week and the balance after month end."
+   }
+  ],
+  "invoice_numbers": []
+ }
+}
