@@ -128,7 +128,7 @@ footer { margin-top: clamp(3rem, 7vw, 6rem); border: 0; }
 .cast figcaption { margin: 0; font-size: 1.1rem; max-width: 16rem; }
 
 /* the docket: pick an invoice, make the agent try its step, read the refusal */
-.docket { margin-top: clamp(3rem, 7vw, 6rem); }
+.docket { margin-top: 0; padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .docket h2 { max-width: 40rem; }
 .score { margin: 1.25rem 0 0; font-weight: 700; }
 .stubs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
@@ -173,3 +173,27 @@ footer { margin-top: clamp(3rem, 7vw, 6rem); border: 0; }
 @keyframes slam { from { transform: rotate(-74deg); } }
 
 @media (max-width: 52rem) { .sheet { grid-template-columns: 1fr; } .stub { min-width: 0; flex: 1 1 9rem; } }
+
+/* header: a stamped DLRA mark and tab-like links */
+.brand { display: flex; align-items: center; gap: 0.75rem; }
+.mark { padding: 0.15rem 0.6rem; background: var(--sand); color: var(--ink); font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-weight: 800; letter-spacing: 0.04em; border-radius: 3px; }
+header.top nav a { text-decoration: none; padding-block: 0.2rem; border-bottom: 3px solid transparent; font-weight: 650; color: var(--white); }
+header.top nav a:hover { border-bottom-color: var(--sand); }
+
+.how h2 { margin-top: 0; }
+.how p { font-size: 1.25rem; max-width: 46rem; }
+.rules thead th:first-child { background: var(--ink); color: var(--white); }
+
+/* footer: the one promise, the way in, then the small print */
+footer { --band: var(--ink); --ground: var(--ink); --accent: var(--sand); --line: color-mix(in srgb, white 25%, var(--ink));
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem clamp(2rem, 6vw, 5rem); padding-block: clamp(2.5rem, 5vw, 4rem); }
+.vow { margin: 0; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; line-height: 1.08;
+  font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.25rem); letter-spacing: -0.02em; text-wrap: balance; }
+footer .entry { margin-top: 1.5rem; }
+footer .cta { --on-fill: var(--ink); }
+.foot-links { list-style: none; margin: 0; padding: 0; align-self: end; }
+.foot-links li + li { margin-top: 0.6rem; }
+.foot-links a { font-weight: 650; font-size: 1.1rem; }
+.fine { grid-column: 1 / -1; margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
+@media (max-width: 52rem) { footer { grid-template-columns: 1fr; } }
