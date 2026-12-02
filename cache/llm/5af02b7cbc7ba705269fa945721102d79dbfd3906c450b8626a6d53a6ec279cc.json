@@ -1,0 +1,11 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "cited_evidence_ids": [],
+  "rationale": "Unallocated receipt from buyer (1) and no confirmed cash, indicating payment made but not yet allocated to the invoice."
+ }
+}

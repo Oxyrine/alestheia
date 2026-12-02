@@ -1,0 +1,15 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E2",
+   "E3",
+   "E4"
+  ],
+  "rationale": "The buyer acknowledged the statement of account, but no payment, promise, dispute, or paperwork issue has been raised regarding the overdue invoice. Thus, nothing else fits."
+ }
+}

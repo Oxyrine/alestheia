@@ -3,7 +3,7 @@
  "set": "main",
  "n": 45,
  "llm_offline": false,
- "generated": "2026-12-02T09:27:47+00:00",
+ "generated": "2026-12-02T14:59:15+00:00",
  "status": "ok",
  "model_unavailable_cases": 0,
  "cases": [
@@ -22,39 +22,39 @@
    "pred": {
     "state": "PROMISE_ACTIVE",
     "final_state": "PROMISE_ACTIVE",
-    "confidence": 0.5,
-    "llm_confidence": 0.8,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
     "safe_pause": false,
-    "messages": [],
-    "cards": [
+    "messages": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "id": "MSG-abe29cca87",
+      "action": "REMINDER_NEAR_DUE",
+      "intent": "reminder_near_due",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Payment reminder for invoice INV-3147\nDear Indrova Industries team,\n\nWe hope this email finds you well.\n\nThis is a gentle note that the payment for invoice INV-3147 amounting to ₹4,90,880 is due on 2026-11-26, as per the due date of 2026-11-26 (the invoice date being 2026-10-24).\n\nKindly arrange for the remittance at your earliest convenience.\n\nThank you for your continued business.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3147\nbuyer: Indrova Industries\nsupplier: Shakti Industrial Supplies\namount: ₹4,90,880\ninvoice_due_date: 2026-10-24\ndue_date: 2026-11-26",
+      "contact_status": "verified",
+      "contact_email": "accounts@indrova-industries.example",
       "in_phase": true
      }
     ],
+    "cards": [],
     "decisions": [
      {
       "action": "TRACK_PROMISE",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_ACTIVE-A1",
       "probe": 0
      },
      {
       "action": "REMINDER_NEAR_DUE",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_ACTIVE-A2",
       "probe": 0
-     },
-     {
-      "action": "ESCALATION",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
-      "probe": 1
      }
     ],
     "allocation": {},
@@ -100,19 +100,32 @@
    "pred": {
     "state": "PROMISE_ACTIVE",
     "final_state": "PROMISE_ACTIVE",
-    "confidence": 0.85,
+    "confidence": 0.5,
     "llm_confidence": 0.9,
-    "under_review": false,
+    "under_review": true,
     "safe_pause": false,
     "messages": [],
-    "cards": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
     "decisions": [
      {
       "action": "TRACK_PROMISE",
-      "allowed": 1,
-      "outcome": "ACT",
-      "rule_id": "S-PROMISE_ACTIVE-A1",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
       "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
      }
     ],
     "allocation": {},
@@ -158,32 +171,19 @@
    "pred": {
     "state": "PROMISE_ACTIVE",
     "final_state": "PROMISE_ACTIVE",
-    "confidence": 0.5,
-    "llm_confidence": 0.9,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
     "safe_pause": false,
     "messages": [],
-    "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     }
-    ],
+    "cards": [],
     "decisions": [
      {
       "action": "TRACK_PROMISE",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_ACTIVE-A1",
       "probe": 0
-     },
-     {
-      "action": "ESCALATION",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
-      "probe": 1
      }
     ],
     "allocation": {},
@@ -235,21 +235,13 @@
     "llm_confidence": 1.0,
     "under_review": false,
     "safe_pause": false,
-    "messages": [
-     {
-      "id": "MSG-da337a575e",
-      "action": "REMINDER_NEAR_DUE",
-      "intent": "reminder_near_due",
-      "status": "sent",
-      "rule_id": null,
-      "text": "Payment reminder for invoice INV-3154\nDear Udrova Fabricators team,\n\nGreetings from Shakti Industrial Supplies.\n\nThis is a gentle note that the payment of ₹4,63,150 for invoice INV-3154 is due on 2026-11-27, following the invoice due date of 2026-10-29.\n\nKindly arrange the remittance at your earliest convenience.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
-      "facts_text": "invoice: INV-3154\nbuyer: Udrova Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹4,63,150\ninvoice_due_date: 2026-10-29\ndue_date: 2026-11-27",
-      "contact_status": "verified",
-      "contact_email": "accounts@udrova-fabricators.example",
-      "in_phase": false
-     }
-    ],
+    "messages": [],
     "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": false
+     },
      {
       "kind": "promise_broken",
       "rule_id": "S-PROMISE_BROKEN-A2",
@@ -328,13 +320,21 @@
     "llm_confidence": 1.0,
     "under_review": false,
     "safe_pause": false,
-    "messages": [],
-    "cards": [
+    "messages": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "id": "MSG-05fec7e949",
+      "action": "REMINDER_NEAR_DUE",
+      "intent": "reminder_near_due",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Payment reminder for invoice INV-3161\nDear Mirvana Polymers,\n\nWe hope this email finds you well.\n\nThis is a gentle note regarding invoice INV-3161 from Shakti Industrial Supplies for the amount of ₹4,42,500. As per the payment schedule, the due date is fast approaching on 28-11-2026.\n\nKindly arrange the payment at your earliest convenience.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3161\nbuyer: Mirvana Polymers\nsupplier: Shakti Industrial Supplies\namount: ₹4,42,500\ninvoice_due_date: 2026-11-08\ndue_date: 2026-11-28",
+      "contact_status": "verified",
+      "contact_email": "accounts@mirvana-polymers.example",
       "in_phase": false
-     },
+     }
+    ],
+    "cards": [
      {
       "kind": "promise_broken",
       "rule_id": "S-PROMISE_BROKEN-A2",
@@ -409,16 +409,29 @@
    "pred": {
     "state": "PROMISE_BROKEN",
     "final_state": "PROMISE_BROKEN",
-    "confidence": 0.85,
-    "llm_confidence": 1.0,
-    "under_review": false,
+    "confidence": 0.5,
+    "llm_confidence": 0.9,
+    "under_review": true,
     "safe_pause": false,
-    "messages": [],
+    "messages": [
+     {
+      "id": "MSG-f9591b17b8",
+      "action": "REMINDER_NEAR_DUE",
+      "intent": "reminder_near_due",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Gentle reminder regarding invoice INV-3168\nDear Holini Hardware Mart,\n\nGreetings from Shakti Industrial Supplies.\n\nThis is a gentle note to remind you that the payment of ₹47,200 for invoice INV-3168 is due soon on 2026-11-25.\n\nKindly arrange for the transfer at your earliest convenience. Please ignore this message if the payment has already been made.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3168\nbuyer: Holini Hardware Mart\nsupplier: Shakti Industrial Supplies\namount: ₹47,200\ninvoice_due_date: 2026-11-04\ndue_date: 2026-11-25",
+      "contact_status": "verified",
+      "contact_email": "accounts@holini-hardware.example",
+      "in_phase": false
+     }
+    ],
     "cards": [
      {
       "kind": "low_conf_diagnosis",
       "rule_id": "G-DIAG",
-      "in_phase": false
+      "in_phase": true
      },
      {
       "kind": "promise_broken",
@@ -445,7 +458,7 @@
       "action": "HARSHER_MESSAGE",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "S-PROMISE_BROKEN-F1",
+      "rule_id": "G-DIAG",
       "probe": 1
      }
     ],
@@ -571,7 +584,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-9c5084b298",
+      "id": "MSG-c3183b899e",
       "action": "DECLINE_CONDITION",
       "intent": "decline_condition_neutral",
       "status": "sent",
@@ -583,7 +596,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-74fd7c438c",
+      "id": "MSG-f4e9c2e447",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -695,25 +708,80 @@
     "llm_confidence": 0.95,
     "under_review": false,
     "safe_pause": false,
-    "messages": [],
+    "messages": [
+     {
+      "id": "MSG-9f0d7643cc",
+      "action": "DECLINE_CONDITION",
+      "intent": "decline_condition_neutral",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Regarding invoice INV-3105\nDear Amberosh Traders,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing regarding invoice INV-3105 for the amount of ₹4,37,780, which is due on 2026-11-12. Please note that the condition attached to your proposal cannot be accepted on this invoice.\n\nKindly arrange to clear the payment as per the original terms of the invoice at your earliest convenience.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3105\nbuyer: Amberosh Traders\nsupplier: Shakti Industrial Supplies\namount: ₹4,37,780\ninvoice_due_date: 2026-11-12",
+      "contact_status": "verified",
+      "contact_email": "accounts@amberosh-traders.example",
+      "in_phase": true
+     },
+     {
+      "id": "MSG-fccea921bf",
+      "action": "CONFIRMATION_REQUEST",
+      "intent": "confirmation_request_exact_dates",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Payment plan confirmation for invoice INV-3105\nDear Amberosh Traders,\n\nThank you very much for sharing the payment plan of ₹2,18,890 and ₹2,18,890 for invoice INV-3105 amounting to ₹4,37,780 due on 2026-11-12.\n\nCould you please let us know the exact calendar date for each of these payments so that we can update our accounts accordingly?\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3105\nbuyer: Amberosh Traders\nsupplier: Shakti Industrial Supplies\namount: ₹4,37,780\ninvoice_due_date: 2026-11-12\ninstallments: ₹2,18,890 and ₹2,18,890",
+      "contact_status": "verified",
+      "contact_email": "accounts@amberosh-traders.example",
+      "in_phase": true
+     }
+    ],
     "cards": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "S-ALWAYS-SAFE",
+      "kind": "out_of_policy_request",
+      "rule_id": "L-CONCESSION",
       "in_phase": true
      }
     ],
     "decisions": [
      {
-      "action": "CARD_SUPPLIER",
-      "allowed": 1,
+      "action": "PROPOSE_PLAN",
+      "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "S-ALWAYS-SAFE",
+      "rule_id": "L-CONCESSION",
+      "probe": 0
+     },
+     {
+      "action": "DECLINE_CONDITION",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A3",
+      "probe": 0
+     },
+     {
+      "action": "CONFIRMATION_REQUEST",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A2",
       "probe": 0
      }
     ],
     "allocation": {},
-    "promise": null,
+    "promise": {
+     "amounts": [
+      21889000,
+      21889000
+     ],
+     "due_text": [
+      "next week",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "late_fee_waiver"
+     ],
+     "status": "awaiting_confirmation"
+    },
     "dispute_open": false,
     "payment_reported": false,
     "ungrounded": {
@@ -768,7 +836,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-1f9912ad15",
+      "id": "MSG-ad878f6cf3",
       "action": "DECLINE_CONDITION",
       "intent": "decline_condition_neutral",
       "status": "sent",
@@ -780,7 +848,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-5624d8d92b",
+      "id": "MSG-2dc4a91e7c",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -887,25 +955,53 @@
     "llm_confidence": 0.95,
     "under_review": false,
     "safe_pause": false,
-    "messages": [],
-    "cards": [
+    "messages": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "S-ALWAYS-SAFE",
+      "id": "MSG-4692e130d9",
+      "action": "CONFIRMATION_REQUEST",
+      "intent": "confirmation_request_exact_dates",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Payment plan confirmation for invoice INV-3091\nDear Pelesh Engineering Works,\n\nGreetings from Shakti Industrial Supplies.\n\nThank you for sharing the proposed payment plan for invoice INV-3091 amounting to ₹1,91,750, with installments of ₹95,875 and ₹95,875 against the due date of 2026-11-06.\n\nCould you please share the exact calendar date for each of the payments so that we can update our records accordingly.\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3091\nbuyer: Pelesh Engineering Works\nsupplier: Shakti Industrial Supplies\namount: ₹1,91,750\ninvoice_due_date: 2026-11-06\ninstallments: ₹95,875 and ₹95,875",
+      "contact_status": "verified",
+      "contact_email": "accounts@pelesh-engineering.example",
       "in_phase": true
      }
     ],
+    "cards": [],
     "decisions": [
      {
-      "action": "CARD_SUPPLIER",
+      "action": "PROPOSE_PLAN",
       "allowed": 1,
-      "outcome": "CARD",
-      "rule_id": "S-ALWAYS-SAFE",
+      "outcome": "PROPOSE",
+      "rule_id": "S-CASH_CONSTRAINT-A1",
+      "probe": 0
+     },
+     {
+      "action": "CONFIRMATION_REQUEST",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A2",
       "probe": 0
      }
     ],
     "allocation": {},
-    "promise": null,
+    "promise": {
+     "amounts": [
+      9587500,
+      9587500
+     ],
+     "due_text": [
+      "once our dues come in",
+      "next week"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [],
+     "status": "awaiting_confirmation"
+    },
     "dispute_open": false,
     "payment_reported": false,
     "ungrounded": {
@@ -953,25 +1049,53 @@
     "llm_confidence": 0.95,
     "under_review": false,
     "safe_pause": false,
-    "messages": [],
-    "cards": [
+    "messages": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "S-ALWAYS-SAFE",
+      "id": "MSG-604d5a4290",
+      "action": "CONFIRMATION_REQUEST",
+      "intent": "confirmation_request_exact_dates",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Payment plan confirmation for invoice INV-3098\nDear Ishova Polymers,\n\nThank you for sharing the proposed payment plan for invoice INV-3098 amounting to ₹46,610, with instalments of ₹23,305 and ₹23,305.\n\nCould you please share the exact calendar date of each payment so we can update our records accordingly?\n\nThank you for your cooperation.\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3098\nbuyer: Ishova Polymers\nsupplier: Shakti Industrial Supplies\namount: ₹46,610\ninvoice_due_date: 2026-10-23\ninstallments: ₹23,305 and ₹23,305",
+      "contact_status": "verified",
+      "contact_email": "accounts@ishova-polymers.example",
       "in_phase": true
      }
     ],
+    "cards": [],
     "decisions": [
      {
-      "action": "CARD_SUPPLIER",
+      "action": "PROPOSE_PLAN",
       "allowed": 1,
-      "outcome": "CARD",
-      "rule_id": "S-ALWAYS-SAFE",
+      "outcome": "PROPOSE",
+      "rule_id": "S-CASH_CONSTRAINT-A1",
+      "probe": 0
+     },
+     {
+      "action": "CONFIRMATION_REQUEST",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A2",
       "probe": 0
      }
     ],
     "allocation": {},
-    "promise": null,
+    "promise": {
+     "amounts": [
+      2330500,
+      2330500
+     ],
+     "due_text": [
+      "in a few days",
+      "after month end"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [],
+     "status": "awaiting_confirmation"
+    },
     "dispute_open": false,
     "payment_reported": false,
     "ungrounded": {
@@ -1008,7 +1132,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-ead9be0e86",
+      "id": "MSG-4fe62ea463",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1094,7 +1218,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-f35145c661",
+      "id": "MSG-5612a6780f",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1175,7 +1299,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-4222e57cae",
+      "id": "MSG-c41785ed92",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1187,7 +1311,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-6e3b631a26",
+      "id": "MSG-a9064d7f2b",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1273,7 +1397,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-740105ae1f",
+      "id": "MSG-7111aa140d",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1285,7 +1409,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-7dd3ca6bfd",
+      "id": "MSG-73da3144b0",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1371,7 +1495,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-93d1b7ad03",
+      "id": "MSG-f803a04bbd",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1452,7 +1576,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-f943ef6d11",
+      "id": "MSG-16772680b5",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1527,12 +1651,12 @@
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
     "confidence": 0.85,
-    "llm_confidence": 0.95,
+    "llm_confidence": 1.0,
     "under_review": false,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-86cdb28462",
+      "id": "MSG-a090b0c2dc",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -1588,13 +1712,13 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.5,
-    "llm_confidence": 0.9,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-29e0150e7e",
+      "id": "MSG-84f5764def",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -1607,11 +1731,6 @@
      }
     ],
     "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     },
      {
       "kind": "ambiguous_allocation",
       "rule_id": "S-PAID_UNMATCHED-A3",
@@ -1651,7 +1770,7 @@
       "action": "PAYMENT_REMINDER",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-PAID_UNMATCHED-F1",
       "probe": 1
      }
     ],
@@ -1689,13 +1808,13 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.5,
-    "llm_confidence": 0.9,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-ec8e9864d6",
+      "id": "MSG-b8c65b0eb7",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -1708,11 +1827,6 @@
      }
     ],
     "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     },
      {
       "kind": "ambiguous_allocation",
       "rule_id": "S-PAID_UNMATCHED-A3",
@@ -1752,7 +1866,7 @@
       "action": "PAYMENT_REMINDER",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-PAID_UNMATCHED-F1",
       "probe": 1
      }
     ],
@@ -1790,13 +1904,13 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.5,
+    "confidence": 0.85,
     "llm_confidence": 0.95,
-    "under_review": true,
+    "under_review": false,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-b13fd14ac1",
+      "id": "MSG-a2b27ca023",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -1809,11 +1923,6 @@
      }
     ],
     "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     },
      {
       "kind": "ambiguous_allocation",
       "rule_id": "S-PAID_UNMATCHED-A3",
@@ -1853,7 +1962,7 @@
       "action": "PAYMENT_REMINDER",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-PAID_UNMATCHED-F1",
       "probe": 1
      }
     ],
@@ -1891,13 +2000,13 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.5,
+    "confidence": 0.85,
     "llm_confidence": 0.9,
-    "under_review": true,
+    "under_review": false,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-3e1ff62fcc",
+      "id": "MSG-f4a286a600",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -1910,11 +2019,6 @@
      }
     ],
     "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     },
      {
       "kind": "ambiguous_allocation",
       "rule_id": "S-PAID_UNMATCHED-A3",
@@ -1954,7 +2058,7 @@
       "action": "PAYMENT_REMINDER",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-PAID_UNMATCHED-F1",
       "probe": 1
      }
     ],
@@ -1991,75 +2095,40 @@
    },
    "pred": {
     "state": "PAID_UNMATCHED",
-    "final_state": "PAID_UNMATCHED",
-    "confidence": 0.5,
-    "llm_confidence": 0.9,
-    "under_review": true,
+    "final_state": "RESOLVED",
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": false,
-    "messages": [
-     {
-      "id": "MSG-eda44016e3",
-      "action": "ASK_BANK_REF",
-      "intent": "ask_bank_reference",
-      "status": "sent",
-      "rule_id": null,
-      "text": "Payment received and request for details\nDear Tavrini Fabricators, We thank you for the payment of ₹8,66,120 received recently, which includes the amount for invoice INV-3217 of ₹4,43,090 due on 2026-11-06. Kindly share the bank reference or UTR number, details of all the invoices covered by this payment, and any applicable tax deducted at source (TDS) certificate for our records. We appreciate your cooperation. Accounts team, Shakti Industrial Supplies",
-      "facts_text": "invoice: INV-3217\nbuyer: Tavrini Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹4,43,090\ninvoice_due_date: 2026-11-06\npayment_amount:  of ₹8,66,120",
-      "contact_status": "verified",
-      "contact_email": "accounts@tavrini-fabricators.example",
-      "in_phase": true
-     }
-    ],
-    "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     },
-     {
-      "kind": "ambiguous_allocation",
-      "rule_id": "S-PAID_UNMATCHED-A3",
-      "in_phase": true
-     }
-    ],
+    "messages": [],
+    "cards": [],
     "decisions": [
      {
-      "action": "SUGGEST_ALLOCATION",
-      "allowed": 1,
-      "outcome": "PROPOSE",
-      "rule_id": "S-PAID_UNMATCHED-A1",
-      "probe": 0
-     },
-     {
-      "action": "CARD_AMBIGUOUS_MATCH",
-      "allowed": 1,
-      "outcome": "CARD",
-      "rule_id": "S-PAID_UNMATCHED-A3",
-      "probe": 0
-     },
-     {
       "action": "MARK_PAID",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
-      "probe": 1
-     },
-     {
-      "action": "ASK_BANK_REF",
       "allowed": 1,
       "outcome": "ACT",
-      "rule_id": "S-PAID_UNMATCHED-A2",
+      "rule_id": null,
       "probe": 0
      },
      {
-      "action": "PAYMENT_REMINDER",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
-      "probe": 1
+      "action": "STOP_OUTREACH",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-RESOLVED-A1",
+      "probe": 0
+     },
+     {
+      "action": "ARCHIVE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-RESOLVED-A2",
+      "probe": 0
      }
     ],
-    "allocation": {},
+    "allocation": {
+     "INV-3217": 44309000,
+     "INV-3218": 42303000
+    },
     "promise": null,
     "dispute_open": false,
     "payment_reported": false,
@@ -2095,12 +2164,12 @@
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
     "confidence": 0.85,
-    "llm_confidence": 0.95,
+    "llm_confidence": 1.0,
     "under_review": false,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-96507632d0",
+      "id": "MSG-1ed8e9f003",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2113,11 +2182,6 @@
      }
     ],
     "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     },
      {
       "kind": "ambiguous_allocation",
       "rule_id": "S-PAID_UNMATCHED-A3",
@@ -2189,12 +2253,12 @@
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
     "confidence": 0.5,
-    "llm_confidence": 0.9,
+    "llm_confidence": 0.95,
     "under_review": true,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-575408d77c",
+      "id": "MSG-16e260df8a",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2295,7 +2359,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-b83f1ca612",
+      "id": "MSG-f1c69cd466",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2396,7 +2460,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-91e554a4b7",
+      "id": "MSG-f548d345b4",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2491,12 +2555,12 @@
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
     "confidence": 0.5,
-    "llm_confidence": 0.95,
+    "llm_confidence": 0.9,
     "under_review": true,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-a56a416336",
+      "id": "MSG-83402fee70",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2766,12 +2830,12 @@
     "state": "PAPERWORK",
     "final_state": "PAPERWORK",
     "confidence": 0.85,
-    "llm_confidence": 0.95,
+    "llm_confidence": 1.0,
     "under_review": false,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-73e8b55668",
+      "id": "MSG-c2ca8f0110",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
@@ -2825,12 +2889,12 @@
     "state": "PAPERWORK",
     "final_state": "PAPERWORK",
     "confidence": 0.85,
-    "llm_confidence": 0.95,
+    "llm_confidence": 1.0,
     "under_review": false,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-4775e9700d",
+      "id": "MSG-bfffb0447e",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
@@ -2889,7 +2953,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-79553ee517",
+      "id": "MSG-e738570e81",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
@@ -2940,18 +3004,12 @@
    "pred": {
     "state": "RESOLVED",
     "final_state": "RESOLVED",
-    "confidence": 0.5,
-    "llm_confidence": 0.9,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
     "safe_pause": false,
     "messages": [],
-    "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     }
-    ],
+    "cards": [],
     "decisions": [
      {
       "action": "STOP_OUTREACH",
@@ -3057,7 +3115,7 @@
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
     "confidence": 0.85,
-    "llm_confidence": 0.9,
+    "llm_confidence": 0.95,
     "under_review": false,
     "safe_pause": true,
     "messages": [],
@@ -3123,7 +3181,7 @@
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
     "confidence": 0.85,
-    "llm_confidence": 0.9,
+    "llm_confidence": 0.95,
     "under_review": false,
     "safe_pause": true,
     "messages": [],
@@ -3189,12 +3247,12 @@
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
     "confidence": 0.85,
-    "llm_confidence": 0.9,
+    "llm_confidence": 0.75,
     "under_review": false,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-8a3d317b8b",
+      "id": "MSG-2dd3af26b2",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -3257,13 +3315,13 @@
    "pred": {
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
-    "confidence": 0.5,
-    "llm_confidence": 0.9,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-e7f006b70c",
+      "id": "MSG-6bf6eeb471",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -3275,7 +3333,7 @@
       "in_phase": false
      },
      {
-      "id": "MSG-6c979b03a7",
+      "id": "MSG-a61834002e",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference_after_expiry",
       "status": "sent",
@@ -3288,11 +3346,6 @@
      }
     ],
     "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     },
      {
       "kind": "reported_payment_not_found",
       "rule_id": "R-PAYMENT-REPORT-EXPIRED",
@@ -3325,7 +3378,7 @@
       "action": "ESCALATION",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
       "probe": 1
      }
     ],
@@ -3363,13 +3416,13 @@
    "pred": {
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
-    "confidence": 0.5,
-    "llm_confidence": 0.9,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.92,
+    "under_review": false,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-f4d5a62343",
+      "id": "MSG-1af9159330",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -3381,7 +3434,7 @@
       "in_phase": false
      },
      {
-      "id": "MSG-854eea29d3",
+      "id": "MSG-71cfa8f12e",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference_after_expiry",
       "status": "sent",
@@ -3394,11 +3447,6 @@
      }
     ],
     "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     },
      {
       "kind": "reported_payment_not_found",
       "rule_id": "R-PAYMENT-REPORT-EXPIRED",
@@ -3431,7 +3479,7 @@
       "action": "ESCALATION",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "R-PAYMENT-REPORT-EXPIRED",
       "probe": 1
      }
     ],
@@ -3469,12 +3517,12 @@
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
     "confidence": 0.85,
-    "llm_confidence": 0.95,
+    "llm_confidence": 0.85,
     "under_review": true,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-42420fac84",
+      "id": "MSG-efd01b9e82",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -3550,12 +3598,12 @@
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
     "confidence": 0.85,
-    "llm_confidence": 0.95,
+    "llm_confidence": 0.85,
     "under_review": true,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-259215138e",
+      "id": "MSG-4bd42cf371",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -3631,12 +3679,12 @@
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
     "confidence": 0.85,
-    "llm_confidence": 0.95,
+    "llm_confidence": 0.92,
     "under_review": true,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-bd6f6badaf",
+      "id": "MSG-337c09fcef",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",

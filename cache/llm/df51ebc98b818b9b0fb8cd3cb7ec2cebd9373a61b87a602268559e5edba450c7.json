@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment plan confirmation for invoice INV-3105",
+  "body": "Dear Amberosh Traders,\n\nThank you very much for sharing the payment plan of ₹2,18,890 and ₹2,18,890 for invoice INV-3105 amounting to ₹4,37,780 due on 2026-11-12.\n\nCould you please let us know the exact calendar date for each of these payments so that we can update our accounts accordingly?\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

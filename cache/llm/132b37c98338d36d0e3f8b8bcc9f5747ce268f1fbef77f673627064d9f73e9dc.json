@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E3",
+   "E4"
+  ],
+  "rationale": "The buyer accepts the invoice amount and proposes clearing it in two parts, but has not yet confirmed exact dates, indicating a cash constraint."
+ }
+}

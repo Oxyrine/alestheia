@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.75,
+  "cited_evidence_ids": [
+   "E1",
+   "E3"
+  ],
+  "rationale": "Buyer acknowledges the debt but gives no payment, plan, or documentation; no promise, cash, dispute, or receipt evidence, so the case fits SILENT_UNKNOWN."
+ }
+}

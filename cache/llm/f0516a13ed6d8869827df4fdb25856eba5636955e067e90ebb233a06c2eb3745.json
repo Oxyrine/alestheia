@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment plan confirmation for invoice INV-3098",
+  "body": "Dear Ishova Polymers,\n\nThank you for sharing the proposed payment plan for invoice INV-3098 amounting to ₹46,610, with instalments of ₹23,305 and ₹23,305.\n\nCould you please share the exact calendar date of each payment so we can update our records accordingly?\n\nThank you for your cooperation.\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

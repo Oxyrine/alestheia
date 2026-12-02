@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PROMISE_BROKEN",
+  "confidence": 1.0,
+  "cited_evidence_ids": [
+   "E1",
+   "E3"
+  ],
+  "rationale": "Case facts explicitly indicate promise_status is broken. The buyer acknowledged the debt, but no payment or active promise exists."
+ }
+}

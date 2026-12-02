@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Gentle reminder regarding invoice INV-3168",
+  "body": "Dear Holini Hardware Mart,\n\nGreetings from Shakti Industrial Supplies.\n\nThis is a gentle note to remind you that the payment of ₹47,200 for invoice INV-3168 is due soon on 2026-11-25.\n\nKindly arrange for the transfer at your earliest convenience. Please ignore this message if the payment has already been made.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

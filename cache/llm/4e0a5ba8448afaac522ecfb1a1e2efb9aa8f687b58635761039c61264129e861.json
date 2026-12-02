@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.9,
+  "cited_evidence_ids": [
+   "E1",
+   "E3"
+  ],
+  "rationale": "The buyer acknowledged the statement, but no payment plan, active promise, dispute, or cash constraint has been established. Since nothing else fits, it defaults to SILENT_UNKNOWN."
+ }
+}

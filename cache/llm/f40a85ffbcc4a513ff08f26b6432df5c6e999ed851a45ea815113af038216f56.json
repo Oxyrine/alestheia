@@ -1,0 +1,15 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.9,
+  "cited_evidence_ids": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "rationale": "The buyer acknowledged the statement and tallied it with their books, which only shows they are in touch. It is not a payment, a plan, or a cash constraint, so SILENT_UNKNOWN fits best."
+ }
+}

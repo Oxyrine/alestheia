@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.92,
+  "cited_evidence_ids": [
+   "E4",
+   "E3"
+  ],
+  "rationale": "Invoice is open with no payment, no dispute, no promise, and no documented paperwork issue; buyer's reply provides no actionable information."
+ }
+}

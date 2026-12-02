@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E1",
+   "E3"
+  ],
+  "rationale": "The buyer acknowledges the debt and admits to a cash shortage while proposing a flexible payment schedule without exact confirmed dates, which points directly to a cash constraint."
+ }
+}

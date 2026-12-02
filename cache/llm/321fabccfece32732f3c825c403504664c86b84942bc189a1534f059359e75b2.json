@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.9,
+  "cited_evidence_ids": [
+   "E1",
+   "E3"
+  ],
+  "rationale": "A routine reply acknowledging the statement confirms contact, but no payment, promise, dispute, or cash constraint has been established."
+ }
+}

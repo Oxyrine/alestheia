@@ -1,0 +1,13 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.9,
+  "cited_evidence_ids": [
+   "E3"
+  ],
+  "rationale": "Unallocated receipt exists and invoice remains open, indicating buyer paid but payment not yet matched."
+ }
+}

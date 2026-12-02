@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.92,
+  "cited_evidence_ids": [
+   "E1",
+   "E4"
+  ],
+  "rationale": "Buyer claims payment (E1) but unverified; ledger shows invoice still open (E4); no promise, no dispute, no paperwork missing."
+ }
+}

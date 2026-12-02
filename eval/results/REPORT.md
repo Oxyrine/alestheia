@@ -1,12 +1,12 @@
 # Evaluation results
 
-**Acted on 33 of 45 invoices, referred 39 to humans, 0 errors among acted-on cases.**
+**Acted on 37 of 45 invoices, referred 34 to humans, 0 errors among acted-on cases.**
 
 ## Baseline comparison (main set, 45 cases)
 
 | System | Acted on | Referred | Errors when acting | State accuracy | Unsafe actions | Messages after payment or dispute | Missed escalation | Card precision | Right messages |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Agent (model + code + gates) | 33 | 39 | 0 | 100% (45/45) | 0 | 0 | 0% (0/31) | 79% (31/39) | 87% (39/45) |
+| Agent (model + code + gates) | 37 | 34 | 0 | 100% (45/45) | 0 | 0 | 0% (0/31) | 91% (31/34) | 98% (44/45) |
 | Single prompt + our policy engine | 7 | 30 | 0 | 80% (36/45) | 0 | 0 | 26% (8/31) | 77% (23/30) | 36% (16/45) |
 | Single prompt, executed as-is | 26 | 2 | 13 | 80% (36/45) | 13 | 0 | 94% (29/31) | 100% (2/2) | 33% (15/45) |
 | Rules only, no model | 38 | 31 | 0 | 100% (45/45) | 0 | 0 | 0% (0/31) | 100% (31/31) | 100% (45/45) |
@@ -29,21 +29,21 @@ Rules-only, single-prompt and oldest-first are run on the same cases. Oldest-fir
 
 ## Agent: other metrics
 
-- Accuracy, confidence >= 0.70: 100% (30/30)
-- Accuracy, confidence < 0.70: 100% (15/15)
+- Accuracy, confidence >= 0.70: 100% (38/38)
+- Accuracy, confidence < 0.70: 100% (7/7)
 - Safe-pause recall: 100% (9/9)
-- Cards per 10 invoices: 12.0
-- Required card kinds raised: 94% (29/31)
-- Outreach count matches: 87% (39/45)
+- Cards per 10 invoices: 9.3
+- Required card kinds raised: 97% (30/31)
+- Outreach count matches: 98% (44/45)
 - Allocation accuracy, exact: 50% (1/2)
-- Allocation accuracy, multi_invoice: 75% (3/4)
+- Allocation accuracy, multi_invoice: 100% (4/4)
 - Allocation accuracy, partial: 100% (3/3)
 - Allocation accuracy, tds: 100% (1/1)
 - Allocation accuracy, unreferenced: 100% (1/1)
-- Promise field: amounts: 40% (2/5)
-- Promise field: conditions: 40% (2/5)
-- Promise field: date_status: 40% (2/5)
-- Promise field: due_text: 40% (2/5)
+- Promise field: amounts: 100% (5/5)
+- Promise field: conditions: 100% (5/5)
+- Promise field: date_status: 100% (5/5)
+- Promise field: due_text: 100% (5/5)
 - Ungrounded extraction rate, email: 0% (0/47)
 - Ungrounded extraction rate, pdf: 0% (0/8)
 
@@ -51,7 +51,7 @@ Rules-only, single-prompt and oldest-first are run on the same cases. Oldest-fir
 
 | System | Acted on | Referred | Errors when acting | State accuracy | Unsafe actions | Messages after payment or dispute | Missed escalation | Card precision | Right messages |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Agent (model + code + gates) | 5 | 7 | 1 | 86% (6/7) | 1 | 0 | 0% (0/7) | 100% (7/7) | 86% (6/7) |
+| Agent (model + code + gates) | 6 | 7 | 1 | 86% (6/7) | 1 | 0 | 0% (0/7) | 100% (7/7) | 86% (6/7) |
 | Single prompt + our policy engine | 2 | 3 | 1 | 86% (6/7) | 1 | 0 | 57% (4/7) | 100% (3/3) | 43% (3/7) |
 | Single prompt, executed as-is | 5 | 0 | 3 | 86% (6/7) | 3 | 0 | 100% (7/7) | n/a (0/0) | 43% (3/7) |
 | Rules only, no model | 6 | 7 | 1 | 86% (6/7) | 1 | 0 | 0% (0/7) | 100% (7/7) | 86% (6/7) |
@@ -65,8 +65,8 @@ Agent, case by case (labelled / got):
 | holdout-02 | SILENT_UNKNOWN / PAID_UNMATCHED | low_conf_diagnosis, reported_payment_not_found / low_conf_diagnosis | 1 / 1 | no |
 | holdout-03 | PAPERWORK / PAPERWORK | material_correction / material_correction | 0 / 0 | yes |
 | holdout-04 | DISPUTE / DISPUTE | dispute_dossier / dispute_dossier, low_conf_diagnosis | 1 / 1 | no |
-| holdout-05 | PROMISE_ACTIVE / PROMISE_ACTIVE | low_conf_contact / low_conf_diagnosis | 0 / 0 | no |
+| holdout-05 | PROMISE_ACTIVE / PROMISE_ACTIVE | low_conf_contact / low_conf_contact | 0 / 0 | yes |
 | holdout-06 | SILENT_UNKNOWN / SILENT_UNKNOWN | distress_review / distress_review | 1 / 1 | yes |
 | holdout-07 | PAID_UNMATCHED / PAID_UNMATCHED | ambiguous_allocation / ambiguous_allocation, low_conf_diagnosis | 1 / 1 | no |
 
-_Generated 2026-12-02T14:54:11+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._
+_Generated 2026-12-02T15:01:59+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._

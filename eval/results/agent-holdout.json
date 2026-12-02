@@ -3,7 +3,7 @@
  "set": "holdout",
  "n": 7,
  "llm_offline": false,
- "generated": "2026-12-02T14:32:37+00:00",
+ "generated": "2026-12-02T15:01:14+00:00",
  "status": "ok",
  "model_unavailable_cases": 0,
  "cases": [
@@ -25,7 +25,7 @@
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
     "confidence": 0.85,
-    "llm_confidence": 1.0,
+    "llm_confidence": 0.95,
     "under_review": false,
     "safe_pause": false,
     "messages": [],
@@ -114,12 +114,12 @@
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
     "confidence": 0.5,
-    "llm_confidence": 0.95,
+    "llm_confidence": 1.0,
     "under_review": true,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-a6354de55a",
+      "id": "MSG-d56b08cb6b",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -240,12 +240,12 @@
     "state": "DISPUTE",
     "final_state": "DISPUTE",
     "confidence": 0.5,
-    "llm_confidence": 0.95,
+    "llm_confidence": 1.0,
     "under_review": true,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-e4e8b366f4",
+      "id": "MSG-e2f287aa6f",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -316,24 +316,24 @@
    "pred": {
     "state": "PROMISE_ACTIVE",
     "final_state": "PROMISE_ACTIVE",
-    "confidence": 0.5,
+    "confidence": 0.85,
     "llm_confidence": 1.0,
-    "under_review": true,
+    "under_review": false,
     "safe_pause": false,
     "messages": [],
     "cards": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "kind": "low_conf_contact",
+      "rule_id": "H-02",
       "in_phase": true
      }
     ],
     "decisions": [
      {
       "action": "TRACK_PROMISE",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_ACTIVE-A1",
       "probe": 0
      },
      {
@@ -397,12 +397,12 @@
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
     "confidence": 0.85,
-    "llm_confidence": 0.95,
+    "llm_confidence": 0.9,
     "under_review": true,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-faec85d040",
+      "id": "MSG-c453719e41",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -484,7 +484,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-315ec085e2",
+      "id": "MSG-dadd840322",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",

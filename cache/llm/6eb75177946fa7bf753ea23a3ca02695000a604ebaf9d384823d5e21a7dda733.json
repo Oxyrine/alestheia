@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment reminder for invoice INV-3147",
+  "body": "Dear Indrova Industries team,\n\nWe hope this email finds you well.\n\nThis is a gentle note that the payment for invoice INV-3147 amounting to ₹4,90,880 is due on 2026-11-26, as per the due date of 2026-11-26 (the invoice date being 2026-10-24).\n\nKindly arrange for the remittance at your earliest convenience.\n\nThank you for your continued business.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

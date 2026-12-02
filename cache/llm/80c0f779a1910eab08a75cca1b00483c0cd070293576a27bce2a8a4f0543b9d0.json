@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice INV-3105",
+  "body": "Dear Amberosh Traders,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing regarding invoice INV-3105 for the amount of ₹4,37,780, which is due on 2026-11-12. Please note that the condition attached to your proposal cannot be accepted on this invoice.\n\nKindly arrange to clear the payment as per the original terms of the invoice at your earliest convenience.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

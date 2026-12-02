@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.85,
+  "cited_evidence_ids": [
+   "E3",
+   "E4"
+  ],
+  "rationale": "Buyer gave no payment, dispute, or paperwork info; only a generic statement reply, leaving invoice status unknown."
+ }
+}
