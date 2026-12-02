@@ -370,6 +370,9 @@ def _promise_value(tag: dict, invoice_id: str) -> dict:
         elif item.get("share") is not None:
             part["share"] = float(item["share"])
         parts.append(part)
+    if len(parts) > 1 and not any(p.keys() & {"amount_paise", "share"} for p in parts):
+        for p in parts[:-1]:  # "in two parts" with no split stated means equal parts, as the keyword path reads it
+            p["share"] = 1 / len(parts)
     conditions = []
     for c in tag.get("conditions") or []:
         text, code = (c, None) if isinstance(c, str) else (c.get("text", ""), c.get("code"))

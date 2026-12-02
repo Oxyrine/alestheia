@@ -170,6 +170,8 @@ def _facts_for_model(bundle: CaseBundle, now: datetime) -> dict:
         "unallocated_receipts_from_buyer": len([p for p in bundle.payments if p.id not in f.allocated_payment_ids]),
         "payment_reported_by_buyer": f.payment_reported, "dispute_open": f.dispute_open,
         "confirmed_cash_on_this_invoice_paise": f.confirmed_paid.get(invoice.id, 0),
+        "invoice_gross_paise": invoice.gross_paise,
+        "reported_payment_never_arrived": f.payment_report_expired,
     }
 
 
