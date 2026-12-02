@@ -103,7 +103,6 @@ footer { margin-top: clamp(3rem, 7vw, 6rem); border: 0; }
 
 @media (max-width: 52rem) {
   .hero { grid-template-columns: 1fr; }
-  .sheet { grid-template-columns: 1fr; }
   /* each row becomes a block; column names move beside their cells */
   table, tbody, tr, tbody th, td { display: block; }
     thead { position: absolute; left: -999rem; }
@@ -172,3 +171,5 @@ footer { margin-top: clamp(3rem, 7vw, 6rem); border: 0; }
 .sheet.tried .gate .barrier { animation: slam 0.5s cubic-bezier(.2,.8,.2,1) 0.1s backwards; }
 @keyframes arrive { from { opacity: 0.15; transform: translateY(10px); } }
 @keyframes slam { from { transform: rotate(-74deg); } }
+
+@media (max-width: 52rem) { .sheet { grid-template-columns: 1fr; } .stub { min-width: 0; flex: 1 1 9rem; } }
