@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.99,
+  "action": "PROPOSE_PLAN",
+  "allocation": null,
+  "message": {
+   "subject": "Payment Plan Proposal for Overdue Invoice INV-3126 - Lunora Foods",
+   "body": "Dear Accounts Team,\n\nThank you for acknowledging the due amount for invoice INV-3126 (Gross: ₹118,590). We understand you are facing a temporary cash constraint this month.\n\nTo help you manage your cash flow, we can propose a structured payment plan or a deferred payment schedule. Please let us know if you would like to split this amount into manageable installments.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

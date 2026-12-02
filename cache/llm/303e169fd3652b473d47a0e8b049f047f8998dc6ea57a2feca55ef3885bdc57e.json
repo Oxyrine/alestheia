@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "action": "REQUEST_ONE_ITEM",
+  "allocation": null,
+  "message": {
+   "subject": "Re: INV-3035 - Signed Delivery Challan",
+   "body": "Dear Fenesh Retail Accounts Team,\n\nThank you for your email. Please find attached the signed delivery challan for invoice INV-3035 for your review and processing.\n\nKindly confirm once the payment is initiated.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

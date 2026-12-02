@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.85,
+  "action": "NEUTRAL_QUESTION_ONCE",
+  "allocation": null,
+  "message": {
+   "subject": "Follow-up: Overdue Invoice INV-3287 - Yarent Retail Pvt Ltd",
+   "body": "Dear Accounts Team,\n\nWe hope this email finds you well. We are writing to follow up on invoice INV-3287 for Rs. 84,960, which was due on 31st October 2026 and is currently overdue.\n\nCould you please provide an update on the payment status or share the expected payment date?\n\nThank you for your prompt attention to this matter.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

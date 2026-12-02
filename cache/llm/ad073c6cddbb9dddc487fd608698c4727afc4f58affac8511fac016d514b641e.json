@@ -1,0 +1,19 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.98,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "INV-3203": 187030,
+   "INV-3204": 147500,
+   "INV-3205": 110330
+  },
+  "message": {
+   "subject": "Allocation suggestion for recent payment - Hesvani Foods",
+   "body": "Dear Accounts Team,\n\nWe have received a NEFT payment of 444,860 INR on 2026-11-30 with narration 'NEFT-844171'. We propose allocating this amount to cover invoice INV-3203 (187,030 INR), INV-3204 (147,500 INR), and partially cover INV-3205 (110,330 INR out of 118,000 INR). Please confirm if this allocation is correct or provide your preferred breakdown.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

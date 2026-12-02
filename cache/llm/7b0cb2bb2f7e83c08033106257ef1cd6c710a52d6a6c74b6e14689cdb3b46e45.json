@@ -1,0 +1,15 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PROMISE_BROKEN",
+  "confidence": 1.0,
+  "cited_evidence_ids": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "rationale": "The case facts explicitly state the promise_status is 'broken', fitting the exact criteria for the PROMISE_BROKEN state while debt is acknowledged."
+ }
+}

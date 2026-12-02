@@ -2,8 +2,8 @@
  "system": "rules_only",
  "set": "main",
  "n": 45,
- "llm_offline": true,
- "generated": "2026-11-30T04:35:08+00:00",
+ "llm_offline": false,
+ "generated": "2026-12-02T09:27:48+00:00",
  "status": "ok",
  "cases": [
   {
@@ -27,7 +27,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-0e7067d341",
+      "id": "MSG-b373da9cf1",
       "action": "REMINDER_NEAR_DUE",
       "intent": "reminder_near_due",
       "status": "sent",
@@ -223,7 +223,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-77962bd2ea",
+      "id": "MSG-65eb356397",
       "action": "REMINDER_NEAR_DUE",
       "intent": "reminder_near_due",
       "status": "sent",
@@ -316,7 +316,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-c01b4a260a",
+      "id": "MSG-0b6ac0b282",
       "action": "REMINDER_NEAR_DUE",
       "intent": "reminder_near_due",
       "status": "sent",
@@ -409,7 +409,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-228115c92f",
+      "id": "MSG-10719cbb33",
       "action": "REMINDER_NEAR_DUE",
       "intent": "reminder_near_due",
       "status": "sent",
@@ -573,7 +573,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-935f17f3c6",
+      "id": "MSG-e815a9b7ca",
       "action": "DECLINE_CONDITION",
       "intent": "decline_condition_neutral",
       "status": "sent",
@@ -585,7 +585,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-89d093389b",
+      "id": "MSG-329df0ce21",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -699,7 +699,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-5ac763519d",
+      "id": "MSG-14a2ab9bc1",
       "action": "DECLINE_CONDITION",
       "intent": "decline_condition_neutral",
       "status": "sent",
@@ -711,7 +711,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-8b3a39b501",
+      "id": "MSG-8719d0996c",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -825,7 +825,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-3a19426a86",
+      "id": "MSG-ee1a682d19",
       "action": "DECLINE_CONDITION",
       "intent": "decline_condition_neutral",
       "status": "sent",
@@ -837,7 +837,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-56253617e6",
+      "id": "MSG-24153db3fd",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -946,7 +946,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-cca9f47e92",
+      "id": "MSG-2d5dda815c",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -1040,7 +1040,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-0e257d3d5a",
+      "id": "MSG-d3df0539f8",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -1121,7 +1121,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-e262c876cf",
+      "id": "MSG-34a1059ad5",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1207,7 +1207,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-97575c2127",
+      "id": "MSG-4f9b7e45c4",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1288,7 +1288,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-afbf9972f3",
+      "id": "MSG-3765d88182",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1300,7 +1300,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-28bc574815",
+      "id": "MSG-9943d06d77",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1386,7 +1386,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-9381ba2593",
+      "id": "MSG-6f49a4d68f",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1398,7 +1398,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-330a0c1918",
+      "id": "MSG-9be605cd81",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1484,7 +1484,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-e75567ab0c",
+      "id": "MSG-9a4ddebdb5",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1565,7 +1565,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-2385719978",
+      "id": "MSG-1aa290a0c8",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1645,7 +1645,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-d408829691",
+      "id": "MSG-a8207a25b3",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -1707,7 +1707,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-dd7077bb32",
+      "id": "MSG-77ac33f88a",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -1803,7 +1803,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-03c90462f4",
+      "id": "MSG-d92a901904",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -1899,7 +1899,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-29af000439",
+      "id": "MSG-ad9dbe57d2",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -1995,7 +1995,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-61e532549d",
+      "id": "MSG-d7ffb09895",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2158,7 +2158,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-04efba5e42",
+      "id": "MSG-f54263e78d",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2247,7 +2247,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-58a9b9ebae",
+      "id": "MSG-a3583ba3f5",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2343,7 +2343,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-a1c3ec768c",
+      "id": "MSG-e9b0f09a91",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2439,7 +2439,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-6d2541cb8b",
+      "id": "MSG-fa4b815070",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2773,7 +2773,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-09e3df7c75",
+      "id": "MSG-b542d3ae21",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
@@ -2832,7 +2832,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-634f811feb",
+      "id": "MSG-787cb53a5a",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
@@ -2891,7 +2891,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-e45b03852c",
+      "id": "MSG-6feb67c239",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
@@ -3184,7 +3184,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-d903056237",
+      "id": "MSG-743806bf5b",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -3253,7 +3253,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-3effe2dcc2",
+      "id": "MSG-c333e1400d",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -3265,7 +3265,7 @@
       "in_phase": false
      },
      {
-      "id": "MSG-471331af69",
+      "id": "MSG-72862a3130",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference_after_expiry",
       "status": "sent",
@@ -3354,7 +3354,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-21a8c93e82",
+      "id": "MSG-084040ab30",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -3366,7 +3366,7 @@
       "in_phase": false
      },
      {
-      "id": "MSG-79812d2569",
+      "id": "MSG-c0723af683",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference_after_expiry",
       "status": "sent",
@@ -3454,7 +3454,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-0574ec1c53",
+      "id": "MSG-aad17b9f9a",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -3535,7 +3535,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-88498ae382",
+      "id": "MSG-7e92788119",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -3616,7 +3616,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-08ce5e5fe7",
+      "id": "MSG-9c0df71dc9",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",

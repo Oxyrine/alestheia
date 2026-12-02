@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Clarification regarding invoice INV-3021",
+  "body": "Dear Ospani Packaging LLP team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe hope this email finds you well.\n\nWe are writing regarding invoice INV-3021 amounting to ₹1,98,240, which has a due date of 2026-10-30. Could you please let us know which single document or detail is currently missing at your end so that you may process this invoice?\n\nThank you for your time and continued support.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Clarification regarding invoice INV-3035 for Fenesh Retail Pvt Ltd",
+  "body": "Dear Fenesh Retail Pvt Ltd team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing regarding invoice INV-3035 for the amount of ₹1,87,030, which has a due date of 2026-10-23.\n\nCould you please let us know which single document or detail is currently missing so that you can process this invoice?\n\nThank you for your assistance.\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

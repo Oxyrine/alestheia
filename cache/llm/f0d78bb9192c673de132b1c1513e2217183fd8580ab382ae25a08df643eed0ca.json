@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PROMISE_ACTIVE",
+  "confidence": 0.95,
+  "action": "TRACK_PROMISE",
+  "allocation": null,
+  "message": {
+   "subject": "Status Update: Payment Plan Tracking for INV-3154",
+   "body": "Dear Accounts Team,\n\nWe are tracking the active payment plan for invoice INV-3154. As per the agreed schedule, the first installment was successfully cleared on 2026-11-27, and the next installment of INR 231,575 is due by 2026-12-28.\n\nThank you for your continued cooperation.\n\nSincerely,\nAccounts Receivable Team\nUdrova Fabricators Supplier"
+  }
+ }
+}

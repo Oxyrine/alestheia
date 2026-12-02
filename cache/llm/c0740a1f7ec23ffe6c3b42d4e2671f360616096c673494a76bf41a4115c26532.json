@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment received and request for details",
+  "body": "Dear Tavrini Fabricators, We thank you for the payment of ₹8,66,120 received recently, which includes the amount for invoice INV-3217 of ₹4,43,090 due on 2026-11-06. Kindly share the bank reference or UTR number, details of all the invoices covered by this payment, and any applicable tax deducted at source (TDS) certificate for our records. We appreciate your cooperation. Accounts team, Shakti Industrial Supplies"
+ }
+}

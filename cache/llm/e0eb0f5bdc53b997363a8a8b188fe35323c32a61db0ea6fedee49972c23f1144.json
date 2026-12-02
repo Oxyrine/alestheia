@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E2",
+   "E8"
+  ],
+  "rationale": "The buyer confirmed receipt but stated they cannot process the invoice because the PO number is missing from the document."
+ }
+}

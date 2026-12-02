@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "acknowledgment of payment for invoice INV-3182",
+  "body": "dear cadrelo traders,\n\nwe thank you for the payment of ₹4,04,986 against invoice INV-3182, which was due on 20-10-2026.\n\ncould you please share the bank reference (utr) details, the specific invoices this payment covers, and any tds certificate at your earliest convenience so that we may update our records accordingly.\n\nwarm regards,\n\naccounts team, shakti industrial supplies"
+ }
+}

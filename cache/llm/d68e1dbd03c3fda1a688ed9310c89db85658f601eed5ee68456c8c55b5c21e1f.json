@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice INV-3070 and recent communication",
+  "body": "Dear Gavaro Fabricators team,\n\nWe acknowledge your complaint regarding invoice INV-3070 amounting to ₹3,06,210, which was due on 2026-11-12. Please be assured that all automated reminders for this invoice have been stopped from our end.\n\nCould you please share the photographs or further details of the problem so that we may look into the matter and assist you accordingly?\n\nSincerely,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

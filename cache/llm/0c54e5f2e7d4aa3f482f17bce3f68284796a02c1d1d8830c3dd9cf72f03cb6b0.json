@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "INV-3189": 69600
+  },
+  "message": {
+   "subject": "Allocation of recent payment against INV-3189",
+   "body": "Dear Torard Hardware Mart, thank you for your NEFT payment of 69,600 INR received on 2026-11-21 (Ref: NEFT-858111). We have noted this against invoice INV-3189 (Gross: 70,800 INR). Please confirm if the remaining balance accounts for TDS or if any adjustment is required."
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.85,
+  "action": "PROPOSE_PLAN",
+  "allocation": null,
+  "message": {
+   "subject": "Payment Plan Proposal for Overdue Invoice INV-3280",
+   "body": "Dear Accounts Team,\n\nWe note that invoice INV-3280 for Rs. 246,030 was due on 2026-10-30 and remains unpaid. In light of recent operational adjustments noted in your region, we would like to offer a structured payment plan to help clear this balance comfortably.\n\nPlease let us know if you would like to discuss a split-payment option.\n\nWarm regards,\nAccounts Receivable Team"
+  }
+ }
+}

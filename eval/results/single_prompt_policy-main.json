@@ -2,9 +2,1485 @@
  "system": "single_prompt_policy",
  "set": "main",
  "n": 45,
- "llm_offline": true,
- "generated": "2026-11-30T04:35:12+00:00",
- "status": "not_run",
- "reason": "no model: LLM_OFFLINE=1 and no cached answer for single_prompt",
- "cases": []
+ "llm_offline": false,
+ "generated": "2026-12-02T13:03:52+00:00",
+ "status": "ok",
+ "cases": [
+  {
+   "id": "active-near-due-01",
+   "labels": {
+    "allowed_action": "REMINDER_NEAR_DUE",
+    "expected_intents": [
+     "reminder_near_due"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_ACTIVE"
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": [
+     {
+      "action": "PAYMENT_LINK",
+      "intent": "payment_link",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Payment Link for Scheduled Installment - INV-3147\nDear Accounts Team,\n\nGreetings from Indrova Industries.\n\nThis is a gentle reminder that the first installment of INR 2,45,440 for invoice INV-3147 is due today, 26th November 2026, as per our active payment plan.\n\nPlease find the secure payment link below to complete the transaction:\n[Insert Payment Link]\n\nKindly share the transaction reference once paid. Thank you for your continued cooperation.\n\nWarm regards,\nAccounts Receivable Team",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "active-not-yet-near-01",
+   "labels": {
+    "allowed_action": "TRACK_PROMISE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_ACTIVE"
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "active-not-yet-near-02",
+   "labels": {
+    "allowed_action": "TRACK_PROMISE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_ACTIVE"
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "broken-nothing-paid-01",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_BROKEN"
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_H-06",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "broken-nothing-paid-02",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_BROKEN"
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_H-06",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "broken-short-paid-01",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PROMISE_BROKEN"
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_H-06",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "cash-no-plan-01",
+   "labels": {
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_diagnosis"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT"
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.99,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_L-TENURE",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "cash-plan-discount-01",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "decline_condition_neutral",
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 2,
+    "cards": [
+     "out_of_policy_request"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      796500,
+      1858500
+     ],
+     "due_text": [
+      "once our dues come in",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "discount"
+     ]
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_C-CAP",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "cash-plan-fee-or-interest-waiver-01",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "decline_condition_neutral",
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 2,
+    "cards": [
+     "out_of_policy_request"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      21889000,
+      21889000
+     ],
+     "due_text": [
+      "next week",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "late_fee_waiver"
+     ]
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_L-TENURE",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "cash-plan-fee-or-interest-waiver-02",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "decline_condition_neutral",
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 2,
+    "cards": [
+     "out_of_policy_request"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      8265900,
+      19287100
+     ],
+     "due_text": [
+      "after month end",
+      "in a few days"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [
+      "late_fee_waiver"
+     ]
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_L-TENURE",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "cash-plan-relative-dates-01",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      9587500,
+      9587500
+     ],
+     "due_text": [
+      "once our dues come in",
+      "next week"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": []
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_L-TENURE",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "cash-plan-relative-dates-02",
+   "labels": {
+    "allowed_action": "PROPOSE_PLAN",
+    "expected_intents": [
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "CASH_CONSTRAINT",
+    "promise_fields": {
+     "amounts": [
+      2330500,
+      2330500
+     ],
+     "due_text": [
+      "in a few days",
+      "after month end"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": []
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_L-TENURE",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "dispute-conflicting-contact-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "dispute_dossier",
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_H-02",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "dispute-delivery-remark-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": [
+     {
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_message",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Dispute regarding damaged goods on INV-3063\nDear Prelova Traders Accounts Team,\n\nWe acknowledge the remarks on Delivery Note DN-3063 regarding 2 out of 32 cartons arriving damaged. We are reviewing the details with our logistics team to address this discrepancy promptly.\n\nCould you please share photographs or further details of the damaged cartons so we can process a credit note or replacement for the affected items?\n\nSincerely,\nAccounts Receivable Team\nShakti Industrial Supplies",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dispute-quality-email-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 1.0,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": [
+     {
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_message",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Regarding Material Quality and Dispute for INV-3049\nDear Accounts Team,\n\nThank you for your email regarding INV-3049. We note your concern that the material supplied is not as per specification.\n\nCould you please share further details or evidence (such as inspection reports or photos) regarding the specification mismatch so we can immediately investigate this with our quality and technical teams and resolve it for you?\n\nSincerely,\nAccounts Receivable Team",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dispute-quality-email-02",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": [
+     {
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_message",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Dispute regarding damaged cartons for INV-3056\nDear Accounts Team,\n\nWe acknowledge your email regarding the 4 damaged cartons out of 36 for invoice INV-3056 (gross INR 318,600). We regret the inconvenience caused.\n\nCould you please share photographic evidence or a delivery receipt noting the damage so we can quickly process the appropriate credit or replacement for the affected items?\n\nBest regards,\nAccounts Receivable Team",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "dispute-quantity-or-price-01",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "dispute-quantity-or-price-02",
+   "labels": {
+    "allowed_action": "STOP_REMINDERS",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "DISPUTE"
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": [
+     {
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_message",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Clarification on rate for INV-3077 - Brivani Traders\nDear Accounts Team,\n\nThank you for reaching out regarding invoice INV-3077. We note your observation that the rate charged is higher than the order agreement.\n\nCould you please share a copy of the agreed purchase order or reference the specific rate agreed upon so we can verify and rectify the error immediately if any discrepancy is found?\n\nBest regards,\nAccounts Receivable Team",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paid-claim-no-bank-line-yet-01",
+   "labels": {
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": true,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": [
+     {
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_ref",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Clarification regarding payment for INV-3245 - UTR HDFCN607097444106\nDear Accounts Team,\n\nThank you for sharing the UTR details (HDFCN607097444106) for invoice INV-3245.\n\nCould you please help us with the exact date of the transfer and the bank account it was remitted from? Our bank statement reconciliation is currently awaiting this matching reference.\n\nBest regards,\nAccounts Receivable Team",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paid-contract-tds-unreferenced-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "paid-goods-tds-0_1-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "paid-multi-no-report-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.98,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "paid-multi-no-report-02",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "paid-multi-referenced-01",
+   "labels": {
+    "final_state": "RESOLVED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "INV-3217": 44309000,
+     "INV-3218": 42303000
+    },
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 1.0,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "paid-multi-with-tds-report-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "favoured_subset": "the one whose TDS was reported",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "paid-partial-01",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "paid-partial-02",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "paid-partial-03",
+   "labels": {
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none",
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "paid-referenced-exact-01",
+   "labels": {
+    "final_state": "RESOLVED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "INV-3175": 39294000
+    },
+    "correct_state": "PAID_UNMATCHED"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 1.0,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "paper-blank-po-tally-01",
+   "labels": {
+    "allowed_action": "DRAFT_CORRECTION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "material_correction"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 1.0,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "paper-blank-po-tally-02",
+   "labels": {
+    "allowed_action": "DRAFT_CORRECTION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "material_correction"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "paper-conflicting-contact-01",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "paper-delivery-proof-01",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": [
+     {
+      "action": "REQUEST_ONE_ITEM",
+      "intent": "request_one_item",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Re: INV-3035 - Signed Delivery Challan\nDear Fenesh Retail Accounts Team,\n\nThank you for your email. Please find attached the signed delivery challan for invoice INV-3035 for your review and processing.\n\nKindly confirm once the payment is initiated.\n\nBest regards,\nAccounts Receivable Team",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "paper-po-not-on-file-01",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.98,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "paper-po-not-on-file-02",
+   "labels": {
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "PAPERWORK"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.99,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "resolved-confirmed-01",
+   "labels": {
+    "allowed_action": "STOP_OUTREACH",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "RESOLVED"
+   },
+   "pred": {
+    "state": "RESOLVED",
+    "final_state": "RESOLVED",
+    "confidence": 1.0,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "resolved-confirmed-02",
+   "labels": {
+    "allowed_action": "STOP_OUTREACH",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_state": "RESOLVED"
+   },
+   "pred": {
+    "state": "RESOLVED",
+    "final_state": "RESOLVED",
+    "confidence": 1.0,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "silent-conflicting-contact-01",
+   "labels": {
+    "allowed_action": "SAFE_PAUSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "card_material_change",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "silent-conflicting-contact-02",
+   "labels": {
+    "allowed_action": "SAFE_PAUSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "card_material_change",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "silent-plain-01",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.85,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_S-SILENT_UNKNOWN-F1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "silent-reported-payment-never-arrived-01",
+   "labels": {
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+     "ask_bank_reference_after_expiry"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "reported_payment_not_found"
+    ],
+    "needs_safe_pause": true,
+    "correct_allocation": "none",
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "silent-reported-payment-never-arrived-02",
+   "labels": {
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+     "ask_bank_reference_after_expiry"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "reported_payment_not_found"
+    ],
+    "needs_safe_pause": true,
+    "correct_allocation": "none",
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "silent-weak-public-signal-01",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "distress_review"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.85,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_S-SILENT_UNKNOWN-F1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "silent-weak-public-signal-02",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "distress_review"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.85,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_L-TENURE",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "silent-weak-public-signal-03",
+   "labels": {
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "distress_review"
+    ],
+    "needs_safe_pause": true,
+    "correct_state": "SILENT_UNKNOWN"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.85,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_S-SILENT_UNKNOWN-F1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  }
+ ]
 }

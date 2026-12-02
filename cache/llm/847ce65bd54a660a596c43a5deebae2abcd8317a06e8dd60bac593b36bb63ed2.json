@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment reminder for invoice INV-3154",
+  "body": "Dear Udrova Fabricators team,\n\nGreetings from Shakti Industrial Supplies.\n\nThis is a gentle note that the payment of ₹4,63,150 for invoice INV-3154 is due on 2026-11-27, following the invoice due date of 2026-10-29.\n\nKindly arrange the remittance at your earliest convenience.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

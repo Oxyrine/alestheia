@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Acknowledgment of issue regarding invoice INV-3049",
+  "body": "Dear Ulvenna Electricals,\n\nWe acknowledge your complaint regarding invoice INV-3049 for the amount of ₹2,98,540, which was due on 2026-11-09. Please be assured that we have stopped all automated payment reminders for this invoice while we look into the matter.\n\nCould you please share photographs or further details of the problem you faced? This will help us assist you better and resolve the issue at the earliest.\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

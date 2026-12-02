@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment received for invoice INV-3294",
+  "body": "Dear Ravini Traders,\n\nThank you for your payment of ₹1,55,170 regarding invoice INV-3294, which was due on 2026-11-03.\n\nCould you please share the bank reference or UTR number for this transaction, details of the specific invoices it covers, and any applicable TDS certificate at your earliest convenience so we can update our records.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

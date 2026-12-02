@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice INV-3280",
+  "body": "Dear Belora Agencies,\n\nGreetings from Shakti Industrial Supplies.\n\nWe hope this email finds you well. We are writing to check if invoice INV-3280 amounting to ₹2,46,030, due on 2026-10-30, has reached your end safely. Please let us know if you require any further details or documents from our side regarding this.\n\nThank you for your time and continued support.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.95,
+  "action": "PROPOSE_PLAN",
+  "allocation": null,
+  "message": {
+   "subject": "Re: INV-3098 - Payment Plan Acceptance",
+   "body": "Dear Team,\n\nThank you for confirming INV-3098. We understand your cash flow situation and can agree to a two-part payment plan. Please share the exact dates and installment amounts for our records.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

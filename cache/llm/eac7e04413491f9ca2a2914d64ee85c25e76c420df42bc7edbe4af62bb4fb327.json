@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment received and request for bank reference",
+  "body": "Dear Yeshvar Hardware Mart,\n\nThank you for the payment of ₹4,44,860. We would be grateful if you could kindly share the bank reference or UTR number, the specific invoices this covers including INV-3196, and any TDS certificate at your earliest convenience so that we can update our records accordingly.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

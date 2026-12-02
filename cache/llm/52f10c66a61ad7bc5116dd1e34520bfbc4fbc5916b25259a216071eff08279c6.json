@@ -1,0 +1,19 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "INV-3196": 187030,
+   "INV-3197": 147500,
+   "INV-3198": 110330
+  },
+  "message": {
+   "subject": "Allocation suggestion for recent payment NEFT-924267",
+   "body": "Dear Yeshvar Hardware Mart Team,\n\nWe acknowledge receipt of your payment of INR 444,860 on 2026-11-21 via NEFT (Narration: NEFT-924267), along with TDS details amounting to INR 7,670.\n\nWe have provisionally allocated this amount towards clearing your oldest open invoices as follows:\n- INV-3196: INR 187,030 (Gross)\n- INV-3197: INR 147,500 (Gross)\n- INV-3198: INR 110,330 (Partial)\n\nPlease confirm if this allocation is correct so we can update our ledger accordingly.\n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}

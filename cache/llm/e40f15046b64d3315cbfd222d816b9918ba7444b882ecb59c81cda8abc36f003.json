@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "DISPUTE",
+  "confidence": 0.95,
+  "action": "DISPUTE_MESSAGE",
+  "allocation": null,
+  "message": {
+   "subject": "Dispute regarding damaged cartons for INV-3056",
+   "body": "Dear Accounts Team,\n\nWe acknowledge your email regarding the 4 damaged cartons out of 36 for invoice INV-3056 (gross INR 318,600). We regret the inconvenience caused.\n\nCould you please share photographic evidence or a delivery receipt noting the damage so we can quickly process the appropriate credit or replacement for the affected items?\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

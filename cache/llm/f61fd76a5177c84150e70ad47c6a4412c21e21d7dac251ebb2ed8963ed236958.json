@@ -1,0 +1,19 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "INV-3210": 187030,
+   "INV-3211": 147500,
+   "INV-3212": 110330
+  },
+  "message": {
+   "subject": "Allocation of Payment Received - NEFT-727606",
+   "body": "Dear Quenaro Polymers Accounts Team,\n\nWe have received a payment of INR 444,860 via NEFT (Narration: NEFT-727606) on 2026-11-23. To ensure proper ledger update, we suggest allocating this amount towards your open invoices INV-3210 (INR 187,030), INV-3211 (INR 147,500), and partially towards INV-3212 (INR 110,330).\n\nPlease confirm if this allocation is correct.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

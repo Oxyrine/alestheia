@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice INV-3252 for Norent Agencies",
+  "body": "Dear Norent Agencies team,\n\nWe hope this email finds you well.\n\nWe are writing to check if invoice INV-3252 for ₹4,54,890, dated with a due date of 2026-11-03, has safely reached your end. Please let us know if you require any further information or documents from our side to process this.\n\nThank you for your time and continued support.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

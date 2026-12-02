@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice INV-3028",
+  "body": "Dear Sarvelo Fabricators,\n\nGreetings from Shakti Industrial Supplies.\n\nWe hope this email finds you well.\n\nWe are writing regarding invoice INV-3028 for the amount of ₹3,94,120, which has a due date of 2026-11-06. Could you please let us know which single document or detail is currently missing so that you can process this invoice?\n\nThank you for your time and cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

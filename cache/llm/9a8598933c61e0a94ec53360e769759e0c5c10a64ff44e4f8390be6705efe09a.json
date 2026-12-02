@@ -1,0 +1,33 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "debt_ack",
+    "quote": "We accept INV-3091."
+   },
+   {
+    "tag": "promise_proposal",
+    "installments": [
+     {
+      "share": null,
+      "amount_rupees": null,
+      "due_text": "once our dues come in"
+     },
+     {
+      "share": null,
+      "amount_rupees": null,
+      "due_text": "next week"
+     }
+    ],
+    "conditions": [],
+    "quote": "Can we clear it in two parts, once our dues come in and next week?"
+   }
+  ],
+  "invoice_numbers": [
+   "INV-3091"
+  ]
+ }
+}

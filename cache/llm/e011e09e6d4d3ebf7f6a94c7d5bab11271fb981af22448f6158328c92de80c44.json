@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.95,
+  "action": "DECLINE_CONDITION",
+  "allocation": null,
+  "message": {
+   "subject": "Re: INV-3119 - Payment Plan and Discount Request",
+   "body": "Dear Accounts Team,\n\nThank you for your email regarding INV-3119. We understand that collections are currently slow at your end; however, we are unable to offer the 5% discount requested. \n\nWe would be glad to accept your proposal of paying 30% immediately and the remaining balance shortly thereafter without any discount.\n\nPlease confirm if this works for you so we can share the payment details.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

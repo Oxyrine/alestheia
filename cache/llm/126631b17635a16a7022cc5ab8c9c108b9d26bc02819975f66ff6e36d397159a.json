@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice INV-3287 for Yarent Retail Pvt Ltd",
+  "body": "Dear Yarent Retail Pvt Ltd team,\n\nWe hope this email finds you well.\n\nWe are writing to check if invoice INV-3287 amounting to ₹84,960, which was due on 2026-10-31, has safely reached your accounts department. Please let us know if you require any further information or documents from our end regarding this invoice.\n\nThank you for your time and continued support.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

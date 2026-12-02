@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice INV-3112",
+  "body": "Dear Mavivar Enterprises,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing to you regarding invoice INV-3112 for the amount of ₹2,75,530, which is due on 2026-11-16. Please note that the condition attached to the proposal cannot be accepted on this invoice.\n\nKindly process the payment at your earliest convenience.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

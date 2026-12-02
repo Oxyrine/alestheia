@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.98,
+  "action": "DRAFT_CORRECTION",
+  "allocation": null,
+  "message": {
+   "subject": "Correction regarding INV-3021 - PO Number Update",
+   "body": "Dear Accounts Team,\n\nThank you for pointing out the missing PO number on invoice INV-3021. Could you please share the correct Purchase Order number so we can immediately issue a revised invoice with the PO details included for smooth processing?\n\nBest regards,\nAccounts Receivable Team\nShakti Industrial Supplies"
+  }
+ }
+}

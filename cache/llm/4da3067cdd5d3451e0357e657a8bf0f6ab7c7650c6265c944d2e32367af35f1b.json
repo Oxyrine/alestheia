@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Receipt of payment and request for details",
+  "body": "Dear Quenaro Polymers team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe thank you for the payment of ₹4,44,860 received towards your account, which includes the invoice INV-3210 due on 2026-11-05 amounting to ₹1,87,030.\n\nCould you please share the bank reference (UTR) for this transaction, the specific invoices it covers, and any TDS certificate applicable to this payment?\n\nThank you for your continued cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PROMISE_ACTIVE",
+  "confidence": 0.95,
+  "action": "PAYMENT_LINK",
+  "allocation": null,
+  "message": {
+   "subject": "Payment Link for Scheduled Installment - INV-3147",
+   "body": "Dear Accounts Team,\n\nGreetings from Indrova Industries.\n\nThis is a gentle reminder that the first installment of INR 2,45,440 for invoice INV-3147 is due today, 26th November 2026, as per our active payment plan.\n\nPlease find the secure payment link below to complete the transaction:\n[Insert Payment Link]\n\nKindly share the transaction reference once paid. Thank you for your continued cooperation.\n\nWarm regards,\nAccounts Receivable Team"
+  }
+ }
+}

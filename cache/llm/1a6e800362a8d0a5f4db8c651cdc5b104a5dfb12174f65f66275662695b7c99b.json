@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PROMISE_ACTIVE",
+  "confidence": 0.95,
+  "action": "TRACK_PROMISE",
+  "allocation": null,
+  "message": {
+   "subject": "Payment Follow-up: Installment Update for INV-3168",
+   "body": "Dear Holini Hardware Mart Team,\n\nWe hope this email finds you well.\n\nThis is a gentle reminder regarding invoice INV-3168. As per our active payment plan, the first installment was successfully noted, and the next installment of Rs. 23,600 is due on 2026-12-26.\n\nThank you for your continued cooperation. Please let us know if you need any assistance.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

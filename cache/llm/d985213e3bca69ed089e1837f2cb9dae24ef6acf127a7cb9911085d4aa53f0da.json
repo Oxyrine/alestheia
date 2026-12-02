@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment status regarding invoice INV-3301",
+  "body": "Dear Gilmora Fabricators,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing with reference to invoice INV-3301 for the amount of ₹1,79,360, which was due on 2026-11-01.\n\nAs the payment mentioned by you has not been credited to our bank account yet, could you please share the UTR number or the payment advice at your earliest convenience so that we can trace it.\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

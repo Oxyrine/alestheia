@@ -1,0 +1,15 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.9,
+  "cited_evidence_ids": [
+   "E1",
+   "E2",
+   "E3"
+  ],
+  "rationale": "The invoice is overdue and open in the ledger. Although the buyer replied regarding the statement of account, no specific reason for non-payment, dispute, or payment arrangement has been provided yet."
+ }
+}

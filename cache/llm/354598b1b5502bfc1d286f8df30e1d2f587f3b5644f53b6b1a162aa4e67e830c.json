@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "action": "DRAFT_CORRECTION",
+  "allocation": null,
+  "message": {
+   "subject": "Correction / Addition of PO Number for INV-3042",
+   "body": "Dear Selova Polymers Accounts,\n\nThank you for pointing out the missing Purchase Order number on invoice INV-3042. We have drafted a corrected invoice incorporating your PO number for immediate processing.\n\nBest regards,\nAccounts Receivable Team\nShakti Industrial Supplies, Pune"
+  }
+ }
+}

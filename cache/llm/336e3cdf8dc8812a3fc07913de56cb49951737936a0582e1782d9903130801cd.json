@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "INV-3301": 179360
+  },
+  "message": {
+   "subject": "Allocation Request for Payment of INR 179,360 - INV-3301",
+   "body": "Dear Accounts Team,\n\nWe noticed from your portal update that a payment of INR 179,360 was made on 23-Nov-2026. Could you please confirm if this payment is intended to settle invoice INV-3301 so we can allocate it accordingly in our ledger?\n\nThank you,\nGilmora Fabricators Supplier Support"
+  }
+ }
+}

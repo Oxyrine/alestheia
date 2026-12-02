@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 1.0,
+  "action": "DRAFT_CORRECTION",
+  "allocation": null,
+  "message": {
+   "subject": "Corrected Tax Invoice INV-3007 with PO-7583",
+   "body": "Dear Accounts Team,\n\nThank you for pointing this out. Please find attached the revised Tax Invoice INV-3007 updated with your Purchase Order number PO-7583, dated 2026-10-05.\n\nKindly process the payment at your earliest convenience.\n\nRegards,\nAccounts Receivable Team\nShakti Industrial Supplies"
+  }
+ }
+}

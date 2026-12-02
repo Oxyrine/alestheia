@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "action": "DRAFT_CORRECTION",
+  "allocation": null,
+  "message": {
+   "subject": "Correction in Tax Invoice INV-3014 - Purchase Order No. PO-9258",
+   "body": "Dear Accounts Team,\n\nThank you for bringing this to our attention. We note that the Buyer's Purchase Order number (PO-9258) was inadvertently omitted from Tax Invoice INV-3014.\n\nPlease find attached the revised invoice with PO-9258 duly incorporated for your immediate processing.\n\nWarm regards,\nAccounts Receivable Team\nShakti Industrial Supplies"
+  }
+ }
+}

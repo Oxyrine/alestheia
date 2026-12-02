@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment verification for invoice INV-3294",
+  "body": "Dear Ravini Traders,\n\nWe hope this email finds you well.\n\nWith reference to invoice INV-3294 for the amount of ₹1,55,170, which was due on 2026-11-03, we would like to inform you that we have not yet found the payment in our bank account.\n\nCould you please share the UTR number or the payment advice at your earliest convenience so that we can trace the credit and update our records.\n\nThank you for your cooperation.\n\nSincerely,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "INV-3182": 404986
+  },
+  "message": {
+   "subject": "Allocation for recent payment against INV-3182",
+   "body": "Dear Accounts Team,\n\nWe have received your RTGS payment of Rs. 404,986.00 on 2026-11-23 for invoice INV-3182 (Gross: Rs. 405,330.00). We have noted a minor difference which may be due to TDS or bank charges. Please confirm the allocation so we can clear the invoice in our ledger.\n\nThank you,\nAccounts Receivable Team"
+  }
+ }
+}

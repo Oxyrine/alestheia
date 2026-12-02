@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "action": "CARD_MATERIAL_CHANGE",
+  "allocation": null,
+  "message": {
+   "subject": "Acknowledgement of accounts email change - INV-3259",
+   "body": "Dear Zelula Fabricators Team,\n\nWe acknowledge the update regarding your accounts email address. Please note that our open invoice INV-3259 amounting to INR 5,30,410.00 is currently overdue since 2026-10-30. \n\nWe have updated our records with your new email address for all future communications. Kindly process the payment for the overdue invoice at your earliest convenience and share the remittance details.\n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}

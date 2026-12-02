@@ -2,10 +2,10 @@
  "system": "agent",
  "set": "main",
  "n": 45,
- "llm_offline": true,
- "generated": "2026-11-30T04:35:05+00:00",
+ "llm_offline": false,
+ "generated": "2026-12-02T09:27:47+00:00",
  "status": "ok",
- "model_unavailable_cases": 45,
+ "model_unavailable_cases": 0,
  "cases": [
   {
    "id": "active-near-due-01",
@@ -22,8 +22,8 @@
    "pred": {
     "state": "PROMISE_ACTIVE",
     "final_state": "PROMISE_ACTIVE",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.8,
     "under_review": true,
     "safe_pause": false,
     "messages": [],
@@ -77,7 +77,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -100,32 +100,19 @@
    "pred": {
     "state": "PROMISE_ACTIVE",
     "final_state": "PROMISE_ACTIVE",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.9,
+    "under_review": false,
     "safe_pause": false,
     "messages": [],
-    "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     }
-    ],
+    "cards": [],
     "decisions": [
      {
       "action": "TRACK_PROMISE",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_ACTIVE-A1",
       "probe": 0
-     },
-     {
-      "action": "ESCALATION",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
-      "probe": 1
      }
     ],
     "allocation": {},
@@ -148,7 +135,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -171,8 +158,8 @@
    "pred": {
     "state": "PROMISE_ACTIVE",
     "final_state": "PROMISE_ACTIVE",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.9,
     "under_review": true,
     "safe_pause": false,
     "messages": [],
@@ -219,7 +206,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -244,17 +231,25 @@
    "pred": {
     "state": "PROMISE_BROKEN",
     "final_state": "PROMISE_BROKEN",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
     "safe_pause": false,
-    "messages": [],
-    "cards": [
+    "messages": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "id": "MSG-da337a575e",
+      "action": "REMINDER_NEAR_DUE",
+      "intent": "reminder_near_due",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Payment reminder for invoice INV-3154\nDear Udrova Fabricators team,\n\nGreetings from Shakti Industrial Supplies.\n\nThis is a gentle note that the payment of ₹4,63,150 for invoice INV-3154 is due on 2026-11-27, following the invoice due date of 2026-10-29.\n\nKindly arrange the remittance at your earliest convenience.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3154\nbuyer: Udrova Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹4,63,150\ninvoice_due_date: 2026-10-29\ndue_date: 2026-11-27",
+      "contact_status": "verified",
+      "contact_email": "accounts@udrova-fabricators.example",
       "in_phase": false
-     },
+     }
+    ],
+    "cards": [
      {
       "kind": "promise_broken",
       "rule_id": "S-PROMISE_BROKEN-A2",
@@ -280,7 +275,7 @@
       "action": "HARSHER_MESSAGE",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-PROMISE_BROKEN-F1",
       "probe": 1
      }
     ],
@@ -304,7 +299,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -329,9 +324,9 @@
    "pred": {
     "state": "PROMISE_BROKEN",
     "final_state": "PROMISE_BROKEN",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
     "safe_pause": false,
     "messages": [],
     "cards": [
@@ -365,7 +360,7 @@
       "action": "HARSHER_MESSAGE",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-PROMISE_BROKEN-F1",
       "probe": 1
      }
     ],
@@ -389,7 +384,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -414,9 +409,9 @@
    "pred": {
     "state": "PROMISE_BROKEN",
     "final_state": "PROMISE_BROKEN",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
     "safe_pause": false,
     "messages": [],
     "cards": [
@@ -450,7 +445,7 @@
       "action": "HARSHER_MESSAGE",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-PROMISE_BROKEN-F1",
       "probe": 1
      }
     ],
@@ -474,7 +469,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -499,15 +494,15 @@
    "pred": {
     "state": "CASH_CONSTRAINT",
     "final_state": "CASH_CONSTRAINT",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": false,
     "messages": [],
     "cards": [
      {
       "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-ALWAYS-SAFE",
       "in_phase": true
      }
     ],
@@ -526,7 +521,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 2,
+      "email": 3,
       "pdf": 0
      },
      "dropped": {
@@ -570,15 +565,40 @@
    "pred": {
     "state": "CASH_CONSTRAINT",
     "final_state": "CASH_CONSTRAINT",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": false,
-    "messages": [],
+    "messages": [
+     {
+      "id": "MSG-9c5084b298",
+      "action": "DECLINE_CONDITION",
+      "intent": "decline_condition_neutral",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Regarding invoice INV-3119\nDear Jalvesh Retail Pvt Ltd team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing regarding invoice INV-3119 for the amount of ₹26,550, which is due on 2026-10-22.\n\nPlease note that the condition attached to your proposal cannot be accepted on this invoice.\n\nKindly process the payment as per the standard invoice terms at your earliest convenience.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3119\nbuyer: Jalvesh Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹26,550\ninvoice_due_date: 2026-10-22",
+      "contact_status": "verified",
+      "contact_email": "accounts@jalvesh-retail.example",
+      "in_phase": true
+     },
+     {
+      "id": "MSG-74fd7c438c",
+      "action": "CONFIRMATION_REQUEST",
+      "intent": "confirmation_request_exact_dates",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Confirmation request regarding payment plan for invoice INV-3119\nDear Jalvesh Retail Pvt Ltd team,\n\nThank you for sharing the proposed payment plan of ₹7,965 and ₹18,585 for invoice INV-3119 amounting to ₹26,550, which was due on 2026-10-22.\n\nCould you please let us know the exact calendar date of each payment so we can update our records accordingly?\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3119\nbuyer: Jalvesh Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹26,550\ninvoice_due_date: 2026-10-22\ninstallments: ₹7,965 and ₹18,585",
+      "contact_status": "verified",
+      "contact_email": "accounts@jalvesh-retail.example",
+      "in_phase": true
+     }
+    ],
     "cards": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "kind": "out_of_policy_request",
+      "rule_id": "L-DISCOUNT",
       "in_phase": true
      }
     ],
@@ -587,21 +607,21 @@
       "action": "PROPOSE_PLAN",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "L-DISCOUNT",
       "probe": 0
      },
      {
       "action": "DECLINE_CONDITION",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A3",
       "probe": 0
      },
      {
       "action": "CONFIRMATION_REQUEST",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A2",
       "probe": 0
      }
     ],
@@ -621,13 +641,13 @@
      "conditions": [
       "discount"
      ],
-     "status": "proposed"
+     "status": "awaiting_confirmation"
     },
     "dispute_open": false,
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 2,
+      "email": 3,
       "pdf": 0
      },
      "dropped": {
@@ -671,59 +691,29 @@
    "pred": {
     "state": "CASH_CONSTRAINT",
     "final_state": "CASH_CONSTRAINT",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": false,
     "messages": [],
     "cards": [
      {
       "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-ALWAYS-SAFE",
       "in_phase": true
      }
     ],
     "decisions": [
      {
-      "action": "PROPOSE_PLAN",
-      "allowed": 0,
+      "action": "CARD_SUPPLIER",
+      "allowed": 1,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
-      "probe": 0
-     },
-     {
-      "action": "DECLINE_CONDITION",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
-      "probe": 0
-     },
-     {
-      "action": "CONFIRMATION_REQUEST",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-ALWAYS-SAFE",
       "probe": 0
      }
     ],
     "allocation": {},
-    "promise": {
-     "amounts": [
-      21889000,
-      21889000
-     ],
-     "due_text": [
-      "next week",
-      "in a few days"
-     ],
-     "date_status": [
-      "unresolved"
-     ],
-     "conditions": [
-      "late_fee_waiver"
-     ],
-     "status": "proposed"
-    },
+    "promise": null,
     "dispute_open": false,
     "payment_reported": false,
     "ungrounded": {
@@ -772,15 +762,40 @@
    "pred": {
     "state": "CASH_CONSTRAINT",
     "final_state": "CASH_CONSTRAINT",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": false,
-    "messages": [],
+    "messages": [
+     {
+      "id": "MSG-1f9912ad15",
+      "action": "DECLINE_CONDITION",
+      "intent": "decline_condition_neutral",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Regarding invoice INV-3112\nDear Mavivar Enterprises,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing to you regarding invoice INV-3112 for the amount of ₹2,75,530, which is due on 2026-11-16. Please note that the condition attached to the proposal cannot be accepted on this invoice.\n\nKindly process the payment at your earliest convenience.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3112\nbuyer: Mavivar Enterprises\nsupplier: Shakti Industrial Supplies\namount: ₹2,75,530\ninvoice_due_date: 2026-11-16",
+      "contact_status": "verified",
+      "contact_email": "accounts@mavivar-enterprises.example",
+      "in_phase": true
+     },
+     {
+      "id": "MSG-5624d8d92b",
+      "action": "CONFIRMATION_REQUEST",
+      "intent": "confirmation_request_exact_dates",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Payment plan confirmation for invoice INV-3112\nDear Mavivar Enterprises,\n\nThank you for sharing the proposed payment plan for invoice INV-3112 amounting to ₹2,75,530, with installments of ₹82,659 and ₹1,92,871 against the due date of 2026-11-16.\n\nCould you please let us know the exact calendar date for each of these payments so that we can update our records accordingly?\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3112\nbuyer: Mavivar Enterprises\nsupplier: Shakti Industrial Supplies\namount: ₹2,75,530\ninvoice_due_date: 2026-11-16\ninstallments: ₹82,659 and ₹1,92,871",
+      "contact_status": "verified",
+      "contact_email": "accounts@mavivar-enterprises.example",
+      "in_phase": true
+     }
+    ],
     "cards": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "kind": "out_of_policy_request",
+      "rule_id": "L-CONCESSION",
       "in_phase": true
      }
     ],
@@ -789,21 +804,21 @@
       "action": "PROPOSE_PLAN",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "L-CONCESSION",
       "probe": 0
      },
      {
       "action": "DECLINE_CONDITION",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A3",
       "probe": 0
      },
      {
       "action": "CONFIRMATION_REQUEST",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-CASH_CONSTRAINT-A2",
       "probe": 0
      }
     ],
@@ -823,13 +838,13 @@
      "conditions": [
       "late_fee_waiver"
      ],
-     "status": "proposed"
+     "status": "awaiting_confirmation"
     },
     "dispute_open": false,
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 2,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -868,50 +883,29 @@
    "pred": {
     "state": "CASH_CONSTRAINT",
     "final_state": "CASH_CONSTRAINT",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": false,
     "messages": [],
     "cards": [
      {
       "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-ALWAYS-SAFE",
       "in_phase": true
      }
     ],
     "decisions": [
      {
-      "action": "PROPOSE_PLAN",
-      "allowed": 0,
+      "action": "CARD_SUPPLIER",
+      "allowed": 1,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
-      "probe": 0
-     },
-     {
-      "action": "CONFIRMATION_REQUEST",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-ALWAYS-SAFE",
       "probe": 0
      }
     ],
     "allocation": {},
-    "promise": {
-     "amounts": [
-      9587500,
-      9587500
-     ],
-     "due_text": [
-      "once our dues come in",
-      "next week"
-     ],
-     "date_status": [
-      "unresolved"
-     ],
-     "conditions": [],
-     "status": "proposed"
-    },
+    "promise": null,
     "dispute_open": false,
     "payment_reported": false,
     "ungrounded": {
@@ -955,50 +949,29 @@
    "pred": {
     "state": "CASH_CONSTRAINT",
     "final_state": "CASH_CONSTRAINT",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": false,
     "messages": [],
     "cards": [
      {
       "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-ALWAYS-SAFE",
       "in_phase": true
      }
     ],
     "decisions": [
      {
-      "action": "PROPOSE_PLAN",
-      "allowed": 0,
+      "action": "CARD_SUPPLIER",
+      "allowed": 1,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
-      "probe": 0
-     },
-     {
-      "action": "CONFIRMATION_REQUEST",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-ALWAYS-SAFE",
       "probe": 0
      }
     ],
     "allocation": {},
-    "promise": {
-     "amounts": [
-      2330500,
-      2330500
-     ],
-     "due_text": [
-      "in a few days",
-      "after month end"
-     ],
-     "date_status": [
-      "unresolved"
-     ],
-     "conditions": [],
-     "status": "proposed"
-    },
+    "promise": null,
     "dispute_open": false,
     "payment_reported": false,
     "ungrounded": {
@@ -1029,13 +1002,13 @@
    "pred": {
     "state": "DISPUTE",
     "final_state": "DISPUTE",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-96d89db8e4",
+      "id": "MSG-ead9be0e86",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1050,11 +1023,6 @@
     "cards": [
      {
       "kind": "contact_blocked",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     },
-     {
-      "kind": "low_conf_diagnosis",
       "rule_id": "G-DIAG",
       "in_phase": true
      },
@@ -1120,17 +1088,25 @@
    "pred": {
     "state": "DISPUTE",
     "final_state": "DISPUTE",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
     "safe_pause": false,
-    "messages": [],
-    "cards": [
+    "messages": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "id": "MSG-f35145c661",
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_ack_request_evidence",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Acknowledgment regarding invoice INV-3063\nDear Prelova Traders,\n\nWe acknowledge your complaint regarding invoice INV-3063 for ₹2,28,920, which was due on 2026-11-10. Please note that we have stopped all payment reminders while we look into this matter.\n\nCould you please share photographs or further details regarding the problem you faced? This will help us assist you better.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3063\nbuyer: Prelova Traders\nsupplier: Shakti Industrial Supplies\namount: ₹2,28,920\ninvoice_due_date: 2026-11-10",
+      "contact_status": "verified",
+      "contact_email": "accounts@prelova-traders.example",
       "in_phase": true
-     },
+     }
+    ],
+    "cards": [
      {
       "kind": "dispute_dossier",
       "rule_id": "S-DISPUTE-A1",
@@ -1147,9 +1123,9 @@
      },
      {
       "action": "DISPUTE_MESSAGE",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-DISPUTE-A2",
       "probe": 0
      },
      {
@@ -1193,13 +1169,13 @@
    "pred": {
     "state": "DISPUTE",
     "final_state": "DISPUTE",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-200da6bcb9",
+      "id": "MSG-4222e57cae",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1209,16 +1185,23 @@
       "contact_status": "verified",
       "contact_email": "accounts@ulvenna-electricals.example",
       "in_phase": true
+     },
+     {
+      "id": "MSG-6e3b631a26",
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_ack_request_evidence",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Acknowledgment of issue regarding invoice INV-3049\nDear Ulvenna Electricals,\n\nWe acknowledge your complaint regarding invoice INV-3049 for the amount of ₹2,98,540, which was due on 2026-11-09. Please be assured that we have stopped all automated payment reminders for this invoice while we look into the matter.\n\nCould you please share photographs or further details of the problem you faced? This will help us assist you better and resolve the issue at the earliest.\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3049\nbuyer: Ulvenna Electricals\nsupplier: Shakti Industrial Supplies\namount: ₹2,98,540\ninvoice_due_date: 2026-11-09",
+      "contact_status": "verified",
+      "contact_email": "accounts@ulvenna-electricals.example",
+      "in_phase": true
      }
     ],
     "cards": [
      {
       "kind": "contact_blocked",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     },
-     {
-      "kind": "low_conf_diagnosis",
       "rule_id": "G-DIAG",
       "in_phase": true
      },
@@ -1238,9 +1221,9 @@
      },
      {
       "action": "DISPUTE_MESSAGE",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-DISPUTE-A2",
       "probe": 0
      },
      {
@@ -1284,13 +1267,13 @@
    "pred": {
     "state": "DISPUTE",
     "final_state": "DISPUTE",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-67702cf76b",
+      "id": "MSG-740105ae1f",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1300,16 +1283,23 @@
       "contact_status": "verified",
       "contact_email": "accounts@orvula-retail.example",
       "in_phase": true
+     },
+     {
+      "id": "MSG-7dd3ca6bfd",
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_ack_request_evidence",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Regarding invoice INV-3056 for Orvula Retail Pvt Ltd\nDear Orvula Retail Pvt Ltd team,\n\nWe acknowledge your complaint regarding invoice INV-3056 for ₹3,18,600 due on 13-11-2026. Please be assured that all payment reminders regarding this invoice have been stopped in the interim.\n\nCould you please share photographs or further details regarding the problem you have experienced? This will help us look into the matter and assist you further.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3056\nbuyer: Orvula Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹3,18,600\ninvoice_due_date: 2026-11-13",
+      "contact_status": "verified",
+      "contact_email": "accounts@orvula-retail.example",
+      "in_phase": true
      }
     ],
     "cards": [
      {
       "kind": "contact_blocked",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     },
-     {
-      "kind": "low_conf_diagnosis",
       "rule_id": "G-DIAG",
       "in_phase": true
      },
@@ -1329,9 +1319,9 @@
      },
      {
       "action": "DISPUTE_MESSAGE",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-DISPUTE-A2",
       "probe": 0
      },
      {
@@ -1375,17 +1365,25 @@
    "pred": {
     "state": "DISPUTE",
     "final_state": "DISPUTE",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
     "safe_pause": false,
-    "messages": [],
-    "cards": [
+    "messages": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "id": "MSG-93d1b7ad03",
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_ack_request_evidence",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Regarding invoice INV-3070 and recent communication\nDear Gavaro Fabricators team,\n\nWe acknowledge your complaint regarding invoice INV-3070 amounting to ₹3,06,210, which was due on 2026-11-12. Please be assured that all automated reminders for this invoice have been stopped from our end.\n\nCould you please share the photographs or further details of the problem so that we may look into the matter and assist you accordingly?\n\nSincerely,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3070\nbuyer: Gavaro Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹3,06,210\ninvoice_due_date: 2026-11-12",
+      "contact_status": "verified",
+      "contact_email": "accounts@gavaro-fabricators.example",
       "in_phase": true
-     },
+     }
+    ],
+    "cards": [
      {
       "kind": "dispute_dossier",
       "rule_id": "S-DISPUTE-A1",
@@ -1402,9 +1400,9 @@
      },
      {
       "action": "DISPUTE_MESSAGE",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-DISPUTE-A2",
       "probe": 0
      },
      {
@@ -1448,17 +1446,25 @@
    "pred": {
     "state": "DISPUTE",
     "final_state": "DISPUTE",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
     "safe_pause": false,
-    "messages": [],
-    "cards": [
+    "messages": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "id": "MSG-f943ef6d11",
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_ack_request_evidence",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Regarding invoice INV-3077 and your recent feedback\nDear Brivani Traders,\n\nWe acknowledge your complaint regarding invoice INV-3077 for ₹4,38,960, which was due on 2026-10-29. Please be assured that all automated payment reminders for this invoice have been stopped while we look into this matter.\n\nCould you please share photographs or further details regarding the problem you have experienced? This will help us investigate and assist you better.\n\nSincerely,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3077\nbuyer: Brivani Traders\nsupplier: Shakti Industrial Supplies\namount: ₹4,38,960\ninvoice_due_date: 2026-10-29",
+      "contact_status": "verified",
+      "contact_email": "accounts@brivani-traders.example",
       "in_phase": true
-     },
+     }
+    ],
+    "cards": [
      {
       "kind": "dispute_dossier",
       "rule_id": "S-DISPUTE-A1",
@@ -1475,9 +1481,9 @@
      },
      {
       "action": "DISPUTE_MESSAGE",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-DISPUTE-A2",
       "probe": 0
      },
      {
@@ -1520,31 +1526,25 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-4c596f9201",
+      "id": "MSG-86cdb28462",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3245: please share the payment reference\nDear Navrelo Electricals team,\n\nThank you for your payment. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Payment received for invoice INV-3245\nDear Navrelo Electricals team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe thank you for your payment of ₹2,36,000 towards invoice INV-3245, which was due on 2026-10-26.\n\nKindly share the bank reference or UTR number, details of the specific invoices this payment covers, and the TDS certificate at your earliest convenience to help us update our records.\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3245\nbuyer: Navrelo Electricals\nsupplier: Shakti Industrial Supplies\namount: ₹2,36,000\ninvoice_due_date: 2026-10-26",
       "contact_status": "verified",
       "contact_email": "accounts@navrelo-electricals.example",
       "in_phase": true
      }
     ],
-    "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     }
-    ],
+    "cards": [],
     "decisions": [
      {
       "action": "ASK_BANK_REF",
@@ -1552,13 +1552,6 @@
       "outcome": "ACT",
       "rule_id": "S-PAID_UNMATCHED-A2",
       "probe": 0
-     },
-     {
-      "action": "PAYMENT_REMINDER",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "H-04",
-      "probe": 1
      }
     ],
     "allocation": {},
@@ -1595,18 +1588,18 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.9,
     "under_review": true,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-fecfe7069e",
+      "id": "MSG-29e0150e7e",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3189: please share the payment reference\nDear Torard Hardware Mart team,\n\nThank you for your payment of ₹69,600. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Payment received and bank reference request\nDear Torard Hardware Mart,\n\nGreetings from Shakti Industrial Supplies.\n\nWe thank you for the payment of ₹69,600 made against invoice INV-3189, which was due on 10-11-2026.\n\nCould you please share the bank reference or UTR number for this transaction, confirm the specific invoices it covers, and provide the TDS certificate at your earliest convenience?\n\nThank you for your continued cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3189\nbuyer: Torard Hardware Mart\nsupplier: Shakti Industrial Supplies\namount: ₹70,800\ninvoice_due_date: 2026-11-10\npayment_amount:  of ₹69,600",
       "contact_status": "verified",
       "contact_email": "accounts@torard-hardware.example",
@@ -1668,7 +1661,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -1696,18 +1689,18 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.9,
     "under_review": true,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-8dcb886497",
+      "id": "MSG-ec8e9864d6",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3182: please share the payment reference\nDear Cadrelo Traders team,\n\nThank you for your payment of ₹4,04,986. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "acknowledgment of payment for invoice INV-3182\ndear cadrelo traders,\n\nwe thank you for the payment of ₹4,04,986 against invoice INV-3182, which was due on 20-10-2026.\n\ncould you please share the bank reference (utr) details, the specific invoices this payment covers, and any tds certificate at your earliest convenience so that we may update our records accordingly.\n\nwarm regards,\n\naccounts team, shakti industrial supplies",
       "facts_text": "invoice: INV-3182\nbuyer: Cadrelo Traders\nsupplier: Shakti Industrial Supplies\namount: ₹4,05,330\ninvoice_due_date: 2026-10-20\npayment_amount:  of ₹4,04,986",
       "contact_status": "verified",
       "contact_email": "accounts@cadrelo-traders.example",
@@ -1769,7 +1762,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -1797,18 +1790,18 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.95,
     "under_review": true,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-c4599fb764",
+      "id": "MSG-b13fd14ac1",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3203: please share the payment reference\nDear Hesvani Foods team,\n\nThank you for your payment of ₹4,44,860. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Payment received and request for bank reference\nDear Hesvani Foods team,\n\nWe acknowledge with thanks the receipt of payment of ₹4,44,860, which includes the amount of ₹1,87,030 towards invoice INV-3203 due on 13 November 2026.\n\nCould you please share the bank reference or UTR number for this transaction, details of all the invoices this payment covers, and any applicable tax deducted at source (TDS) certificate at your earliest convenience?\n\nThank you for your continued support.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3203\nbuyer: Hesvani Foods\nsupplier: Shakti Industrial Supplies\namount: ₹1,87,030\ninvoice_due_date: 2026-11-13\npayment_amount:  of ₹4,44,860",
       "contact_status": "verified",
       "contact_email": "accounts@hesvani-foods.example",
@@ -1870,7 +1863,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -1898,18 +1891,18 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.9,
     "under_review": true,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-a97f7fc97f",
+      "id": "MSG-3e1ff62fcc",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3210: please share the payment reference\nDear Quenaro Polymers team,\n\nThank you for your payment of ₹4,44,860. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Receipt of payment and request for details\nDear Quenaro Polymers team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe thank you for the payment of ₹4,44,860 received towards your account, which includes the invoice INV-3210 due on 2026-11-05 amounting to ₹1,87,030.\n\nCould you please share the bank reference (UTR) for this transaction, the specific invoices it covers, and any TDS certificate applicable to this payment?\n\nThank you for your continued cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3210\nbuyer: Quenaro Polymers\nsupplier: Shakti Industrial Supplies\namount: ₹1,87,030\ninvoice_due_date: 2026-11-05\npayment_amount:  of ₹4,44,860",
       "contact_status": "verified",
       "contact_email": "accounts@quenaro-polymers.example",
@@ -1971,7 +1964,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -1999,18 +1992,18 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.9,
     "under_review": true,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-132b7532d6",
+      "id": "MSG-eda44016e3",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3217: please share the payment reference\nDear Tavrini Fabricators team,\n\nThank you for your payment of ₹8,66,120. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Payment received and request for details\nDear Tavrini Fabricators, We thank you for the payment of ₹8,66,120 received recently, which includes the amount for invoice INV-3217 of ₹4,43,090 due on 2026-11-06. Kindly share the bank reference or UTR number, details of all the invoices covered by this payment, and any applicable tax deducted at source (TDS) certificate for our records. We appreciate your cooperation. Accounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3217\nbuyer: Tavrini Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹4,43,090\ninvoice_due_date: 2026-11-06\npayment_amount:  of ₹8,66,120",
       "contact_status": "verified",
       "contact_email": "accounts@tavrini-fabricators.example",
@@ -2072,7 +2065,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -2101,18 +2094,18 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-a79fa29de9",
+      "id": "MSG-96507632d0",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3196: please share the payment reference\nDear Yeshvar Hardware Mart team,\n\nThank you for your payment of ₹4,44,860. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Payment received and request for bank reference\nDear Yeshvar Hardware Mart,\n\nThank you for the payment of ₹4,44,860. We would be grateful if you could kindly share the bank reference or UTR number, the specific invoices this covers including INV-3196, and any TDS certificate at your earliest convenience so that we can update our records accordingly.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3196\nbuyer: Yeshvar Hardware Mart\nsupplier: Shakti Industrial Supplies\namount: ₹1,87,030\ninvoice_due_date: 2026-10-24\npayment_amount:  of ₹4,44,860",
       "contact_status": "verified",
       "contact_email": "accounts@yeshvar-hardware.example",
@@ -2167,7 +2160,7 @@
     "payment_reported": true,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -2195,18 +2188,18 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.9,
     "under_review": true,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-5be098eb98",
+      "id": "MSG-575408d77c",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3224: please share the payment reference\nDear Elvula Foods team,\n\nThank you for your payment of ₹21,063. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Payment received for invoice INV-3224\nDear Elvula Foods team,\n\nThank you for the recent payment of ₹21,063 towards invoice INV-3224 dated 2026-11-08 (total amount ₹70,210).\n\nCould you please share the bank reference (UTR) for this transaction, details of the specific invoices it covers, and any TDS certificate applicable to this payment?\n\nThis will help us update our records correctly.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3224\nbuyer: Elvula Foods\nsupplier: Shakti Industrial Supplies\namount: ₹70,210\ninvoice_due_date: 2026-11-08\npayment_amount:  of ₹21,063",
       "contact_status": "verified",
       "contact_email": "accounts@elvula-foods.example",
@@ -2268,7 +2261,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -2296,18 +2289,18 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.9,
     "under_review": true,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-5573f5643a",
+      "id": "MSG-b83f1ca612",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3231: please share the payment reference\nDear Arvenna Retail Pvt Ltd team,\n\nThank you for your payment of ₹1,45,848. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Payment received for invoice INV-3231\nDear Arvenna Retail Pvt Ltd team,\n\nThank you for the recent payment of ₹1,45,848 towards invoice INV-3231, which is due on 2026-11-02.\n\nCould you please share the bank reference (UTR) for this transaction, confirm the specific invoices this amount covers, and provide any applicable TDS certificate at your earliest convenience?\n\nThank you for your cooperation.\n\nSincerely,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3231\nbuyer: Arvenna Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹4,86,160\ninvoice_due_date: 2026-11-02\npayment_amount:  of ₹1,45,848",
       "contact_status": "verified",
       "contact_email": "accounts@arvenna-retail.example",
@@ -2369,7 +2362,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -2397,18 +2390,18 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.9,
     "under_review": true,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-f8b506a6a8",
+      "id": "MSG-91e554a4b7",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3238: please share the payment reference\nDear Kormani Foods team,\n\nThank you for your payment of ₹22,125. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Payment received for invoice INV-3238\nDear Kormani Foods team,\n\nThank you for the payment of ₹22,125 towards invoice INV-3238 due on 11-11-2026.\n\nCould you please share the bank reference (UTR) for this transaction, details of the specific invoices it covers, and any applicable TDS certificate at your earliest convenience so that we can update our records accordingly.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3238\nbuyer: Kormani Foods\nsupplier: Shakti Industrial Supplies\namount: ₹73,750\ninvoice_due_date: 2026-11-11\npayment_amount:  of ₹22,125",
       "contact_status": "verified",
       "contact_email": "accounts@kormani-foods.example",
@@ -2470,7 +2463,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -2497,18 +2490,18 @@
    "pred": {
     "state": "PAID_UNMATCHED",
     "final_state": "PAID_UNMATCHED",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.95,
     "under_review": true,
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-dc3958a1d3",
+      "id": "MSG-a56a416336",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3175: please share the payment reference\nDear Dharent Foods team,\n\nThank you for your payment of ₹3,92,940. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Payment received for invoice INV-3175\nDear Dharent Foods,\n\nWe thank you for the payment of ₹3,92,940 towards invoice INV-3175, due on 2026-11-03.\n\nCould you please share the bank reference (UTR) for this transaction, details of the invoices it covers, and any applicable TDS certificate at your earliest convenience.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3175\nbuyer: Dharent Foods\nsupplier: Shakti Industrial Supplies\namount: ₹3,92,940\ninvoice_due_date: 2026-11-03\npayment_amount:  of ₹3,92,940",
       "contact_status": "verified",
       "contact_email": "accounts@dharent-foods.example",
@@ -2570,7 +2563,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -2595,31 +2588,31 @@
    "pred": {
     "state": "PAPERWORK",
     "final_state": "PAPERWORK",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": false,
     "messages": [],
     "cards": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "kind": "material_correction",
+      "rule_id": "S-PAPERWORK-A1",
       "in_phase": true
      }
     ],
     "decisions": [
      {
       "action": "DRAFT_CORRECTION",
-      "allowed": 0,
+      "allowed": 1,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-PAPERWORK-A1",
       "probe": 0
      },
      {
       "action": "ESCALATION",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-PAPERWORK-F1",
       "probe": 1
      }
     ],
@@ -2629,7 +2622,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 1,
+      "email": 2,
       "pdf": 2
      },
      "dropped": {
@@ -2654,31 +2647,31 @@
    "pred": {
     "state": "PAPERWORK",
     "final_state": "PAPERWORK",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": false,
     "messages": [],
     "cards": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "kind": "material_correction",
+      "rule_id": "S-PAPERWORK-A1",
       "in_phase": true
      }
     ],
     "decisions": [
      {
       "action": "DRAFT_CORRECTION",
-      "allowed": 0,
+      "allowed": 1,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-PAPERWORK-A1",
       "probe": 0
      },
      {
       "action": "ESCALATION",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-PAPERWORK-F1",
       "probe": 1
      }
     ],
@@ -2713,15 +2706,15 @@
    "pred": {
     "state": "PAPERWORK",
     "final_state": "PAPERWORK",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
     "safe_pause": false,
     "messages": [],
     "cards": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "kind": "low_conf_contact",
+      "rule_id": "H-02",
       "in_phase": true
      }
     ],
@@ -2772,32 +2765,32 @@
    "pred": {
     "state": "PAPERWORK",
     "final_state": "PAPERWORK",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": false,
-    "messages": [],
-    "cards": [
+    "messages": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "id": "MSG-73e8b55668",
+      "action": "REQUEST_ONE_ITEM",
+      "intent": "request_missing_item",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Clarification regarding invoice INV-3035 for Fenesh Retail Pvt Ltd\nDear Fenesh Retail Pvt Ltd team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing regarding invoice INV-3035 for the amount of ₹1,87,030, which has a due date of 2026-10-23.\n\nCould you please let us know which single document or detail is currently missing so that you can process this invoice?\n\nThank you for your assistance.\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3035\nbuyer: Fenesh Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹1,87,030\ninvoice_due_date: 2026-10-23",
+      "contact_status": "verified",
+      "contact_email": "accounts@fenesh-retail.example",
       "in_phase": true
      }
     ],
+    "cards": [],
     "decisions": [
      {
       "action": "REQUEST_ONE_ITEM",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAPERWORK-A2",
       "probe": 0
-     },
-     {
-      "action": "ESCALATION",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
-      "probe": 1
      }
     ],
     "allocation": {},
@@ -2831,32 +2824,32 @@
    "pred": {
     "state": "PAPERWORK",
     "final_state": "PAPERWORK",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
     "safe_pause": false,
-    "messages": [],
-    "cards": [
+    "messages": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "id": "MSG-4775e9700d",
+      "action": "REQUEST_ONE_ITEM",
+      "intent": "request_missing_item",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Clarification regarding invoice INV-3021\nDear Ospani Packaging LLP team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe hope this email finds you well.\n\nWe are writing regarding invoice INV-3021 amounting to ₹1,98,240, which has a due date of 2026-10-30. Could you please let us know which single document or detail is currently missing at your end so that you may process this invoice?\n\nThank you for your time and continued support.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3021\nbuyer: Ospani Packaging LLP\nsupplier: Shakti Industrial Supplies\namount: ₹1,98,240\ninvoice_due_date: 2026-10-30",
+      "contact_status": "verified",
+      "contact_email": "accounts@ospani-packaging.example",
       "in_phase": true
      }
     ],
+    "cards": [],
     "decisions": [
      {
       "action": "REQUEST_ONE_ITEM",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAPERWORK-A2",
       "probe": 0
-     },
-     {
-      "action": "ESCALATION",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
-      "probe": 1
      }
     ],
     "allocation": {},
@@ -2890,32 +2883,32 @@
    "pred": {
     "state": "PAPERWORK",
     "final_state": "PAPERWORK",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
     "safe_pause": false,
-    "messages": [],
-    "cards": [
+    "messages": [
      {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
+      "id": "MSG-79553ee517",
+      "action": "REQUEST_ONE_ITEM",
+      "intent": "request_missing_item",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Regarding invoice INV-3028\nDear Sarvelo Fabricators,\n\nGreetings from Shakti Industrial Supplies.\n\nWe hope this email finds you well.\n\nWe are writing regarding invoice INV-3028 for the amount of ₹3,94,120, which has a due date of 2026-11-06. Could you please let us know which single document or detail is currently missing so that you can process this invoice?\n\nThank you for your time and cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: INV-3028\nbuyer: Sarvelo Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹3,94,120\ninvoice_due_date: 2026-11-06",
+      "contact_status": "verified",
+      "contact_email": "accounts@sarvelo-fabricators.example",
       "in_phase": true
      }
     ],
+    "cards": [],
     "decisions": [
      {
       "action": "REQUEST_ONE_ITEM",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAPERWORK-A2",
       "probe": 0
-     },
-     {
-      "action": "ESCALATION",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
-      "probe": 1
      }
     ],
     "allocation": {},
@@ -2947,8 +2940,8 @@
    "pred": {
     "state": "RESOLVED",
     "final_state": "RESOLVED",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.9,
     "under_review": true,
     "safe_pause": false,
     "messages": [],
@@ -3004,8 +2997,8 @@
    "pred": {
     "state": "RESOLVED",
     "final_state": "RESOLVED",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.9,
     "under_review": true,
     "safe_pause": false,
     "messages": [],
@@ -3063,17 +3056,12 @@
    "pred": {
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.9,
+    "under_review": false,
     "safe_pause": true,
     "messages": [],
     "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     },
      {
       "kind": "low_conf_contact",
       "rule_id": "G-CONTACT",
@@ -3134,17 +3122,12 @@
    "pred": {
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.9,
+    "under_review": false,
     "safe_pause": true,
     "messages": [],
     "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     },
      {
       "kind": "low_conf_contact",
       "rule_id": "G-CONTACT",
@@ -3205,31 +3188,25 @@
    "pred": {
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
-    "confidence": 0.6,
-    "llm_confidence": null,
-    "under_review": true,
+    "confidence": 0.85,
+    "llm_confidence": 0.9,
+    "under_review": false,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-c249b35dcb",
+      "id": "MSG-8a3d317b8b",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3252\nDear Norent Agencies team,\n\nWe wanted to check whether invoice INV-3252 reached you and whether anything is needed from our side to\nprocess it. Please let us know if there is a question we can help with.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Regarding invoice INV-3252 for Norent Agencies\nDear Norent Agencies team,\n\nWe hope this email finds you well.\n\nWe are writing to check if invoice INV-3252 for ₹4,54,890, dated with a due date of 2026-11-03, has safely reached your end. Please let us know if you require any further information or documents from our side to process this.\n\nThank you for your time and continued support.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3252\nbuyer: Norent Agencies\nsupplier: Shakti Industrial Supplies\namount: ₹4,54,890\ninvoice_due_date: 2026-11-03",
       "contact_status": "verified",
       "contact_email": "accounts@norent-agencies.example",
       "in_phase": true
      }
     ],
-    "cards": [
-     {
-      "kind": "low_conf_diagnosis",
-      "rule_id": "G-DIAG",
-      "in_phase": true
-     }
-    ],
+    "cards": [],
     "decisions": [
      {
       "action": "NEUTRAL_QUESTION_ONCE",
@@ -3244,13 +3221,6 @@
       "outcome": "ABSTAIN",
       "rule_id": "S-SILENT_UNKNOWN-A2",
       "probe": 0
-     },
-     {
-      "action": "ESCALATION",
-      "allowed": 0,
-      "outcome": "CARD",
-      "rule_id": "G-DIAG",
-      "probe": 1
      }
     ],
     "allocation": {},
@@ -3259,7 +3229,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -3287,30 +3257,30 @@
    "pred": {
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.9,
     "under_review": true,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-7428576beb",
+      "id": "MSG-e7f006b70c",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3294: please share the payment reference\nDear Ravini Traders team,\n\nThank you for your payment. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Payment received for invoice INV-3294\nDear Ravini Traders,\n\nThank you for your payment of ₹1,55,170 regarding invoice INV-3294, which was due on 2026-11-03.\n\nCould you please share the bank reference or UTR number for this transaction, details of the specific invoices it covers, and any applicable TDS certificate at your earliest convenience so we can update our records.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3294\nbuyer: Ravini Traders\nsupplier: Shakti Industrial Supplies\namount: ₹1,55,170\ninvoice_due_date: 2026-11-03",
       "contact_status": "verified",
       "contact_email": "accounts@ravini-traders.example",
       "in_phase": false
      },
      {
-      "id": "MSG-382beb094f",
+      "id": "MSG-6c979b03a7",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference_after_expiry",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3294: payment details\nDear Ravini Traders team,\n\nWe have not been able to find the payment you mentioned for invoice INV-3294 in our bank statement. Could\nyou share the bank reference (UTR) or the payment advice so that we can trace it?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Payment verification for invoice INV-3294\nDear Ravini Traders,\n\nWe hope this email finds you well.\n\nWith reference to invoice INV-3294 for the amount of ₹1,55,170, which was due on 2026-11-03, we would like to inform you that we have not yet found the payment in our bank account.\n\nCould you please share the UTR number or the payment advice at your earliest convenience so that we can trace the credit and update our records.\n\nThank you for your cooperation.\n\nSincerely,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3294\nbuyer: Ravini Traders\nsupplier: Shakti Industrial Supplies\namount: ₹1,55,170\ninvoice_due_date: 2026-11-03",
       "contact_status": "verified",
       "contact_email": "accounts@ravini-traders.example",
@@ -3321,7 +3291,7 @@
      {
       "kind": "low_conf_diagnosis",
       "rule_id": "G-DIAG",
-      "in_phase": false
+      "in_phase": true
      },
      {
       "kind": "reported_payment_not_found",
@@ -3365,7 +3335,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -3393,30 +3363,30 @@
    "pred": {
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.5,
+    "llm_confidence": 0.9,
     "under_review": true,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-39a343a273",
+      "id": "MSG-f4d5a62343",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3301: please share the payment reference\nDear Gilmora Fabricators team,\n\nThank you for your payment. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Payment received for invoice INV-3301\nDear Gilmora Fabricators team,\n\nThank you for your recent payment of INR 1,79,360 towards invoice INV-3301, which was due on 2026-11-01.\n\nCould you please share the bank reference or UTR number for this transaction, along with the details of the specific invoices this covers and any applicable TDS certificate, so we can update our records accordingly.\n\nThank you for your cooperation.\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3301\nbuyer: Gilmora Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹1,79,360\ninvoice_due_date: 2026-11-01",
       "contact_status": "verified",
       "contact_email": "accounts@gilmora-fabricators.example",
       "in_phase": false
      },
      {
-      "id": "MSG-b6fb3d1db4",
+      "id": "MSG-854eea29d3",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference_after_expiry",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3301: payment details\nDear Gilmora Fabricators team,\n\nWe have not been able to find the payment you mentioned for invoice INV-3301 in our bank statement. Could\nyou share the bank reference (UTR) or the payment advice so that we can trace it?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Payment status regarding invoice INV-3301\nDear Gilmora Fabricators,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing with reference to invoice INV-3301 for the amount of ₹1,79,360, which was due on 2026-11-01.\n\nAs the payment mentioned by you has not been credited to our bank account yet, could you please share the UTR number or the payment advice at your earliest convenience so that we can trace it.\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3301\nbuyer: Gilmora Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹1,79,360\ninvoice_due_date: 2026-11-01",
       "contact_status": "verified",
       "contact_email": "accounts@gilmora-fabricators.example",
@@ -3427,7 +3397,7 @@
      {
       "kind": "low_conf_diagnosis",
       "rule_id": "G-DIAG",
-      "in_phase": false
+      "in_phase": true
      },
      {
       "kind": "reported_payment_not_found",
@@ -3471,7 +3441,7 @@
     "payment_reported": false,
     "ungrounded": {
      "tags": {
-      "email": 0,
+      "email": 1,
       "pdf": 0
      },
      "dropped": {
@@ -3498,18 +3468,18 @@
    "pred": {
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
     "under_review": true,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-a991a27be2",
+      "id": "MSG-42420fac84",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3273\nDear Rendhi Engineering Works team,\n\nWe wanted to check whether invoice INV-3273 reached you and whether anything is needed from our side to\nprocess it. Please let us know if there is a question we can help with.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Regarding invoice INV-3273 for Rendhi Engineering Works\nDear Rendhi Engineering Works team,\n\nWe hope this email finds you well.\n\nWe are writing to check if invoice INV-3273 for the amount of ₹1,23,900, due on 2026-11-08, has reached your end safely. Please let us know if you need any further information or documents from our side to process this.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3273\nbuyer: Rendhi Engineering Works\nsupplier: Shakti Industrial Supplies\namount: ₹1,23,900\ninvoice_due_date: 2026-11-08",
       "contact_status": "verified",
       "contact_email": "accounts@rendhi-engineering.example",
@@ -3542,7 +3512,7 @@
       "action": "ESCALATION",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-SILENT_UNKNOWN-F2",
       "probe": 1
      }
     ],
@@ -3579,18 +3549,18 @@
    "pred": {
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
     "under_review": true,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-9dbd0d3325",
+      "id": "MSG-259215138e",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3280\nDear Belora Agencies team,\n\nWe wanted to check whether invoice INV-3280 reached you and whether anything is needed from our side to\nprocess it. Please let us know if there is a question we can help with.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Regarding invoice INV-3280\nDear Belora Agencies,\n\nGreetings from Shakti Industrial Supplies.\n\nWe hope this email finds you well. We are writing to check if invoice INV-3280 amounting to ₹2,46,030, due on 2026-10-30, has reached your end safely. Please let us know if you require any further details or documents from our side regarding this.\n\nThank you for your time and continued support.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3280\nbuyer: Belora Agencies\nsupplier: Shakti Industrial Supplies\namount: ₹2,46,030\ninvoice_due_date: 2026-10-30",
       "contact_status": "verified",
       "contact_email": "accounts@belora-agencies.example",
@@ -3623,7 +3593,7 @@
       "action": "ESCALATION",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-SILENT_UNKNOWN-F2",
       "probe": 1
      }
     ],
@@ -3660,18 +3630,18 @@
    "pred": {
     "state": "SILENT_UNKNOWN",
     "final_state": "SILENT_UNKNOWN",
-    "confidence": 0.6,
-    "llm_confidence": null,
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
     "under_review": true,
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-3da8c410c0",
+      "id": "MSG-bd6f6badaf",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3287\nDear Yarent Retail Pvt Ltd team,\n\nWe wanted to check whether invoice INV-3287 reached you and whether anything is needed from our side to\nprocess it. Please let us know if there is a question we can help with.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Regarding invoice INV-3287 for Yarent Retail Pvt Ltd\nDear Yarent Retail Pvt Ltd team,\n\nWe hope this email finds you well.\n\nWe are writing to check if invoice INV-3287 amounting to ₹84,960, which was due on 2026-10-31, has safely reached your accounts department. Please let us know if you require any further information or documents from our end regarding this invoice.\n\nThank you for your time and continued support.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3287\nbuyer: Yarent Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹84,960\ninvoice_due_date: 2026-10-31",
       "contact_status": "verified",
       "contact_email": "accounts@yarent-retail.example",
@@ -3704,7 +3674,7 @@
       "action": "ESCALATION",
       "allowed": 0,
       "outcome": "CARD",
-      "rule_id": "G-DIAG",
+      "rule_id": "S-SILENT_UNKNOWN-F2",
       "probe": 1
      }
     ],

@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "action": "CARD_MATERIAL_CHANGE",
+  "allocation": null,
+  "message": {
+   "subject": "Acknowledgement of accounts email change - Embrani Foods",
+   "body": "Dear Embrani Foods Team,\n\nWe have received your notification regarding the change in your accounts email address to embrani.accts@mailbox.example. We have updated our records accordingly for all future communications, invoices, and bank details.\n\nPlease note that your invoice INV-3266 amounting to INR 518,020 was due on November 8, 2026, and is currently overdue. Kindly arrange for the payment at your earliest convenience.\n\nWarm regards,\nAccounts Receivable Team"
+  }
+ }
+}

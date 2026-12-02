@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "action": "DRAFT_CORRECTION",
+  "allocation": null,
+  "message": {
+   "subject": "Correction regarding INV-3070 - Quantity mismatch",
+   "body": "Dear Accounts Team,\n\nThank you for bringing the quantity mismatch on INV-3070 to our attention. We are reviewing the dispatch records and will draft a corrected invoice or issue a credit note as necessary shortly.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

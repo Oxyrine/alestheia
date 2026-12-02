@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "INV-3294": 155170
+  },
+  "message": {
+   "subject": "Allocation Request for Payment against INV-3294",
+   "body": "Dear Accounts Team,\n\nWe noticed a payment of 155170 made on 2026-11-27 reflected on your buyer page, which is currently unmatched in our ledger against invoice INV-3294 due on 2026-11-03. Could you please confirm if this payment is intended for INV-3294 so we can allocate it accordingly?\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

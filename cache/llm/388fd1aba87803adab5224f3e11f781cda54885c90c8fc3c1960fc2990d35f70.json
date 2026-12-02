@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment received for invoice INV-3238",
+  "body": "Dear Kormani Foods team,\n\nThank you for the payment of ₹22,125 towards invoice INV-3238 due on 11-11-2026.\n\nCould you please share the bank reference (UTR) for this transaction, details of the specific invoices it covers, and any applicable TDS certificate at your earliest convenience so that we can update our records accordingly.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

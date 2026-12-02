@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "DISPUTE",
+  "confidence": 0.95,
+  "action": "DISPUTE_MESSAGE",
+  "allocation": null,
+  "message": {
+   "subject": "Regarding INV-3084 - Material specification dispute",
+   "body": "Dear Accounts Team,\n\nThank you for your email regarding INV-3084. We note your concern that the material is not as per specification.\n\nCould you please share further details or photographic evidence regarding the discrepancy so that we can coordinate with our technical/supply team and resolve this matter at the earliest?\n\nWarm regards,\nAccounts Receivable Team"
+  }
+ }
+}

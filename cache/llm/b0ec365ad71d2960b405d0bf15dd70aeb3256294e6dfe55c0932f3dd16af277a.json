@@ -1,0 +1,15 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "DISPUTE",
+  "confidence": 1.0,
+  "cited_evidence_ids": [
+   "E1",
+   "E3",
+   "E5"
+  ],
+  "rationale": "The buyer explicitly contests the quantity on the invoice via email, confirming an active dispute regarding the billed amount."
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "paperwork_gap",
+    "item": "po_number",
+    "quote": "No purchase order number mentioned."
+   }
+  ],
+  "invoice_numbers": [
+   "INV-3014"
+  ]
+ }
+}

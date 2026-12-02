@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment plan confirmation for invoice INV-3112",
+  "body": "Dear Mavivar Enterprises,\n\nThank you for sharing the proposed payment plan for invoice INV-3112 amounting to ₹2,75,530, with installments of ₹82,659 and ₹1,92,871 against the due date of 2026-11-16.\n\nCould you please let us know the exact calendar date for each of these payments so that we can update our records accordingly?\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

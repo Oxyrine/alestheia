@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.99,
+  "action": "DRAFT_CORRECTION",
+  "allocation": null,
+  "message": {
+   "subject": "Corrected Invoice INV-3028 - Missing PO Number - Sarvelo Fabricators",
+   "body": "Dear Accounts Team,\n\nThank you for pointing out the missing Purchase Order number on invoice INV-3028. We have updated our records and drafted a corrected invoice including your PO number. Please find the revised invoice attached for your immediate processing.\n\nBest regards,\nAccounts Receivable Team\nShakti Industrial Supplies, Pune"
+  }
+ }
+}

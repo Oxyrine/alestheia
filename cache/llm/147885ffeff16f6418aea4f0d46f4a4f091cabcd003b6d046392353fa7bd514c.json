@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PROMISE_ACTIVE",
+  "confidence": 0.95,
+  "action": "TRACK_PROMISE",
+  "allocation": null,
+  "message": {
+   "subject": "Status Update: Payment Plan for INV-3161",
+   "body": "Dear Accounts Team,\n\nThis is a gentle automated check-in regarding invoice INV-3161. We note that the first installment of Rs. 2,21,250 was successfully tracked, and the next installment is due on 2026-12-27.\n\nPlease let us know if you need any assistance or payment links for the upcoming installment.\n\nWarm regards,\nAccounts Receivable Team"
+  }
+ }
+}

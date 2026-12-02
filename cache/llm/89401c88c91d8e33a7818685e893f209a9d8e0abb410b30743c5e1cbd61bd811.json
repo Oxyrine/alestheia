@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice INV-3273 for Rendhi Engineering Works",
+  "body": "Dear Rendhi Engineering Works team,\n\nWe hope this email finds you well.\n\nWe are writing to check if invoice INV-3273 for the amount of ₹1,23,900, due on 2026-11-08, has reached your end safely. Please let us know if you need any further information or documents from our side to process this.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

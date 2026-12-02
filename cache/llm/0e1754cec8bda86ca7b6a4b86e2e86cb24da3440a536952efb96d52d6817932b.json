@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.95,
+  "action": "PROPOSE_PLAN",
+  "allocation": null,
+  "message": {
+   "subject": "Re: INV-3112 - Payment Plan and Fee Discussion",
+   "body": "Dear Team,\n\nThank you for sharing your current cash flow situation regarding invoice INV-3112.\n\nWhile we understand your constraints, we are unable to drop the late fee entirely as per our company policy. However, to assist you, we can propose a structured payment plan where you pay 30% immediately after the month-end, and the remaining balance is cleared in two equal installments over the following fortnight.\n\nPlease confirm if this arrangement works for you so we can update our records.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

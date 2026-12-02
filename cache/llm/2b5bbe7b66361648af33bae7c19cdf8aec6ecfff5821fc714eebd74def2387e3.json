@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.85,
+  "action": "NEUTRAL_QUESTION_ONCE",
+  "allocation": null,
+  "message": {
+   "subject": "Overdue Invoice INV-3252 - Norent Agencies",
+   "body": "Dear Accounts Team,\n\nWe hope this email finds you well.\n\nWe are writing to follow up on open invoice INV-3252 for the gross amount of Rs. 454,890, which was due on 2026-11-03 and is currently overdue.\n\nCould you please provide an update regarding the status of this payment or let us know if you require any further documentation from our end?\n\nThank you for your prompt attention to this matter.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

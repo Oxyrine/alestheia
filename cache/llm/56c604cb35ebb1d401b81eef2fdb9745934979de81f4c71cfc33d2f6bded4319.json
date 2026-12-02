@@ -1,0 +1,38 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "debt_ack",
+    "quote": "We accept INV-3105."
+   },
+   {
+    "tag": "promise_proposal",
+    "installments": [
+     {
+      "share": null,
+      "amount_rupees": null,
+      "due_text": "next week"
+     },
+     {
+      "share": null,
+      "amount_rupees": null,
+      "due_text": "in a few days"
+     }
+    ],
+    "conditions": [
+     {
+      "text": "drop the late fee",
+      "code": "late_fee_waiver"
+     }
+    ],
+    "quote": "Can we clear it in two parts, next week and in a few days if you drop the late fee."
+   }
+  ],
+  "invoice_numbers": [
+   "INV-3105"
+  ]
+ }
+}

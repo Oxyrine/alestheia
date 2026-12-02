@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "DISPUTE",
+  "confidence": 0.95,
+  "action": "DISPUTE_MESSAGE",
+  "allocation": null,
+  "message": {
+   "subject": "Dispute regarding damaged goods on INV-3063",
+   "body": "Dear Prelova Traders Accounts Team,\n\nWe acknowledge the remarks on Delivery Note DN-3063 regarding 2 out of 32 cartons arriving damaged. We are reviewing the details with our logistics team to address this discrepancy promptly.\n\nCould you please share photographs or further details of the damaged cartons so we can process a credit note or replacement for the affected items?\n\nSincerely,\nAccounts Receivable Team\nShakti Industrial Supplies"
+  }
+ }
+}

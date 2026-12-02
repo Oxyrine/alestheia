@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.95,
+  "action": "PROPOSE_PLAN",
+  "allocation": null,
+  "message": {
+   "subject": "Re: INV-3105 - Payment Plan and Late Fee",
+   "body": "Dear Team,\n\nThank you for your email confirming acceptance of invoice INV-3105.\n\nWe acknowledge your request to clear the total gross amount of INR 437,780 in two parts over the coming days. Regarding your request to waive the late fee, please note that our standard policy applies, but we are willing to review the condition based on your prompt adherence to the proposed two-installment payment plan.\n\nPlease confirm if you can make the first payment next week as suggested so we can outline the schedule formally.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "DISPUTE",
+  "confidence": 0.95,
+  "action": "DISPUTE_MESSAGE",
+  "allocation": null,
+  "message": {
+   "subject": "Clarification on rate for INV-3077 - Brivani Traders",
+   "body": "Dear Accounts Team,\n\nThank you for reaching out regarding invoice INV-3077. We note your observation that the rate charged is higher than the order agreement.\n\nCould you please share a copy of the agreed purchase order or reference the specific rate agreed upon so we can verify and rectify the error immediately if any discrepancy is found?\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

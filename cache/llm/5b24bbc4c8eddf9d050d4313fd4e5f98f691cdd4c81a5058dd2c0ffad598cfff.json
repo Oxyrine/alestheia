@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment received and request for bank reference",
+  "body": "Dear Hesvani Foods team,\n\nWe acknowledge with thanks the receipt of payment of ₹4,44,860, which includes the amount of ₹1,87,030 towards invoice INV-3203 due on 13 November 2026.\n\nCould you please share the bank reference or UTR number for this transaction, details of all the invoices this payment covers, and any applicable tax deducted at source (TDS) certificate at your earliest convenience?\n\nThank you for your continued support.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

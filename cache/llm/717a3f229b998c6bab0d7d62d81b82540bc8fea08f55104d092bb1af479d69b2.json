@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PROMISE_ACTIVE",
+  "confidence": 0.95,
+  "action": "TRACK_PROMISE",
+  "allocation": null,
+  "message": {
+   "subject": "Payment Schedule Tracking - INV-3140",
+   "body": "Dear Accounts Team,\n\nThis is a gentle reminder regarding the upcoming installment of Rs. 68,735.00 for invoice INV-3140, scheduled for payment by 2026-12-15 as per our active agreement.\n\nThank you for your continued cooperation.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

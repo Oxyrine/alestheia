@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "ASK_BANK_REF",
+  "allocation": null,
+  "message": {
+   "subject": "Clarification regarding payment for INV-3245 - UTR HDFCN607097444106",
+   "body": "Dear Accounts Team,\n\nThank you for sharing the UTR details (HDFCN607097444106) for invoice INV-3245.\n\nCould you please help us with the exact date of the transfer and the bank account it was remitted from? Our bank statement reconciliation is currently awaiting this matching reference.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

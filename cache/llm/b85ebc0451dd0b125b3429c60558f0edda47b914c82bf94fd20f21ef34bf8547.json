@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.95,
+  "action": "PROPOSE_PLAN",
+  "allocation": null,
+  "message": {
+   "subject": "Re: INV-3091 - Proposed Payment Plan",
+   "body": "Dear Team,\n\nThank you for confirming INV-3091. We understand your cash flow situation and can agree to a two-part payment plan. Please make the first installment by this week and the final installment by next week. We will share the updated schedule shortly.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E2"
+  ],
+  "rationale": "The buyer explicitly stated they cannot process the invoice without the signed delivery challan, which classifies this as a missing document issue."
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment received and bank reference request",
+  "body": "Dear Torard Hardware Mart,\n\nGreetings from Shakti Industrial Supplies.\n\nWe thank you for the payment of ₹69,600 made against invoice INV-3189, which was due on 10-11-2026.\n\nCould you please share the bank reference or UTR number for this transaction, confirm the specific invoices it covers, and provide the TDS certificate at your earliest convenience?\n\nThank you for your continued cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

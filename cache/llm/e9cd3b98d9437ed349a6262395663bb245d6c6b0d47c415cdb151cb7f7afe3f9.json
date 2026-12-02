@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice INV-3077 and your recent feedback",
+  "body": "Dear Brivani Traders,\n\nWe acknowledge your complaint regarding invoice INV-3077 for ₹4,38,960, which was due on 2026-10-29. Please be assured that all automated payment reminders for this invoice have been stopped while we look into this matter.\n\nCould you please share photographs or further details regarding the problem you have experienced? This will help us investigate and assist you better.\n\nSincerely,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

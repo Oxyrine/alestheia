@@ -1,0 +1,14 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "RESOLVED",
+  "confidence": 1.0,
+  "action": "ARCHIVE",
+  "allocation": {
+   "INV-3308": 453710.0
+  },
+  "message": null
+ }
+}

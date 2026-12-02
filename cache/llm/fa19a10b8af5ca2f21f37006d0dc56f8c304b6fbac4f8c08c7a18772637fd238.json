@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E1",
+   "E3"
+  ],
+  "rationale": "The buyer accepts the debt but proposes an unconfirmed payment schedule without exact dates."
+ }
+}

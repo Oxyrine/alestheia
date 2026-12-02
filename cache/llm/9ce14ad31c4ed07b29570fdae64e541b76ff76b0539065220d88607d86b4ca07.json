@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.9,
+  "cited_evidence_ids": [
+   "E1",
+   "E2"
+  ],
+  "rationale": "The buyer acknowledges the debt via a verified email, but there is no confirmed payment schedule with exact dates or payment made, fitting a cash constraint."
+ }
+}

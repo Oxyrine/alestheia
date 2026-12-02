@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "INV-3224": 21063
+  },
+  "message": {
+   "subject": "Allocation of recent payment - INV-3224",
+   "body": "Dear Accounts Team,\n\nWe have received a payment of INR 21,063 via IMPS on 2026-11-25 from Elvula Foods. Could you please confirm if this payment should be allocated towards invoice INV-3224?\n\nThank you,\nAccounts Receivable Team"
+  }
+ }
+}

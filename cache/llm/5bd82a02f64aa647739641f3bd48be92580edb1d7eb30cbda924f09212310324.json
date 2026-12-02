@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Confirmation request regarding payment plan for invoice INV-3119",
+  "body": "Dear Jalvesh Retail Pvt Ltd team,\n\nThank you for sharing the proposed payment plan of ₹7,965 and ₹18,585 for invoice INV-3119 amounting to ₹26,550, which was due on 2026-10-22.\n\nCould you please let us know the exact calendar date of each payment so we can update our records accordingly?\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}
