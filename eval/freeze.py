@@ -10,8 +10,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FROZEN = ROOT / "eval" / "FROZEN"
-COVERED = ["dlra/rules.py", "dlra/policy.py", "dlra/gates.py", "dlra/diagnose.py", "config/policy.yaml",
-           "dlra/prompts"]
+COVERED = [  # the whole agent pipeline, prompts and policy; not the web pages or the eval harness
+    *(f"dlra/{n}.py" for n in ("diagnose", "draft", "engine", "events", "extract", "gates", "llm", "loader", "models",
+                               "outbox", "policy", "promises", "reconcile", "reconstruct", "rules", "scheduler",
+                               "service")),
+    "dlra/schema.sql", "dlra/integrations", "config/policy.yaml", "dlra/prompts",
+]
 
 
 def files() -> list[Path]:

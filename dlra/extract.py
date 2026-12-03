@@ -254,8 +254,9 @@ def keyword_tags(body: str, today: date | None = None) -> list[dict]:
     tags = []
     for plan in _PLANS:
         if m := plan.search(body):
-            share = {"share": _share(m.group("share"))} if "share" in m.groupdict() and m.group("share") else \
-                {"share": 0.5}
+            stated = "share" in m.groupdict() and m.group("share")
+            # "in two parts" states no split: equal parts, flagged so the buyer is asked to confirm the amounts
+            share = {"share": _share(m.group("share"))} if stated else {"share": 0.5, "split_inferred": True}
             conditions = [{"text": c.group(0).strip(), "code": None} for c in _CONDITION.finditer(body[m.end():])]
             tags.append({
                 "tag": "promise_proposal",

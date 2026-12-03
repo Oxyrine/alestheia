@@ -94,7 +94,7 @@ def _case_rows(result: dict) -> list[dict]:
 
 def build() -> dict:
     systems, notice = [], ""
-    for set_name in ("main", "holdout", "blind"):
+    for set_name in ("main", "holdout", "seen_blind", "blind"):
         cases = {c["id"]: c for c in world.load_cases(set_name)}
         for key, label in LABELS.items():
             path = RESULTS / f"{key}-{set_name}.json"
@@ -132,7 +132,7 @@ def build() -> dict:
     return {
         "generated": datetime.now(UTC).isoformat(timespec="seconds"), "notice": notice, "method_note": METHOD,
         "n_main": len(world.load_cases("main")), "n_holdout": len(world.load_cases("holdout")),
-        "n_blind": len(world.load_cases("blind")), "columns": [{"key": k, "label": v} for k, v in COLUMNS],
+        "n_seen_blind": len(world.load_cases("seen_blind")), "n_blind": len(world.load_cases("blind")), "columns": [{"key": k, "label": v} for k, v in COLUMNS],
         "systems": systems,
     }
 

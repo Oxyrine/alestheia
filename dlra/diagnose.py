@@ -114,6 +114,16 @@ def rule_signals(bundle: CaseBundle, policy: Policy, now: datetime) -> list[Sign
     elif overdue > 0 and (days_quiet is None or days_quiet >= policy.silent_after_days):
         quiet = "no reply on file" if days_quiet is None else f"no reply for {days_quiet} days"
         out.append(Signal(S.SILENT_UNKNOWN, f"{overdue} days overdue, {quiet}", record, strong=False))
+    redirect = _ids(bundle, "contact_change")
+    if redirect and not any(c.status == EvidenceStatus.VERIFIED and not c.opted_out for c in bundle.contacts):
+        # a "plan" that arrives with an unverified request to change the contact address is not trusted as a plan
+        plans = [s for s in out if s.state == S.CASH_CONSTRAINT and s.strong]
+        for s in plans:
+            s.strong = False
+            s.why += " (not trusted: it came with an unverified request to change the contact)"
+        if plans:
+            out.append(Signal(S.SILENT_UNKNOWN, "a payment plan came with an unverified request to change the contact",
+                              redirect, strong=True))
     return out
 
 

@@ -114,3 +114,30 @@ def test_an_inferred_split_is_put_to_the_buyer_to_confirm(policy):
     _, plain, _ = draft.draft("confirmation_request_exact_dates", BUNDLE, {"installments_paise": [5, 5]}, policy,
                               use_llm=False)
     assert "assumed" not in plain
+
+
+# --- regression: blind-07, a contact-change email whose "release payment this week" was read as a plan -------
+
+PLAN = {"invoice_ids": ["INV-1"], "installments": [{"due_text": "this week"}]}
+
+
+def _redirect_bundle(extra=()):
+    from dlra.models import Contact
+    unverified = [Contact(id="c1", customer_id="C1", email="accounts@harbourlite.example", status="conflicting"),
+                  Contact(id="c2", customer_id="C1", email="accounts@harbourlite-finance.example",
+                          status="conflicting")]
+    return _bundle([_ev("E1", "contact_change"), _ev("E2", "promise_proposal"), *extra], promise_extract=PLAN
+                   ).model_copy(update={"contacts": unverified})
+
+
+def test_a_plan_that_comes_with_an_unverified_contact_change_is_silent_unknown(policy):
+    bundle = _redirect_bundle()
+    assert diagnose.rule_state(diagnose.rule_signals(bundle, policy, NOW)).state == S.SILENT_UNKNOWN
+    with llm.use(_model("CASH_CONSTRAINT", 0.9)):
+        d = diagnose.propose(bundle, policy, NOW)
+    assert d.state == S.SILENT_UNKNOWN
+
+
+def test_a_plan_from_a_verified_contact_is_still_a_plan(policy):
+    bundle = _bundle([_ev("E1", "promise_proposal")], promise_extract=PLAN)
+    assert diagnose.rule_state(diagnose.rule_signals(bundle, policy, NOW)).state == S.CASH_CONSTRAINT

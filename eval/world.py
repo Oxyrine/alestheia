@@ -200,6 +200,7 @@ def snapshot(b: Built) -> dict:
             "due_text": [i.due_text for i in promise.installments],
             "date_status": sorted({str(i.date_status) for i in promise.installments}),
             "conditions": promise.concessions, "status": str(promise.status),
+            "inferred": list(promise.inferred), "buyer_confirmed": promise.buyer_confirmed,
         },
         "dispute_open": bundle.facts.dispute_open, "payment_reported": bundle.facts.payment_reported,
         "ungrounded": {"tags": dict(b.report.tags), "dropped": dict(b.report.dropped)},

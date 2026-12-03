@@ -71,7 +71,7 @@ def build_promise(
     parts = extracted.get("installments") or []
     if not parts:
         raise ValueError("a promise needs at least one instalment")
-    inferred: list[str] = []
+    inferred: list[str] = ["amounts"] if any(p.get("split_inferred") for p in parts) else []
     if infer_equal and len(parts) > 1 and not any(p.get("amount_paise") is not None or p.get("share") is not None
                                                   for p in parts):
         # "in two parts" with no split: equal parts, marked as our inference so the buyer is asked to confirm them

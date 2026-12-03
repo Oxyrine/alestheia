@@ -369,6 +369,8 @@ def _promise_value(tag: dict, invoice_id: str) -> dict:
             part["amount_paise"] = round(float(item["amount_rupees"]) * 100)
         elif item.get("share") is not None:
             part["share"] = float(item["share"])
+        if item.get("split_inferred"):
+            part["split_inferred"] = True
         parts.append(part)
     conditions = []
     for c in tag.get("conditions") or []:
