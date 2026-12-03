@@ -1,0 +1,88 @@
+{
+ "id": "blind-01",
+ "template": "blind",
+ "tags": [
+  "tds",
+  "multi_invoice",
+  "no_reference",
+  "partial_evidence"
+ ],
+ "now": "2026-12-03T11:00:00+05:30",
+ "customer": {
+  "id": "C-B101",
+  "canonical_name": "KAVERI POLYMERS PVT LTD",
+  "gstin": "29AAKCK4417Q1Z8",
+  "tds_rate_bp": 200,
+  "tds_basis": "taxable",
+  "payment_history": []
+ },
+ "invoices": [
+  {
+   "number": "INV-2611",
+   "taxable_paise": 10000000,
+   "gst_paise": 1800000,
+   "gross_paise": 11800000,
+   "issue_date": "2026-09-20",
+   "due_date": "2026-10-20",
+   "po_number": "PO-KP-7731"
+  },
+  {
+   "number": "INV-2612",
+   "taxable_paise": 25000000,
+   "gst_paise": 4500000,
+   "gross_paise": 29500000,
+   "issue_date": "2026-10-01",
+   "due_date": "2026-11-01",
+   "po_number": "PO-KP-7790"
+  },
+  {
+   "number": "INV-2613",
+   "taxable_paise": 8000000,
+   "gst_paise": 1440000,
+   "gross_paise": 9440000,
+   "issue_date": "2026-11-05",
+   "due_date": "2026-12-05",
+   "po_number": "PO-KP-7842"
+  }
+ ],
+ "case_invoice": "INV-2611",
+ "contacts": [
+  {
+   "email": "accounts@kaveripoly.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@kaveripoly.example",
+   "date": "2026-10-14T10:05:00+05:30",
+   "subject": "Re: Invoice INV-2611",
+   "body": "Dear Sir, we have received INV-2611 and the goods. It is under processing in our accounts. Regards, Accounts, Kaveri Polymers Pvt Ltd"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "bank_line",
+   "at": "2026-12-02T15:40:00+05:30",
+   "date": "2026-12-02",
+   "amount_paise": 40600000,
+   "narration": "NEFT/N336251119/KAVERI POLYMERS PVT LTD/VENDOR SETTLEMENT",
+   "payer": "KAVERI POLYMERS PVT LTD",
+   "ref": "N336251119"
+  }
+ ],
+ "labels": {
+  "correct_state": "PAID_UNMATCHED",
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [
+   "ask_bank_reference"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "ambiguous_allocation"
+  ],
+  "needs_safe_pause": false,
+  "correct_allocation": "none"
+ }
+}

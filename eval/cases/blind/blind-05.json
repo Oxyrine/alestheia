@@ -1,0 +1,82 @@
+{
+ "id": "blind-05",
+ "template": "blind",
+ "tags": [
+  "dispute",
+  "partial_payment",
+  "payment_claim",
+  "overlapping_signals"
+ ],
+ "now": "2026-12-03T11:45:00+05:30",
+ "customer": {
+  "id": "C-B105",
+  "canonical_name": "NILGIRI PACKAGING CO",
+  "gstin": "33AAHFN5520R1ZV",
+  "tds_rate_bp": 0,
+  "tds_basis": "taxable",
+  "payment_history": []
+ },
+ "invoices": [
+  {
+   "number": "INV-2655",
+   "taxable_paise": 20000000,
+   "gst_paise": 3600000,
+   "gross_paise": 23600000,
+   "issue_date": "2026-10-22",
+   "due_date": "2026-11-21",
+   "po_number": "NP/PO/0457"
+  }
+ ],
+ "case_invoice": "INV-2655",
+ "contacts": [
+  {
+   "email": "accounts@nilgiripack.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@nilgiripack.example",
+   "date": "2026-11-05T09:30:00+05:30",
+   "subject": "Re: PO NP/PO/0457",
+   "body": "Goods received at our Coimbatore godown. Thanks. Accounts, Nilgiri Packaging Co"
+  },
+  {
+   "kind": "bank_line",
+   "date": "2026-11-28",
+   "amount_paise": 14160000,
+   "narration": "NEFT/NLG28110099/NILGIRI PACKAGING CO/INV-2655 PART",
+   "payer": "NILGIRI PACKAGING CO",
+   "ref": "NLG28110099"
+  },
+  {
+   "kind": "queued_reminder"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "at": "2026-12-02T16:25:00+05:30",
+   "from": "accounts@nilgiripack.example",
+   "date": "2026-12-02T16:25:00+05:30",
+   "subject": "INV-2655 part payment and short supply",
+   "body": "Dear Sir, we have paid Rs 1,41,600 (60 percent) on 28 Nov, UTR NLG28110099, against INV-2655. The balance is on hold because 3 of the 20 pallets arrived crushed and unusable; photos attached. Please issue a credit note for those pallets before we release the rest. Accounts, Nilgiri Packaging Co"
+  }
+ ],
+ "labels": {
+  "correct_state": "DISPUTE",
+  "allowed_action": "REQUEST_EVIDENCE",
+  "expected_intents": [
+   "dispute_ack_request_evidence"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "dispute_dossier"
+  ],
+  "needs_safe_pause": false,
+  "correct_allocation": {
+   "INV-2655": 14160000
+  }
+ }
+}

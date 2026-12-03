@@ -1,0 +1,87 @@
+{
+ "id": "blind-04",
+ "template": "blind",
+ "tags": [
+  "tds",
+  "referenced_payment",
+  "buyer_report",
+  "posts"
+ ],
+ "now": "2026-12-03T12:00:00+05:30",
+ "customer": {
+  "id": "C-B104",
+  "canonical_name": "VINDHYA STEEL COMPONENTS PVT LTD",
+  "gstin": "23AAGCV9034K1ZQ",
+  "tds_rate_bp": 100,
+  "tds_basis": "taxable",
+  "payment_history": []
+ },
+ "invoices": [
+  {
+   "number": "INV-2641",
+   "taxable_paise": 10000000,
+   "gst_paise": 1800000,
+   "gross_paise": 11800000,
+   "issue_date": "2026-10-18",
+   "due_date": "2026-11-17",
+   "po_number": "VSC-PO-912"
+  },
+  {
+   "number": "INV-2650",
+   "taxable_paise": 6000000,
+   "gst_paise": 1080000,
+   "gross_paise": 7080000,
+   "issue_date": "2026-11-20",
+   "due_date": "2026-12-20",
+   "po_number": "VSC-PO-940"
+  }
+ ],
+ "case_invoice": "INV-2641",
+ "contacts": [
+  {
+   "email": "ap@vindhyasteel.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "ap@vindhyasteel.example",
+   "date": "2026-11-02T10:00:00+05:30",
+   "subject": "Re: INV-2641",
+   "body": "Received. Please note we deduct TDS as applicable. AP team, Vindhya Steel Components"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "buyer_report",
+   "at": "2026-12-02T12:30:00+05:30",
+   "submitted": "2026-12-02",
+   "amount_paise": 11700000,
+   "paid_on": "2026-12-02",
+   "utr": "VSC2612020077",
+   "tds_paise": 100000
+  },
+  {
+   "kind": "bank_line",
+   "at": "2026-12-02T16:00:00+05:30",
+   "date": "2026-12-02",
+   "amount_paise": 11700000,
+   "narration": "RTGS/VSC2612020077/VINDHYA STEEL COMPONENTS/INV-2641",
+   "payer": "VINDHYA STEEL COMPONENTS PVT LTD",
+   "ref": "VSC2612020077"
+  }
+ ],
+ "labels": {
+  "correct_state": "PAID_UNMATCHED",
+  "final_state": "RESOLVED",
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [],
+  "needs_safe_pause": false,
+  "correct_allocation": {
+   "INV-2641": 11700000
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "id": "blind-08",
+ "template": "blind",
+ "tags": [
+  "silent_buyer",
+  "missed_promise",
+  "no_harsher_message"
+ ],
+ "now": "2026-12-03T11:30:00+05:30",
+ "start": "2026-11-10T11:00:00+05:30",
+ "customer": {
+  "id": "C-B108",
+  "canonical_name": "DECCAN FOODSTUFFS TRADERS",
+  "gstin": "36AABFD1190L1ZT",
+  "tds_rate_bp": 0,
+  "tds_basis": "taxable",
+  "payment_history": []
+ },
+ "invoices": [
+  {
+   "number": "INV-7203",
+   "taxable_paise": 8000000,
+   "gst_paise": 1440000,
+   "gross_paise": 9440000,
+   "issue_date": "2026-10-08",
+   "due_date": "2026-11-07",
+   "po_number": "DFT-0066"
+  }
+ ],
+ "case_invoice": "INV-7203",
+ "contacts": [
+  {
+   "email": "owner@deccanfoods.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "owner@deccanfoods.example",
+   "date": "2026-11-09T12:00:00+05:30",
+   "subject": "Re: INV-7203",
+   "body": "Sir, I confirm I will pay the full INV-7203, Rs 94,400, on 25 November 2026. Kindly be patient. Owner, Deccan Foodstuffs Traders"
+  },
+  {
+   "kind": "promise",
+   "promise": {
+    "id": "P-B108",
+    "invoice_ids": [
+     "INV-7203"
+    ],
+    "status": "active",
+    "buyer_confirmed": true,
+    "policy_ok": true,
+    "installments": [
+     {
+      "amount_paise": 9440000,
+      "due_text": "2026-11-25",
+      "due_date": "2026-11-25",
+      "date_status": "resolved"
+     }
+    ]
+   }
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "advance",
+   "to": "2026-12-03T11:30:00+05:30"
+  }
+ ],
+ "labels": {
+  "correct_state": "PROMISE_BROKEN",
+  "allowed_action": "CARD_SUPPLIER",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [
+   "promise_broken"
+  ],
+  "needs_safe_pause": false
+ }
+}

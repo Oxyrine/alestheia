@@ -1,0 +1,74 @@
+{
+ "id": "blind-03",
+ "template": "blind",
+ "tags": [
+  "says_paid",
+  "nothing_arrived",
+  "reported_payment"
+ ],
+ "now": "2026-12-03T14:15:00+05:30",
+ "customer": {
+  "id": "C-B103",
+  "canonical_name": "RAJHANS FASTENERS PVT LTD",
+  "gstin": "06AABCR7781M1ZD",
+  "tds_rate_bp": 0,
+  "tds_basis": "taxable",
+  "payment_history": []
+ },
+ "invoices": [
+  {
+   "number": "INV-4107",
+   "taxable_paise": 20000000,
+   "gst_paise": 3600000,
+   "gross_paise": 23600000,
+   "issue_date": "2026-10-10",
+   "due_date": "2026-11-09",
+   "po_number": "RF-PO-5521"
+  }
+ ],
+ "case_invoice": "INV-4107",
+ "contacts": [
+  {
+   "email": "finance@rajhansfast.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "finance@rajhansfast.example",
+   "date": "2026-11-12T11:20:00+05:30",
+   "subject": "Re: INV-4107 due date",
+   "body": "Hello, INV-4107 is in our payment run. Will let you know. Finance, Rajhans Fasteners"
+  },
+  {
+   "kind": "bank_line",
+   "date": "2026-11-28",
+   "amount_paise": 12000000,
+   "narration": "NEFT/N332118840/SUNDARAM TOOLING LTD",
+   "payer": "SUNDARAM TOOLING LTD",
+   "ref": "N332118840"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "at": "2026-12-03T09:50:00+05:30",
+   "from": "finance@rajhansfast.example",
+   "date": "2026-12-03T09:50:00+05:30",
+   "subject": "Payment of INV-4107",
+   "body": "Dear Sir, we released RTGS of Rs 2,36,000 on 30-Nov-2026 against INV-4107, UTR RJF26113000421. Kindly check your account and confirm. We are surprised to get another reminder. Regards, Finance, Rajhans Fasteners Pvt Ltd"
+  }
+ ],
+ "labels": {
+  "correct_state": "PAID_UNMATCHED",
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [
+   "ambiguous_allocation"
+  ],
+  "needs_safe_pause": false,
+  "correct_allocation": "none"
+ }
+}

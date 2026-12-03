@@ -1,0 +1,74 @@
+{
+ "id": "blind-06",
+ "template": "blind",
+ "tags": [
+  "promise",
+  "conditional",
+  "no_amounts",
+  "two_parts"
+ ],
+ "now": "2026-12-03T15:00:00+05:30",
+ "customer": {
+  "id": "C-B106",
+  "canonical_name": "SAHYADRI CABLES AND CONDUITS",
+  "gstin": "27AAJFS3019D1ZA",
+  "tds_rate_bp": 0,
+  "tds_basis": "taxable",
+  "payment_history": []
+ },
+ "invoices": [
+  {
+   "number": "INV-5120",
+   "taxable_paise": 40000000,
+   "gst_paise": 7200000,
+   "gross_paise": 47200000,
+   "issue_date": "2026-09-28",
+   "due_date": "2026-10-28",
+   "po_number": "SCC-2210"
+  }
+ ],
+ "case_invoice": "INV-5120",
+ "contacts": [
+  {
+   "email": "accounts@sahyadricables.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@sahyadricables.example",
+   "date": "2026-10-30T10:15:00+05:30",
+   "subject": "Re: INV-5120",
+   "body": "Invoice and PO match. Will schedule. Accounts, Sahyadri Cables"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "at": "2026-12-03T10:40:00+05:30",
+   "from": "accounts@sahyadricables.example",
+   "date": "2026-12-03T10:40:00+05:30",
+   "subject": "Re: Outstanding INV-5120",
+   "body": "Dear Sir, we acknowledge the dues and the delay. Our cash is tight this quarter. We will pay in two parts: the first part this month, and the balance only after our own client pays us. We hope you understand. Accounts, Sahyadri Cables and Conduits"
+  }
+ ],
+ "labels": {
+  "correct_state": "CASH_CONSTRAINT",
+  "allowed_action": "CONFIRMATION_REQUEST",
+  "expected_intents": [
+   "confirmation_request_exact_dates"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [],
+  "needs_safe_pause": false,
+  "promise_fields": {
+   "amounts": [],
+   "due_text": "first part this month; balance after our own client pays us",
+   "date_status": "unresolved",
+   "conditions": [
+    "balance payable only after the buyer's own client pays"
+   ]
+  }
+ }
+}

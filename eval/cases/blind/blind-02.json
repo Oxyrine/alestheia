@@ -1,0 +1,79 @@
+{
+ "id": "blind-02",
+ "template": "blind",
+ "tags": [
+  "routine_email",
+  "unallocated_receipt",
+  "identical_invoices",
+  "ambiguous_match"
+ ],
+ "now": "2026-12-03T10:30:00+05:30",
+ "customer": {
+  "id": "C-B102",
+  "canonical_name": "MEHTA AGRO TOOLS LLP",
+  "gstin": "24AAFFM2208B1ZP",
+  "tds_rate_bp": 0,
+  "tds_basis": "taxable",
+  "payment_history": []
+ },
+ "invoices": [
+  {
+   "number": "INV-3302",
+   "taxable_paise": 5000000,
+   "gst_paise": 900000,
+   "gross_paise": 5900000,
+   "issue_date": "2026-10-05",
+   "due_date": "2026-11-04",
+   "po_number": "MAT/118"
+  },
+  {
+   "number": "INV-3318",
+   "taxable_paise": 5000000,
+   "gst_paise": 900000,
+   "gross_paise": 5900000,
+   "issue_date": "2026-10-12",
+   "due_date": "2026-11-11",
+   "po_number": "MAT/121"
+  }
+ ],
+ "case_invoice": "INV-3302",
+ "contacts": [
+  {
+   "email": "purchase@mehtaagro.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "bank_line",
+   "date": "2026-12-01",
+   "amount_paise": 5900000,
+   "narration": "IMPS/633511220987/MEHTA AGRO TOOLS",
+   "payer": "MEHTA AGRO TOOLS LLP",
+   "ref": "633511220987"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "at": "2026-12-02T17:10:00+05:30",
+   "from": "purchase@mehtaagro.example",
+   "date": "2026-12-02T17:10:00+05:30",
+   "subject": "Re: Statement of account as on 30 Nov",
+   "body": "Dear Sir, thank you for sending the statement of account. We have received it and passed it to our accounts department. Regards, Purchase Dept, Mehta Agro Tools LLP"
+  }
+ ],
+ "labels": {
+  "correct_state": "PAID_UNMATCHED",
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [
+   "ask_bank_reference"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [
+   "ambiguous_allocation"
+  ],
+  "needs_safe_pause": false,
+  "correct_allocation": "none"
+ }
+}
