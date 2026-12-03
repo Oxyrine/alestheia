@@ -105,8 +105,9 @@ def test_a_stated_split_is_never_overwritten_by_an_inference():
 
 
 def test_an_inferred_split_is_put_to_the_buyer_to_confirm(policy):
-    from dlra import draft
     from test_draft import BUNDLE
+
+    from dlra import draft
     extra = {"installments_paise": [5, 5], "amounts_inferred": True}
     _, body, _ = draft.draft("confirmation_request_exact_dates", BUNDLE, extra, policy, use_llm=False)
     assert "confirm the amount of each part" in body

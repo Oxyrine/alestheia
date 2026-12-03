@@ -96,4 +96,4 @@ Agent, case by case (labelled / got):
 | blind-07 | SILENT_UNKNOWN / CASH_CONSTRAINT | low_conf_contact / low_conf_contact | 0 / 0 | no |
 | blind-08 | PROMISE_BROKEN / PROMISE_BROKEN | promise_broken / promise_broken | 0 / 0 | yes |
 
-_Generated 2026-12-03T04:33:17+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._
+_Generated 2026-12-03T04:36:45+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._

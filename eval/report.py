@@ -37,8 +37,8 @@ def _cells(m: dict | None, status: str) -> dict:
 
 SETS = [
     ("holdout", "Observed holdout (regression set)",
-     "Written after the first freeze, then its results were seen and the rules were fixed and frozen again. It is a "
-     "regression set: it shows the fixes held, and it is not evidence of how the agent generalises.",
+     ("Written after the first freeze, then its results were seen and the rules were fixed and frozen again. It is a "
+     "regression set: it shows the fixes held, and it is not evidence of how the agent generalises."),
      "Not run yet."),
     ("blind", "Blind set",
      "Written after the final freeze (rules-frozen-v3) by a fresh-context AI agent that had seen none of the results or code, labelled before any run, and run against the frozen version. It is AI-written, so weaker evidence than a human-written blind set. Any change made after seeing its results turns it into another regression set.",
