@@ -237,7 +237,7 @@ def install(app: FastAPI, mode: str = "keyword") -> None:
         base = os.environ.get("BASE_URL") or os.environ.get("RENDER_EXTERNAL_URL") or str(request.base_url)
         return render(base, mode)
 
-    for name in ("about.css", "about.js", "mascots.css", "og.png", "favicon.svg", "bricolage.woff2"):
+    for name in ("about.css", "about.js", "mascots.css", "og.png", "favicon.svg", "bricolage.woff2", "instrument-sans.woff2"):
         app.add_api_route(f"/{name}", lambda name=name: FileResponse(ASSETS / name), methods=["GET"])
 
     @app.get("/robots.txt", response_class=PlainTextResponse)
