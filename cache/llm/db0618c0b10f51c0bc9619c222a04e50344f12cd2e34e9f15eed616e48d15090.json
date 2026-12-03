@@ -1,0 +1,23 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "tags": [
+   {
+    "tag": "payment_claim",
+    "amount_rupees": 236000,
+    "paid_on": "2026-11-30",
+    "utr": "RJF26113000421",
+    "tds_rupees": null,
+    "invoice_numbers": [
+     "INV-4107"
+    ],
+    "quote": "we released RTGS of Rs 2,36,000 on 30-Nov-2026 against INV-4107, UTR RJF26113000421."
+   }
+  ],
+  "invoice_numbers": [
+   "INV-4107"
+  ]
+ }
+}

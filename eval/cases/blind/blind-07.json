@@ -14,7 +14,7 @@
   "gstin": "32AAECH6612F1ZK",
   "tds_rate_bp": 200,
   "tds_basis": "taxable",
-  "payment_history": []
+  "payment_history": {}
  },
  "invoices": [
   {

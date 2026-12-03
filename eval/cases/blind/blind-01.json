@@ -14,7 +14,7 @@
   "gstin": "29AAKCK4417Q1Z8",
   "tds_rate_bp": 200,
   "tds_basis": "taxable",
-  "payment_history": []
+  "payment_history": {}
  },
  "invoices": [
   {

@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment received for invoice INV-2641",
+  "body": "Dear VINDHYA STEEL COMPONENTS PVT LTD,\n\nGreetings from Shakti Industrial Supplies.\n\nWe thank you for your recent payment of ₹1,18,000 towards invoice INV-2641, which was due on 2026-11-17.\n\nCould you please share the bank reference (UTR) number, confirmation of the specific invoices this payment covers, and the TDS certificate at your earliest convenience so that we can update our records accordingly.\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

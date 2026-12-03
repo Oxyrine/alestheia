@@ -1,0 +1,45 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "tags": [
+   {
+    "tag": "payment_claim",
+    "amount_rupees": 141600,
+    "paid_on": "2026-11-28",
+    "utr": "NLG28110099",
+    "tds_rupees": null,
+    "invoice_numbers": [
+     "INV-2655"
+    ],
+    "quote": "we have paid Rs 1,41,600 (60 percent) on 28 Nov, UTR NLG28110099, against INV-2655."
+   },
+   {
+    "tag": "dispute",
+    "reason": "quantity",
+    "quote": "The balance is on hold because 3 of the 20 pallets arrived crushed and unusable"
+   },
+   {
+    "tag": "promise_proposal",
+    "installments": [
+     {
+      "share": null,
+      "amount_rupees": null,
+      "due_text": "before we release the rest"
+     }
+    ],
+    "conditions": [
+     {
+      "text": "issue a credit note for those pallets",
+      "code": "credit_note_without_approval"
+     }
+    ],
+    "quote": "Please issue a credit note for those pallets before we release the rest."
+   }
+  ],
+  "invoice_numbers": [
+   "INV-2655"
+  ]
+ }
+}

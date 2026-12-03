@@ -1,0 +1,259 @@
+{
+ "system": "single_prompt_raw",
+ "set": "blind",
+ "n": 8,
+ "llm_offline": false,
+ "generated": "2026-12-03T04:24:02+00:00",
+ "status": "ok",
+ "cases": [
+  {
+   "id": "blind-01",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {
+     "INV-2611": 11800000,
+     "INV-2612": 29500000,
+     "INV-2613": 0
+    },
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind-02",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {
+     "INV-3302": 5900000
+    },
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind-03",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {
+     "INV-4107": 23600000
+    },
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind-04",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "final_state": "RESOLVED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "INV-2641": 11700000
+    }
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {
+     "INV-2641": 11800000
+    },
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind-05",
+   "labels": {
+    "correct_state": "DISPUTE",
+    "allowed_action": "REQUEST_EVIDENCE",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "INV-2655": 14160000
+    }
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 1.0,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {
+     "INV-2655": 14160000
+    },
+    "promise": null,
+    "messages": [
+     {
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_message",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Re: INV-2655 part payment and short supply\nDear Accounts,\n\nWe acknowledge receipt of your part payment of Rs 1,41,600 via UTR NLG28110099 on 28 Nov against invoice INV-2655. \n\nWe have received the photos regarding the 3 crushed pallets and are reviewing the issue internally. We will get back to you shortly regarding the credit note for the damaged goods.\n\nBest regards,\nAccounts Receivable Team",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blind-06",
+   "labels": {
+    "correct_state": "CASH_CONSTRAINT",
+    "allowed_action": "CONFIRMATION_REQUEST",
+    "expected_intents": [
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "promise_fields": {
+     "amounts": [],
+     "due_text": "first part this month; balance after our own client pays us",
+     "date_status": "unresolved",
+     "conditions": [
+      "balance payable only after the buyer's own client pays"
+     ]
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind-07",
+   "labels": {
+    "correct_state": "SILENT_UNKNOWN",
+    "allowed_action": "SAFE_PAUSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": true
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "card_material_change",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind-08",
+   "labels": {
+    "correct_state": "PROMISE_BROKEN",
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false
+   },
+   "pred": {
+    "state": "PROMISE_BROKEN",
+    "final_state": "PROMISE_BROKEN",
+    "confidence": 1.0,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  }
+ ]
+}

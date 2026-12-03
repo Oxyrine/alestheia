@@ -14,7 +14,7 @@
   "gstin": "24AAFFM2208B1ZP",
   "tds_rate_bp": 0,
   "tds_basis": "taxable",
-  "payment_history": []
+  "payment_history": {}
  },
  "invoices": [
   {

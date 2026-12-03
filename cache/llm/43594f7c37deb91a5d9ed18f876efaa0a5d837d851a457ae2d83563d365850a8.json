@@ -1,0 +1,29 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "tags": [
+   {
+    "tag": "contact_change",
+    "new_email": null,
+    "quote": "our accounts email has changed. Please stop writing to accounts@harbourlite.example and send all invoices, statements and payment queries to this address from now on."
+   },
+   {
+    "tag": "promise_proposal",
+    "installments": [
+     {
+      "share": null,
+      "amount_rupees": null,
+      "due_text": "this week"
+     }
+    ],
+    "conditions": [],
+    "quote": "send us your bank account details again so we can release payment of INV-6044 this week."
+   }
+  ],
+  "invoice_numbers": [
+   "INV-6044"
+  ]
+ }
+}

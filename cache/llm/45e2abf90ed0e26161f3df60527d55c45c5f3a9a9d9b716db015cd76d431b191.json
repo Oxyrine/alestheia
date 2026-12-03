@@ -1,0 +1,16 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PROMISE_BROKEN",
+  "confidence": 1.0,
+  "cited_evidence_ids": [
+   "E1",
+   "E2",
+   "E3",
+   "E4"
+  ],
+  "rationale": "Case facts explicitly define promise_status as broken. The buyer failed to pay by the promised date of 25 November 2026."
+ }
+}

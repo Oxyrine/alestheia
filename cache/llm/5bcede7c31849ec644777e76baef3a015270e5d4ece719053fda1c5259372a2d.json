@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "action": "CARD_MATERIAL_CHANGE",
+  "allocation": null,
+  "message": {
+   "subject": "Updated contact and bank details for INV-6044",
+   "body": "Dear Finance Controller,\n\nWe acknowledge the change in your accounts contact email to accounts@harbourlite-finance.example. As requested, we have updated our records accordingly and resent our official bank account details for the release of payment for INV-6044.\n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}

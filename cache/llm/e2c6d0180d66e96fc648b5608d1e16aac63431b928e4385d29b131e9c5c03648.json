@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment received for invoice INV-4107 - Shakti Industrial Supplies",
+  "body": "Dear RAJHANS FASTENERS PVT LTD,\n\nGreetings from Shakti Industrial Supplies.\n\nWe thank you for the payment of ₹2,36,000 towards invoice INV-4107, which was due on 2026-11-09.\n\nKindly share the bank reference (UTR) details, the specific invoices this payment covers, and any applicable tax deducted at source (TDS) certificate for our records.\n\nThank you for your continued cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment received for invoice INV-4107 - Shakti Industrial Supplies",
+  "body": "Dear RAJHans Fasteners Pvt Ltd team,\n\nThank you for your recent payment of INR 2,36,000 towards invoice INV-4107, which was due on November 9, 2026.\n\nCould you please share the bank reference or UTR number for this transaction, along with the details of the specific invoices it covers and any applicable TDS certificate, so we can update our records accordingly.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

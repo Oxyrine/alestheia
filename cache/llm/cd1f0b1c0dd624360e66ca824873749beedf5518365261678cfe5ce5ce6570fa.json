@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment received for invoice INV-3302",
+  "body": "Dear Mehta Agro Tools LLP,\n\nGreetings from Shakti Industrial Supplies.\n\nWe thank you for the payment of ₹59,000 towards invoice INV-3302 (due date: 2026-11-04).\n\nCould you please share the bank reference (UTR) details, the specific invoices this payment covers, and any applicable TDS certificate at your earliest convenience so that we can update our records accordingly.\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

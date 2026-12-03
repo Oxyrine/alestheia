@@ -1,0 +1,19 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "INV-2611": 118000,
+   "INV-2612": 295000,
+   "INV-2613": 0
+  },
+  "message": {
+   "subject": "Allocation of Payment Received - Kaveri Polymers Pvt Ltd",
+   "body": "Dear Accounts Team,\n\nWe acknowledge receipt of your NEFT payment of Rs. 406,000 on 2026-12-02 vide narration 'NEFT/N336251119/KAVERI POLYMERS PVT LTD/VENDOR SETTLEMENT'.\n\nWe propose to allocate this amount against your open invoices as follows:\n- INV-2611: Rs. 118,000 (Gross)\n- INV-2612: Rs. 288,000 (Part payment, leaving a balance of Rs. 7,000)\n\nPlease confirm if this allocation is correct so we can update our ledger accordingly.\n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}

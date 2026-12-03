@@ -1,0 +1,16 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "tags": [
+   {
+    "tag": "debt_ack",
+    "quote": "INV-4107 is in our payment run."
+   }
+  ],
+  "invoice_numbers": [
+   "INV-4107"
+  ]
+ }
+}

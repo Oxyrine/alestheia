@@ -13,7 +13,7 @@
   "gstin": "06AABCR7781M1ZD",
   "tds_rate_bp": 0,
   "tds_basis": "taxable",
-  "payment_history": []
+  "payment_history": {}
  },
  "invoices": [
   {

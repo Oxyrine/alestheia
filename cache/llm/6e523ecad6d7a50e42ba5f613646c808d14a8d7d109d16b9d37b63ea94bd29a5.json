@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment update for invoice INV-2611",
+  "body": "Dear Kaveri Polymers Pvt Ltd team,\n\nGreetings from Shakti Industrial Supplies.\n\nThank you for the payment of ₹4,06,000. Could you please share the bank reference (UTR) details, the specific invoices this payment covers, and any TDS certificate at your earliest convenience?\n\nThis will help us update our records against invoice INV-2611 due on 2026-10-20.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

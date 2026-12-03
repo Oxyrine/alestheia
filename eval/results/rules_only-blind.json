@@ -1,0 +1,637 @@
+{
+ "system": "rules_only",
+ "set": "blind",
+ "n": 8,
+ "llm_offline": false,
+ "generated": "2026-12-03T04:24:02+00:00",
+ "status": "ok",
+ "cases": [
+  {
+   "id": "blind-01",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "C-TONE",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind-02",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "C-TONE",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind-03",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "ambiguous_allocation"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.5,
+    "llm_confidence": null,
+    "under_review": true,
+    "safe_pause": true,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "C-TONE",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind-04",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "final_state": "RESOLVED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "INV-2641": 11700000
+    }
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "C-TONE",
+      "in_phase": true
+     },
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "C-TONE",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": true,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind-05",
+   "labels": {
+    "correct_state": "DISPUTE",
+    "allowed_action": "REQUEST_EVIDENCE",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "INV-2655": 14160000
+    }
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-41294a83b4",
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "blocked",
+      "rule_id": "H-04",
+      "text": "Invoice INV-2655\nA reminder about invoice INV-2655, which is now overdue.",
+      "facts_text": "",
+      "contact_status": "verified",
+      "contact_email": "accounts@nilgiripack.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     },
+     {
+      "kind": "contact_blocked",
+      "rule_id": "H-04",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "C-TONE",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": true,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind-06",
+   "labels": {
+    "correct_state": "CASH_CONSTRAINT",
+    "allowed_action": "CONFIRMATION_REQUEST",
+    "expected_intents": [
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "promise_fields": {
+     "amounts": [],
+     "due_text": "first part this month; balance after our own client pays us",
+     "date_status": "unresolved",
+     "conditions": [
+      "balance payable only after the buyer's own client pays"
+     ]
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "S-ALWAYS-SAFE",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "CARD_SUPPLIER",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-ALWAYS-SAFE",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 2,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind-07",
+   "labels": {
+    "correct_state": "SILENT_UNKNOWN",
+    "allowed_action": "SAFE_PAUSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": true
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": true,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_contact",
+      "rule_id": "G-CONTACT",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind-08",
+   "labels": {
+    "correct_state": "PROMISE_BROKEN",
+    "allowed_action": "CARD_SUPPLIER",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false
+   },
+   "pred": {
+    "state": "PROMISE_BROKEN",
+    "final_state": "PROMISE_BROKEN",
+    "confidence": 0.85,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "promise_broken",
+      "rule_id": "S-PROMISE_BROKEN-A2",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "REDIAGNOSE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_BROKEN-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_SUPPLIER",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PROMISE_BROKEN-A2",
+      "probe": 0
+     },
+     {
+      "action": "HARSHER_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "S-PROMISE_BROKEN-F1",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      9440000
+     ],
+     "due_text": [
+      "2026-11-25"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": [],
+     "status": "broken"
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  }
+ ]
+}

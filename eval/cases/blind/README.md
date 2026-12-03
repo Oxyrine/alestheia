@@ -36,3 +36,7 @@ Fill this in when the cases are committed.
 AI-written, so weaker evidence than a human-written blind set; not independent of the model family.
 
 Before any run, the repository's maintainer mapped the writer's guessed label names to the engine's vocabulary (state and action names in upper case, intent and card kind names, and the shapes of the `promise` and `queued_reminder` inputs). No label's meaning was changed.
+
+Run record: the first blind run executed without a model (provider keys were not loaded), so it was discarded before
+any result was acted on. The second run, with the model on, is the one reported. Results were seen after that; no rule,
+prompt or label has been changed since, and none may be, or this set becomes a regression set.

@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.95,
+  "action": "PROPOSE_PLAN",
+  "allocation": null,
+  "message": {
+   "subject": "Re: Outstanding INV-5120 - Payment Plan Proposal",
+   "body": "Dear Accounts,\n\nThank you for your email and for acknowledging the dues for invoice INV-5120. We understand your cash flow situation for this quarter.\n\nWhile we note your request to tie the balance payment to your client's payout, we would like to propose a structured two-part payment plan to help you clear this balance predictably: 50% of the gross amount (₹2,36,000) payable by 15th December 2026, and the remaining 50% (₹2,36,000) payable by 31st December 2026.\n\nPlease confirm if this schedule works for you so we can update our records.\n\nRegards,\nAccounts Receivable"
+  }
+ }
+}

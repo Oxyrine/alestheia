@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PROMISE_BROKEN",
+  "confidence": 1.0,
+  "action": "REDIAGNOSE",
+  "allocation": null,
+  "message": {
+   "subject": "Overdue Payment - INV-7203 - Deccan Foodstuffs Traders",
+   "body": "Dear Sir,\n\nWe note that the promised payment for invoice INV-7203 amounting to Rs. 94,400, which was due on 25 November 2026, has not been received yet. As the payment date has passed, please let us know the updated status of this transfer or share the payment reference at the earliest.\n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}

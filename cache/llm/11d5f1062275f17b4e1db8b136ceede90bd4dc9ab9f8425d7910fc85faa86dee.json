@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "INV-4107": 236000
+  },
+  "message": {
+   "subject": "Re: Payment of INV-4107",
+   "body": "Dear Finance Team,\n\nThank you for sharing the UTR RJF26113000421 for Rs 2,36,000 dated 30-Nov-2026. We are verifying our bank statement to match this receipt against INV-4107 and will update our ledger accordingly shortly.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

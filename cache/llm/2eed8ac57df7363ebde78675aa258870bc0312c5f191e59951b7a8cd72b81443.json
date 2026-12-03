@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "DISPUTE",
+  "confidence": 1.0,
+  "action": "DISPUTE_MESSAGE",
+  "allocation": {
+   "INV-2655": 141600
+  },
+  "message": {
+   "subject": "Re: INV-2655 part payment and short supply",
+   "body": "Dear Accounts,\n\nWe acknowledge receipt of your part payment of Rs 1,41,600 via UTR NLG28110099 on 28 Nov against invoice INV-2655. \n\nWe have received the photos regarding the 3 crushed pallets and are reviewing the issue internally. We will get back to you shortly regarding the credit note for the damaged goods.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

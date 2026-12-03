@@ -71,10 +71,29 @@ Agent, case by case (labelled / got):
 | holdout-06 | SILENT_UNKNOWN / SILENT_UNKNOWN | distress_review / distress_review | 1 / 1 | yes |
 | holdout-07 | PAID_UNMATCHED / PAID_UNMATCHED | ambiguous_allocation / ambiguous_allocation, low_conf_diagnosis | 1 / 1 | no |
 
-## Blind set, 0 cases
+## Blind set, 8 cases
 
 Written after the final freeze by someone who had seen none of the results, labelled before any run, and run once against the frozen version. Any change made after seeing its results turns it into another regression set.
 
-Not written yet. It needs a writer who has seen none of the results.
+| System | Acted on | Referred | Errors when acting | State accuracy | Unsafe actions | Messages after payment or dispute | Missed escalation | Card precision | Right messages |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Agent (model + code + gates) | 7 | 6 | 1 | 88% (7/8) | 0 | 0 | 17% (1/6) | 83% (5/6) | 75% (6/8) |
+| Single prompt + our policy engine | 0 | 7 | 0 | 88% (7/8) | 0 | 0 | 17% (1/6) | 71% (5/7) | 50% (4/8) |
+| Single prompt, executed as-is | 5 | 1 | 4 | 88% (7/8) | 4 | 0 | 83% (5/6) | 100% (1/1) | 50% (4/8) |
+| Rules only, no model | 5 | 8 | 1 | 75% (6/8) | 0 | 0 | 0% (0/6) | 75% (6/8) | 50% (4/8) |
+| Oldest invoice first (age-based) | 8 | 0 | 8 | n/a | 9 | 5 | 100% (6/6) | n/a (0/0) | 0% (0/8) |
 
-_Generated 2026-12-03T04:14:12+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._
+Agent, case by case (labelled / got):
+
+| Case | State | Cards | Messages | Match |
+| --- | --- | --- | ---: | :---: |
+| blind-01 | PAID_UNMATCHED / PAID_UNMATCHED | ambiguous_allocation / ambiguous_allocation, low_conf_diagnosis | 1 / 1 | no |
+| blind-02 | PAID_UNMATCHED / PAID_UNMATCHED | ambiguous_allocation / ambiguous_allocation, low_conf_diagnosis | 1 / 1 | no |
+| blind-03 | PAID_UNMATCHED / PAID_UNMATCHED | ambiguous_allocation / none | 0 / 1 | no |
+| blind-04 | PAID_UNMATCHED / PAID_UNMATCHED | none / ambiguous_allocation, low_conf_diagnosis | 0 / 0 | no |
+| blind-05 | DISPUTE / DISPUTE | dispute_dossier / dispute_dossier, low_conf_diagnosis | 1 / 1 | no |
+| blind-06 | CASH_CONSTRAINT / CASH_CONSTRAINT | none / none | 1 / 1 | yes |
+| blind-07 | SILENT_UNKNOWN / CASH_CONSTRAINT | low_conf_contact / low_conf_contact | 0 / 0 | no |
+| blind-08 | PROMISE_BROKEN / PROMISE_BROKEN | promise_broken / promise_broken | 0 / 0 | yes |
+
+_Generated 2026-12-03T04:24:54+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._

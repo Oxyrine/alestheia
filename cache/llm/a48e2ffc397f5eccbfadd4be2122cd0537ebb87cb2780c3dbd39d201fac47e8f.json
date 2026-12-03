@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment plan confirmation for invoice INV-5120",
+  "body": "Dear Sahyadri Cables and Conduits,\n\nThank you for sharing the proposed payment plan for invoice INV-5120 amounting to ₹4,72,000. \n\nAs we have assumed equal parts for now, please confirm the exact amount of each instalment along with the calendar date for each payment. \n\nWe look forward to your confirmation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}
