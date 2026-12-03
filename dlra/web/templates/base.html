@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>{% block title %}Receivables{% endblock %} | Diagnosis-Locked Receivables Agent</title>
+<title>{% block title %}Receivables{% endblock %} | Alestheia</title>
 <meta name="description" content="Supplier dashboard: why each overdue invoice is unpaid, what the rules permit, and what was refused.">
 <meta name="theme-color" content="#0C45B0">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
 <a class="skip" href="#content">Skip to content</a>
 {% block chrome %}
 <header class="bar">
-  <a class="brand" href="/">{{ mascot("ledger", "propose", "sm") }}{{ mascot("gate", "allow", "sm") }}<span>Diagnosis-Locked Receivables</span></a>
+  <a class="brand" href="/">{{ mascot("ledger", "propose", "sm") }}{{ mascot("gate", "allow", "sm") }}<span>Alestheia</span></a>
   <nav aria-label="Main">
     {% for href, label in [("/", "Invoices"), ("/ops", "Cards"), ("/rules", "Rules"), ("/events", "Event log"), ("/results", "Results"), ("/tools", "Live tools")] %}<a href="{{ href }}"{% if request.url.path == href %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
   </nav>
