@@ -88,3 +88,13 @@ def test_each_refusal_on_the_landing_page_is_one_the_engine_made(client):
     text = client.get("/about").text
     assert all(f'id="case-{case}"' in text for case, *_ in CASES)
     assert client.get("/bricolage.woff2").status_code == 200
+
+
+def test_about_sections_follow_the_spec_order_and_show_the_two_parts_proof(client):
+    import re
+    text = client.get("/about").text
+    ids = re.findall(r'<section[^>]*id="([a-z-]+)"', text)
+    assert [i for i in ids if i in ("principle", "cases", "two-parts", "results", "rules")] == \
+        ["principle", "cases", "two-parts", "results", "rules"]
+    assert text.index("The problem") < text.index('id="principle"')
+    assert text.count("Date: unresolved") == 2 and "₹23,305" in text and "Buyer confirmed: <strong>no</strong>" in text

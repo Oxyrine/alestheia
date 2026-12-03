@@ -4,6 +4,7 @@ Nothing here reads the database. The rule table is rendered from rules.py so the
 The web app uses them with `about.install(app)`.
 """
 import os
+from functools import lru_cache
 from html import escape
 from pathlib import Path
 
@@ -65,8 +66,8 @@ CASES = (
      "A transfer of ₹4,44,860 arrives with no invoice reference, and two sets of invoices fit it.", "PAID_UNMATCHED",
      "Mark the invoice paid",
      ("The buyer reports paying ₹4,44,860 on 20 Nov with ₹7,670 TDS deducted, but no TDS certificate is on file.",
-      "Fit A, favoured: INV-1060 + INV-1061 + INV-1062, net of 2% TDS on the value before GST. It matches the "
-      "₹7,670 the buyer reported.",
+      ("Fit A, favoured: INV-1060 + INV-1061 + INV-1062, net of 2% TDS on the value before GST. It matches the "
+       "₹7,670 the buyer reported."),
       "Fit B: INV-1060 (₹1,87,030) + INV-1063 (₹2,57,830), exact gross. It matches the amount but not the TDS."),
      ("ambiguous_allocation", "Choose between the two fits, or ask the buyer for the bank reference."),
      "H-03",
@@ -140,6 +141,48 @@ def _sheets(demo: bool) -> str:
     return "".join(out)
 
 
+@lru_cache(maxsize=1)
+def _two_parts_facts() -> dict:
+    """Run the main-set case 'cash-plan-relative-dates-02' through the real extract, promise and gate code, no model."""
+    from eval import run as eval_run
+    from eval import world
+    case = next(c for c in world.load_cases("main") if c["id"] == "cash-plan-relative-dates-02")
+    built, _ = world.build(case, eval_run._deps("keyword"), "keyword")
+    snap = world.snapshot(built)
+    gross = next(i["gross_paise"] for i in case["invoices"] if i["number"] == case["case_invoice"])
+    ask = next(m["text"] for m in snap["messages"] if m["intent"] == "confirmation_request_exact_dates")
+    return {"case": case, "promise": snap["promise"], "gross": gross, "ask": ask,
+            "email": case["inputs"][-1]["body"], "buyer": case["customer"]["canonical_name"]}
+
+
+def _rupees(paise: int) -> str:
+    return "₹" + format(paise // 100, ",") + (f".{paise % 100:02d}" if paise % 100 else "")
+
+
+def _two_parts() -> str:
+    f = _two_parts_facts()
+    p = f["promise"]
+    parts = "".join(f"<li><strong>{_rupees(a)}</strong> <span>Date: unresolved</span></li>" for a in p["amounts"])
+    return (
+        f'<p class="measure">A synthetic case from the main evaluation set: <span class="mono">{escape(f["case"]["case_invoice"])}</span>, '
+        f'{escape(f["buyer"])}, {_rupees(f["gross"])} unpaid. Everything below was produced by the real extraction and promise code.</p>'
+        f'<div class="sheet"><div class="paper"><h3>The buyer wrote</h3><blockquote>“{escape(f["email"])}”</blockquote>'
+        f'<p class="happened">No amounts and no dates.</p></div>'
+        f'<div class="desk"><h3>What the agent records</h3><ol class="parts">{parts}</ol>'
+        f'<p>Two equal parts of {_rupees(f["gross"])}. The amounts are the agent’s inference and are marked as such. '
+        f'Status: <strong>{escape(p["status"].replace("_", " ").lower())}</strong>. Buyer confirmed: <strong>no</strong>.</p>'
+        f'<div class="verdict">{mascot("gate", "refuse", "md")}<div><p class="stamp">Not active</p>'
+        f'<p>The promise stays inactive until the buyer gives exact dates. '
+        f'Replies like “next week” or “after month end” do not count.</p>'
+        f'<dl class="facts"><dt>Sent to the buyer</dt><dd>{escape(f["ask"])}</dd></dl></div></div></div></div>'
+    )
+
+
+def _results_link(demo: bool) -> str:
+    return ('<a href="/demo?next=/results">Open the results page</a>.' if demo
+            else '<a href="/login">Log in to see the results page</a>.')
+
+
 def _stubs() -> str:
     return "".join(
         f'<button type="button" class="stub" data-case="{c[0]}" aria-pressed="false"><span class="mono">{c[1]}</span>'
@@ -169,6 +212,10 @@ def render(base_url: str, mode: str = "keyword") -> str:
         "mode_note": MODE_NOTES[mode],
         "sheets": _sheets(demo),
         "stubs": _stubs(),
+        "two_parts": _two_parts(),
+        "results_link": _results_link(demo),
+        "demo_caveat": ("The demo sends no email and takes no payment. It does not show how well a language model extracts, "
+                        "diagnoses or drafts; the results page is where that is measured."),
         "ledger": str(mascot("ledger", "propose", "lg")),
         "gate": str(mascot("gate", "refuse", "lg")),
     }

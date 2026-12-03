@@ -199,3 +199,13 @@ footer .cta { --on-fill: var(--ink); }
 @media (max-width: 52rem) { footer { grid-template-columns: 1fr; } }
 .how .sub { font-size: 1.25rem; margin: 2rem 0 0.4rem; }
 .how .sub + p { margin-top: 0; }
+
+.facts { margin: 0.9rem 0 0; display: grid; grid-template-columns: 9rem 1fr; gap: 0.5rem 1rem; font-size: 1rem; }
+.facts dt { font-weight: 800; }
+.facts dd { margin: 0; }
+.facts ul { margin: 0; padding-left: 1.1rem; }
+.two-parts blockquote { margin: 0.5rem 0; padding-left: 1rem; border-left: 4px solid var(--cobalt); font-size: 1.15rem; }
+.parts { list-style: none; margin: 0; padding: 0; display: flex; gap: 1rem; flex-wrap: wrap; }
+.parts li { flex: 1 1 10rem; background: var(--sand); color: var(--ink); padding: 0.7rem 1rem; border-radius: 3px; }
+.parts strong { display: block; font-size: 1.5rem; }
+@media (max-width: 52rem) { .facts { grid-template-columns: 1fr; } }

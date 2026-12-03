@@ -14,7 +14,7 @@ def test_model_mode_boot_is_fully_answered_by_the_committed_cache(monkeypatch):
     conn = connect()
     demo.run(conn, demo.make_deps(load_policy(), lambda: demo.NOW, "llm"), "llm", say=lambda *_: None)
     got = {r["id"]: (r["state"], r["diagnosis_confidence"]) for r in conn.execute(
-        "SELECT id, state, diagnosis_confidence FROM cases WHERE id IN (%s)" % ",".join("?" * len(EXPECTED)),
+        f"SELECT id, state, diagnosis_confidence FROM cases WHERE id IN ({','.join('?' * len(EXPECTED))})",
         tuple(EXPECTED))}
     assert {k: v[0] for k, v in got.items()} == EXPECTED
     assert all(c >= 0.7 for _, c in got.values()), f"cache miss somewhere: {got}"

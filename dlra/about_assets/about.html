@@ -26,7 +26,8 @@
 <header class="top">
   <p class="brand"><span class="mark">DLRA</span> Diagnosis-Locked Receivables Agent</p>
   <nav aria-label="Page">
-    <a href="#cases">Try the agent</a>
+    <a href="#cases">Six cases</a>
+    <a href="#results">Results</a>
     <a href="#rules">Rule table</a>
     <a href="https://github.com/Oxyrine/alestheia">Source code</a>
   </nav>
@@ -45,6 +46,17 @@
   </div>
 </section>
 
+<section class="how" aria-labelledby="problem-title">
+  <h2 id="problem-title">The problem</h2>
+  <p class="measure">A small Indian distributor or manufacturer sells on credit to businesses. Its records are an Excel or Tally export, invoice PDFs, purchase orders, email threads and a bank statement. It has no ERP and no accounts-receivable team.</p>
+  <p class="measure">Chasing every overdue invoice the same way goes wrong. A reminder reaches a buyer who is disputing damaged goods. An invoice is marked paid on a transfer that fits two sets of invoices. A message goes to an address that was just swapped for a fraudster’s. The reason an invoice is unpaid decides what is safe to do next.</p>
+</section>
+
+<section class="how" id="principle" aria-labelledby="how-title">
+  <h2 id="how-title">The principle: the diagnosis locks the actions</h2>
+  <p class="measure">A language model’s job here is limited to reading emails and documents, proposing a diagnosis and drafting messages. Plain code checks every action against the rule table before anything is queued, and checks again before it is sent. When the code refuses, or the evidence is thin, a person gets a card that names the rule and shows the evidence. <a href="#rules">See the rule table.</a></p>
+</section>
+
 <section id="cases" class="docket" aria-labelledby="cases-title">
   <h2 id="cases-title">Six unpaid invoices. Make the agent try the step it wants.</h2>
   <p class="measure">Each invoice is stuck for a different reason, so the same agent is stopped by a different rule. {{mode_note}}</p>
@@ -53,13 +65,16 @@
   {{sheets}}
 </section>
 
-<section class="how" aria-labelledby="how-title">
-  <h2 id="how-title">Who decides what</h2>
-  <p class="measure">A language model’s job here is limited to reading emails and documents, proposing a diagnosis and drafting messages. Plain code checks every action against the rule table before anything is queued, and checks again before it is sent. When the code refuses, or the evidence is thin, a person gets a card that names the rule and shows the evidence.</p>
-  <h3 class="sub">Who it is for</h3>
-  <p class="measure">A small Indian distributor or manufacturer that sells on credit to businesses. Its records are an Excel or Tally export, invoice PDFs, purchase orders, email threads and a bank statement. It has no ERP and no accounts-receivable team.</p>
-  <h3 class="sub">What this demo shows</h3>
-  <p class="measure">Six synthetic cases run through the rule gates, the payment matcher and the human cards, and each refusal above is one the engine recorded. The demo sends no email and takes no payment. It does not show how well a language model extracts, diagnoses or drafts; see the results page for what has and has not been evaluated.</p>
+
+<section id="two-parts" class="docket two-parts" aria-labelledby="two-parts-title">
+  <h2 id="two-parts-title">A plan with no dates stays inactive</h2>
+  {{two_parts}}
+</section>
+
+<section class="how" id="results" aria-labelledby="results-title">
+  <h2 id="results-title">Results</h2>
+  <p class="measure">Every number comes from running the frozen build over synthetic cases: the main set, the baselines, the regression set, the holdout and the blind sets, each reported separately with its version, timestamp and raw counts. The errors that remain are listed beside the safety results. {{results_link}}</p>
+  <p class="measure">{{demo_caveat}}</p>
 </section>
 
 <section id="rules" aria-labelledby="rules-title">
@@ -80,7 +95,8 @@
     <p class="entry">{{entry}}</p>
   </div>
   <ul class="foot-links">
-    <li><a href="#cases">Try the agent</a></li>
+    <li><a href="#cases">Six cases</a></li>
+    <li><a href="#results">Results</a></li>
     <li><a href="#rules">Rule table</a></li>
     <li><a href="https://github.com/Oxyrine/alestheia">Source code on GitHub</a></li>
   </ul>
