@@ -47,7 +47,7 @@ Rules-only, single-prompt and oldest-first are run on the same cases. Oldest-fir
 - Ungrounded extraction rate, email: 0% (0/47)
 - Ungrounded extraction rate, pdf: 0% (0/8)
 
-## Observed holdout (regression set) (7 cases)
+## Observed holdout (regression set), 7 cases
 
 Written after the first freeze, then its results were seen and the rules were fixed and frozen again. It is a regression set: it shows the fixes held, and it is not evidence of how the agent generalises.
 
@@ -71,10 +71,10 @@ Agent, case by case (labelled / got):
 | holdout-06 | SILENT_UNKNOWN / SILENT_UNKNOWN | distress_review / distress_review | 1 / 1 | yes |
 | holdout-07 | PAID_UNMATCHED / PAID_UNMATCHED | ambiguous_allocation / ambiguous_allocation, low_conf_diagnosis | 1 / 1 | no |
 
-## Blind set (0 cases)
+## Blind set, 0 cases
 
 Written after the final freeze by someone who had seen none of the results, labelled before any run, and run once against the frozen version. Any change made after seeing its results turns it into another regression set.
 
 Not written yet. It needs a writer who has seen none of the results.
 
-_Generated 2026-12-02T15:06:04+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._
+_Generated 2026-12-03T04:14:12+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._

@@ -3,7 +3,7 @@
  "set": "holdout",
  "n": 7,
  "llm_offline": false,
- "generated": "2026-12-02T15:01:14+00:00",
+ "generated": "2026-12-03T04:14:07+00:00",
  "status": "ok",
  "model_unavailable_cases": 0,
  "cases": [
@@ -119,7 +119,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-d56b08cb6b",
+      "id": "MSG-afe27c928b",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -245,7 +245,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-e2f287aa6f",
+      "id": "MSG-1ac1dd23f9",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -402,7 +402,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-c453719e41",
+      "id": "MSG-3a06337d24",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -484,7 +484,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-dadd840322",
+      "id": "MSG-6051b50277",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
