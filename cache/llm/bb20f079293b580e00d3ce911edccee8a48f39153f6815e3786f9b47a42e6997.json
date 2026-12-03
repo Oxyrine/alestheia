@@ -1,0 +1,25 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "tags": [
+   {
+    "tag": "payment_claim",
+    "amount_rupees": 92800.0,
+    "paid_on": "02-Dec-2026",
+    "utr": null,
+    "tds_rupees": 1600.0,
+    "invoice_numbers": [
+     "BL-1101",
+     "BL-1102"
+    ],
+    "quote": "We have released Rs 92,800.00 by NEFT on 02-Dec-2026 against your invoices BL-1101 and BL-1102. TDS u/s 194C/194J at 2% on the taxable value has been deducted: Rs 1,000.00 on BL-1101 and Rs 600.00 on BL-1102, total Rs 1,600.00."
+   }
+  ],
+  "invoice_numbers": [
+   "BL-1101",
+   "BL-1102"
+  ]
+ }
+}

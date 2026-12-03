@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E4",
+   "E6"
+  ],
+  "rationale": "Invoice INV-1077 is overdue and open in the ledger, but there are no payment promises, disputes, cash constraints, or payment reports from the buyer."
+ }
+}

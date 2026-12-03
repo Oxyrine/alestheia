@@ -1,0 +1,15 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PROMISE_ACTIVE",
+  "confidence": 1.0,
+  "cited_evidence_ids": [
+   "E2",
+   "E3",
+   "E4"
+  ],
+  "rationale": "Case facts confirm promise_status is 'active' and E2 shows the buyer confirmed exact payment dates."
+ }
+}

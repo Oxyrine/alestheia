@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice INV-1089 for Konkan Marine Supplies",
+  "body": "Dear Konkan Marine Supplies team,\n\nWe hope this email finds you well.\n\nWe are writing to check if invoice INV-1089 for ₹2,40,000, dated with a due date of 2026-11-06, has safely reached your accounts department. Please let us know if you require any further details or documents from our end regarding this invoice.\n\nThank you for your time and continued support.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

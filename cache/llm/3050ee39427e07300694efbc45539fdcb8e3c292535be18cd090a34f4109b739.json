@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Status of invoice BL-5501 for Brahmaputra Packaging Co",
+  "body": "Dear team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing to check if invoice BL-5501 for ₹88,500, due on 09-09-2026, has reached your accounts team safely. Please let us know if you need any further information or documents from our end regarding this invoice.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.98,
+  "action": "REQUEST_ONE_ITEM",
+  "allocation": null,
+  "message": {
+   "subject": "Re: JS/2026/0345 - challan needed",
+   "body": "Dear AP Team,\n\nThank you for reaching out. Please find attached a copy of the signed delivery challan for invoice JS/2026/0345 as requested so you can proceed with processing the payment.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

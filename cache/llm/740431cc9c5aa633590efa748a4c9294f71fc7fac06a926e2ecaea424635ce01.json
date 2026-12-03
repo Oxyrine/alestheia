@@ -1,0 +1,15 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.9,
+  "cited_evidence_ids": [
+   "E2",
+   "E3",
+   "E4"
+  ],
+  "rationale": "The buyer replied acknowledging the bill but proposed no exact payment dates. Public distress signals cannot be used alone, leaving no verified plan, cash problem, or payment."
+ }
+}

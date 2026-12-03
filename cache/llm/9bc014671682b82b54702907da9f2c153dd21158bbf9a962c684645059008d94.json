@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Acknowledgement of dispute regarding invoice SB/26-27/0188",
+  "body": "Dear SARAS BUILDWELL TRADERS,\n\nWe acknowledge your complaint regarding invoice SB/26-27/0188 for the amount of ₹1,41,600, which was due on 2026-09-17. Please be assured that we have stopped all automated payment reminders while we look into this matter.\n\nCould you please share photographs or further details of the problem you faced? This will help us assist you better and resolve the issue at the earliest.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

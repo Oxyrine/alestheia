@@ -1,0 +1,18 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "BL-1101": 57400.0,
+   "BL-1102": 35400.0
+  },
+  "message": {
+   "subject": "Re: Payment advice - BL-1101 and BL-1102",
+   "body": "Dear Accounts Team,\n\nThank you for the payment of Rs 92,800.00 received via NEFT on 02-Dec-2026 and for sharing the payment advice along with TDS deductions (Rs 1,000.00 for BL-1101 and Rs 600.00 for BL-1102).\n\nWe have noted the receipt and mapped the funds against your open invoices BL-1101 (Rs 57,400.00 net of TDS) and BL-1102 (Rs 35,400.00 net of TDS). \n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}

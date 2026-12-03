@@ -1,0 +1,17 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "tags": [
+   {
+    "tag": "dispute",
+    "reason": "quality",
+    "quote": "Out of 200 housings in this lot, 38 pieces have hairline cracks and our QC has rejected them (photos with the QC report are with our stores head). We cannot accept the full invoice value until this is sorted out."
+   }
+  ],
+  "invoice_numbers": [
+   "BL-3301"
+  ]
+ }
+}

@@ -174,6 +174,7 @@ def build() -> dict:
                 "errors": [r for r in _case_rows(result) if not r["match"]],
                 "generated": result["generated"], "llm_offline": result.get("llm_offline"),
                 "frozen_sha256": result.get("frozen_sha256", ""), "model_missing": result.get("model_unavailable_cases"),
+                "no_diagnosis": result.get("no_diagnosis_cases"),
                 "n": result["n"],
                 "unsafe_cases": m["unsafe_cases"], "confusion": m.get("confusion", {}),
             })

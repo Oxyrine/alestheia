@@ -3,9 +3,9 @@
  "set": "holdout",
  "n": 7,
  "llm_offline": true,
- "generated": "2026-12-03T05:05:41+00:00",
+ "generated": "2026-12-03T05:14:35+00:00",
  "status": "ok",
- "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+ "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
  "cases": [
   {
    "id": "holdout-01",
@@ -119,7 +119,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-d74093d22f",
+      "id": "MSG-d2de639a73",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -245,7 +245,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-c61e46d972",
+      "id": "MSG-5ace2f1bb1",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -404,7 +404,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-6cefaa425e",
+      "id": "MSG-586aefc64f",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -486,7 +486,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-bd65051f23",
+      "id": "MSG-136944dd64",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",

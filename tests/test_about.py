@@ -79,10 +79,12 @@ def test_root_redirects_to_about(client, method):
 
 def test_each_refusal_on_the_landing_page_is_one_the_engine_made(client):
     conn = connect(client.db_path)
-    for case, *_, rule, _instead in CASES:
+    for case, _inv, _buyer, _amt, _what, _state, _step, _ev, card, rule, _instead in CASES:
         refused = {r[0] for r in conn.execute(
             "SELECT rule_id FROM decisions WHERE case_id = ? AND allowed = 0", (case,))}
         assert rule in refused, (case, rule, refused)
+        raised = {r[0] for r in conn.execute("SELECT kind FROM cards WHERE case_id = ?", (case,))}
+        assert card[0] in raised, (case, card[0], raised)
     text = client.get("/about").text
     assert all(f'id="case-{case}"' in text for case, *_ in CASES)
     assert client.get("/bricolage.woff2").status_code == 200

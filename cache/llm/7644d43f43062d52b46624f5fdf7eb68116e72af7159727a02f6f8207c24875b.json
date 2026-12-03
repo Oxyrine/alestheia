@@ -1,0 +1,15 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E1",
+   "E3",
+   "E6"
+  ],
+  "rationale": "The buyer explicitly stated that cash is very tight this quarter, indicating an inability to pay in full now without a confirmed payment schedule."
+ }
+}

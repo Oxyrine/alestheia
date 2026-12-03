@@ -1,0 +1,22 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "tags": [
+   {
+    "tag": "promise_proposal",
+    "installments": [
+     {
+      "share": null,
+      "amount_rupees": null,
+      "due_text": "Will arrange"
+     }
+    ],
+    "conditions": [],
+    "quote": "Will arrange."
+   }
+  ],
+  "invoice_numbers": []
+ }
+}

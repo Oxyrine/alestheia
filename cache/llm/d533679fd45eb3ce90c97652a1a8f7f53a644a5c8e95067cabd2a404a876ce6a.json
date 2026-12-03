@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 1.0,
+  "action": "DRAFT_CORRECTION",
+  "allocation": null,
+  "message": {
+   "subject": "Corrected Invoice BL-6601 - PO Number Update",
+   "body": "Dear AP Desk,\n\nThank you for pointing out the PO number discrepancy. We have noted that the correct PO number is NSF/PO/0417 dated 09-Oct instead of NSF/PO/0471 as previously mentioned on invoice BL-6601.\n\nPlease find attached the revised invoice with the corrected PO number for your immediate processing.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

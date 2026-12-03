@@ -1,0 +1,13 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 1.0,
+  "cited_evidence_ids": [
+   "E1"
+  ],
+  "rationale": "The buyer reported making a payment, and case facts confirm payment_reported_by_buyer is true with no unallocated receipts yet processed, fitting PAID_UNMATCHED."
+ }
+}

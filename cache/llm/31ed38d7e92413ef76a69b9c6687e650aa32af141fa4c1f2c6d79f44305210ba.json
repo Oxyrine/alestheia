@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment received for invoice KT/2026/0412",
+  "body": "Dear KAVERI TEXTILE PROCESSORS PRIVATE LIMITED,\n\nThank you for the payment of ₹58,000 towards invoice KT/2026/0412 due on 2026-10-10.\n\nCould you please share the bank reference (UTR) details, confirm the specific invoices this amount covers, and provide any TDS certificate at your earliest convenience so we may update our records accordingly.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

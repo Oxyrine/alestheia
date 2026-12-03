@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "KT/2026/0412": 59000
+  },
+  "message": {
+   "subject": "Allocation Suggestion for Invoice KT/2026/0412",
+   "body": "Dear Accounts Team,\n\nWe have received your payment of Rs. 58,000 via NEFT on 2026-11-02 along with a TDS deduction of Rs. 1,000 (totaling Rs. 59,000). We propose allocating this amount against invoice KT/2026/0412.\n\nPlease confirm if this allocation is correct so we can update our records.\n\nRegards,\nAccounts-Receivable Team"
+  }
+ }
+}

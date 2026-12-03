@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E2",
+   "E9"
+  ],
+  "rationale": "The buyer stated they cannot process the invoice because the PO number is missing, and the invoice document confirms the PO number is blank."
+ }
+}

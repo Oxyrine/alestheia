@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "ASK_BANK_REF",
+  "allocation": {
+   "DE/2026/2207": 41300
+  },
+  "message": {
+   "subject": "Regarding payment confirmation for invoice DE/2026/2207",
+   "body": "Dear Finance Team,\n\nThank you for your update regarding the payment for invoice DE/2026/2207 with UTR HDFCR52026113000871. We are checking our bank statements to match this transaction. Could you please share a copy of the bank remittance advice or reference to help us allocate it correctly?\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

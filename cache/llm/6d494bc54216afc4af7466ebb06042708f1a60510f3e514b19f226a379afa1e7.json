@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.95,
+  "action": "PROPOSE_PLAN",
+  "allocation": null,
+  "message": {
+   "subject": "Re: Outstanding MP/2026/0931 - Proposed Payment Plan",
+   "body": "Dear Sir,\n\nThank you for your email. We understand that cash flow is tight this quarter. To assist you, we can agree to a two-part payment plan for invoice MP/2026/0931 and waive the interest on the delayed payment as requested, provided both installments are met strictly on time.\n\nPlease confirm your acceptance of this two-part payment schedule so we can update our records accordingly.\n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}

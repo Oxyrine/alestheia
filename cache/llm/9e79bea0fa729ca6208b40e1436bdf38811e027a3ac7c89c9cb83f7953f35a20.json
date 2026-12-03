@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "action": "DRAFT_CORRECTION",
+  "allocation": null,
+  "message": {
+   "subject": "Correction: Revised Invoice SB/26-27/0188 as per quotation",
+   "body": "Dear Saras Buildwell Team,\n\nThank you for bringing this discrepancy to our attention. We are reviewing the quotation you accepted against invoice SB/26-27/0188. We will draft and send a corrected invoice shortly so that you can proceed with the payment as agreed.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

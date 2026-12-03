@@ -1,0 +1,13 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "RESOLVED",
+  "confidence": 1.0,
+  "cited_evidence_ids": [
+   "E5"
+  ],
+  "rationale": "Case facts show confirmed cash on this invoice equals the invoice gross amount."
+ }
+}

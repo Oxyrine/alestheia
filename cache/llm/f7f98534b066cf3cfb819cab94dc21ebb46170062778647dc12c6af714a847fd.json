@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 1.0,
+  "cited_evidence_ids": [
+   "E3",
+   "E6"
+  ],
+  "rationale": "The buyer cannot process the invoice because the PO number listed on the invoice is incorrect and requires a corrected invoice."
+ }
+}

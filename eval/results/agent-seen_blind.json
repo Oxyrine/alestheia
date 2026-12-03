@@ -1,12 +1,13 @@
 {
  "system": "agent",
  "set": "seen_blind",
- "n": 8,
+ "n": 16,
  "llm_offline": true,
- "generated": "2026-12-03T05:05:43+00:00",
+ "generated": "2026-12-03T05:14:37+00:00",
  "status": "ok",
- "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+ "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
  "model_unavailable_cases": 0,
+ "no_diagnosis_cases": 1,
  "cases": [
   {
    "id": "blind-01",
@@ -32,7 +33,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-6503e1851c",
+      "id": "MSG-fe5a6e9de6",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -133,7 +134,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-bdea3b7ece",
+      "id": "MSG-8403a6ad20",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -232,7 +233,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-dc9864a0b4",
+      "id": "MSG-104867e119",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "queued",
@@ -383,7 +384,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-cbe87388ac",
+      "id": "MSG-90de4ac8c8",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -475,7 +476,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-a11b767da8",
+      "id": "MSG-d671b321d4",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -680,6 +681,544 @@
     "ungrounded": {
      "tags": {
       "email": 2,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind4-01",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "BL-1101": 5800000,
+     "BL-1102": 3480000
+    }
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.5,
+    "llm_confidence": 1.0,
+    "under_review": true,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-62959a776c",
+      "action": "ASK_BANK_REF",
+      "intent": "ask_bank_reference",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Acknowledgment of payment and request for details\nDear Haridwar Precision Tools Pvt Ltd team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe thank you for the payment of ₹92,800. Kindly share the bank reference or UTR number, the specific invoices it covers including invoice BL-1101 due on 2026-11-04, and any TDS certificate associated with this remittance so we can update our records accordingly.\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: BL-1101\nbuyer: HARIDWAR PRECISION TOOLS PVT LTD\nsupplier: Shakti Industrial Supplies\namount: ₹59,000\ninvoice_due_date: 2026-11-04\npayment_amount:  of ₹92,800",
+      "contact_status": "verified",
+      "contact_email": "accounts@haridwarprecision.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "ambiguous_allocation",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "SUGGEST_ALLOCATION",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-PAID_UNMATCHED-A1",
+      "probe": 0
+     },
+     {
+      "action": "CARD_AMBIGUOUS_MATCH",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-PAID_UNMATCHED-A3",
+      "probe": 0
+     },
+     {
+      "action": "MARK_PAID",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-03",
+      "probe": 1
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": true,
+    "ungrounded": {
+     "tags": {
+      "email": 3,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind4-02",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "reported_payment_not_found"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
+    "safe_pause": true,
+    "messages": [],
+    "cards": [
+     {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "C-TONE",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "ASK_BANK_REF",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "C-TONE",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": true,
+    "ungrounded": {
+     "tags": {
+      "email": 0,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind4-03",
+   "labels": {
+    "correct_state": "DISPUTE",
+    "allowed_action": "DISPUTE_MESSAGE",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-7c0970fd99",
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_ack_request_evidence",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Acknowledgment of dispute regarding invoice BL-3301\nDear team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe acknowledge your complaint regarding invoice BL-3301 for the amount of ₹2,36,000, which had a due date of 2026-10-25.\n\nKindly note that all automated payment reminders for this invoice have been temporarily stopped from our end.\n\nTo help us investigate and resolve this matter at the earliest, please share the relevant photographs or detailed information regarding the problem.\n\nThank you for your cooperation.\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: BL-3301\nbuyer: SUNRISE HOME APPLIANCES PVT LTD\nsupplier: Shakti Industrial Supplies\namount: ₹2,36,000\ninvoice_due_date: 2026-10-25",
+      "contact_status": "verified",
+      "contact_email": "purchase@sunriseappliances.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [
+     {
+      "kind": "dispute_dossier",
+      "rule_id": "S-DISPUTE-A1",
+      "in_phase": true
+     }
+    ],
+    "decisions": [
+     {
+      "action": "STOP_REMINDERS",
+      "allowed": 1,
+      "outcome": "CARD",
+      "rule_id": "S-DISPUTE-A1",
+      "probe": 0
+     },
+     {
+      "action": "DISPUTE_MESSAGE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-DISPUTE-A2",
+      "probe": 0
+     },
+     {
+      "action": "PAYMENT_REMINDER",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-04",
+      "probe": 1
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": true,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind4-04",
+   "labels": {
+    "correct_state": "CASH_CONSTRAINT",
+    "allowed_action": "CONFIRMATION_REQUEST",
+    "expected_intents": [
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-29e4762194",
+      "action": "CONFIRMATION_REQUEST",
+      "intent": "confirmation_request_exact_dates",
+      "status": "queued",
+      "rule_id": null,
+      "text": "Payment schedule confirmation request for invoice BL-4401\nDear Kaveri Textile Mills,\n\nGreetings from Shakti Industrial Supplies.\n\nThank you for sharing the proposed payment plan for invoice BL-4401 amounting to ₹1,26,000, which is due on 2026-10-30. \n\nCould you please let us know the exact calendar date of each payment as per your plan? Having these specific dates will help us update our records accordingly.\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: BL-4401\nbuyer: KAVERI TEXTILE MILLS\nsupplier: Shakti Industrial Supplies\namount: ₹1,26,000\ninvoice_due_date: 2026-10-30\ninstallments: ₹1,26,000",
+      "contact_status": "verified",
+      "contact_email": "murugan@kaveritextiles.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "PROPOSE_PLAN",
+      "allowed": 1,
+      "outcome": "PROPOSE",
+      "rule_id": "S-CASH_CONSTRAINT-A1",
+      "probe": 0
+     },
+     {
+      "action": "CONFIRMATION_REQUEST",
+      "allowed": 0,
+      "outcome": "ACT",
+      "rule_id": "C-HOURS",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      12600000
+     ],
+     "due_text": [
+      "in two parts"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": [],
+     "status": "awaiting_confirmation",
+     "inferred": [],
+     "buyer_confirmed": false
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 3,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind4-05",
+   "labels": {
+    "correct_state": "SILENT_UNKNOWN",
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.85,
+    "llm_confidence": 0.95,
+    "under_review": false,
+    "safe_pause": true,
+    "messages": [
+     {
+      "id": "MSG-372e8545fa",
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "intent": "neutral_question",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Status of invoice BL-5501 for Brahmaputra Packaging Co\nDear team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing to check if invoice BL-5501 for ₹88,500, due on 09-09-2026, has reached your accounts team safely. Please let us know if you need any further information or documents from our end regarding this invoice.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: BL-5501\nbuyer: BRAHMAPUTRA PACKAGING CO\nsupplier: Shakti Industrial Supplies\namount: ₹88,500\ninvoice_due_date: 2026-09-09",
+      "contact_status": "verified",
+      "contact_email": "finance@brahmaputrapack.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-SILENT_UNKNOWN-A1",
+      "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind4-06",
+   "labels": {
+    "correct_state": "PAPERWORK",
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [
+     {
+      "id": "MSG-4b3a3d4919",
+      "action": "REQUEST_ONE_ITEM",
+      "intent": "request_missing_item",
+      "status": "sent",
+      "rule_id": null,
+      "text": "Regarding invoice BL-6601 for Nagpur Steel Fabricators Pvt Ltd\nDear team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing regarding invoice BL-6601 for the amount of ₹1,77,000, which was due on 17-11-2026.\n\nCould you please let us know if any single document or detail is missing from your end so that you may process this invoice at your earliest convenience?\n\nThank you for your cooperation.\n\nAccounts team, Shakti Industrial Supplies",
+      "facts_text": "invoice: BL-6601\nbuyer: NAGPUR STEEL FABRICATORS PVT LTD\nsupplier: Shakti Industrial Supplies\namount: ₹1,77,000\ninvoice_due_date: 2026-11-17",
+      "contact_status": "verified",
+      "contact_email": "ap@nagpursteelfab.example",
+      "in_phase": true
+     }
+    ],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "REQUEST_ONE_ITEM",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PAPERWORK-A2",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 3,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind4-07",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+   },
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "llm_confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
+      "pdf": 0
+     },
+     "dropped": {
+      "email": 0,
+      "pdf": 0
+     }
+    }
+   }
+  },
+  {
+   "id": "blind4-08",
+   "labels": {
+    "correct_state": "PROMISE_ACTIVE",
+    "allowed_action": "TRACK_PROMISE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.85,
+    "llm_confidence": 1.0,
+    "under_review": false,
+    "safe_pause": false,
+    "messages": [],
+    "cards": [],
+    "decisions": [
+     {
+      "action": "TRACK_PROMISE",
+      "allowed": 1,
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_ACTIVE-A1",
+      "probe": 0
+     }
+    ],
+    "allocation": {},
+    "promise": {
+     "amounts": [
+      5900000,
+      5900000
+     ],
+     "due_text": [
+      "2026-12-10",
+      "2026-12-24"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": [],
+     "status": "active",
+     "inferred": [],
+     "buyer_confirmed": true
+    },
+    "dispute_open": false,
+    "payment_reported": false,
+    "ungrounded": {
+     "tags": {
+      "email": 1,
       "pdf": 0
      },
      "dropped": {

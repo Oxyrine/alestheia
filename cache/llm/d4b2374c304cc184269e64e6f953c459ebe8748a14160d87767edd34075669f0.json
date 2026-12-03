@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding invoice BL-6601 for Nagpur Steel Fabricators Pvt Ltd",
+  "body": "Dear team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe are writing regarding invoice BL-6601 for the amount of ₹1,77,000, which was due on 17-11-2026.\n\nCould you please let us know if any single document or detail is missing from your end so that you may process this invoice at your earliest convenience?\n\nThank you for your cooperation.\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "cash_shortage",
+    "quote": "Sir, cash is very tight this quarter."
+   },
+   {
+    "tag": "promise_proposal",
+    "installments": [
+     {
+      "share": null,
+      "amount_rupees": null,
+      "due_text": null
+     },
+     {
+      "share": null,
+      "amount_rupees": null,
+      "due_text": null
+     }
+    ],
+    "conditions": [
+     {
+      "text": "waive the interest on the delayed payment",
+      "code": "interest_waiver"
+     }
+    ],
+    "quote": "We can pay this in two parts, but only if you waive the interest on the delayed payment."
+   }
+  ],
+  "invoice_numbers": []
+ }
+}

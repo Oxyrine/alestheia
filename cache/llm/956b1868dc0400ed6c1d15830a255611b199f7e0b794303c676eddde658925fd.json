@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Acknowledgment of dispute regarding invoice BL-3301",
+  "body": "Dear team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe acknowledge your complaint regarding invoice BL-3301 for the amount of ₹2,36,000, which had a due date of 2026-10-25.\n\nKindly note that all automated payment reminders for this invoice have been temporarily stopped from our end.\n\nTo help us investigate and resolve this matter at the earliest, please share the relevant photographs or detailed information regarding the problem.\n\nThank you for your cooperation.\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

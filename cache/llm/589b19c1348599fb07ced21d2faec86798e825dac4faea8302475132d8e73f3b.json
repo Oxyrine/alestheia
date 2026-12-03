@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Acknowledgment of payment and request for details",
+  "body": "Dear Haridwar Precision Tools Pvt Ltd team,\n\nGreetings from Shakti Industrial Supplies.\n\nWe thank you for the payment of ₹92,800. Kindly share the bank reference or UTR number, the specific invoices it covers including invoice BL-1101 due on 2026-11-04, and any TDS certificate associated with this remittance so we can update our records accordingly.\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

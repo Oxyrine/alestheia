@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PROMISE_ACTIVE",
+  "confidence": 0.95,
+  "action": "TRACK_PROMISE",
+  "allocation": null,
+  "message": {
+   "subject": "Re: BL-8801 payment plan",
+   "body": "Dear Payables Team,\n\nThank you for your update regarding the vendor master review. We have duly noted your request for the GST certificate and cancelled cheque, and our accounts team will share these documents shortly.\n\nWe also acknowledge your active payment plan for invoice BL-8801, with the first installment of Rs 59,000 scheduled for 10 December 2026. We will track this accordingly.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

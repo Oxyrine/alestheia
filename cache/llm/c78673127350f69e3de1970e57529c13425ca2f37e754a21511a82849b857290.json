@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment received for invoice RV/2026/0066",
+  "body": "Dear Ranganathan Valves and Fittings,\n\nWe thank you for your payment of ₹49,560 towards invoice RV/2026/0066, which was due on 2026-10-15.\n\nCould you please share the bank reference (UTR) details, specify the invoices this payment covers, and provide any applicable TDS certificate at your earliest convenience.\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

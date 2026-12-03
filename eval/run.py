@@ -29,11 +29,13 @@ def _deps(mode: str):
 
 
 def run_engine(cases: list[dict], mode: str) -> tuple[list[dict], dict]:
-    rows, llm_used = [], {"calls_answered": 0, "unavailable": 0}
+    rows, llm_used = [], {"calls_answered": 0, "unavailable": 0, "no_diagnosis": 0}
     for case in cases:
         built, _ = world.build(case, _deps(mode), mode)
         pred = world.snapshot(built)
-        if mode == "llm" and pred.get("llm_confidence") is None:
+        if pred.get("state") is None:  # nothing woke the case, so there was nothing to diagnose
+            llm_used["no_diagnosis"] += 1
+        elif mode == "llm" and pred.get("llm_confidence") is None:
             llm_used["unavailable"] += 1
         rows.append({"id": case["id"], "labels": case["labels"], "pred": pred})
     return rows, llm_used
@@ -59,6 +61,7 @@ def run(system: str, set_name: str) -> dict:
     if system == "agent":
         rows, used = run_engine(cases, "llm")
         meta["model_unavailable_cases"] = used["unavailable"]
+        meta["no_diagnosis_cases"] = used["no_diagnosis"]
     elif system == "rules_only":
         rows, _ = run_engine(cases, "keyword")
     elif system == "oldest_first":

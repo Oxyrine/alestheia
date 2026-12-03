@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment schedule confirmation request for invoice BL-4401",
+  "body": "Dear Kaveri Textile Mills,\n\nGreetings from Shakti Industrial Supplies.\n\nThank you for sharing the proposed payment plan for invoice BL-4401 amounting to ₹1,26,000, which is due on 2026-10-30. \n\nCould you please let us know the exact calendar date of each payment as per your plan? Having these specific dates will help us update our records accordingly.\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

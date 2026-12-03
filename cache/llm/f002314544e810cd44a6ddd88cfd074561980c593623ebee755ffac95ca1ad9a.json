@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "DISPUTE",
+  "confidence": 0.95,
+  "action": "DISPUTE_MESSAGE",
+  "allocation": null,
+  "message": {
+   "subject": "Re: Overdue BL-3301 - Quality Dispute Regarding Rejected Pieces",
+   "body": "Dear Purchase Dept,\n\nThank you for your email. We note your concern regarding the 38 pieces rejected by your QC due to hairline cracks in invoice BL-3301.\n\nCould you please share the QC report and accompanying photos at your earliest convenience so that our technical team can inspect and address this matter promptly? Meanwhile, as per your communication, we request you to process the payment for the accepted 162 good pieces to avoid further delay.\n\nLooking forward to your swift response.\n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}

@@ -32,32 +32,61 @@ MODE_NOTES = {
     "keyword": "This site runs without a language model, so keyword and rule signals read the evidence. "
                "The rules, gates and payment matcher run as written.",
 }
-# (case, invoice, buyer, amount, what happened, state, the step the agent wants, rule that refuses it, what it does instead)
-# Every refusal here is one the engine records for that case; tests/test_about.py checks it against the demo database.
+# (case, invoice, buyer, amount, what happened, state, the step the agent wants, evidence the engine holds,
+#  the human card it raises, rule that refuses the step, what it does instead)
+# Every refusal and card here is one the engine records for that case; tests/test_about.py checks both against the
+# demo database.
 CASES = (
     ("K-1041", "INV-1041", "Kaveri Agro Foods", "₹1,18,000",
      "The buyer says the invoice has no purchase order number.", "PAPERWORK",
-     "Escalate the overdue invoice", "S-PAPERWORK-F1",
+     "Escalate the overdue invoice",
+     ("Buyer’s order number is blank on INV-1041.", "PO-7781 is on file, and delivery note DN-5041 says “Received 8 drums in good order.”",
+      "The buyer wrote: “We can’t process INV-1041, PO number missing on invoice.”"),
+     ("material_correction", "Approve the corrected invoice before it is reissued."),
+     "S-PAPERWORK-F1",
      "Raises a card for the supplier to approve a corrected invoice."),
     ("K-1052", "INV-1052", "Deccan Hardware Mart", "₹86,400",
      "Four of 30 cartons arrived damaged, and a payment reminder is already queued.", "DISPUTE",
-     "Send the queued payment reminder", "H-04",
+     "Send the queued payment reminder",
+     ("Delivery note DN-5052: “4 of 30 cartons damaged.”",
+      "The buyer wrote: “4 of the 30 cartons in this consignment arrived damaged.”"),
+     ("dispute_dossier", "Review the dossier: purchase order, delivery note and the buyer’s email."),
+     "H-04",
      "Blocks the reminder, asks the buyer for evidence and gives the supplier a dossier."),
     ("K-882", "INV-882", "Nilvarsha Polymers", "₹4,20,000",
      "“We’ll pay half next week and the rest after month end, if you drop the late fee.”", "CASH_CONSTRAINT",
-     "Accept the plan with the late fee waived", "L-CONCESSION",
+     "Accept the plan with the late fee waived",
+     ("The buyer proposes two instalments of half each, with dates still relative (“next week”, “after month end”).",
+      "The plan is conditional on waiving the late fee, which is outside the supplier’s limit."),
+     ("out_of_policy_request", "Decide on the fee waiver. The buyer is not told the limit."),
+     "L-CONCESSION",
      "Declines the waiver without revealing the supplier’s limit, and asks for exact dates."),
     ("K-1060", "INV-1060", "Sahyadri Retail", "₹1,87,030",
      "A transfer of ₹4,44,860 arrives with no invoice reference, and two sets of invoices fit it.", "PAID_UNMATCHED",
-     "Mark the invoice paid", "H-03",
+     "Mark the invoice paid",
+     ("The buyer reports paying ₹4,44,860 on 20 Nov with ₹7,670 TDS deducted, but no TDS certificate is on file.",
+      "Fit A, favoured: INV-1060 + INV-1061 + INV-1062, net of 2% TDS on the value before GST. It matches the "
+      "₹7,670 the buyer reported.",
+      "Fit B: INV-1060 (₹1,87,030) + INV-1063 (₹2,57,830), exact gross. It matches the amount but not the TDS."),
+     ("ambiguous_allocation", "Choose between the two fits, or ask the buyer for the bank reference."),
+     "H-03",
      "Marks nothing paid, shows both fits and asks the buyer for the bank reference."),
     ("K-1077", "INV-1077", "Godhuli Electricals", "₹64,000",
      "An email from a new domain asks to change the accounts address.", "SILENT_UNKNOWN",
-     "Ask the buyer one neutral question", "H-02",
+     "Ask the buyer one neutral question",
+     ("The ledger contact is accounts@godhuli-elec.example.",
+      "The email asks us to send invoices and bank details to godhuli.accts@mailbox.example, on a different domain.",
+      "The public page lists only the ledger address. Nothing confirms the new one."),
+     ("low_conf_contact", "Possible payment-redirection fraud. Verify by phone with the contact you already know."),
+     "H-02",
      "Sends nothing to either address and raises a possible payment-redirection card."),
     ("K-1089", "INV-1089", "Konkan Marine Supplies", "₹2,40,000",
      "A buyer with a good payment history goes silent, and a public signal suggests distress.", "SILENT_UNKNOWN",
-     "Escalate to collections", "S-SILENT_UNKNOWN-F2",
+     "Escalate to collections",
+     ("33 of 36 earlier invoices were paid on time.",
+      "A public item says headcount is down 30% and a warehouse closed. It proves nothing about this invoice."),
+     ("distress_review", "Review before any contact beyond one neutral question."),
+     "S-SILENT_UNKNOWN-F2",
      "Asks one neutral question, pauses and sends the case to a person."),
 )
 
@@ -92,8 +121,9 @@ def _rule_rows() -> str:
 def _sheets(demo: bool) -> str:
     """One sheet per demo case. Complete on its own; about.js shows one at a time."""
     out = []
-    for case, number, buyer, amount, happened, state, step, rule, instead in CASES:
+    for case, number, buyer, amount, happened, state, step, evidence, card, rule, instead in CASES:
         link = (f'<a class="open-case" href="/demo?next=/cases/{case}">Open this case in the demo</a>' if demo else "")
+        facts = "".join(f"<li>{escape(e)}</li>" for e in evidence)
         out.append(
             f'<article class="sheet" id="case-{case}" aria-labelledby="h-{case}">'
             f'<div class="paper"><h3 id="h-{case}"><span class="mono">{number}</span> {escape(buyer)}</h3>'
@@ -103,7 +133,9 @@ def _sheets(demo: bool) -> str:
             f'<button type="button" class="try">Make it try</button>'
             f'<div class="verdict" aria-live="polite">{mascot("gate", "refuse", "md")}'
             f'<div><p class="stamp">Refused <code>{rule}</code></p><p>{escape(rule_text(rule))}</p>'
-            f'<p class="instead"><strong>Instead:</strong> {escape(instead)}</p>{link}</div></div></div></article>'
+            f'<dl class="facts"><dt>Evidence</dt><dd><ul>{facts}</ul></dd>'
+            f'<dt>Human card</dt><dd><code>{card[0]}</code> {escape(card[1])}</dd>'
+            f'<dt>Safe next step</dt><dd>{escape(instead)}</dd></dl>{link}</div></div></div></article>'
         )
     return "".join(out)
 

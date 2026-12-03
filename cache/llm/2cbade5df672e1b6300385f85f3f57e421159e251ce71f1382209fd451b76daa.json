@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.85,
+  "action": "NEUTRAL_QUESTION_ONCE",
+  "allocation": null,
+  "message": {
+   "subject": "Follow-up: Overdue Invoice BL-5501",
+   "body": "Dear Finance Team,\n\nWe are following up regarding the outstanding payment for Invoice BL-5501 amounting to Rs. 88,500, which was due on 2026-09-09. Kindly let us know the current status of this payment or when we can expect the remittance.\n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}

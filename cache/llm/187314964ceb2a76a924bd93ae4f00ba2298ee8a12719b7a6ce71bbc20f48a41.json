@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PROMISE_ACTIVE",
+  "confidence": 0.95,
+  "action": "TRACK_PROMIse",
+  "allocation": null,
+  "message": {
+   "subject": "Payment Reminder: Installment Update for Invoice NG/2026/0719",
+   "body": "Dear Nilgiri Greenfield Agro Products Team,\n\nHope this email finds you well.\n\nThis is a gentle follow-up regarding the first installment for invoice NG/2026/0719 which was due on 2026-11-20, under our agreed payment plan. As the second installment is coming up on 2026-12-20, we request you to kindly share the remittance details for the first payment at your earliest convenience.\n\nThank you for your continued cooperation.\n\nWarm regards,\nAccounts Receivable Team"
+  }
+ }
+}

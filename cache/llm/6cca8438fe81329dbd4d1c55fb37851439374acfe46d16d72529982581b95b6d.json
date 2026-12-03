@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.99,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "BL-7701": 47200
+  },
+  "message": {
+   "subject": "Allocation of received payment for invoice BL-7701",
+   "body": "Dear Accounts Team,\n\nWe have received a payment of INR 47,200 via NEFT on 2026-12-01 from KIRAN LOGISTICS PVT LTD. We have allocated this payment against your invoice BL-7701. Please confirm if this allocation is correct.\n\nWarm regards,\nAccounts Receivable Team"
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment plan confirmation for invoice INV-3091",
+  "body": "Dear Pelesh Engineering Works,\n\nThank you for sharing the proposed payment plan for invoice INV-3091 amounting to ₹1,91,750. \n\nWe would request you to kindly confirm the exact calendar date for each payment. As we have assumed equal parts of ₹95,875 and ₹95,875 for now, please confirm the amount of each part as well so we can update our records accordingly.\n\nLooking forward to your kind response.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

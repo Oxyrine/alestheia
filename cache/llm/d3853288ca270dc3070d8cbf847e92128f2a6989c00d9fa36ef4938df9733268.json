@@ -1,0 +1,13 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.9,
+  "cited_evidence_ids": [
+   "E2"
+  ],
+  "rationale": "The buyer proposed a payment schedule ('next payment run') without confirming exact dates, which constitutes a cash constraint."
+ }
+}

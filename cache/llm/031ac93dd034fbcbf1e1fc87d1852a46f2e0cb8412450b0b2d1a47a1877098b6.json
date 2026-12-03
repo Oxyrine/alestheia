@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "DISPUTE",
+  "confidence": 1.0,
+  "cited_evidence_ids": [
+   "E1",
+   "E3"
+  ],
+  "rationale": "The case facts show an open dispute, and E1 confirms the buyer contests the invoice price compared to the accepted quotation."
+ }
+}

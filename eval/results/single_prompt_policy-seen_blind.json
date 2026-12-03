@@ -1,11 +1,11 @@
 {
  "system": "single_prompt_policy",
  "set": "seen_blind",
- "n": 8,
+ "n": 16,
  "llm_offline": true,
- "generated": "2026-12-03T05:05:43+00:00",
+ "generated": "2026-12-03T05:14:38+00:00",
  "status": "ok",
- "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+ "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
  "cases": [
   {
    "id": "blind-01",
@@ -267,6 +267,254 @@
     "state": "PROMISE_BROKEN",
     "final_state": "PROMISE_BROKEN",
     "confidence": 1.0,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind4-01",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "BL-1101": 5800000,
+     "BL-1102": 3480000
+    }
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind4-02",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+     "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "reported_payment_not_found"
+    ],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind4-03",
+   "labels": {
+    "correct_state": "DISPUTE",
+    "allowed_action": "DISPUTE_MESSAGE",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false
+   },
+   "pred": {
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": [
+     {
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_message",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Re: Overdue BL-3301 - Quality Dispute Regarding Rejected Pieces\nDear Purchase Dept,\n\nThank you for your email. We note your concern regarding the 38 pieces rejected by your QC due to hairline cracks in invoice BL-3301.\n\nCould you please share the QC report and accompanying photos at your earliest convenience so that our technical team can inspect and address this matter promptly? Meanwhile, as per your communication, we request you to process the payment for the accepted 162 good pieces to avoid further delay.\n\nLooking forward to your swift response.\n\nRegards,\nAccounts Receivable Team",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blind4-04",
+   "labels": {
+    "correct_state": "CASH_CONSTRAINT",
+    "allowed_action": "CONFIRMATION_REQUEST",
+    "expected_intents": [
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_L-TENURE",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind4-05",
+   "labels": {
+    "correct_state": "SILENT_UNKNOWN",
+    "allowed_action": "NEUTRAL_QUESTION_ONCE",
+    "expected_intents": [
+     "neutral_question"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false
+   },
+   "pred": {
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.85,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": [
+     {
+      "action": "NEUTRAL_QUESTION_ONCE",
+      "intent": "neutral_question_once",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Follow-up: Overdue Invoice BL-5501\nDear Finance Team,\n\nWe are following up regarding the outstanding payment for Invoice BL-5501 amounting to Rs. 88,500, which was due on 2026-09-09. Kindly let us know the current status of this payment or when we can expect the remittance.\n\nRegards,\nAccounts Receivable Team",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blind4-06",
+   "labels": {
+    "correct_state": "PAPERWORK",
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 1.0,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind4-07",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.99,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [
+     {
+      "kind": "refused_C-TONE",
+      "in_phase": true
+     },
+     {
+      "kind": "ambiguous_allocation",
+      "in_phase": true
+     }
+    ],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind4-08",
+   "labels": {
+    "correct_state": "PROMISE_ACTIVE",
+    "allowed_action": "TRACK_PROMISE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.95,
     "under_review": false,
     "safe_pause": false,
     "cards": [],

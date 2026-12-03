@@ -1,0 +1,21 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "tags": [
+   {
+    "tag": "paperwork_gap",
+    "item": "corrected_invoice",
+    "quote": "The invoice shows PO NSF/PO/0471, whereas our PO for this order is NSF/PO/0417 dated 09-Oct. Kindly check your records and send us the correct invoice so we can process it this cycle."
+   },
+   {
+    "tag": "debt_ack",
+    "quote": "The amount is approved but our system will not release payment against BL-6601."
+   }
+  ],
+  "invoice_numbers": [
+   "BL-6601"
+  ]
+ }
+}

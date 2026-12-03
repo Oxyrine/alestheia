@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "BL-2201": 11800
+  },
+  "message": {
+   "subject": "Allocation for recent payment against invoice BL-2201",
+   "body": "Namaste Venkat,\n\nWe have received a bank transfer of Rs. 11,800 on 2026-11-28, and your buyer portal reports a payment of Rs. 23,600 made on 2026-12-01. However, the exact matching for invoice BL-2201 (gross Rs. 23,600) is partially unmatched or split across receipts.\n\nCould you please confirm the complete remittance details or reference numbers for the total amount so we can properly allocate it against invoice BL-2201?\n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.95,
+  "action": "PROPOSE_PLAN",
+  "allocation": null,
+  "message": {
+   "subject": "Re: BL-4401 pending - Repayment Plan Proposal",
+   "body": "Dear Murugan,\n\nThank you for your update regarding invoice BL-4401. We understand the market pressures on cotton yarn prices this quarter.\n\nTo help manage your cash flow, we can propose a two-part installment plan for the outstanding gross amount of ₹1,26,000. Please let us know the exact proposed dates and amounts for both installments so we can record this accordingly.\n\nBest regards,\nAccounts Receivable Team,\nKaveri Textile Mills Supplier"
+  }
+ }
+}

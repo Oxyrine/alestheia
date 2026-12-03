@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 1.0,
+  "cited_evidence_ids": [
+   "E2",
+   "E3"
+  ],
+  "rationale": "The buyer explicitly requested a copy of the signed delivery challan as it was misplaced and is required to process the invoice."
+ }
+}
