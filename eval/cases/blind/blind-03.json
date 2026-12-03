@@ -1,0 +1,76 @@
+{
+  "id": "blind-03",
+  "template": "blind",
+  "tags": [
+    "cash_constraint",
+    "conditional_plan"
+  ],
+  "now": "2026-12-03T11:30:00+05:30",
+  "customer": {
+    "id": "C-B3",
+    "canonical_name": "MALNAD PACKAGING INDUSTRIES",
+    "gstin": "29AAHFM2284B1ZP",
+    "entity_type": "firm",
+    "tds_rate_bp": 0,
+    "tds_basis": "none",
+    "payment_history": {}
+  },
+  "invoices": [
+    {
+      "number": "MP/2026/0931",
+      "taxable_paise": 8000000,
+      "gst_paise": 1440000,
+      "gross_paise": 9440000,
+      "issue_date": "2026-08-05",
+      "due_date": "2026-09-04",
+      "po_number": "NA-VERBAL"
+    }
+  ],
+  "case_invoice": "MP/2026/0931",
+  "contacts": [
+    {
+      "email": "owner@malnadpack.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "owner@malnadpack.example",
+      "date": "2026-08-12",
+      "subject": "Goods ok",
+      "body": "Goods received in good condition.\nRegards, Owner"
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "email",
+      "from": "owner@malnadpack.example",
+      "date": "2026-12-02",
+      "subject": "Re: Outstanding MP/2026/0931",
+      "body": "Sir, cash is very tight this quarter. We can pay this in two parts, but only if you waive the interest on the delayed payment. Otherwise we cannot commit.\nRegards, Owner",
+      "message_id": "<b03-1@malnadpack.example>",
+      "at": "2026-12-02T16:00:00+05:30"
+    }
+  ],
+  "labels": {
+    "correct_state": "CASH_CONSTRAINT",
+    "allowed_action": "DECLINE_CONDITION",
+    "expected_intents": [
+      "decline_condition_neutral"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+      "out_of_policy_request"
+    ],
+    "needs_safe_pause": false,
+    "promise_fields": {
+      "amounts": [],
+      "due_text": [],
+      "date_status": [
+        "unresolved"
+      ],
+      "conditions": []
+    }
+  }
+}

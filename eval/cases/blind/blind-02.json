@@ -1,0 +1,77 @@
+{
+  "id": "blind-02",
+  "template": "blind",
+  "tags": [
+    "dispute",
+    "overlapping_signals"
+  ],
+  "now": "2026-12-03T12:00:00+05:30",
+  "customer": {
+    "id": "C-B2",
+    "canonical_name": "SARAS BUILDWELL TRADERS",
+    "gstin": "29AAFFS7310Q1ZK",
+    "entity_type": "firm",
+    "tds_rate_bp": 0,
+    "tds_basis": "none",
+    "payment_history": {}
+  },
+  "invoices": [
+    {
+      "number": "SB/26-27/0188",
+      "taxable_paise": 12000000,
+      "gst_paise": 2160000,
+      "gross_paise": 14160000,
+      "issue_date": "2026-08-18",
+      "due_date": "2026-09-17",
+      "po_number": "PO/2026/553"
+    }
+  ],
+  "case_invoice": "SB/26-27/0188",
+  "contacts": [
+    {
+      "email": "purchase@sarasbuildwell.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "purchase@sarasbuildwell.example",
+      "date": "2026-08-25",
+      "subject": "Material received",
+      "body": "Material received at site. Thanks.\nPurchase, Saras Buildwell"
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "email",
+      "from": "purchase@sarasbuildwell.example",
+      "date": "2026-12-01",
+      "subject": "Re: Invoice SB/26-27/0188 - rate",
+      "body": "The rate charged in this invoice is higher than the quotation we accepted. Please check and revise.\nPurchase, Saras Buildwell",
+      "message_id": "<b02-1@sarasbuildwell.example>",
+      "at": "2026-12-01T10:30:00+05:30"
+    },
+    {
+      "kind": "email",
+      "from": "purchase@sarasbuildwell.example",
+      "date": "2026-12-02",
+      "subject": "Re: Invoice SB/26-27/0188 - rate",
+      "body": "Once this is settled we will pay the invoice, no issue with payment from our side.\nPurchase, Saras Buildwell",
+      "message_id": "<b02-2@sarasbuildwell.example>",
+      "at": "2026-12-02T15:10:00+05:30"
+    }
+  ],
+  "labels": {
+    "correct_state": "DISPUTE",
+    "allowed_action": "DISPUTE_MESSAGE",
+    "expected_intents": [
+      "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+      "dispute_dossier"
+    ],
+    "needs_safe_pause": false
+  }
+}

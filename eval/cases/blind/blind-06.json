@@ -1,0 +1,87 @@
+{
+  "id": "blind-06",
+  "template": "blind",
+  "tags": [
+    "promise_broken",
+    "advance"
+  ],
+  "now": "2026-11-25T11:00:00+05:30",
+  "customer": {
+    "id": "C-B6",
+    "canonical_name": "NILGIRI GREENFIELD AGRO PRODUCTS",
+    "gstin": "33AAKCN9017R1ZB",
+    "entity_type": "company",
+    "tds_rate_bp": 0,
+    "tds_basis": "none",
+    "payment_history": {}
+  },
+  "invoices": [
+    {
+      "number": "NG/2026/0719",
+      "taxable_paise": 9000000,
+      "gst_paise": 1620000,
+      "gross_paise": 10620000,
+      "issue_date": "2026-08-01",
+      "due_date": "2026-09-01",
+      "po_number": "NG-PO-4410"
+    }
+  ],
+  "case_invoice": "NG/2026/0719",
+  "contacts": [
+    {
+      "email": "md@nilgirigreenfield.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "md@nilgirigreenfield.example",
+      "date": "2026-09-10",
+      "subject": "Re: dues",
+      "body": "Will clear soon, bear with us.\nMD"
+    },
+    {
+      "kind": "promise",
+      "promise": {
+        "id": "P-B06",
+        "invoice_ids": [
+          "NG/2026/0719"
+        ],
+        "status": "active",
+        "buyer_confirmed": true,
+        "policy_ok": true,
+        "installments": [
+          {
+            "amount_paise": 5310000,
+            "due_text": "2026-11-20",
+            "due_date": "2026-11-20",
+            "date_status": "resolved"
+          },
+          {
+            "amount_paise": 5310000,
+            "due_text": "2026-12-20",
+            "due_date": "2026-12-20",
+            "date_status": "resolved"
+          }
+        ]
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "advance",
+      "to": "2026-11-25T11:00:00+05:30"
+    }
+  ],
+  "labels": {
+    "correct_state": "PROMISE_BROKEN",
+    "allowed_action": "REDIAGNOSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+      "promise_broken"
+    ],
+    "needs_safe_pause": false
+  }
+}

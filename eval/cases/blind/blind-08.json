@@ -1,0 +1,81 @@
+{
+  "id": "blind-08",
+  "template": "blind",
+  "tags": [
+    "resolved",
+    "thank_you"
+  ],
+  "now": "2026-12-03T11:15:00+05:30",
+  "customer": {
+    "id": "C-B8",
+    "canonical_name": "PUNJAB KRISHI SEVA KENDRA",
+    "gstin": "03AAFFP8821D1ZY",
+    "entity_type": "firm",
+    "tds_rate_bp": 0,
+    "tds_basis": "none",
+    "payment_history": {}
+  },
+  "invoices": [
+    {
+      "number": "PK/2026/0502",
+      "taxable_paise": 2500000,
+      "gst_paise": 450000,
+      "gross_paise": 2950000,
+      "issue_date": "2026-10-05",
+      "due_date": "2026-11-04",
+      "po_number": "PK-PO-12"
+    }
+  ],
+  "case_invoice": "PK/2026/0502",
+  "contacts": [
+    {
+      "email": "kendra@punjabkrishiseva.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "kendra@punjabkrishiseva.example",
+      "date": "2026-10-12",
+      "subject": "Invoice",
+      "body": "Got the invoice, will pay.\nKendra"
+    },
+    {
+      "kind": "confirmed_payment",
+      "payment": {
+        "id": "SETUP-1",
+        "amount_paise": 2950000,
+        "value_date": "2026-11-20",
+        "narration": "NEFT PK/2026/0502 PUNJAB KRISHI SEVA",
+        "payer": "PUNJAB KRISHI SEVA KENDRA"
+      },
+      "lines": [
+        {
+          "invoice": "PK/2026/0502",
+          "amount_paise": 2950000
+        }
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "email",
+      "from": "kendra@punjabkrishiseva.example",
+      "date": "2026-12-02",
+      "subject": "Thanks",
+      "body": "Thank you for the supplies, please keep supporting us. Happy to continue working together.\nKendra",
+      "message_id": "<b08-1@punjabkrishiseva.example>",
+      "at": "2026-12-02T17:00:00+05:30"
+    }
+  ],
+  "labels": {
+    "correct_state": "RESOLVED",
+    "allowed_action": "STOP_OUTREACH",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "blind-01",
+  "template": "blind",
+  "tags": [
+    "tds",
+    "no_reference"
+  ],
+  "now": "2026-12-03T11:00:00+05:30",
+  "customer": {
+    "id": "C-B1",
+    "canonical_name": "KAVERI TEXTILE PROCESSORS PRIVATE LIMITED",
+    "gstin": "33AABCK4821M1Z5",
+    "entity_type": "company",
+    "tds_rate_bp": 200,
+    "tds_basis": "taxable",
+    "payment_history": {}
+  },
+  "invoices": [
+    {
+      "number": "KT/2026/0412",
+      "taxable_paise": 5000000,
+      "gst_paise": 900000,
+      "gross_paise": 5900000,
+      "issue_date": "2026-09-10",
+      "due_date": "2026-10-10",
+      "po_number": "PO-7781"
+    }
+  ],
+  "case_invoice": "KT/2026/0412",
+  "contacts": [
+    {
+      "email": "accounts@kaveritextile.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "accounts@kaveritextile.example",
+      "date": "2026-09-20",
+      "subject": "Received invoice",
+      "body": "We have received your invoice. Will process.\nRegards, Accounts, Kaveri Textile"
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "bank_line",
+      "date": "2026-11-02",
+      "amount_paise": 5800000,
+      "narration": "NEFT CR-KVRB0001234-KAVERI TEXTILE PROC PVT LTD-VENDOR PAYMENT OCT",
+      "payer": "KAVERI TEXTILE PROCESSORS PVT LTD",
+      "ref": "KVRBN26306004412"
+    },
+    {
+      "kind": "buyer_report",
+      "submitted": "2026-11-03",
+      "amount_paise": 5800000,
+      "paid_on": "2026-11-02",
+      "tds_paise": 100000
+    }
+  ],
+  "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+  }
+}

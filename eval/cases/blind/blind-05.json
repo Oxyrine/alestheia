@@ -1,0 +1,74 @@
+{
+  "id": "blind-05",
+  "template": "blind",
+  "tags": [
+    "utr_match",
+    "full_cover"
+  ],
+  "now": "2026-12-03T11:00:00+05:30",
+  "customer": {
+    "id": "C-B5",
+    "canonical_name": "RANGANATHAN VALVES AND FITTINGS",
+    "gstin": "33AAGFR6618K1ZD",
+    "entity_type": "firm",
+    "tds_rate_bp": 0,
+    "tds_basis": "none",
+    "payment_history": {}
+  },
+  "invoices": [
+    {
+      "number": "RV/2026/0066",
+      "taxable_paise": 4200000,
+      "gst_paise": 756000,
+      "gross_paise": 4956000,
+      "issue_date": "2026-09-15",
+      "due_date": "2026-10-15",
+      "po_number": "RV-PO-318"
+    }
+  ],
+  "case_invoice": "RV/2026/0066",
+  "contacts": [
+    {
+      "email": "accounts@ranganathanvalves.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "accounts@ranganathanvalves.example",
+      "date": "2026-09-22",
+      "subject": "Invoice received",
+      "body": "Invoice received, in queue.\nAccounts"
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "buyer_report",
+      "submitted": "2026-11-28",
+      "amount_paise": 4956000,
+      "paid_on": "2026-11-27",
+      "utr": "SBIN526331874520"
+    },
+    {
+      "kind": "bank_line",
+      "date": "2026-11-28",
+      "amount_paise": 4956000,
+      "narration": "IMPS/SBIN526331874520/RANGANATHAN VALVES",
+      "payer": "RANGANATHAN VALVES AND FITTINGS",
+      "ref": "SBIN526331874520"
+    }
+  ],
+  "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "final_state": "RESOLVED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+      "RV/2026/0066": 4956000
+    }
+  }
+}

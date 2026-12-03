@@ -27,9 +27,10 @@ label table. Emails end in `.example`, all names are fictional, and money is in 
 
 Fill this in when the cases are committed.
 
-- Written by:
-- Their part in the rules and prompts:
-- Has seen evaluation results before writing:
-- Date written:
-- Freeze tag the cases were written against:
-- Number of cases:
+- Written by: a fresh-context AI agent (Claude), not a human
+- Their part in the rules and prompts: none, never read the code or prompts
+- Has seen evaluation results before writing: no
+- Date written: 2026-12-03
+- Freeze tag the cases were written against: rules-frozen-v6
+- Number of cases: 8
+- AI-written, so weaker evidence than a human-written blind set; not independent of the model family.
