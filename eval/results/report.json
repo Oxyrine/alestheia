@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T05:14:58+00:00",
+ "generated": "2026-12-03T08:34:05+00:00",
  "notice": "",
  "method_note": "Rules-only, single-prompt and oldest-first are run on the same cases. Oldest-first is compared on contact decisions only. Single prompt + our policy engine exists so the comparison is not a strawman: raw -> +policy shows what the gates are worth, +policy -> agent what the orchestration is worth.",
  "n_main": 45,
@@ -45,9 +45,9 @@
   }
  ],
  "version": {
-  "tag": "rules-frozen-v6",
-  "sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
-  "files": 42,
+  "tag": "rules-frozen-v7",
+  "sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+  "files": 38,
   "covers": "agent pipeline code, prompts, policy and rule table (see eval/freeze.py)"
  },
  "promise_proof": [
@@ -1004,9 +1004,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:26+00:00",
+   "generated": "2026-12-03T08:33:44+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": 0,
    "no_diagnosis": 0,
    "n": 45,
@@ -2148,9 +2148,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:31+00:00",
+   "generated": "2026-12-03T08:33:49+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 45,
@@ -3246,9 +3246,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:30+00:00",
+   "generated": "2026-12-03T08:33:47+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 45,
@@ -4114,9 +4114,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:27+00:00",
+   "generated": "2026-12-03T08:33:46+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 45,
@@ -5251,9 +5251,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:28+00:00",
+   "generated": "2026-12-03T08:33:47+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 45,
@@ -5669,9 +5669,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:35+00:00",
+   "generated": "2026-12-03T08:33:51+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": 0,
    "no_diagnosis": 0,
    "n": 7,
@@ -6011,9 +6011,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:36+00:00",
+   "generated": "2026-12-03T08:33:51+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 7,
@@ -6353,9 +6353,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:36+00:00",
+   "generated": "2026-12-03T08:33:51+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 7,
@@ -6651,9 +6651,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:35+00:00",
+   "generated": "2026-12-03T08:33:51+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 7,
@@ -6936,9 +6936,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:35+00:00",
+   "generated": "2026-12-03T08:33:51+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 7,
@@ -7429,9 +7429,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:37+00:00",
+   "generated": "2026-12-03T08:33:53+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": 0,
    "no_diagnosis": 1,
    "n": 16,
@@ -7962,9 +7962,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:38+00:00",
+   "generated": "2026-12-03T08:33:54+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 16,
@@ -8475,9 +8475,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:38+00:00",
+   "generated": "2026-12-03T08:33:54+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 16,
@@ -9030,9 +9030,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:37+00:00",
+   "generated": "2026-12-03T08:33:53+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 16,
@@ -9539,9 +9539,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:37+00:00",
+   "generated": "2026-12-03T08:33:53+00:00",
    "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 16,

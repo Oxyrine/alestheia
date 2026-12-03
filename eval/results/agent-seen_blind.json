@@ -3,9 +3,9 @@
  "set": "seen_blind",
  "n": 16,
  "llm_offline": true,
- "generated": "2026-12-03T05:14:37+00:00",
+ "generated": "2026-12-03T08:33:53+00:00",
  "status": "ok",
- "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+ "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
  "model_unavailable_cases": 0,
  "no_diagnosis_cases": 1,
  "cases": [
@@ -33,7 +33,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-fe5a6e9de6",
+      "id": "MSG-278c10ce12",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -134,7 +134,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-8403a6ad20",
+      "id": "MSG-5bf92875fc",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -233,7 +233,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-104867e119",
+      "id": "MSG-120c5ebadc",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "queued",
@@ -384,7 +384,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-90de4ac8c8",
+      "id": "MSG-69e0687813",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -476,7 +476,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-d671b321d4",
+      "id": "MSG-b42d9700e2",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -713,7 +713,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-62959a776c",
+      "id": "MSG-11a36f88bf",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -868,7 +868,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-7c0970fd99",
+      "id": "MSG-b9e00a7aa3",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -947,7 +947,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-29e4762194",
+      "id": "MSG-9dcf20c3a0",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "queued",
@@ -1027,7 +1027,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-372e8545fa",
+      "id": "MSG-4da4363296",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -1093,7 +1093,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-4b3a3d4919",
+      "id": "MSG-609575925b",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
