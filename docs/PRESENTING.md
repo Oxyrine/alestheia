@@ -4,7 +4,7 @@ Live site: https://alestheia.onrender.com (Render free plan: it sleeps after idl
 
 ## Before going on
 
-1. Five minutes ahead, open `/healthz` until it answers `ok`, then open `/about`. Do this on the presentation device and network.
+1. Five minutes ahead, open `/healthz` until it answers `{"ok":true,...,"mode":"llm"}` (mode must say `llm`), then open `/about`. Do this on the presentation device and network.
 2. Open `/about` and press **Make it try** on one case to confirm the verdict panel appears.
 3. Open `/demo?next=/results`. The version line must read `rules-frozen-v7`.
 4. Keep the screenshots in `docs/backup/` open in a second window (see below).
