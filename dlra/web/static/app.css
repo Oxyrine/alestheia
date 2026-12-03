@@ -1,4 +1,5 @@
 @font-face { font-family: "Instrument Sans"; src: url(/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Bricolage Grotesque"; src: url(/bricolage.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 /* A ledger desk: ruled lines, tabular figures, one rail that shows where every invoice is.
    Palette 2, shared with /about. Cobalt: allowed or verified. Terracotta: refused, or the rule that fired.
    Cobalt and sand surfaces re-point the role tokens, so their contents stay readable. */
@@ -29,7 +30,7 @@ a { color: var(--accent); font-weight: 550; text-underline-offset: 0.22em; text-
   text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 a:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
 :focus-visible { outline: 3px solid var(--refuse); outline-offset: 2px; }
-h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.6rem; text-wrap: balance; }
+h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.6rem; text-wrap: balance; }
 h1 { font-size: 1.85rem; }
 h2 { font-size: 1.15rem; }
 h3 { font-size: 1rem; }
