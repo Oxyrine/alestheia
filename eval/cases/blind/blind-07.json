@@ -1,0 +1,28 @@
+{
+  "id": "blind-07",
+  "template": "blind",
+  "tags": ["third_party_payer", "no_ref", "exact_amount"],
+  "now": "2026-12-03T11:15:00+05:30",
+  "customer": {"id": "C-B07", "canonical_name": "MALABAR SPICE EXPORTS LLP", "gstin": "32AAAAM0007G1Z2", "entity_type": "firm", "tds_rate_bp": 0, "tds_basis": "none", "payment_history": {}},
+  "invoices": [
+    {"number": "BL-7701", "taxable_paise": 4000000, "gst_paise": 720000, "gross_paise": 4720000, "issue_date": "2026-10-08", "due_date": "2026-11-07", "po_number": "MSE/310"},
+    {"number": "BL-7702", "taxable_paise": 2627119, "gst_paise": 472881, "gross_paise": 3100000, "issue_date": "2026-10-22", "due_date": "2026-11-21", "po_number": "MSE/322"}
+  ],
+  "case_invoice": "BL-7701",
+  "contacts": [{"email": "accounts@malabarspice.example", "source": "ledger"}],
+  "history": [
+    {"kind": "email", "from": "accounts@malabarspice.example", "date": "2026-11-15", "subject": "Re: Overdue", "body": "Noted. Will arrange.\nAccounts, Malabar Spice Exports", "message_id": "<b07-h1@malabarspice.example>"}
+  ],
+  "inputs": [
+    {"kind": "bank_line", "date": "2026-12-01", "amount_paise": 4720000, "narration": "NEFT CR KIRAN LOGISTICS PVT LTD", "payer": "KIRAN LOGISTICS PVT LTD", "ref": ""}
+  ],
+  "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+  }
+}

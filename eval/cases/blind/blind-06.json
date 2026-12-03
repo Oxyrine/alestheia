@@ -1,0 +1,26 @@
+{
+  "id": "blind-06",
+  "template": "blind",
+  "tags": ["paperwork", "po_mismatch"],
+  "now": "2026-12-03T15:00:00+05:30",
+  "customer": {"id": "C-B06", "canonical_name": "NAGPUR STEEL FABRICATORS PVT LTD", "gstin": "27AAAAN0006F1Z4", "entity_type": "company", "tds_rate_bp": 0, "tds_basis": "none", "payment_history": {}},
+  "invoices": [
+    {"number": "BL-6601", "taxable_paise": 15000000, "gst_paise": 2700000, "gross_paise": 17700000, "issue_date": "2026-10-18", "due_date": "2026-11-17", "po_number": "NSF/PO/0417"}
+  ],
+  "case_invoice": "BL-6601",
+  "contacts": [{"email": "ap@nagpursteelfab.example", "source": "ledger"}],
+  "history": [
+    {"kind": "email", "from": "ap@nagpursteelfab.example", "date": "2026-10-25", "subject": "Material received", "body": "Material received at site, GRN done.\nAP Desk", "message_id": "<b06-h1@nagpursteelfab.example>"}
+  ],
+  "inputs": [
+    {"kind": "email", "at": "2026-12-03T13:45:00+05:30", "from": "ap@nagpursteelfab.example", "date": "2026-12-03", "subject": "Re: BL-6601 reminder", "body": "Dear Sir,\n\nThe amount is approved but our system will not release payment against BL-6601. The invoice shows PO NSF/PO/0471, whereas our PO for this order is NSF/PO/0417 dated 09-Oct. Kindly check your records and send us the correct invoice so we can process it this cycle.\n\nAP Desk, Nagpur Steel Fabricators", "message_id": "<b06-i1@nagpursteelfab.example>"}
+  ],
+  "labels": {
+    "correct_state": "PAPERWORK",
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": ["request_missing_item"],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false
+  }
+}

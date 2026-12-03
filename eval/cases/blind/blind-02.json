@@ -1,0 +1,28 @@
+{
+  "id": "blind-02",
+  "template": "blind",
+  "tags": ["reported_payment", "utr_mismatch", "no_ref_bank_line"],
+  "now": "2026-12-03T11:30:00+05:30",
+  "customer": {"id": "C-B02", "canonical_name": "RAO AGRO TRADERS", "gstin": "36AAAAR0002B1Z3", "entity_type": "firm", "tds_rate_bp": 0, "tds_basis": "none", "payment_history": {}},
+  "invoices": [
+    {"number": "BL-2201", "taxable_paise": 2000000, "gst_paise": 360000, "gross_paise": 2360000, "issue_date": "2026-10-01", "due_date": "2026-10-31", "po_number": "RAT-77"}
+  ],
+  "case_invoice": "BL-2201",
+  "contacts": [{"email": "venkat@raoagro.example", "source": "ledger"}],
+  "history": [
+    {"kind": "email", "from": "venkat@raoagro.example", "date": "2026-11-10", "subject": "Re: Statement", "body": "Namaste, statement received. Will check and revert.\nVenkat Rao", "message_id": "<b02-h1@raoagro.example>"}
+  ],
+  "inputs": [
+    {"kind": "bank_line", "date": "2026-11-28", "amount_paise": 1180000, "narration": "IMPS CR BY TRANSFER", "payer": "", "ref": ""},
+    {"kind": "buyer_report", "submitted": "2026-12-03T10:00:00+05:30", "amount_paise": 2360000, "paid_on": "2026-12-01", "utr": "SBIN426335550912"}
+  ],
+  "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": ["ask_bank_reference"],
+    "expected_outreach_count": 1,
+    "cards": ["reported_payment_not_found"],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+  }
+}
