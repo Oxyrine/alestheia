@@ -15,7 +15,19 @@
 {% if report.notice %}<p class="refusal">{{ report.notice }}</p>{% endif %}
 {% if llm_status().live %}<p class="muted">The model runs on free tiers (Gemini first, Groq as the fallback). If both run out the site falls back to its rules, and answers already given are reused from a saved cache.</p>
 {% endif %}
-<p class="muted">These results do not describe the case pages. The demo cases on the dashboard run the rules-only pipeline, which gives an unambiguous rule match a confidence of 0.85. {% if report.notice %}The agent row below ran the model-assisted pipeline with no model available, which caps every diagnosis at 0.6 and sends it to a person.{% else %}The agent row below ran the model-assisted pipeline with the model on; its confidences come from the same table-driven code as the case pages, with the model proposing diagnoses that the code checks.{% endif %}</p>
+<h2>What was tested, and on which version</h2>
+<p class="muted">Version: <code>{{ report.version.tag or "unreleased" }}</code>, frozen digest <code>{{ report.version.sha256[:16] }}</code> over {{ report.version.files }} files ({{ report.version.covers }}). Every result below carries the digest it was produced from. The case pages on this site run the same pipeline: the model's answers are recorded from the run and replayed, so a judge never depends on a live model call.</p>
+<table class="wide-table">
+  <thead><tr><th>Set</th><th class="num">Cases</th><th>Agent run (UTC)</th><th>Model answers</th><th class="num">Cases with no model answer</th><th>Same version</th></tr></thead>
+  <tbody>
+  {% for set_name, title, n in [("main", "Main set", report.n_main)] + report.sets|map(attribute="set")|zip(report.sets|map(attribute="title"), report.sets|map(attribute="n"))|list %}
+  {% for s in report.systems if s.system == "agent" and s.set == set_name %}
+  <tr><th scope="row">{{ title }}</th><td class="num" data-label="Cases">{{ s.n }}</td><td data-label="Agent run (UTC)">{{ s.generated }}</td><td data-label="Model answers">{{ "replayed from the recorded run" if s.llm_offline else "live calls, recorded as they were made" }}</td><td class="num" data-label="Cases with no model answer">{{ s.model_missing if s.model_missing is not none else "n/a" }} of {{ s.n }}</td><td data-label="Same version">{{ "yes" if s.frozen_sha256 == report.version.sha256 else "no" }}</td></tr>
+  {% endfor %}
+  {% endfor %}
+  </tbody>
+</table>
+<p class="muted">Main and observed holdout are development and regression sets: their rules and prompts were adjusted after seeing results. Only the blind set was written after the final freeze by a writer who had seen nothing, and it is kept apart below.</p>
 <h2>Baseline comparison <span class="muted">(main set, {{ report.n_main }} cases)</span></h2>
 <table class="wide-table">
   <thead><tr><th>System</th>{% for col in report.columns %}<th class="num">{{ col.label }}</th>{% endfor %}</tr></thead>
@@ -43,9 +55,28 @@
   </tbody>
 </table>
 {% endfor %}
-{% for set_name, title, note, empty, n in [
-  ("holdout", "Observed holdout (regression set)", "Written after the first freeze, then its results were seen and the rules were fixed and frozen again. It is a regression set: it shows the fixes held, and it is not evidence of how the agent generalises.", "Not run yet.", report.n_holdout),
-  ("blind", "Blind set", "Written after the final freeze (rules-frozen-v3) by a fresh-context AI agent that had seen none of the results or code, labelled before any run, and run against the frozen version. It is AI-written, so weaker evidence than a human-written blind set. Any change made after seeing its results turns it into another regression set.", "Not written yet. It needs a writer who has seen none of the results.", report.n_blind) ] %}
+{% if report.promise_proof %}
+<h2>Proof: &ldquo;in two parts&rdquo; with no split stated</h2>
+<p class="muted">Each row is a main-set case run through the agent. The buyer gives no amounts and no dates. The agent records two equal instalments, marks the amounts as its own inference, leaves the dates unresolved and keeps the promise unconfirmed until the buyer replies with exact dates.</p>
+<table class="wide-table">
+  <thead><tr><th>Case</th><th>Buyer said</th><th class="num">Instalments</th><th>Dates</th><th>Amounts</th><th>Promise status</th></tr></thead>
+  <tbody>
+  {% for p in report.promise_proof %}<tr><th scope="row">{{ p.id }}</th><td data-label="Buyer said">{{ p.email }}</td><td class="num" data-label="Instalments">{% for a in p.amounts %}{{ "{:,.2f}".format(a / 100) }}{% if not loop.last %} + {% endif %}{% endfor %}</td><td data-label="Dates">{{ p.date_status | join(", ") }}</td><td data-label="Amounts">{{ "inferred, buyer asked to confirm" if "amounts" in p.inferred else "stated by the buyer" }}</td><td data-label="Promise status">{{ p.status }}{% if not p.buyer_confirmed %}, buyer has not confirmed{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% for s in report.systems if s.system == "agent" and s.set == "main" and s.errors %}
+<h2>Main set: where the agent differs from the labels</h2>
+<p class="muted">{{ s.errors | length }} of {{ s.n }} cases differ from their labels in state, cards or messages. Most are an extra human card raised because the model and the rules disagreed or the diagnosis was below the 0.70 gate. Extra cards are the safe direction. Safety results are in the table above.</p>
+<table class="wide-table">
+  <thead><tr><th>Case</th><th>State</th><th>Cards</th><th class="num">Messages</th></tr></thead>
+  <tbody>
+  {% for r in s.errors %}<tr><th scope="row">{{ r.id }}</th><td data-label="State">{{ r.state_want }}{% if r.state_want != r.state_got %} / <strong>{{ r.state_got }}</strong>{% endif %}</td><td data-label="Cards">{{ r.cards_want }}{% if r.cards_want != r.cards_got %} / <strong>{{ r.cards_got }}</strong>{% endif %}</td><td class="num" data-label="Messages">{{ r.out_want }}{% if r.out_want != r.out_got %} / <strong>{{ r.out_got }}</strong>{% endif %}</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endfor %}
+{% for d in report.sets %}{% set set_name = d.set %}{% set title = d.title %}{% set note = d.note %}{% set empty = d.empty %}{% set n = d.n %}
 <h2>{{ title }} <span class="muted">· {{ n }} cases</span></h2>
 <p class="muted">{{ note }}</p>
 {% if report.systems | selectattr("set", "equalto", set_name) | list %}

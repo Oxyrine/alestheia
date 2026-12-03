@@ -141,3 +141,11 @@ def test_a_plan_that_comes_with_an_unverified_contact_change_is_silent_unknown(p
 def test_a_plan_from_a_verified_contact_is_still_a_plan(policy):
     bundle = _bundle([_ev("E1", "promise_proposal")], promise_extract=PLAN)
     assert diagnose.rule_state(diagnose.rule_signals(bundle, policy, NOW)).state == S.CASH_CONSTRAINT
+
+
+def test_a_payment_date_in_any_common_form_is_read_and_a_bad_one_never_crashes():
+    from dlra import loader, reconstruct
+    for text in ("02-Dec-2026", "2 Dec 2026", "02/12/2026", "2026-12-02", "02 December 2026"):
+        assert reconstruct.iso_date(text) == "2026-12-02"
+    assert reconstruct.iso_date("last Tuesday") is None and reconstruct.iso_date(None) is None
+    assert loader.payment_matches_report({"paid_on": "02-Dec-2026", "amount_paise": 100}, []) is False

@@ -115,7 +115,10 @@ def _payment(row: sqlite3.Row) -> Payment:
 
 
 def payment_matches_report(report: dict, payments: list[Payment], tolerance_paise: int = 100) -> bool:
-    since = date.fromisoformat(report["paid_on"]) - timedelta(days=7) if report.get("paid_on") else date.min
+    try:
+        since = date.fromisoformat(report["paid_on"]) - timedelta(days=7)
+    except (KeyError, TypeError, ValueError):  # no date, or one we cannot read: do not let it hide a payment
+        since = date.min
     def matches(p: Payment) -> bool:
         if report.get("utr") and p.utr:
             return p.utr == report["utr"]

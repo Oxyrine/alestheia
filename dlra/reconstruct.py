@@ -361,6 +361,19 @@ def _customer_for_email(conn, email: extract.Email, numbers: list[str]) -> tuple
     return None, "unknown sender"
 
 
+_DATE_FORMATS = ("%Y-%m-%d", "%d-%b-%Y", "%d %b %Y", "%d %B %Y", "%d/%m/%Y", "%d-%m-%Y", "%d.%m.%Y", "%d %b, %Y")
+
+
+def iso_date(text) -> str | None:
+    """A date the model wrote in any common form, as YYYY-MM-DD; None when it is not a date we can read."""
+    for form in _DATE_FORMATS:
+        try:
+            return datetime.strptime(str(text).strip(), form).date().isoformat()
+        except ValueError:
+            continue
+    return None
+
+
 def _promise_value(tag: dict, invoice_id: str) -> dict:
     parts = []
     for item in tag.get("installments") or []:
@@ -400,7 +413,7 @@ def _tag_evidence(tag: dict, case_id: str, invoice_id: str, ref: str, ts: dateti
         return _ev(case_id, "email", ref, ts, "promise_confirmation", f"Buyer confirms dates: {said}",
                    {"due_texts": list(tag["due_texts"]), "conditions": []}, U, confidence)
     if kind == "payment_claim":
-        value = {"paid_on": tag.get("paid_on") or ts.date().isoformat(), "utr": tag.get("utr"),
+        value = {"paid_on": iso_date(tag.get("paid_on")) or ts.date().isoformat(), "utr": tag.get("utr"),
                  "invoice_numbers": tag.get("invoice_numbers") or [], "quote": quote}
         if tag.get("amount_rupees") is not None:
             value["amount_paise"] = round(float(tag["amount_rupees"]) * 100)
