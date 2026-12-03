@@ -13,6 +13,7 @@ from dlra.serve import create_app
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     monkeypatch.delenv("ABOUT_VIDEO_URL", raising=False)
+    monkeypatch.setenv("DLRA_MODE", "keyword")  # the page claims what the rules refuse; that must not depend on a model
     monkeypatch.setenv("BASE_URL", "https://dlra.example/")
     client = TestClient(create_app(str(tmp_path / "about.db")))
     client.db_path = str(tmp_path / "about.db")
