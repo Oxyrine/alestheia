@@ -437,3 +437,7 @@ main > .refusal { margin-bottom: 1.25rem; }
 .results .metrics tr.group th { background: var(--raised); color: var(--cobalt); text-align: left; padding: 0.55rem 1rem;
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   border-top: 1px solid var(--line); }
+
+/* Live tools: space between the two lookups and between a field and its button */
+section.tool { margin-top: 2.5rem; }
+section.tool form button[type="submit"] { margin-top: 0.9rem; }

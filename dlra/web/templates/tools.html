@@ -9,7 +9,7 @@
   {{ mascot("ledger", "read", "lg") }}
 </div>
 
-<section aria-labelledby="crust-h">
+<section class="tool" aria-labelledby="crust-h">
   <h2 id="crust-h">Company headcount, from Crustdata</h2>
   <p>A falling headcount is the kind of signal Alestheia treats as a reason to ask a person, never as proof that a buyer cannot pay.</p>
   {% if crust_on %}
@@ -31,7 +31,7 @@
   {% endif %}
 </section>
 
-<section aria-labelledby="olo-h">
+<section class="tool" aria-labelledby="olo-h">
   <h2 id="olo-h">Contact addresses on a public page, from Olostep</h2>
   <p>Alestheia reads a buyer's public contact page. An address that differs from the ledger makes the buyer's contact conflicting, and nothing is sent to it (H-02).</p>
   {% if olo_on %}
