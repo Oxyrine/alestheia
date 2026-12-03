@@ -130,7 +130,7 @@ def _sheets(demo: bool) -> str:
             f'<div class="paper"><h3 id="h-{case}"><span class="mono">{number}</span> {escape(buyer)}</h3>'
             f'<p class="amount">{amount} unpaid</p><p class="happened">{escape(happened)}</p>'
             f'<p class="diagnosed">Diagnosed as <a href="#rule-{state}">{escape(RULE_TABLE[state].label)}</a></p></div>'
-            f'<div class="desk"><p class="wants">The agent’s next step would be to<br><strong>{escape(step.lower())}.</strong></p>'
+            f'<div class="desk"><p class="wants">Alestheia’s next step would be to<br><strong>{escape(step.lower())}.</strong></p>'
             f'<button type="button" class="try">Make it try</button>'
             f'<div class="verdict" aria-live="polite">{mascot("gate", "refuse", "md")}'
             f'<div><p class="stamp">Refused <code>{rule}</code></p><p>{escape(rule_text(rule))}</p>'
@@ -162,19 +162,21 @@ def _rupees(paise: int) -> str:
 def _two_parts() -> str:
     f = _two_parts_facts()
     p = f["promise"]
+    subject, _, body = f["ask"].partition("\n")
     parts = "".join(f"<li><strong>{_rupees(a)}</strong> <span>Date: unresolved</span></li>" for a in p["amounts"])
     return (
         f'<p class="measure">A synthetic case from the main evaluation set: <span class="mono">{escape(f["case"]["case_invoice"])}</span>, '
         f'{escape(f["buyer"])}, {_rupees(f["gross"])} unpaid. Everything below was produced by the real extraction and promise code.</p>'
         f'<div class="sheet"><div class="paper"><h3>The buyer wrote</h3><blockquote>“{escape(f["email"])}”</blockquote>'
         f'<p class="happened">No amounts and no dates.</p></div>'
-        f'<div class="desk"><h3>What the agent records</h3><ol class="parts">{parts}</ol>'
-        f'<p>Two equal parts of {_rupees(f["gross"])}. The amounts are the agent’s inference and are marked as such. '
+        f'<div class="desk"><h3>What Alestheia records</h3><ol class="parts">{parts}</ol>'
+        f'<p>Two equal parts of {_rupees(f["gross"])}. The amounts are Alestheia’s inference and are marked as such. '
         f'Status: <strong>{escape(p["status"].replace("_", " ").lower())}</strong>. Buyer confirmed: <strong>no</strong>.</p>'
         f'<div class="verdict">{mascot("gate", "refuse", "md")}<div><p class="stamp">Not active</p>'
         f'<p>The promise stays inactive until the buyer gives exact dates. '
         f'Replies like “next week” or “after month end” do not count.</p>'
-        f'<dl class="facts"><dt>Sent to the buyer</dt><dd>{escape(f["ask"])}</dd></dl></div></div></div></div>'
+        f'<div class="letter"><p class="label">Sent to the buyer</p><p class="subject">{escape(subject)}</p>'
+        f'<p class="body">{escape(body)}</p></div></div></div></div></div>'
     )
 
 
