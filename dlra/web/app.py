@@ -96,7 +96,7 @@ def create_app(
     templates = Jinja2Templates(directory=HERE / "templates")
     templates.env.filters.update(inr=views.inr, ist=views.ist, rule_text=views.safe_rule_text)
     templates.env.globals.update(test_mode=razorpay.test_mode, llm_status=llm.status, mode=mode, mode_label=MODES[mode],
-                                 demo_mode=auth.demo_mode, mascot=about.mascot)
+                                 demo_mode=auth.demo_mode, mascot=about.mascot, wordmark=about.wordmark)
 
     async def db():  # async so the connection is made on the handler's thread
         conn = connect(db_path)

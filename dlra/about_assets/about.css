@@ -216,5 +216,7 @@ footer .cta { --on-fill: var(--ink); }
 .letter .label { font-weight: 800; margin-bottom: 0.4rem; }
 .letter .subject { font-weight: 700; margin-bottom: 0.6rem; }
 .letter .body { white-space: pre-line; line-height: 1.55; }
-.mark { padding: 0.05rem 0.5rem 0.2rem; }
-.mark .wordmark { font-size: 1.7rem; padding: 0 0.1em; }
+.mark { padding: 0.2rem 0.7rem; line-height: 1; }
+.mark .pen { height: 1.6rem; vertical-align: -0.3rem; }
+h1 .pen { height: 1.35em; vertical-align: -0.3em; }
+h2 .pen, h3 .pen { height: 1.3em; vertical-align: -0.3em; }

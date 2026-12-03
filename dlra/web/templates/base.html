@@ -16,7 +16,7 @@
 <a class="skip" href="#content">Skip to content</a>
 {% block chrome %}
 <header class="bar">
-  <a class="brand" href="/">{{ mascot("ledger", "propose", "sm") }}{{ mascot("gate", "allow", "sm") }}<span class="wordmark">Alestheia</span></a>
+  <a class="brand" href="/">{{ mascot("ledger", "propose", "sm") }}{{ mascot("gate", "allow", "sm") }}{{ wordmark() }}</a>
   <nav aria-label="Main">
     {% for href, label in [("/", "Invoices"), ("/ops", "Cards"), ("/rules", "Rules"), ("/events", "Event log"), ("/results", "Results"), ("/tools", "Live tools")] %}<a href="{{ href }}"{% if request.url.path == href %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
   </nav>

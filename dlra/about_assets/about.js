@@ -40,3 +40,14 @@
     count();
   });
 })();
+
+// The name is written when it scrolls into view, not before anyone can see it.
+(() => {
+  const pens = [...document.querySelectorAll(".pen")].filter((el) => el.getBoundingClientRect().top > innerHeight);
+  if (!pens.length || !("IntersectionObserver" in window)) return;
+  pens.forEach((el) => el.classList.add("wait"));
+  const seen = new IntersectionObserver((hits) => hits.forEach((h) => {
+    if (h.isIntersecting) { h.target.classList.remove("wait"); seen.unobserve(h.target); }
+  }), { threshold: 0.6 });
+  pens.forEach((el) => seen.observe(el));
+})();

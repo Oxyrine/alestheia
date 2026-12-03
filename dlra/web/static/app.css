@@ -298,7 +298,7 @@ body.touring { padding-bottom: 13rem; }
 .bar .brand { display: flex; align-items: center; gap: 0.2rem; font-size: 1.2rem; font-weight: 800; }
 .bar .brand .mascot { width: 2.5rem; --edge: var(--white); --gate: var(--sand); --face: var(--ink); }
 .bar .brand span:last-child { margin-left: 0.5rem; }
-.bar .brand .wordmark { font-size: 2.3rem; padding-top: 0.15rem; }
+.bar .brand .pen { height: 2.5rem; vertical-align: middle; }
 .bar nav { gap: 0.3rem 0.4rem; }
 .bar nav a { padding: 0.4rem 0.85rem; border-radius: 6px; color: var(--white); font-weight: 600;
   transition: background 0.18s var(--ease), color 0.18s var(--ease), translate 0.18s var(--ease); }

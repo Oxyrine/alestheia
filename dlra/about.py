@@ -100,6 +100,11 @@ def mascot(name: str, mood: str = "idle", size: str = "md") -> Markup:
     return Markup(f'<span class="mascot {name} mood-{mood} m-{size}" aria-hidden="true">{svg}</span>')
 
 
+def wordmark() -> Markup:
+    """The name, drawn stroke by stroke (rebuild with scripts/make_wordmark.py)."""
+    return Markup(f'<span class="wordmark">{(ASSETS / "wordmark.svg").read_text(encoding="utf-8")}</span>')
+
+
 def _entry(demo: bool) -> str:
     primary = ('<a class="cta" href="/demo">Try the demo</a>' if demo
                else '<a class="cta" href="/login">Supplier log in</a>')
@@ -169,7 +174,7 @@ def _two_parts() -> str:
         f'{escape(f["buyer"])}, {_rupees(f["gross"])} unpaid. Everything below was produced by the real extraction and promise code.</p>'
         f'<div class="sheet"><div class="paper"><h3>The buyer wrote</h3><blockquote>“{escape(f["email"])}”</blockquote>'
         f'<p class="happened">No amounts and no dates.</p></div>'
-        f'<div class="desk"><h3>What <span class="wordmark">Alestheia</span> records</h3><ol class="parts">{parts}</ol>'
+        f'<div class="desk"><h3>What {wordmark()} records</h3><ol class="parts">{parts}</ol>'
         f'<p>Two equal parts of {_rupees(f["gross"])}. The amounts are Alestheia’s inference and are marked as such. '
         f'Status: <strong>{escape(p["status"].replace("_", " ").lower())}</strong>. Buyer confirmed: <strong>no</strong>.</p>'
         f'<div class="verdict">{mascot("gate", "refuse", "md")}<div><p class="stamp">Not active</p>'
@@ -218,6 +223,7 @@ def render(base_url: str, mode: str = "keyword") -> str:
         "results_link": _results_link(demo),
         "demo_caveat": ("The demo sends no email and takes no payment. It does not show how well a language model extracts, "
                         "diagnoses or drafts; the results page is where that is measured."),
+        "wordmark": str(wordmark()),
         "ledger": str(mascot("ledger", "propose", "lg")),
         "gate": str(mascot("gate", "refuse", "lg")),
     }
