@@ -1,3 +1,4 @@
+@font-face { font-family: "Instrument Sans"; src: url(/instrument-sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 /* A ledger desk: ruled lines, tabular figures, one rail that shows where every invoice is.
    Palette 2, shared with /about. Cobalt: allowed or verified. Terracotta: refused, or the rule that fired.
    Cobalt and sand surfaces re-point the role tokens, so their contents stay readable. */
@@ -23,7 +24,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-padding-top: 4rem; }
-body { margin: 0; background: var(--white); color: var(--text); font: 0.97rem/1.55 system-ui, sans-serif; }
+body { margin: 0; background: var(--white); color: var(--text); font: 0.97rem/1.55 "Instrument Sans", system-ui, sans-serif; }
 a { color: var(--accent); font-weight: 550; text-underline-offset: 0.22em; text-decoration-thickness: 1px;
   text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 a:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
