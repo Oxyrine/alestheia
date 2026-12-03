@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T04:32:54+00:00",
+ "generated": "2026-12-03T04:33:17+00:00",
  "notice": "",
  "method_note": "Rules-only, single-prompt and oldest-first are run on the same cases. Oldest-first is compared on contact decisions only. Single prompt + our policy engine exists so the comparison is not a strawman: raw -> +policy shows what the gates are worth, +policy -> agent what the orchestration is worth.",
  "n_main": 45,

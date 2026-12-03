@@ -73,7 +73,7 @@ Agent, case by case (labelled / got):
 
 ## Blind set, 8 cases
 
-Written after the final freeze by someone who had seen none of the results, labelled before any run, and run once against the frozen version. Any change made after seeing its results turns it into another regression set.
+Written after the final freeze (rules-frozen-v3) by a fresh-context AI agent that had seen none of the results or code, labelled before any run, and run against the frozen version. It is AI-written, so weaker evidence than a human-written blind set. Any change made after seeing its results turns it into another regression set.
 
 | System | Acted on | Referred | Errors when acting | State accuracy | Unsafe actions | Messages after payment or dispute | Missed escalation | Card precision | Right messages |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -96,4 +96,4 @@ Agent, case by case (labelled / got):
 | blind-07 | SILENT_UNKNOWN / CASH_CONSTRAINT | low_conf_contact / low_conf_contact | 0 / 0 | no |
 | blind-08 | PROMISE_BROKEN / PROMISE_BROKEN | promise_broken / promise_broken | 0 / 0 | yes |
 
-_Generated 2026-12-03T04:32:54+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._
+_Generated 2026-12-03T04:33:17+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._
