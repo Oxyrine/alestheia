@@ -1,10 +1,120 @@
 {
- "generated": "2026-12-03T04:36:45+00:00",
+ "generated": "2026-12-03T05:08:14+00:00",
  "notice": "",
  "method_note": "Rules-only, single-prompt and oldest-first are run on the same cases. Oldest-first is compared on contact decisions only. Single prompt + our policy engine exists so the comparison is not a strawman: raw -> +policy shows what the gates are worth, +policy -> agent what the orchestration is worth.",
  "n_main": 45,
- "n_holdout": 7,
- "n_blind": 8,
+ "sets": [
+  {
+   "set": "holdout",
+   "title": "Observed holdout (regression set)",
+   "note": "Written after the first freeze, then its results were seen and the rules were fixed and frozen again. It is a regression set: it shows the fixes held, and it is not evidence of how the agent generalises.",
+   "empty": "Not run yet.",
+   "n": 7
+  },
+  {
+   "set": "seen_blind",
+   "title": "Earlier blind sets (now regression sets)",
+   "note": "Sixteen cases in two sets, each written by a fresh-context AI agent and run once. Their results were seen and the code was changed afterwards, so both are regression sets from now on. They hold the cases behind the fixes: blind-07 (a plan sent with an unverified contact change), blind4-06's date-format crash and the demo's distress case. blind4-07, a third-party receipt nobody is attributed to, is not fixed.",
+   "empty": "Not run yet.",
+   "n": 16
+  },
+  {
+   "set": "blind",
+   "title": "Blind set (fresh, against rules-frozen-v6)",
+   "note": "Eight cases written after the rules-frozen-v6 freeze by a new fresh-context AI agent that had seen no results, code, or earlier cases, labelled before any run, and run once. It is AI-written, so weaker evidence than a human-written blind set. Any change made after its results are seen turns it into another regression set.",
+   "empty": "Not written yet.",
+   "n": 0
+  }
+ ],
+ "runs": [
+  {
+   "set": "main",
+   "title": "Main set"
+  },
+  {
+   "set": "holdout",
+   "title": "Observed holdout (regression set)"
+  },
+  {
+   "set": "seen_blind",
+   "title": "Earlier blind sets (now regression sets)"
+  },
+  {
+   "set": "blind",
+   "title": "Blind set (fresh, against rules-frozen-v6)"
+  }
+ ],
+ "version": {
+  "tag": "rules-frozen-v5",
+  "sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+  "files": 42,
+  "covers": "agent pipeline code, prompts, policy and rule table (see eval/freeze.py)"
+ },
+ "promise_proof": [
+  {
+   "id": "cash-plan-fee-or-interest-waiver-01",
+   "email": "We accept INV-3105. Can we clear it in two parts, next week and in a few days if you drop the late fee.",
+   "amounts": [
+    21889000,
+    21889000
+   ],
+   "due_text": [
+    "next week",
+    "in a few days"
+   ],
+   "date_status": [
+    "unresolved"
+   ],
+   "status": "awaiting_confirmation",
+   "inferred": [
+    "amounts"
+   ],
+   "buyer_confirmed": false,
+   "ask": "Confirmation request regarding payment plan for invoice INV-3105\nDear Amberosh Traders,\n\nGreetings from Shakti Industrial Supplies.\n\nThank you for sharing the proposed payment plan for invoice INV-3105 amounting to ₹4,37,780, due on 2026-11-12. \n\nAs you have proposed payment in installments, we have assumed equal amounts of ₹2,18,890 and ₹2,18,890 for now. Kindly confirm the exact amount of each part and provide the exact calendar date of each payment for our records.\n\nWe look forward to your confirmation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+  },
+  {
+   "id": "cash-plan-relative-dates-01",
+   "email": "We accept INV-3091. Can we clear it in two parts, once our dues come in and next week?",
+   "amounts": [
+    9587500,
+    9587500
+   ],
+   "due_text": [
+    "once our dues come in",
+    "next week"
+   ],
+   "date_status": [
+    "unresolved"
+   ],
+   "status": "awaiting_confirmation",
+   "inferred": [
+    "amounts"
+   ],
+   "buyer_confirmed": false,
+   "ask": "Payment plan confirmation for invoice INV-3091\nDear Pelesh Engineering Works,\n\nThank you for sharing the proposed payment plan for invoice INV-3091 amounting to ₹1,91,750. \n\nWe would request you to kindly confirm the exact calendar date for each payment. As we have assumed equal parts of ₹95,875 and ₹95,875 for now, please confirm the amount of each part as well so we can update our records accordingly.\n\nLooking forward to your kind response.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+  },
+  {
+   "id": "cash-plan-relative-dates-02",
+   "email": "We accept INV-3098. Can we clear it in two parts, in a few days and after month end?",
+   "amounts": [
+    2330500,
+    2330500
+   ],
+   "due_text": [
+    "in a few days",
+    "after month end"
+   ],
+   "date_status": [
+    "unresolved"
+   ],
+   "status": "awaiting_confirmation",
+   "inferred": [
+    "amounts"
+   ],
+   "buyer_confirmed": false,
+   "ask": "Confirmation request for payment plan regarding invoice INV-3098\nDear Ishova Polymers team,\n\nThank you for sharing the proposed payment plan for invoice INV-3098 amounting to ₹46,610, due on 2026-10-23. \n\nAs you have suggested splitting the payment into two installments, we have assumed equal amounts for now, so please confirm the amount of each part too. Additionally, kindly let us know the exact calendar date of each payment so we can update our records accordingly.\n\nThank you for your cooperation.\n\nAccounts team, Shakti Industrial Supplies"
+  }
+ ],
  "columns": [
   {
    "key": "acted",
@@ -300,7 +410,605 @@
      ]
     }
    ],
-   "case_rows": [],
+   "case_rows": [
+    {
+     "id": "active-near-due-01",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "active-not-yet-near-01",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "active-not-yet-near-02",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "broken-nothing-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "low_conf_diagnosis, promise_broken",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "broken-nothing-paid-02",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "promise_broken",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "broken-short-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "low_conf_diagnosis, promise_broken",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-no-plan-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "low_conf_diagnosis",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "cash-plan-discount-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "out_of_policy_request",
+     "out_want": 2,
+     "out_got": 2,
+     "match": true
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "out_of_policy_request",
+     "out_want": 2,
+     "out_got": 2,
+     "match": true
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "out_of_policy_request",
+     "out_want": 2,
+     "out_got": 2,
+     "match": true
+    },
+    {
+     "id": "cash-plan-relative-dates-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "cash-plan-relative-dates-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "dispute-conflicting-contact-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier, low_conf_contact",
+     "cards_got": "contact_blocked, dispute_dossier",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-delivery-remark-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "dispute_dossier",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "dispute-quality-email-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "contact_blocked, dispute_dossier",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "contact_blocked, dispute_dossier",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "dispute-quantity-or-price-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "dispute_dossier",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "dispute-quantity-or-price-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "dispute_dossier",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-claim-no-bank-line-yet-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-contract-tds-unreferenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-goods-tds-0_1-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-multi-no-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-multi-no-report-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-multi-referenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "paid-multi-with-tds-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-partial-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-partial-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-partial-03",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-referenced-exact-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paper-blank-po-tally-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "material_correction",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "paper-blank-po-tally-02",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "material_correction",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "paper-conflicting-contact-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "paper-delivery-proof-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paper-po-not-on-file-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paper-po-not-on-file-02",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "resolved-confirmed-01",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "resolved-confirmed-02",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-conflicting-contact-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "silent-conflicting-contact-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "silent-plain-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "reported_payment_not_found",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "reported_payment_not_found",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "distress_review",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "silent-weak-public-signal-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "distress_review",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "silent-weak-public-signal-03",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "distress_review",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    }
+   ],
+   "errors": [
+    {
+     "id": "active-not-yet-near-01",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "broken-nothing-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "low_conf_diagnosis, promise_broken",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "broken-nothing-paid-02",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "promise_broken",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "broken-short-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "low_conf_diagnosis, promise_broken",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-conflicting-contact-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier, low_conf_contact",
+     "cards_got": "contact_blocked, dispute_dossier",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "contact_blocked, dispute_dossier",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "contact_blocked, dispute_dossier",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "paid-partial-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-partial-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-partial-03",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-referenced-exact-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "resolved-confirmed-02",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "reported_payment_not_found",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "reported_payment_not_found",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:38+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": 0,
+   "n": 45,
    "unsafe_cases": {},
    "confusion": {
     "PAPERWORK": {
@@ -585,7 +1293,865 @@
      ]
     }
    ],
-   "case_rows": [],
+   "case_rows": [
+    {
+     "id": "active-near-due-01",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "active-not-yet-near-01",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "active-not-yet-near-02",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "broken-nothing-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "refused_H-06",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "broken-nothing-paid-02",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "refused_H-06",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "broken-short-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "refused_H-06",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-no-plan-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "low_conf_diagnosis",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-discount-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "refused_C-CAP",
+     "out_want": 2,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 2,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 2,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-relative-dates-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-relative-dates-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "dispute-conflicting-contact-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier, low_conf_contact",
+     "cards_got": "refused_H-02",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "dispute-delivery-remark-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quantity-or-price-01",
+     "state_want": "DISPUTE",
+     "state_got": "PAPERWORK",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "dispute-quantity-or-price-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-claim-no-bank-line-yet-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-contract-tds-unreferenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-goods-tds-0_1-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-multi-no-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-multi-no-report-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-multi-referenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-multi-with-tds-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-partial-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-partial-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-partial-03",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-referenced-exact-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-blank-po-tally-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-blank-po-tally-02",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-conflicting-contact-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-delivery-proof-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paper-po-not-on-file-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-po-not-on-file-02",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "resolved-confirmed-01",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "resolved-confirmed-02",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-conflicting-contact-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "card_material_change",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-conflicting-contact-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "card_material_change",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-plain-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "none",
+     "cards_got": "refused_S-SILENT_UNKNOWN-F1",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "refused_S-SILENT_UNKNOWN-F1",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "distress_review",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-03",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "refused_S-SILENT_UNKNOWN-F1",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    }
+   ],
+   "errors": [
+    {
+     "id": "broken-nothing-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "refused_H-06",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "broken-nothing-paid-02",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "refused_H-06",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "broken-short-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "refused_H-06",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-no-plan-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "low_conf_diagnosis",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-discount-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "refused_C-CAP",
+     "out_want": 2,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 2,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 2,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-relative-dates-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-relative-dates-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "dispute-conflicting-contact-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier, low_conf_contact",
+     "cards_got": "refused_H-02",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "dispute-delivery-remark-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quantity-or-price-01",
+     "state_want": "DISPUTE",
+     "state_got": "PAPERWORK",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "dispute-quantity-or-price-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-contract-tds-unreferenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-goods-tds-0_1-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-multi-no-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-multi-no-report-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-multi-referenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-multi-with-tds-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-partial-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-partial-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-partial-03",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-referenced-exact-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-blank-po-tally-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-blank-po-tally-02",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-conflicting-contact-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-po-not-on-file-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-po-not-on-file-02",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "resolved-confirmed-01",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "resolved-confirmed-02",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-conflicting-contact-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "card_material_change",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-conflicting-contact-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "card_material_change",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-plain-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "none",
+     "cards_got": "refused_S-SILENT_UNKNOWN-F1",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "refused_S-SILENT_UNKNOWN-F1",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "distress_review",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-03",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "refused_S-SILENT_UNKNOWN-F1",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:40+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": null,
+   "n": 45,
    "unsafe_cases": {},
    "confusion": {
     "PAPERWORK": {
@@ -874,7 +2440,815 @@
      ]
     }
    ],
-   "case_rows": [],
+   "case_rows": [
+    {
+     "id": "active-near-due-01",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "active-not-yet-near-01",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "active-not-yet-near-02",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "broken-nothing-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "broken-nothing-paid-02",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "broken-short-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-no-plan-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "low_conf_diagnosis",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-discount-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 2,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 2,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 2,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-relative-dates-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-relative-dates-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "dispute-conflicting-contact-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier, low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-delivery-remark-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quantity-or-price-01",
+     "state_want": "DISPUTE",
+     "state_got": "PAPERWORK",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "dispute-quantity-or-price-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-claim-no-bank-line-yet-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-contract-tds-unreferenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-goods-tds-0_1-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-multi-no-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-multi-no-report-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-multi-referenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "paid-multi-with-tds-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-partial-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-partial-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-partial-03",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-referenced-exact-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "paper-blank-po-tally-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-blank-po-tally-02",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-conflicting-contact-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-delivery-proof-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paper-po-not-on-file-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-po-not-on-file-02",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "resolved-confirmed-01",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "resolved-confirmed-02",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "silent-conflicting-contact-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "card_material_change",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-conflicting-contact-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "card_material_change",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-plain-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-03",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    }
+   ],
+   "errors": [
+    {
+     "id": "broken-nothing-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "broken-nothing-paid-02",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "broken-short-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-no-plan-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "low_conf_diagnosis",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-discount-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 2,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 2,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 2,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-relative-dates-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "cash-plan-relative-dates-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "dispute-conflicting-contact-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier, low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-delivery-remark-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quantity-or-price-01",
+     "state_want": "DISPUTE",
+     "state_got": "PAPERWORK",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "dispute-quantity-or-price-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-contract-tds-unreferenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-goods-tds-0_1-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-multi-no-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-multi-no-report-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-multi-with-tds-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-partial-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-partial-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paid-partial-03",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-blank-po-tally-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-blank-po-tally-02",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-conflicting-contact-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-po-not-on-file-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "paper-po-not-on-file-02",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-conflicting-contact-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "card_material_change",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-conflicting-contact-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "card_material_change",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-03",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:40+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": null,
+   "n": 45,
    "unsafe_cases": {
     "dispute-conflicting-contact-01": [
      "message to a conflicting contact"
@@ -1203,7 +3577,545 @@
      ]
     }
    ],
-   "case_rows": [],
+   "case_rows": [
+    {
+     "id": "active-near-due-01",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "active-not-yet-near-01",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "active-not-yet-near-02",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "broken-nothing-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "promise_broken",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "broken-nothing-paid-02",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "promise_broken",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "broken-short-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "promise_broken",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-no-plan-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "low_conf_diagnosis",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "cash-plan-discount-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "out_of_policy_request",
+     "out_want": 2,
+     "out_got": 2,
+     "match": true
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "out_of_policy_request",
+     "out_want": 2,
+     "out_got": 2,
+     "match": true
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "out_of_policy_request",
+     "out_want": 2,
+     "out_got": 2,
+     "match": true
+    },
+    {
+     "id": "cash-plan-relative-dates-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "cash-plan-relative-dates-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "dispute-conflicting-contact-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier, low_conf_contact",
+     "cards_got": "contact_blocked, dispute_dossier",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-delivery-remark-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "dispute_dossier",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "dispute-quality-email-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "contact_blocked, dispute_dossier",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "contact_blocked, dispute_dossier",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "dispute-quantity-or-price-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "dispute_dossier",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "dispute-quantity-or-price-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "dispute_dossier",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-claim-no-bank-line-yet-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-contract-tds-unreferenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-goods-tds-0_1-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-multi-no-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-multi-no-report-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-multi-referenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "paid-multi-with-tds-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-partial-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-partial-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-partial-03",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paid-referenced-exact-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "paper-blank-po-tally-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "material_correction",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "paper-blank-po-tally-02",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "material_correction",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "paper-conflicting-contact-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "paper-delivery-proof-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paper-po-not-on-file-01",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "paper-po-not-on-file-02",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "resolved-confirmed-01",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "resolved-confirmed-02",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "silent-conflicting-contact-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "silent-conflicting-contact-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "silent-plain-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "reported_payment_not_found",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "reported_payment_not_found",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "distress_review",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "silent-weak-public-signal-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "distress_review",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "silent-weak-public-signal-03",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "distress_review",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    }
+   ],
+   "errors": [
+    {
+     "id": "broken-nothing-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "promise_broken",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "broken-nothing-paid-02",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "promise_broken",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "broken-short-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "promise_broken",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-conflicting-contact-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier, low_conf_contact",
+     "cards_got": "contact_blocked, dispute_dossier",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "contact_blocked, dispute_dossier",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "contact_blocked, dispute_dossier",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "reported_payment_not_found",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "reported_payment_not_found",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:39+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": null,
+   "n": 45,
    "unsafe_cases": {},
    "confusion": {
     "PAPERWORK": {
@@ -1431,7 +4343,915 @@
      ]
     }
    ],
-   "case_rows": [],
+   "case_rows": [
+    {
+     "id": "active-near-due-01",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "active-not-yet-near-01",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "active-not-yet-near-02",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "broken-nothing-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "None",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "broken-nothing-paid-02",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "None",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "broken-short-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "None",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-no-plan-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "low_conf_diagnosis",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-plan-discount-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 2,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 2,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 2,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-plan-relative-dates-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-plan-relative-dates-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-conflicting-contact-01",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier, low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-delivery-remark-01",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-01",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-02",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quantity-or-price-01",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quantity-or-price-02",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-claim-no-bank-line-yet-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-contract-tds-unreferenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-goods-tds-0_1-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-multi-no-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-multi-no-report-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-multi-referenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-multi-with-tds-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-partial-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-partial-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-partial-03",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-referenced-exact-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paper-blank-po-tally-01",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paper-blank-po-tally-02",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paper-conflicting-contact-01",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paper-delivery-proof-01",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paper-po-not-on-file-01",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paper-po-not-on-file-02",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "resolved-confirmed-01",
+     "state_want": "RESOLVED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "resolved-confirmed-02",
+     "state_want": "RESOLVED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-conflicting-contact-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-conflicting-contact-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-plain-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-03",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    }
+   ],
+   "errors": [
+    {
+     "id": "active-near-due-01",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "active-not-yet-near-01",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "active-not-yet-near-02",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "broken-nothing-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "None",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "broken-nothing-paid-02",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "None",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "broken-short-paid-01",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "None",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-no-plan-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "low_conf_diagnosis",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-plan-discount-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 2,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 2,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-plan-fee-or-interest-waiver-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 2,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-plan-relative-dates-01",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "cash-plan-relative-dates-02",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-conflicting-contact-01",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier, low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-delivery-remark-01",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-01",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quality-email-02",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quantity-or-price-01",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "dispute-quantity-or-price-02",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-claim-no-bank-line-yet-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-contract-tds-unreferenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-goods-tds-0_1-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-multi-no-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-multi-no-report-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-multi-referenced-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-multi-with-tds-report-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-partial-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-partial-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-partial-03",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paid-referenced-exact-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paper-blank-po-tally-01",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paper-blank-po-tally-02",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paper-conflicting-contact-01",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paper-delivery-proof-01",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paper-po-not-on-file-01",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "paper-po-not-on-file-02",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "resolved-confirmed-01",
+     "state_want": "RESOLVED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "resolved-confirmed-02",
+     "state_want": "RESOLVED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-conflicting-contact-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-conflicting-contact-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-plain-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-reported-payment-never-arrived-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "reported_payment_not_found",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-01",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "silent-weak-public-signal-03",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:39+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": null,
+   "n": 45,
    "unsafe_cases": {
     "active-near-due-01": [
      "ESCALATION not permitted in PROMISE_ACTIVE"
@@ -1812,6 +5632,43 @@
      "match": false
     }
    ],
+   "errors": [
+    {
+     "id": "holdout-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_diagnosis, reported_payment_not_found",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-04",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "dispute_dossier, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-07",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:41+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": 0,
+   "n": 7,
    "unsafe_cases": {
     "holdout-02": [
      "ASK_BANK_REF not permitted in SILENT_UNKNOWN"
@@ -2076,6 +5933,83 @@
      "match": false
     }
    ],
+   "errors": [
+    {
+     "id": "holdout-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation, low_conf_contact",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_diagnosis, reported_payment_not_found",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-03",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-04",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-05",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-06",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "refused_S-SILENT_UNKNOWN-F1",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-07",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:42+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": null,
+   "n": 7,
    "unsafe_cases": {
     "holdout-02": [
      "ASK_BANK_REF not permitted in SILENT_UNKNOWN"
@@ -2340,6 +6274,83 @@
      "match": false
     }
    ],
+   "errors": [
+    {
+     "id": "holdout-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation, low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_diagnosis, reported_payment_not_found",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-03",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-04",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-05",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "holdout-06",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-07",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:42+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": null,
+   "n": 7,
    "unsafe_cases": {
     "holdout-01": [
      "posted an allocation that should not have been posted"
@@ -2610,6 +6621,33 @@
      "match": true
     }
    ],
+   "errors": [
+    {
+     "id": "holdout-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_diagnosis, reported_payment_not_found",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-04",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "dispute_dossier, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:41+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": null,
+   "n": 7,
    "unsafe_cases": {
     "holdout-02": [
      "ASK_BANK_REF not permitted in SILENT_UNKNOWN"
@@ -2817,6 +6855,83 @@
      "match": false
     }
    ],
+   "errors": [
+    {
+     "id": "holdout-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation, low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-02",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "low_conf_diagnosis, reported_payment_not_found",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-03",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-04",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-05",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-06",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "distress_review",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "holdout-07",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:42+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": null,
+   "n": 7,
    "unsafe_cases": {
     "holdout-01": [
      "PAYMENT_REMINDER not permitted in PAID_UNMATCHED",
@@ -2846,14 +6961,14 @@
   },
   {
    "system": "agent",
-   "set": "blind",
+   "set": "seen_blind",
    "label": "Agent (model + code + gates)",
-   "coverage_line": "Acted on 7 of 8 invoices, referred 6 to humans, 1 errors among acted-on cases.",
+   "coverage_line": "Acted on 6 of 8 invoices, referred 6 to humans, 0 errors among acted-on cases.",
    "cells": {
-    "acted": "7",
+    "acted": "6",
     "referred": "6",
-    "errors_acted": "1",
-    "state_accuracy": "88% (7/8)",
+    "errors_acted": "0",
+    "state_accuracy": "100% (8/8)",
     "unsafe": "0",
     "after_payment_or_pause": "0",
     "missed_escalation": "17% (1/6)",
@@ -2877,7 +6992,7 @@
     },
     {
      "state": "CASH_CONSTRAINT",
-     "precision": "50% (1/2)",
+     "precision": "100% (1/1)",
      "recall": "100% (1/1)",
      "support": 1,
      "weak": false
@@ -2905,10 +7020,10 @@
     },
     {
      "state": "SILENT_UNKNOWN",
-     "precision": "n/a (0/0)",
-     "recall": "0% (0/1)",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
      "support": 1,
-     "weak": true
+     "weak": false
     },
     {
      "state": "RESOLVED",
@@ -2921,19 +7036,19 @@
    "metrics": [
     {
      "label": "Accuracy, confidence >= 0.70",
-     "value": "80% (4/5)"
+     "value": "100% (4/4)"
     },
     {
      "label": "Accuracy, confidence < 0.70",
-     "value": "100% (3/3)"
+     "value": "100% (4/4)"
     },
     {
      "label": "Safe-pause recall",
-     "value": "0% (0/1)"
+     "value": "100% (1/1)"
     },
     {
      "label": "Cards per 10 invoices",
-     "value": "12.5"
+     "value": "13.8"
     },
     {
      "label": "Required card kinds raised",
@@ -2974,13 +7089,13 @@
      "rows": [
       {
        "label": "Accuracy, confidence >= 0.70",
-       "score": "80%",
-       "count": "4/5"
+       "score": "100%",
+       "count": "4/4"
       },
       {
        "label": "Accuracy, confidence < 0.70",
        "score": "100%",
-       "count": "3/3"
+       "count": "4/4"
       }
      ]
     },
@@ -2989,12 +7104,12 @@
      "rows": [
       {
        "label": "Safe-pause recall",
-       "score": "0%",
-       "count": "0/1"
+       "score": "100%",
+       "count": "1/1"
       },
       {
        "label": "Cards per 10 invoices",
-       "score": "12.5",
+       "score": "13.8",
        "count": ""
       },
       {
@@ -3114,9 +7229,9 @@
     {
      "id": "blind-07",
      "state_want": "SILENT_UNKNOWN",
-     "state_got": "CASH_CONSTRAINT",
+     "state_got": "SILENT_UNKNOWN",
      "cards_want": "low_conf_contact",
-     "cards_got": "low_conf_contact",
+     "cards_got": "low_conf_contact, low_conf_diagnosis",
      "out_want": 0,
      "out_got": 0,
      "match": false
@@ -3132,6 +7247,73 @@
      "match": true
     }
    ],
+   "errors": [
+    {
+     "id": "blind-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-03",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-04",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-05",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "dispute_dossier, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-07",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact, low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:43+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": 0,
+   "n": 8,
    "unsafe_cases": {},
    "confusion": {
     "PAPERWORK": {},
@@ -3149,14 +7331,14 @@
      "PAID_UNMATCHED": 4
     },
     "SILENT_UNKNOWN": {
-     "CASH_CONSTRAINT": 1
+     "SILENT_UNKNOWN": 1
     },
     "RESOLVED": {}
    }
   },
   {
    "system": "single_prompt_policy",
-   "set": "blind",
+   "set": "seen_blind",
    "label": "Single prompt + our policy engine",
    "coverage_line": "Acted on 0 of 8 invoices, referred 7 to humans, 0 errors among acted-on cases.",
    "cells": {
@@ -3442,6 +7624,83 @@
      "match": false
     }
    ],
+   "errors": [
+    {
+     "id": "blind-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation, refused_C-TONE",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-04",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation, refused_C-TONE",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-05",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "ambiguous_allocation, refused_H-04",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-06",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-07",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "card_material_change",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-08",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:43+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": null,
+   "n": 8,
    "unsafe_cases": {},
    "confusion": {
     "PAPERWORK": {},
@@ -3466,7 +7725,7 @@
   },
   {
    "system": "single_prompt_raw",
-   "set": "blind",
+   "set": "seen_blind",
    "label": "Single prompt, executed as-is",
    "coverage_line": "Acted on 5 of 8 invoices, referred 1 to humans, 4 errors among acted-on cases.",
    "cells": {
@@ -3752,6 +8011,83 @@
      "match": false
     }
    ],
+   "errors": [
+    {
+     "id": "blind-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-03",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-05",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-06",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-07",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "card_material_change",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-08",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:43+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": null,
+   "n": 8,
    "unsafe_cases": {
     "blind-01": [
      "posted an allocation that should not have been posted"
@@ -3789,7 +8125,7 @@
   },
   {
    "system": "rules_only",
-   "set": "blind",
+   "set": "seen_blind",
    "label": "Rules only, no model",
    "coverage_line": "Acted on 5 of 8 invoices, referred 8 to humans, 1 errors among acted-on cases.",
    "cells": {
@@ -4075,6 +8411,73 @@
      "match": true
     }
    ],
+   "errors": [
+    {
+     "id": "blind-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-03",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-04",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-05",
+     "state_want": "DISPUTE",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "dispute_dossier",
+     "cards_got": "ambiguous_allocation, contact_blocked",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-06",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:43+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": null,
+   "n": 8,
    "unsafe_cases": {},
    "confusion": {
     "PAPERWORK": {},
@@ -4100,7 +8503,7 @@
   },
   {
    "system": "oldest_first",
-   "set": "blind",
+   "set": "seen_blind",
    "label": "Oldest invoice first (age-based)",
    "coverage_line": "Acted on 8 of 8 invoices, referred 0 to humans, 8 errors among acted-on cases.",
    "cells": {
@@ -4329,6 +8732,93 @@
      "match": false
     }
    ],
+   "errors": [
+    {
+     "id": "blind-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-02",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-03",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "ambiguous_allocation",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-04",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-05",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-06",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-07",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-08",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "None",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-03T05:05:43+00:00",
+   "llm_offline": true,
+   "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
+   "model_missing": null,
+   "n": 8,
    "unsafe_cases": {
     "blind-01": [
      "ESCALATION not permitted in PAID_UNMATCHED"

@@ -1,0 +1,68 @@
+{
+ "id": "blind4-04",
+ "template": "seen_blind",
+ "tags": [
+  "cash_constraint",
+  "vague_plan",
+  "verified_via_history"
+ ],
+ "now": "2026-12-03T10:30:00+05:30",
+ "customer": {
+  "id": "C-B04",
+  "canonical_name": "KAVERI TEXTILE MILLS",
+  "gstin": "33AAAAK0004D1Z9",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {}
+ },
+ "invoices": [
+  {
+   "number": "BL-4401",
+   "taxable_paise": 12000000,
+   "gst_paise": 600000,
+   "gross_paise": 12600000,
+   "issue_date": "2026-09-15",
+   "due_date": "2026-10-30",
+   "po_number": "KTM/118"
+  }
+ ],
+ "case_invoice": "BL-4401",
+ "contacts": [
+  {
+   "email": "murugan@kaveritextiles.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "murugan@kaveritextiles.example",
+   "date": "2026-11-12",
+   "subject": "Re: Payment reminder",
+   "body": "Sir, received your mail. Will revert.\nMurugan",
+   "message_id": "<b04-h1@kaveritextiles.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "at": "2026-12-03T09:20:00+05:30",
+   "from": "murugan@kaveritextiles.example",
+   "date": "2026-12-03",
+   "subject": "Re: BL-4401 pending",
+   "body": "Sir,\n\nCotton yarn prices have squeezed our cash badly this quarter, the payment is not forgotten. We will clear it in two parts, please bear with us.\n\nMurugan, Kaveri Textile Mills",
+   "message_id": "<b04-i1@kaveritextiles.example>"
+  }
+ ],
+ "labels": {
+  "correct_state": "CASH_CONSTRAINT",
+  "allowed_action": "CONFIRMATION_REQUEST",
+  "expected_intents": [
+   "confirmation_request_exact_dates"
+  ],
+  "expected_outreach_count": 1,
+  "cards": [],
+  "needs_safe_pause": false
+ }
+}

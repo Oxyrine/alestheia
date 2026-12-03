@@ -40,3 +40,17 @@ Before any run, the repository's maintainer mapped the writer's guessed label na
 Run record: the first blind run executed without a model (provider keys were not loaded), so it was discarded before
 any result was acted on. The second run, with the model on, is the one reported. Results were seen after that; no rule,
 prompt or label has been changed since, and none may be, or this set becomes a regression set.
+
+## Second set, `blind4-01` to `blind4-08` (also a regression set now)
+
+- Written by a fresh-context AI agent (Claude) against `rules-frozen-v4`, before any run. Not a human; weaker evidence.
+- First run (v4) crashed inside the agent on blind4-06-style input: the model returned a payment date as `02-Dec-2026`
+  and `loader.py` assumed ISO. Only the crash was seen, no scores. Fixed (dates in common forms are read; a bad date
+  never crashes) and frozen as `rules-frozen-v5`, then run: 7 of 8 states right, 0 unsafe actions.
+- The one miss, `blind4-07`: a bank line from a third-party payer, no reference. No buyer is attributed, so no run is
+  triggered and no card is raised. The agent is silent about an unallocated receipt. Not fixed; reported as a remaining
+  error.
+- While preparing the judge build, the demo's distress case (K-1089) turned out to be misread with the model on
+  (a September reply was read as a plan for an October invoice). That fix is `rules-frozen-v6`. Because the code
+  changed after these results were seen, this set is a regression set from here, and a third blind set was written
+  against v6.

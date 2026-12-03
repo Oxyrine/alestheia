@@ -2,9 +2,10 @@
  "system": "single_prompt_raw",
  "set": "holdout",
  "n": 7,
- "llm_offline": false,
- "generated": "2026-12-03T04:14:08+00:00",
+ "llm_offline": true,
+ "generated": "2026-12-03T05:05:42+00:00",
  "status": "ok",
+ "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
  "cases": [
   {
    "id": "holdout-01",

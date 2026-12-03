@@ -54,7 +54,8 @@ def run(system: str, set_name: str) -> dict:
     if not cases:
         raise SystemExit(f"no cases in eval/cases/{set_name}")
     meta = {"system": system, "set": set_name, "n": len(cases), "llm_offline": os.environ.get("LLM_OFFLINE") == "1",
-            "generated": datetime.now(UTC).isoformat(timespec="seconds"), "status": "ok"}
+            "generated": datetime.now(UTC).isoformat(timespec="seconds"), "status": "ok",
+            "frozen_sha256": freeze.digest()["sha256"]}
     if system == "agent":
         rows, used = run_engine(cases, "llm")
         meta["model_unavailable_cases"] = used["unavailable"]

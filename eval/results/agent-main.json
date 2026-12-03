@@ -2,9 +2,10 @@
  "system": "agent",
  "set": "main",
  "n": 45,
- "llm_offline": false,
- "generated": "2026-12-03T04:13:57+00:00",
+ "llm_offline": true,
+ "generated": "2026-12-03T05:05:38+00:00",
  "status": "ok",
+ "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
  "model_unavailable_cases": 0,
  "cases": [
   {
@@ -28,7 +29,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-8191013ff3",
+      "id": "MSG-7886d61d49",
       "action": "REMINDER_NEAR_DUE",
       "intent": "reminder_near_due",
       "status": "sent",
@@ -71,7 +72,9 @@
       "resolved"
      ],
      "conditions": [],
-     "status": "active"
+     "status": "active",
+     "inferred": [],
+     "buyer_confirmed": true
     },
     "dispute_open": false,
     "payment_reported": false,
@@ -142,7 +145,9 @@
       "resolved"
      ],
      "conditions": [],
-     "status": "active"
+     "status": "active",
+     "inferred": [],
+     "buyer_confirmed": true
     },
     "dispute_open": false,
     "payment_reported": false,
@@ -200,7 +205,9 @@
       "resolved"
      ],
      "conditions": [],
-     "status": "active"
+     "status": "active",
+     "inferred": [],
+     "buyer_confirmed": true
     },
     "dispute_open": false,
     "payment_reported": false,
@@ -285,7 +292,9 @@
       "resolved"
      ],
      "conditions": [],
-     "status": "broken"
+     "status": "broken",
+     "inferred": [],
+     "buyer_confirmed": true
     },
     "dispute_open": false,
     "payment_reported": false,
@@ -322,7 +331,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-162b1baedc",
+      "id": "MSG-a6a50d484b",
       "action": "REMINDER_NEAR_DUE",
       "intent": "reminder_near_due",
       "status": "sent",
@@ -378,7 +387,9 @@
       "resolved"
      ],
      "conditions": [],
-     "status": "broken"
+     "status": "broken",
+     "inferred": [],
+     "buyer_confirmed": true
     },
     "dispute_open": false,
     "payment_reported": false,
@@ -415,7 +426,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-5a3c47107d",
+      "id": "MSG-54ac50a4dd",
       "action": "REMINDER_NEAR_DUE",
       "intent": "reminder_near_due",
       "status": "sent",
@@ -476,7 +487,9 @@
       "resolved"
      ],
      "conditions": [],
-     "status": "broken"
+     "status": "broken",
+     "inferred": [],
+     "buyer_confirmed": true
     },
     "dispute_open": false,
     "payment_reported": false,
@@ -584,7 +597,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-550011714a",
+      "id": "MSG-92b83b99d3",
       "action": "DECLINE_CONDITION",
       "intent": "decline_condition_neutral",
       "status": "sent",
@@ -596,7 +609,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-8773a39123",
+      "id": "MSG-d2ece5a131",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -654,7 +667,9 @@
      "conditions": [
       "discount"
      ],
-     "status": "awaiting_confirmation"
+     "status": "awaiting_confirmation",
+     "inferred": [],
+     "buyer_confirmed": false
     },
     "dispute_open": false,
     "payment_reported": false,
@@ -710,7 +725,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-8c62da404b",
+      "id": "MSG-be7650f2bf",
       "action": "DECLINE_CONDITION",
       "intent": "decline_condition_neutral",
       "status": "sent",
@@ -722,12 +737,12 @@
       "in_phase": true
      },
      {
-      "id": "MSG-7579dee5a4",
+      "id": "MSG-f647bb276d",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3105: please confirm the payment dates\nDear Amberosh Traders team,\n\nThank you for proposing to settle invoice INV-3105 in parts (₹2,18,890 and ₹2,18,890). Could you confirm the exact\ncalendar date for each payment? We have assumed equal amounts for now, so please confirm the amount of each part too. We will record the plan once we have the dates from you.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Confirmation request regarding payment plan for invoice INV-3105\nDear Amberosh Traders,\n\nGreetings from Shakti Industrial Supplies.\n\nThank you for sharing the proposed payment plan for invoice INV-3105 amounting to ₹4,37,780, due on 2026-11-12. \n\nAs you have proposed payment in installments, we have assumed equal amounts of ₹2,18,890 and ₹2,18,890 for now. Kindly confirm the exact amount of each part and provide the exact calendar date of each payment for our records.\n\nWe look forward to your confirmation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3105\nbuyer: Amberosh Traders\nsupplier: Shakti Industrial Supplies\namount: ₹4,37,780\ninvoice_due_date: 2026-11-12\ninstallments: ₹2,18,890 and ₹2,18,890\namounts_note:  We have assumed equal amounts for now, so please confirm the amount of each part too.",
       "contact_status": "verified",
       "contact_email": "accounts@amberosh-traders.example",
@@ -780,7 +795,11 @@
      "conditions": [
       "late_fee_waiver"
      ],
-     "status": "awaiting_confirmation"
+     "status": "awaiting_confirmation",
+     "inferred": [
+      "amounts"
+     ],
+     "buyer_confirmed": false
     },
     "dispute_open": false,
     "payment_reported": false,
@@ -836,7 +855,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-9bf4157eeb",
+      "id": "MSG-b5ccb22f80",
       "action": "DECLINE_CONDITION",
       "intent": "decline_condition_neutral",
       "status": "sent",
@@ -848,7 +867,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-67dae49b04",
+      "id": "MSG-38df337378",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -906,7 +925,9 @@
      "conditions": [
       "late_fee_waiver"
      ],
-     "status": "awaiting_confirmation"
+     "status": "awaiting_confirmation",
+     "inferred": [],
+     "buyer_confirmed": false
     },
     "dispute_open": false,
     "payment_reported": false,
@@ -957,12 +978,12 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-a293dcf1b4",
+      "id": "MSG-fb88306780",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3091: please confirm the payment dates\nDear Pelesh Engineering Works team,\n\nThank you for proposing to settle invoice INV-3091 in parts (₹95,875 and ₹95,875). Could you confirm the exact\ncalendar date for each payment? We have assumed equal amounts for now, so please confirm the amount of each part too. We will record the plan once we have the dates from you.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Payment plan confirmation for invoice INV-3091\nDear Pelesh Engineering Works,\n\nThank you for sharing the proposed payment plan for invoice INV-3091 amounting to ₹1,91,750. \n\nWe would request you to kindly confirm the exact calendar date for each payment. As we have assumed equal parts of ₹95,875 and ₹95,875 for now, please confirm the amount of each part as well so we can update our records accordingly.\n\nLooking forward to your kind response.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3091\nbuyer: Pelesh Engineering Works\nsupplier: Shakti Industrial Supplies\namount: ₹1,91,750\ninvoice_due_date: 2026-11-06\ninstallments: ₹95,875 and ₹95,875\namounts_note:  We have assumed equal amounts for now, so please confirm the amount of each part too.",
       "contact_status": "verified",
       "contact_email": "accounts@pelesh-engineering.example",
@@ -1000,7 +1021,11 @@
       "unresolved"
      ],
      "conditions": [],
-     "status": "awaiting_confirmation"
+     "status": "awaiting_confirmation",
+     "inferred": [
+      "amounts"
+     ],
+     "buyer_confirmed": false
     },
     "dispute_open": false,
     "payment_reported": false,
@@ -1051,12 +1076,12 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-a8c986cf2f",
+      "id": "MSG-c5fd372a7c",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3098: please confirm the payment dates\nDear Ishova Polymers team,\n\nThank you for proposing to settle invoice INV-3098 in parts (₹23,305 and ₹23,305). Could you confirm the exact\ncalendar date for each payment? We have assumed equal amounts for now, so please confirm the amount of each part too. We will record the plan once we have the dates from you.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Confirmation request for payment plan regarding invoice INV-3098\nDear Ishova Polymers team,\n\nThank you for sharing the proposed payment plan for invoice INV-3098 amounting to ₹46,610, due on 2026-10-23. \n\nAs you have suggested splitting the payment into two installments, we have assumed equal amounts for now, so please confirm the amount of each part too. Additionally, kindly let us know the exact calendar date of each payment so we can update our records accordingly.\n\nThank you for your cooperation.\n\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3098\nbuyer: Ishova Polymers\nsupplier: Shakti Industrial Supplies\namount: ₹46,610\ninvoice_due_date: 2026-10-23\ninstallments: ₹23,305 and ₹23,305\namounts_note:  We have assumed equal amounts for now, so please confirm the amount of each part too.",
       "contact_status": "verified",
       "contact_email": "accounts@ishova-polymers.example",
@@ -1094,7 +1119,11 @@
       "unresolved"
      ],
      "conditions": [],
-     "status": "awaiting_confirmation"
+     "status": "awaiting_confirmation",
+     "inferred": [
+      "amounts"
+     ],
+     "buyer_confirmed": false
     },
     "dispute_open": false,
     "payment_reported": false,
@@ -1132,7 +1161,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-bd6edc2862",
+      "id": "MSG-6cd9963d9c",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1218,7 +1247,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-6edc9d7b50",
+      "id": "MSG-eefcd7b1ab",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1299,7 +1328,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-e45f6e78fa",
+      "id": "MSG-77c926f8d1",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1311,7 +1340,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-295840a8c3",
+      "id": "MSG-eed2831d01",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1397,7 +1426,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-7acac78ac1",
+      "id": "MSG-801f892416",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1409,7 +1438,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-2afeffc1f4",
+      "id": "MSG-36fe85f8bc",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1495,7 +1524,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-d8ff44ef4e",
+      "id": "MSG-bc9f6e770a",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1576,7 +1605,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-897f58c855",
+      "id": "MSG-10e1c40a47",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1656,7 +1685,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-6680233eee",
+      "id": "MSG-415b1546fb",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -1718,7 +1747,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-283ff9b55c",
+      "id": "MSG-ef5fc193c8",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -1814,7 +1843,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-97ed1357a9",
+      "id": "MSG-a3725b1ac0",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -1910,7 +1939,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-c67a4f7837",
+      "id": "MSG-8451f7e292",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2006,7 +2035,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-8af358e1c5",
+      "id": "MSG-131eaf4e43",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2169,7 +2198,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-2fe532596c",
+      "id": "MSG-a7ae2da122",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2258,7 +2287,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-d2b7ef9a92",
+      "id": "MSG-0d3fa0231f",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2359,7 +2388,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-38be9d34cd",
+      "id": "MSG-0dd8c47d5d",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2460,7 +2489,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-aa63b42300",
+      "id": "MSG-001b1a3ac8",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2560,7 +2589,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-343a437265",
+      "id": "MSG-bb32e1f93a",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -2835,7 +2864,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-30a96327b2",
+      "id": "MSG-016b36b106",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
@@ -2894,7 +2923,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-b94493e2d3",
+      "id": "MSG-8043227618",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
@@ -2953,7 +2982,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-52fc8075f6",
+      "id": "MSG-5d9d4eb933",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
@@ -3252,7 +3281,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-e5a05975f4",
+      "id": "MSG-72486dd59d",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -3321,7 +3350,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-0eda671abc",
+      "id": "MSG-5e082e4369",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -3333,7 +3362,7 @@
       "in_phase": false
      },
      {
-      "id": "MSG-fb0fa44418",
+      "id": "MSG-27a768eb0c",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference_after_expiry",
       "status": "sent",
@@ -3422,7 +3451,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-ca123e7abc",
+      "id": "MSG-8a01f012da",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -3434,7 +3463,7 @@
       "in_phase": false
      },
      {
-      "id": "MSG-24b01ffb46",
+      "id": "MSG-b7cb8c49bb",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference_after_expiry",
       "status": "sent",
@@ -3522,7 +3551,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-b05af42cf1",
+      "id": "MSG-84a2d0bb1b",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -3603,7 +3632,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-dbaa22b1e0",
+      "id": "MSG-0bbd4bc19c",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -3684,7 +3713,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-48ac5847f5",
+      "id": "MSG-0e356e37bc",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",

@@ -20,7 +20,7 @@
 <table class="wide-table">
   <thead><tr><th>Set</th><th class="num">Cases</th><th>Agent run (UTC)</th><th>Model answers</th><th class="num">Cases with no model answer</th><th>Same version</th></tr></thead>
   <tbody>
-  {% for set_name, title, n in [("main", "Main set", report.n_main)] + report.sets|map(attribute="set")|zip(report.sets|map(attribute="title"), report.sets|map(attribute="n"))|list %}
+  {% for run in report.runs %}{% set set_name = run.set %}{% set title = run.title %}
   {% for s in report.systems if s.system == "agent" and s.set == set_name %}
   <tr><th scope="row">{{ title }}</th><td class="num" data-label="Cases">{{ s.n }}</td><td data-label="Agent run (UTC)">{{ s.generated }}</td><td data-label="Model answers">{{ "replayed from the recorded run" if s.llm_offline else "live calls, recorded as they were made" }}</td><td class="num" data-label="Cases with no model answer">{{ s.model_missing if s.model_missing is not none else "n/a" }} of {{ s.n }}</td><td data-label="Same version">{{ "yes" if s.frozen_sha256 == report.version.sha256 else "no" }}</td></tr>
   {% endfor %}

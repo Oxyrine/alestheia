@@ -173,7 +173,8 @@ def _facts(conn, case, invoice, customer, evidence, payments, promise, cash, tds
     confirmed_ids = [
         r[0] for r in conn.execute("SELECT DISTINCT payment_id FROM allocations WHERE status = 'confirmed'")
     ]
-    proposals = of("promise_proposal")
+    # a message sent before the invoice existed cannot be a plan for it
+    proposals = [e for e in of("promise_proposal") if e.ts.date() >= invoice.issue_date]
 
     return CaseFacts(
         payment_reported=bool(live_reports),

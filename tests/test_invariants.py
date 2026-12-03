@@ -149,3 +149,24 @@ def test_a_payment_date_in_any_common_form_is_read_and_a_bad_one_never_crashes()
         assert reconstruct.iso_date(text) == "2026-12-02"
     assert reconstruct.iso_date("last Tuesday") is None and reconstruct.iso_date(None) is None
     assert loader.payment_matches_report({"paid_on": "02-Dec-2026", "amount_paise": 100}, []) is False
+
+
+
+def test_a_plan_email_dated_before_the_invoice_is_not_a_plan_for_it(policy):
+    """Demo case K-1089: a September 'payment is scheduled as usual' reply was read as a plan for an October invoice."""
+    from fake_llm import FakeLLM
+
+    from dlra import demo, extract
+    from dlra.db import connect
+    from dlra.policy import load_policy
+
+    def tags(body):  # a model that over-reads the routine reply as a payment schedule
+        plan = [{"tag": "promise_proposal", "quote": "Payment for the open bill is scheduled as usual.",
+                 "installments": [{"share": None, "amount_rupees": None, "due_text": "as usual"}], "conditions": []}]
+        return extract.keyword_tags(body) + (plan if "scheduled as usual" in body else [])
+
+    conn = connect()
+    with llm.use(FakeLLM(email_tags=tags)):
+        demo.run(conn, demo.make_deps(load_policy(), lambda: demo.NOW, "llm"), "llm", say=lambda *_: None)
+    state = conn.execute("SELECT state FROM cases WHERE id = 'K-1089'").fetchone()[0]
+    assert state == "SILENT_UNKNOWN"

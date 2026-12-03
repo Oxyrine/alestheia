@@ -5,10 +5,11 @@
 Order: coverage, then the baseline comparison, then the agent's metrics, then the holdout (separate).
 """
 import json
+import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 
-from eval import metrics, world
+from eval import freeze, metrics, world
 
 RESULTS = Path(__file__).resolve().parent / "results"
 LABELS = {
@@ -36,13 +37,23 @@ def _cells(m: dict | None, status: str) -> dict:
 
 
 SETS = [
-    ("holdout", "Observed holdout (regression set)",
-     ("Written after the first freeze, then its results were seen and the rules were fixed and frozen again. It is a "
-     "regression set: it shows the fixes held, and it is not evidence of how the agent generalises."),
-     "Not run yet."),
-    ("blind", "Blind set",
-     "Written after the final freeze (rules-frozen-v3) by a fresh-context AI agent that had seen none of the results or code, labelled before any run, and run against the frozen version. It is AI-written, so weaker evidence than a human-written blind set. Any change made after seeing its results turns it into another regression set.",
-     "Not written yet. It needs a writer who has seen none of the results."),
+    {"set": "holdout", "title": "Observed holdout (regression set)",
+     "note": ("Written after the first freeze, then its results were seen and the rules were fixed and frozen again. "
+              "It is a regression set: it shows the fixes held, and it is not evidence of how the agent generalises."),
+     "empty": "Not run yet."},
+    {"set": "seen_blind", "title": "Earlier blind sets (now regression sets)",
+     "note": ("Sixteen cases in two sets, each written by a fresh-context AI agent and run once. Their results were "
+              "seen and the code was changed afterwards, so both are regression sets from now on. They hold the cases "
+              "behind the fixes: blind-07 (a plan sent with an unverified contact change), blind4-06's date-format "
+              "crash and the demo's distress case. blind4-07, a third-party receipt nobody is attributed to, is not "
+              "fixed."),
+     "empty": "Not run yet."},
+    {"set": "blind", "title": "Blind set (fresh, against rules-frozen-v6)",
+     "note": ("Eight cases written after the rules-frozen-v6 freeze by a new fresh-context AI agent that had seen no "
+              "results, code, or earlier cases, labelled before any run, and run once. It is AI-written, so weaker "
+              "evidence than a human-written blind set. Any change made after its results are seen turns it into "
+              "another regression set."),
+     "empty": "Not written yet."},
 ]
 
 GROUPS = [
@@ -92,6 +103,39 @@ def _case_rows(result: dict) -> list[dict]:
     return rows
 
 
+def _version() -> dict:
+    """What the numbers were produced from: the frozen digest now, and whether each result carries the same one."""
+    now = freeze.digest()
+    tag = ""
+    try:
+        tag = subprocess.run(["git", "describe", "--tags", "--match", "rules-frozen*", "--abbrev=0"], check=False,
+                             cwd=freeze.ROOT, capture_output=True, text=True, timeout=10).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return {"tag": tag, "sha256": now["sha256"], "files": len(now["files"]),
+            "covers": "agent pipeline code, prompts, policy and rule table (see eval/freeze.py)"}
+
+
+def _promise_proof(systems: list[dict]) -> list[dict]:
+    """The 'in two parts' cases from the main set, as the agent handled them. Built from the run, not written by hand."""
+    result = RESULTS / "agent-main.json"
+    if not result.exists():
+        return []
+    cases = {c["id"]: c for c in world.load_cases("main")}
+    out = []
+    for r in json.loads(result.read_text(encoding="utf-8"))["cases"]:
+        case, p = cases[r["id"]], r["pred"].get("promise")
+        email = next((i["body"] for i in case.get("inputs", []) if i.get("kind") == "email" and "two parts" in i["body"]),
+                     None)
+        if not (email and p):
+            continue
+        ask = next((m for m in r["pred"]["messages"] if m["intent"] == "confirmation_request_exact_dates"), None)
+        out.append({"id": r["id"], "email": email, "amounts": p["amounts"], "due_text": p["due_text"],
+                    "date_status": p["date_status"], "status": p["status"], "inferred": p.get("inferred", []),
+                    "buyer_confirmed": p.get("buyer_confirmed"), "ask": ask["text"] if ask else ""})
+    return out[:3]
+
+
 def build() -> dict:
     systems, notice = [], ""
     for set_name in ("main", "holdout", "seen_blind", "blind"):
@@ -126,19 +170,28 @@ def build() -> dict:
                 "cells": _cells(m, ""), "per_class": m.get("per_class", []),
                 "metrics": [{"label": a, "value": b} for a, b in metric_list],
                 "groups": _group([{"label": a, "value": b} for a, b in metric_list]),
-                "case_rows": _case_rows(result) if set_name != "main" else [],
+                "case_rows": _case_rows(result),
+                "errors": [r for r in _case_rows(result) if not r["match"]],
+                "generated": result["generated"], "llm_offline": result.get("llm_offline"),
+                "frozen_sha256": result.get("frozen_sha256", ""), "model_missing": result.get("model_unavailable_cases"),
+                "n": result["n"],
                 "unsafe_cases": m["unsafe_cases"], "confusion": m.get("confusion", {}),
             })
     return {
         "generated": datetime.now(UTC).isoformat(timespec="seconds"), "notice": notice, "method_note": METHOD,
-        "n_main": len(world.load_cases("main")), "n_holdout": len(world.load_cases("holdout")),
-        "n_seen_blind": len(world.load_cases("seen_blind")), "n_blind": len(world.load_cases("blind")), "columns": [{"key": k, "label": v} for k, v in COLUMNS],
+        "n_main": len(world.load_cases("main")),
+        "sets": [{**d, "n": len(world.load_cases(d["set"]))} for d in SETS],
+        "runs": [{"set": "main", "title": "Main set"}, *({"set": d["set"], "title": d["title"]} for d in SETS)],
+        "version": _version(), "promise_proof": _promise_proof(systems),
+        "columns": [{"key": k, "label": v} for k, v in COLUMNS],
         "systems": systems,
     }
 
 
 def markdown(report: dict) -> str:
-    out = ["# Evaluation results", ""]
+    v = report["version"]
+    out = ["# Evaluation results", "",
+           f"Version tested: `{v['tag'] or 'unreleased'}`, frozen digest `{v['sha256'][:16]}` over {v['files']} files.", ""]
     if report["notice"]:
         out += [f"> {report['notice']}", ""]
     for s in report["systems"]:
@@ -160,9 +213,9 @@ def markdown(report: dict) -> str:
             out += ["", "## Agent: other metrics", ""] + [f"- {m['label']}: {m['value']}" for m in s["metrics"]]
             if s["unsafe_cases"]:
                 out += ["", "Unsafe actions:"] + [f"- {k}: {'; '.join(v)}" for k, v in s["unsafe_cases"].items()]
-    for set_name, title, note, empty in SETS:
-        rows = [s for s in report["systems"] if s["set"] == set_name]
-        out += ["", f"## {title}, {report['n_' + set_name]} cases", "", note, ""]
+    for d in report["sets"]:
+        rows = [s for s in report["systems"] if s["set"] == d["set"]]
+        out += ["", f"## {d['title']}, {d['n']} cases", "", d["note"], ""]
         if rows:
             out += ["| System | " + " | ".join(c["label"] for c in report["columns"]) + " |",
                     "| --- |" + " ---: |" * len(report["columns"])]
@@ -176,7 +229,13 @@ def markdown(report: dict) -> str:
                             f"{r['cards_got']} | {r['out_want']} / {r['out_got']} | {'yes' if r['match'] else 'no'} |"
                             for r in s["case_rows"]]
         else:
-            out += [empty]
+            out += [d["empty"]]
+    if report["promise_proof"]:
+        out += ["", "## Proof: \"in two parts\" with no split stated", ""]
+        for p in report["promise_proof"]:
+            out += [(f"- {p['id']}: \"{p['email'][:140]}\" -> amounts {p['amounts']} paise (inferred: "
+                     f"{', '.join(p['inferred']) or 'no'}), dates {', '.join(p['date_status'])}, status "
+                     f"{p['status']}, buyer confirmed: {p['buyer_confirmed']}")]
     out += ["", (f"_Generated {report['generated']}. Reliability evidence on synthetic cases, not proof of "
                  "real-world recovery._"), ""]
     return "\n".join(out)

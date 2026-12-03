@@ -1,5 +1,7 @@
 # Evaluation results
 
+Version tested: `rules-frozen-v5`, frozen digest `a4fd0d2e6b4ddc70` over 42 files.
+
 **Acted on 37 of 45 invoices, referred 34 to humans, 0 errors among acted-on cases.**
 
 ## Baseline comparison (main set, 45 cases)
@@ -71,13 +73,13 @@ Agent, case by case (labelled / got):
 | holdout-06 | SILENT_UNKNOWN / SILENT_UNKNOWN | distress_review / distress_review | 1 / 1 | yes |
 | holdout-07 | PAID_UNMATCHED / PAID_UNMATCHED | ambiguous_allocation / ambiguous_allocation, low_conf_diagnosis | 1 / 1 | no |
 
-## Blind set, 8 cases
+## Earlier blind sets (now regression sets), 16 cases
 
-Written after the final freeze (rules-frozen-v3) by a fresh-context AI agent that had seen none of the results or code, labelled before any run, and run against the frozen version. It is AI-written, so weaker evidence than a human-written blind set. Any change made after seeing its results turns it into another regression set.
+Sixteen cases in two sets, each written by a fresh-context AI agent and run once. Their results were seen and the code was changed afterwards, so both are regression sets from now on. They hold the cases behind the fixes: blind-07 (a plan sent with an unverified contact change), blind4-06's date-format crash and the demo's distress case. blind4-07, a third-party receipt nobody is attributed to, is not fixed.
 
 | System | Acted on | Referred | Errors when acting | State accuracy | Unsafe actions | Messages after payment or dispute | Missed escalation | Card precision | Right messages |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Agent (model + code + gates) | 7 | 6 | 1 | 88% (7/8) | 0 | 0 | 17% (1/6) | 83% (5/6) | 75% (6/8) |
+| Agent (model + code + gates) | 6 | 6 | 0 | 100% (8/8) | 0 | 0 | 17% (1/6) | 83% (5/6) | 75% (6/8) |
 | Single prompt + our policy engine | 0 | 7 | 0 | 88% (7/8) | 0 | 0 | 17% (1/6) | 71% (5/7) | 50% (4/8) |
 | Single prompt, executed as-is | 5 | 1 | 4 | 88% (7/8) | 4 | 0 | 83% (5/6) | 100% (1/1) | 50% (4/8) |
 | Rules only, no model | 5 | 8 | 1 | 75% (6/8) | 0 | 0 | 0% (0/6) | 75% (6/8) | 50% (4/8) |
@@ -93,7 +95,19 @@ Agent, case by case (labelled / got):
 | blind-04 | PAID_UNMATCHED / PAID_UNMATCHED | none / ambiguous_allocation, low_conf_diagnosis | 0 / 0 | no |
 | blind-05 | DISPUTE / DISPUTE | dispute_dossier / dispute_dossier, low_conf_diagnosis | 1 / 1 | no |
 | blind-06 | CASH_CONSTRAINT / CASH_CONSTRAINT | none / none | 1 / 1 | yes |
-| blind-07 | SILENT_UNKNOWN / CASH_CONSTRAINT | low_conf_contact / low_conf_contact | 0 / 0 | no |
+| blind-07 | SILENT_UNKNOWN / SILENT_UNKNOWN | low_conf_contact / low_conf_contact, low_conf_diagnosis | 0 / 0 | no |
 | blind-08 | PROMISE_BROKEN / PROMISE_BROKEN | promise_broken / promise_broken | 0 / 0 | yes |
 
-_Generated 2026-12-03T04:36:45+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._
+## Blind set (fresh, against rules-frozen-v6), 0 cases
+
+Eight cases written after the rules-frozen-v6 freeze by a new fresh-context AI agent that had seen no results, code, or earlier cases, labelled before any run, and run once. It is AI-written, so weaker evidence than a human-written blind set. Any change made after its results are seen turns it into another regression set.
+
+Not written yet.
+
+## Proof: "in two parts" with no split stated
+
+- cash-plan-fee-or-interest-waiver-01: "We accept INV-3105. Can we clear it in two parts, next week and in a few days if you drop the late fee." -> amounts [21889000, 21889000] paise (inferred: amounts), dates unresolved, status awaiting_confirmation, buyer confirmed: False
+- cash-plan-relative-dates-01: "We accept INV-3091. Can we clear it in two parts, once our dues come in and next week?" -> amounts [9587500, 9587500] paise (inferred: amounts), dates unresolved, status awaiting_confirmation, buyer confirmed: False
+- cash-plan-relative-dates-02: "We accept INV-3098. Can we clear it in two parts, in a few days and after month end?" -> amounts [2330500, 2330500] paise (inferred: amounts), dates unresolved, status awaiting_confirmation, buyer confirmed: False
+
+_Generated 2026-12-03T05:08:14+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._

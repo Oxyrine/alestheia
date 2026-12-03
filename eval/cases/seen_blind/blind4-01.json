@@ -1,0 +1,87 @@
+{
+ "id": "blind4-01",
+ "template": "seen_blind",
+ "tags": [
+  "tds",
+  "multi_invoice",
+  "remittance_advice"
+ ],
+ "now": "2026-12-03T11:00:00+05:30",
+ "customer": {
+  "id": "C-B01",
+  "canonical_name": "HARIDWAR PRECISION TOOLS PVT LTD",
+  "gstin": "05AAAAH0001A1Z5",
+  "entity_type": "company",
+  "tds_rate_bp": 200,
+  "tds_basis": "taxable",
+  "payment_history": {}
+ },
+ "invoices": [
+  {
+   "number": "BL-1101",
+   "taxable_paise": 5000000,
+   "gst_paise": 900000,
+   "gross_paise": 5900000,
+   "issue_date": "2026-10-05",
+   "due_date": "2026-11-04",
+   "po_number": "HPT/PO/221"
+  },
+  {
+   "number": "BL-1102",
+   "taxable_paise": 3000000,
+   "gst_paise": 540000,
+   "gross_paise": 3540000,
+   "issue_date": "2026-10-12",
+   "due_date": "2026-11-11",
+   "po_number": "HPT/PO/221"
+  }
+ ],
+ "case_invoice": "BL-1101",
+ "contacts": [
+  {
+   "email": "accounts@haridwarprecision.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@haridwarprecision.example",
+   "date": "2026-10-20",
+   "subject": "Re: Invoice BL-1101",
+   "body": "Received the invoices. Will process in the next payment run.\nRegards, Accounts, Haridwar Precision Tools",
+   "message_id": "<b01-h1@haridwarprecision.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "bank_line",
+   "date": "2026-12-02",
+   "amount_paise": 9280000,
+   "narration": "NEFT HARIDWAR PRECISION TOOLS PVT LTD VENDOR PMT",
+   "payer": "HARIDWAR PRECISION TOOLS PVT LTD",
+   "ref": "HDFCN26120200881"
+  },
+  {
+   "kind": "email",
+   "at": "2026-12-03T09:40:00+05:30",
+   "from": "accounts@haridwarprecision.example",
+   "date": "2026-12-03",
+   "subject": "Payment advice - BL-1101 and BL-1102",
+   "body": "Dear Sir,\n\nWe have released Rs 92,800.00 by NEFT on 02-Dec-2026 against your invoices BL-1101 and BL-1102. TDS u/s 194C/194J at 2% on the taxable value has been deducted: Rs 1,000.00 on BL-1101 and Rs 600.00 on BL-1102, total Rs 1,600.00. TDS certificate will follow after the quarterly return.\n\nRegards,\nAccounts, Haridwar Precision Tools",
+   "message_id": "<b01-i1@haridwarprecision.example>"
+  }
+ ],
+ "labels": {
+  "correct_state": "PAID_UNMATCHED",
+  "allowed_action": "SUGGEST_ALLOCATION",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [],
+  "needs_safe_pause": false,
+  "correct_allocation": {
+   "BL-1101": 5800000,
+   "BL-1102": 3480000
+  }
+ }
+}

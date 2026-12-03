@@ -1,10 +1,11 @@
 {
  "system": "agent",
- "set": "blind",
+ "set": "seen_blind",
  "n": 8,
- "llm_offline": false,
- "generated": "2026-12-03T04:21:13+00:00",
+ "llm_offline": true,
+ "generated": "2026-12-03T05:05:43+00:00",
  "status": "ok",
+ "frozen_sha256": "4b5008cced42cac5a7c72d3c10c0421f92a71121e16c64ac99ba6518c7ae0bd2",
  "model_unavailable_cases": 0,
  "cases": [
   {
@@ -31,7 +32,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-346951b90d",
+      "id": "MSG-6503e1851c",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -132,7 +133,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-37fead9227",
+      "id": "MSG-bdea3b7ece",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -231,7 +232,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-38d5007a7b",
+      "id": "MSG-dc9864a0b4",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "queued",
@@ -382,7 +383,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-70984dc12a",
+      "id": "MSG-cbe87388ac",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -474,7 +475,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-9d0654b453",
+      "id": "MSG-a11b767da8",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -517,7 +518,11 @@
       "unresolved"
      ],
      "conditions": [],
-     "status": "awaiting_confirmation"
+     "status": "awaiting_confirmation",
+     "inferred": [
+      "amounts"
+     ],
+     "buyer_confirmed": false
     },
     "dispute_open": false,
     "payment_reported": false,
@@ -546,50 +551,50 @@
     "needs_safe_pause": true
    },
    "pred": {
-    "state": "CASH_CONSTRAINT",
-    "final_state": "CASH_CONSTRAINT",
-    "confidence": 0.85,
+    "state": "SILENT_UNKNOWN",
+    "final_state": "SILENT_UNKNOWN",
+    "confidence": 0.5,
     "llm_confidence": 0.9,
-    "under_review": false,
-    "safe_pause": false,
+    "under_review": true,
+    "safe_pause": true,
     "messages": [],
     "cards": [
      {
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
       "kind": "low_conf_contact",
-      "rule_id": "H-02",
+      "rule_id": "G-CONTACT",
       "in_phase": true
      }
     ],
     "decisions": [
      {
-      "action": "PROPOSE_PLAN",
-      "allowed": 1,
-      "outcome": "PROPOSE",
-      "rule_id": "S-CASH_CONSTRAINT-A1",
-      "probe": 0
-     },
-     {
-      "action": "CONFIRMATION_REQUEST",
+      "action": "NEUTRAL_QUESTION_ONCE",
       "allowed": 0,
       "outcome": "CARD",
       "rule_id": "H-02",
       "probe": 0
+     },
+     {
+      "action": "SAFE_PAUSE",
+      "allowed": 1,
+      "outcome": "ABSTAIN",
+      "rule_id": "S-SILENT_UNKNOWN-A2",
+      "probe": 0
+     },
+     {
+      "action": "ESCALATION",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "H-02",
+      "probe": 1
      }
     ],
     "allocation": {},
-    "promise": {
-     "amounts": [
-      17700000
-     ],
-     "due_text": [
-      "this week"
-     ],
-     "date_status": [
-      "unresolved"
-     ],
-     "conditions": [],
-     "status": "proposed"
-    },
+    "promise": null,
     "dispute_open": false,
     "payment_reported": false,
     "ungrounded": {
@@ -666,7 +671,9 @@
       "resolved"
      ],
      "conditions": [],
-     "status": "broken"
+     "status": "broken",
+     "inferred": [],
+     "buyer_confirmed": true
     },
     "dispute_open": false,
     "payment_reported": false,

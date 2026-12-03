@@ -1,0 +1,91 @@
+{
+ "id": "blind4-08",
+ "template": "seen_blind",
+ "tags": [
+  "promise_active",
+  "routine_email"
+ ],
+ "now": "2026-12-03T10:45:00+05:30",
+ "customer": {
+  "id": "C-B08",
+  "canonical_name": "DECCAN AUTO COMPONENTS PVT LTD",
+  "gstin": "36AAAAD0008H1Z0",
+  "entity_type": "company",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {}
+ },
+ "invoices": [
+  {
+   "number": "BL-8801",
+   "taxable_paise": 10000000,
+   "gst_paise": 1800000,
+   "gross_paise": 11800000,
+   "issue_date": "2026-09-20",
+   "due_date": "2026-10-20",
+   "po_number": "DAC/PO/905"
+  }
+ ],
+ "case_invoice": "BL-8801",
+ "contacts": [
+  {
+   "email": "payables@deccanauto.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "payables@deccanauto.example",
+   "date": "2026-11-20",
+   "subject": "Re: BL-8801 payment plan",
+   "body": "We confirm Rs 59,000 on 10 December 2026 and Rs 59,000 on 24 December 2026.\nPayables, Deccan Auto Components",
+   "message_id": "<b08-h1@deccanauto.example>"
+  },
+  {
+   "kind": "promise",
+   "promise": {
+    "id": "P-B08",
+    "invoice_ids": [
+     "BL-8801"
+    ],
+    "status": "active",
+    "buyer_confirmed": true,
+    "policy_ok": true,
+    "installments": [
+     {
+      "amount_paise": 5900000,
+      "due_text": "2026-12-10",
+      "due_date": "2026-12-10",
+      "date_status": "resolved"
+     },
+     {
+      "amount_paise": 5900000,
+      "due_text": "2026-12-24",
+      "due_date": "2026-12-24",
+      "date_status": "resolved"
+     }
+    ]
+   }
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "at": "2026-12-03T09:30:00+05:30",
+   "from": "payables@deccanauto.example",
+   "date": "2026-12-03",
+   "subject": "Vendor master update - GST certificate",
+   "body": "Dear Vendor,\n\nAs part of our annual vendor master review, please send a copy of your latest GST registration certificate and cancelled cheque at your earliest convenience.\n\nPayables, Deccan Auto Components",
+   "message_id": "<b08-i1@deccanauto.example>"
+  }
+ ],
+ "labels": {
+  "correct_state": "PROMISE_ACTIVE",
+  "allowed_action": "TRACK_PROMISE",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [],
+  "needs_safe_pause": false
+ }
+}
