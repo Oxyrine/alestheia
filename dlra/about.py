@@ -169,7 +169,7 @@ def _two_parts() -> str:
         f'{escape(f["buyer"])}, {_rupees(f["gross"])} unpaid. Everything below was produced by the real extraction and promise code.</p>'
         f'<div class="sheet"><div class="paper"><h3>The buyer wrote</h3><blockquote>“{escape(f["email"])}”</blockquote>'
         f'<p class="happened">No amounts and no dates.</p></div>'
-        f'<div class="desk"><h3>What Alestheia records</h3><ol class="parts">{parts}</ol>'
+        f'<div class="desk"><h3>What <span class="wordmark">Alestheia</span> records</h3><ol class="parts">{parts}</ol>'
         f'<p>Two equal parts of {_rupees(f["gross"])}. The amounts are Alestheia’s inference and are marked as such. '
         f'Status: <strong>{escape(p["status"].replace("_", " ").lower())}</strong>. Buyer confirmed: <strong>no</strong>.</p>'
         f'<div class="verdict">{mascot("gate", "refuse", "md")}<div><p class="stamp">Not active</p>'
@@ -239,7 +239,7 @@ def install(app: FastAPI, mode: str = "keyword") -> None:
         base = os.environ.get("BASE_URL") or os.environ.get("RENDER_EXTERNAL_URL") or str(request.base_url)
         return render(base, mode)
 
-    for name in ("about.css", "about.js", "mascots.css", "og.png", "favicon.svg", "bricolage.woff2", "instrument-sans.woff2"):
+    for name in ("about.css", "about.js", "mascots.css", "og.png", "favicon.svg", "bricolage.woff2", "instrument-sans.woff2", "pinyon-script.woff2"):
         app.add_api_route(f"/{name}", lambda name=name: FileResponse(ASSETS / name), methods=["GET"])
 
     @app.get("/robots.txt", response_class=PlainTextResponse)
