@@ -161,6 +161,7 @@ class Promise(_Model):
     buyer_confirmed: bool = False
     policy_ok: bool = False
     source_evidence_id: str | None = None
+    inferred: list[str] = []           # fields the buyer did not state and code filled in, e.g. ["amounts"]
 
     @property
     def total_paise(self) -> int:

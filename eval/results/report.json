@@ -1,9 +1,10 @@
 {
- "generated": "2026-12-02T15:01:59+00:00",
+ "generated": "2026-12-02T15:06:04+00:00",
  "notice": "",
  "method_note": "Rules-only, single-prompt and oldest-first are run on the same cases. Oldest-first is compared on contact decisions only. Single prompt + our policy engine exists so the comparison is not a strawman: raw -> +policy shows what the gates are worth, +policy -> agent what the orchestration is worth.",
  "n_main": 45,
  "n_holdout": 7,
+ "n_blind": 0,
  "columns": [
   {
    "key": "acted",

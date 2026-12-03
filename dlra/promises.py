@@ -63,13 +63,21 @@ def _installment(amount: int, due_text: str, today: date) -> Installment:
 
 
 def build_promise(
-    extracted: dict, outstanding_paise: int, today: date, promise_id: str, evidence_id: str | None = None
+    extracted: dict, outstanding_paise: int, today: date, promise_id: str, evidence_id: str | None = None,
+    infer_equal: bool = False,
 ) -> Promise:
     """`extracted`: {invoice_ids, installments: [{amount_paise? | share?, due_text}],
     conditions: [str | {text, code}]}. Raises ValueError if the amounts make no sense."""
     parts = extracted.get("installments") or []
     if not parts:
         raise ValueError("a promise needs at least one instalment")
+    inferred: list[str] = []
+    if infer_equal and len(parts) > 1 and not any(p.get("amount_paise") is not None or p.get("share") is not None
+                                                  for p in parts):
+        # "in two parts" with no split: equal parts, marked as our inference so the buyer is asked to confirm them
+        each = round(outstanding_paise / len(parts) / 100) * 100
+        parts = [{**p, "amount_paise": each} for p in parts[:-1]] + [parts[-1]]
+        inferred = ["amounts"]
     amounts = []
     for index, part in enumerate(parts):
         left = outstanding_paise - sum(amounts)
@@ -97,6 +105,7 @@ def build_promise(
         conditions=conditions,
         concessions=sorted(concessions),
         source_evidence_id=evidence_id,
+        inferred=inferred,
     )
 
 

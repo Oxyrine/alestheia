@@ -234,16 +234,22 @@ class _Run:
         promise = self.result.promise
         if promise is None and self.facts.promise_extract:
             invoice = self.b.invoice
+            balance = reconcile.open_balance(invoice, self.facts.confirmed_paid)
             try:
-                promise = promises.build_promise(
-                    self.facts.promise_extract,
-                    reconcile.open_balance(invoice, self.facts.confirmed_paid),
-                    self.today,
-                    f"PRM-{self.b.case_id}",
-                )
+                try:
+                    promise = promises.build_promise(self.facts.promise_extract, balance, self.today,
+                                                     f"PRM-{self.b.case_id}")
+                except ValueError:  # an incomplete plan ("in two parts") is kept as a proposal, never dropped
+                    promise = promises.build_promise(self.facts.promise_extract, balance, self.today,
+                                                     f"PRM-{self.b.case_id}", infer_equal=True)
             except (ValueError, KeyError, TypeError) as error:
+                # amounts cannot be worked out (total unknown or inconsistent): keep the intent, ask the buyer
+                parts = len(self.facts.promise_extract.get("installments") or [])
+                if parts > 1:
+                    self.attempt(A.CONFIRMATION_REQUEST, intent="confirmation_request_exact_dates")
                 self.attempt(A.CARD_SUPPLIER, card="low_conf_diagnosis",
-                             card_reason=f"The buyer's payment plan could not be read: {error}.")
+                             card_reason=f"The buyer proposed {parts or 'an unreadable'} part payment plan, "
+                                         f"unconfirmed and not recorded as a promise: {error}.")
                 return
         if promise is None:
             self.attempt(A.CARD_SUPPLIER, card="low_conf_diagnosis",
@@ -259,7 +265,8 @@ class _Run:
         if promise.status in (PromiseStatus.PROPOSED, PromiseStatus.AWAITING_CONFIRMATION):
             asked = self.attempt(
                 A.CONFIRMATION_REQUEST, intent="confirmation_request_exact_dates",
-                draft_facts={"installments_paise": [i.amount_paise for i in promise.installments]},
+                draft_facts={"installments_paise": [i.amount_paise for i in promise.installments],
+                             "amounts_inferred": "amounts" in promise.inferred},
             )
             if asked:
                 self.result.promise = promises.request_confirmation(promise)

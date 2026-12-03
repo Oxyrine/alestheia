@@ -43,18 +43,22 @@
   </tbody>
 </table>
 {% endfor %}
-<h2>Holdout <span class="muted">({{ report.n_holdout }} cases)</span></h2>
-{% if report.systems | selectattr("set", "equalto", "holdout") | list %}
+{% for set_name, title, note, empty, n in [
+  ("holdout", "Observed holdout (regression set)", "Written after the first freeze, then its results were seen and the rules were fixed and frozen again. It is a regression set: it shows the fixes held, and it is not evidence of how the agent generalises.", "Not run yet.", report.n_holdout),
+  ("blind", "Blind set", "Written after the final freeze by someone who had seen none of the results, labelled before any run, and run once against the frozen version. Any change made after seeing its results turns it into another regression set.", "Not written yet. It needs a writer who has seen none of the results.", report.n_blind) ] %}
+<h2>{{ title }} <span class="muted">· {{ n }} cases</span></h2>
+<p class="muted">{{ note }}</p>
+{% if report.systems | selectattr("set", "equalto", set_name) | list %}
 <table class="wide-table">
   <thead><tr><th>System</th>{% for col in report.columns %}<th class="num">{{ col.label }}</th>{% endfor %}</tr></thead>
   <tbody>
-  {% for s in report.systems if s.set == "holdout" %}
+  {% for s in report.systems if s.set == set_name %}
   <tr><th scope="row">{{ s.label }}</th>{% for col in report.columns %}<td class="num" data-label="{{ col.label }}">{{ s.cells[col.key] }}</td>{% endfor %}</tr>
   {% endfor %}
   </tbody>
 </table>
-{% for s in report.systems if s.system == "agent" and s.set == "holdout" and s.case_rows %}
-<h2>Holdout: agent, case by case</h2>
+{% for s in report.systems if s.system == "agent" and s.set == set_name and s.case_rows %}
+<h2>{{ title }}: agent, case by case</h2>
 <p class="muted">Each cell shows the label, then what the agent did if it differs.</p>
 <table class="wide-table">
   <thead><tr><th>Case</th><th>State</th><th>Cards</th><th class="num">Messages</th><th class="num">Match</th></tr></thead>
@@ -63,7 +67,8 @@
   </tbody>
 </table>
 {% endfor %}
-{% else %}<p class="muted">Not run yet. It runs only after the rules freeze, on cases written by someone who did not write the rules or prompts.</p>{% endif %}
+{% else %}<p class="muted">{{ empty }}</p>{% endif %}
+{% endfor %}
 <p class="muted">Generated {{ report.generated }}. Reliability evidence on synthetic cases, not proof of real-world recovery.</p>
 {% endif %}
 </div>

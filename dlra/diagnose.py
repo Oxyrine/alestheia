@@ -227,6 +227,22 @@ def _diagnosis(rule: RuleResult, state: State, value: float, cited: list[str], r
     )
 
 
+def invariants(bundle: CaseBundle) -> dict[State, str]:
+    """Facts that fix the state whatever an email says: state -> the fact. A model cannot argue with these."""
+    f, found = bundle.facts, {}
+    if bundle.promise is not None and bundle.promise.status == PromiseStatus.ACTIVE:
+        found[S.PROMISE_ACTIVE] = "an active promise is on file"
+    if bundle.promise is not None and bundle.promise.status == PromiseStatus.BROKEN:
+        found[S.PROMISE_BROKEN] = "a promised instalment was missed"
+    if any(p.id not in f.allocated_payment_ids for p in bundle.payments):
+        found[S.PAID_UNMATCHED] = "a receipt from this buyer is not yet allocated"
+    elif f.payment_reported:
+        found[S.PAID_UNMATCHED] = "the buyer reported a payment that has not been reconciled"
+    if f.dispute_open:
+        found[S.DISPUTE] = "a dispute is open"
+    return found
+
+
 def propose(bundle: CaseBundle, policy: Policy, now: datetime, use_llm: bool = True, conn=None) -> Diagnosis:
     rule = rule_state(rule_signals(bundle, policy, now))
     llm_state, llm_conf, cited, rationale = (
@@ -239,9 +255,17 @@ def propose(bundle: CaseBundle, policy: Policy, now: datetime, use_llm: bool = T
     key = {i for s in rule.for_state(state) for i in s.evidence_ids} or set(cited)
     conflicts = any(e.id in key and e.status == EvidenceStatus.CONFLICTING for e in bundle.evidence)
     value = confidence(rule.state, rule.ambiguous, llm_state, llm_conf, conflicts)
+    held = invariants(bundle)
+    contradicted = bool(held) and llm_state is not None and llm_state not in held
+    if contradicted:  # the fact wins, and a person is asked: confidence under the gate raises a review card
+        state = min(held, key=PRIORITY.index)
+        value = min(value, 0.5)
     if not rationale or llm_state is None:
         rationale = "; ".join(s.why for s in rule.for_state(state)) + (f" ({rationale})" if rationale else "")
-    return _diagnosis(rule, state, value, cited, rationale, llm_conf)
+    diagnosis = _diagnosis(rule, state, value, cited, rationale, llm_conf)
+    if contradicted:
+        diagnosis.signals.append(f"INVARIANT: model proposed {llm_state}, but {held[state]}, so {state} stands")
+    return diagnosis
 
 
 def propose_rules_only(bundle: CaseBundle, policy: Policy, now: datetime) -> Diagnosis:

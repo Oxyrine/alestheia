@@ -5,7 +5,8 @@ uv run python -m eval.generate                      # rebuild cases/main from sc
 uv run python -m eval.run --system all --set main   # agent, rules_only, oldest_first, single_prompt_raw, single_prompt_policy
 uv run python -m eval.report                        # results/REPORT.md and results/report.json (shown on /results)
 uv run python -m eval.freeze                        # Gate 2: write eval/FROZEN, commit, then `git tag rules-frozen`
-uv run python -m eval.run --system all --set holdout  # refuses unless the rules still hash to eval/FROZEN
+uv run python -m eval.run --system all --set holdout  # the observed holdout (regression set); refuses unless the rules still hash to eval/FROZEN
+uv run python -m eval.run --system all --set blind    # the blind set, once, after it is written; same freeze check
 ```
 
 With `LLM_OFFLINE=1` every model call is answered from `cache/llm/` only, so a run is reproducible and free. To fill

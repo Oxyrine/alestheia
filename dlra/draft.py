@@ -59,6 +59,8 @@ def facts_for(intent: str, bundle: CaseBundle, extra: dict) -> dict[str, str]:
         facts["due_date"] = intent.split(":", 1)[1]
     if "installments_paise" in extra:
         facts["installments"] = " and ".join(fmt_inr(a) for a in extra["installments_paise"])
+    if extra.get("amounts_inferred"):
+        facts["amounts_note"] = " We have assumed equal amounts for now, so please confirm the amount of each part too."
     if "amount" in extra:
         facts["payment_amount"] = f" of {extra['amount']}"
     if "item" in extra:

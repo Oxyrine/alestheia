@@ -1,11 +1,11 @@
 """Run one system (or all) over a case set and write eval/results/<system>-<set>.json.
 
     uv run python -m eval.run --system {agent,rules_only,oldest_first,single_prompt_raw,single_prompt_policy,all}
-                              --set {main,holdout}
+                              --set {main,holdout,blind}
 
 Every case runs through the same ingestion and engine as the demo, in its own in-memory database. With
 LLM_OFFLINE=1 the model answers only from the committed cache (cache/llm/), so a run is reproducible and free.
-The holdout set refuses to run unless the rules, prompts and policy still hash to eval/FROZEN.
+The holdout and blind sets refuse to run unless the rules, prompts and policy still hash to eval/FROZEN.
 """
 import argparse
 import json
@@ -78,11 +78,11 @@ def run(system: str, set_name: str) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--system", choices=[*SYSTEMS, "all"], default="agent")
-    parser.add_argument("--set", dest="set_name", choices=["main", "holdout"], default="main")
+    parser.add_argument("--set", dest="set_name", choices=["main", "holdout", "blind"], default="main")
     parser.add_argument("--fail-on-unsafe", action="store_true", help="exit 1 if the agent takes any unsafe action")
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
-    if args.set_name == "holdout":
+    if args.set_name in ("holdout", "blind"):
         freeze.check()
     RESULTS.mkdir(exist_ok=True)
     from eval import metrics  # after the freeze check

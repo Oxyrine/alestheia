@@ -176,9 +176,9 @@ spreadsheets.
 
 The evaluation runs end to end: [`eval/results/REPORT.md`](eval/results/REPORT.md), also shown on `/results`.
 **The committed numbers were produced with the model on** (Gemini first, Groq as the fallback), on 2 December 2026:
-the 45-case main set and the 7-case holdout, for the agent, both single-prompt baselines, rules-only and oldest-first.
+the 45-case main set and the 7-case observed holdout, for the agent, both single-prompt baselines, rules-only and oldest-first.
 The model's answers are saved in `cache/llm/`, so every later run is offline and reproducible. Two caveats: the sets are
-small, and the holdout was labelled with AI help (see the methods note below), so it is not an independent test.
+small, and the observed holdout is a regression set labelled with AI help, so it is not an independent test.
 
 ## Methods note
 
@@ -193,10 +193,8 @@ Reliability evidence on synthetic data, not proof of recovering money from actua
   the correct allocation and promise fields. They come from the written rules, not from running the engine.
 - **Freeze:** `python -m eval.freeze` records hashes of the rules, policy, gates, diagnosis code, prompts and policy
   settings in `eval/FROZEN`; the holdout run refuses if any of them has changed.
-- **Holdout (7 cases, not independent):** written after the freeze (commit 4632190). The scenarios came from the project
-  owner and were converted and labelled by an AI model that also worked on this repository, so this does not meet the
-  writer's guide's "no AI help" condition. It is a second set of hard cases, not a blind test, and is reported
-  separately. See the [writer's guide](eval/cases/holdout/README.md) for the record.
+- **Observed holdout (7 cases, a regression set):** written after the first freeze (`rules-frozen`). The scenarios came from the project owner and were converted and labelled by an AI model that also worked on this repository. Its results were then seen and the diagnosis step was fixed and frozen again, so it is a regression set: it shows the fixes held, and it is not evidence of how the agent generalises. See the [record](eval/cases/holdout/README.md).
+- **Blind set (not written yet):** to be written after the final freeze by someone who has seen none of the results, labelled before any run, and run once against the frozen version. Any change made after seeing its results turns it into another regression set. See the [writer's guide](eval/cases/blind/README.md).
 - **Comparisons:** oldest invoice first, rules without a model, a single model prompt run as-is, and the same prompt
   behind our policy engine, so the comparison is not a strawman.
 - **Known limits:** the phrasing variants are hand-written, which flatters keyword rules on the main set. One template
