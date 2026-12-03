@@ -22,7 +22,7 @@ def files() -> list[Path]:
     out = []
     for item in COVERED:
         path = ROOT / item
-        out += sorted(p for p in path.rglob("*") if p.is_file()) if path.is_dir() else [path]
+        out += sorted(p for p in path.rglob("*") if p.is_file() and "__pycache__" not in p.parts) if path.is_dir() else [path]
     return out
 
 
