@@ -18,24 +18,29 @@ from HersheyFonts import HersheyFonts
 ASSETS = Path(__file__).resolve().parent.parent / "dlra" / "about_assets"
 TEXT = "Alestheia"
 SCALE = 100          # font units to viewBox units
-TOTAL = 3.4          # seconds of writing, pen lifts included
-LIFT = 0.07          # seconds the pen is off the paper between strokes
-BEGIN = 0.35         # seconds before the first stroke
+SHORT, LONG = 0.15, 0.22  # seconds per letter, scaled by the letter's length (about 2 s for the name)
+HANDOFF = 0.03       # seconds between one letter and the next
+BEGIN = 0.05         # seconds before the first stroke
 
 
-def strokes() -> list[list[tuple[float, float]]]:
+def strokes() -> list[list[list[tuple[float, float]]]]:
+    """One list of pen strokes per letter. A prefix lays out exactly as the whole word does, so the lines a
+    letter adds are the difference between two prefixes."""
     font = HersheyFonts()
     font.load_default_font("scriptc")
     font.normalize_rendering(1)
+    counts = [len(list(font.lines_for_text(TEXT[:k]))) for k in range(len(TEXT) + 1)]
     lines = list(font.lines_for_text(TEXT))
-    out: list[list[tuple[float, float]]] = []
-    for (a, b) in lines:
-        if out and math.dist(out[-1][-1], a) < 1e-6:
-            out[-1].append(b)
-        else:
-            out.append([a, b])
-    out = [[(x, -y) for x, y in s] for s in out]  # Hershey y points up, SVG y points down
-    return out
+    letters = []
+    for k in range(len(TEXT)):
+        out: list[list[tuple[float, float]]] = []
+        for (a, b) in lines[counts[k]:counts[k + 1]]:
+            if out and math.dist(out[-1][-1], a) < 1e-6:
+                out[-1].append(b)
+            else:
+                out.append([a, b])
+        letters.append([[(x, -y) for x, y in s] for s in out])  # Hershey y points up, SVG y points down
+    return letters
 
 
 def smooth(points: list[tuple[float, float]]) -> str:
@@ -58,22 +63,27 @@ def length(points: list[tuple[float, float]]) -> float:
 
 
 def build() -> None:
-    all_strokes = strokes()
-    xs = [x for s in all_strokes for x, _ in s]
-    ys = [y for s in all_strokes for _, y in s]
+    letters = strokes()
+    pts = [p for l in letters for s in l for p in s]
+    xs, ys = [x for x, _ in pts], [y for _, y in pts]
     pad = 8
     x0, y0 = min(xs) * SCALE - pad, min(ys) * SCALE - pad
     w, h = (max(xs) - min(xs)) * SCALE + 2 * pad, (max(ys) - min(ys)) * SCALE + 2 * pad
-    shifted = [[(x - x0 / SCALE, y - y0 / SCALE) for x, y in s] for s in all_strokes]
+    shifted = [[[(x - x0 / SCALE, y - y0 / SCALE) for x, y in s] for s in l] for l in letters]
 
-    lengths = [length(s) for s in shifted]
-    ink = TOTAL - LIFT * (len(shifted) - 1)
-    paths, css, t = [], [], BEGIN
-    for i, (s, ln) in enumerate(zip(shifted, lengths), start=1):
-        dur = ink * ln / sum(lengths)
-        paths.append(f'<path pathLength="1" d="{smooth(s)}"/>')
-        css.append(f".pen path:nth-child({i}) {{ animation-duration: {dur:.3f}s; animation-delay: {t:.3f}s; }}")
-        t += dur + LIFT
+    totals = [sum(length(s) for s in l) for l in shifted]
+    lo, hi = min(totals), max(totals)
+    paths, css, t, i = [], [], BEGIN, 0
+    for l, total in zip(shifted, totals):
+        # A letter takes SHORT to LONG seconds by its length; its strokes run back to back at one pen speed.
+        letter = SHORT + (LONG - SHORT) * (total - lo) / ((hi - lo) or 1)
+        for s in l:
+            i += 1
+            dur = letter * length(s) / total
+            paths.append(f'<path pathLength="1" d="{smooth(s)}"/>')
+            css.append(f".pen path:nth-child({i}) {{ animation-duration: {dur:.3f}s; animation-delay: {t:.3f}s; }}")
+            t += dur
+        t += HANDOFF
     svg = (f'<svg class="pen" viewBox="0 0 {w:.0f} {h:.0f}" role="img" aria-label="{TEXT}" focusable="false">'
            + "".join(paths) + "</svg>")
     (ASSETS / "wordmark.svg").write_text(svg, encoding="utf-8")
@@ -86,7 +96,7 @@ def build() -> None:
     else:
         text = text.rstrip() + "\n\n" + block + "\n"
     sheet.write_text(text, encoding="utf-8")
-    print(f"{len(shifted)} strokes, viewBox {w:.0f}x{h:.0f}")
+    print(f"{i} strokes in {len(shifted)} letters, {t - HANDOFF:.2f}s, viewBox {w:.0f}x{h:.0f}")
 
 
 if __name__ == "__main__":
