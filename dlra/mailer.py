@@ -9,7 +9,7 @@ from email.utils import parseaddr
 log = logging.getLogger(__name__)
 
 
-def send(to: str, subject: str, body: str, env: Mapping[str, str] = os.environ) -> None:
+def send(to: str, subject: str, body: str, message_id: str = "", env: Mapping[str, str] = os.environ) -> None:
     address = parseaddr(to)[1]
     if address != to or "@" not in address:
         raise ValueError("recipient must be one bare address")
@@ -20,6 +20,8 @@ def send(to: str, subject: str, body: str, env: Mapping[str, str] = os.environ) 
     message["From"] = env.get("SMTP_FROM") or env.get("SMTP_USER") or "accounts@supplier.example"
     message["To"] = address
     message["Subject"] = subject
+    if message_id:  # stable per outbox row, so a copy sent twice is recognisable
+        message["Message-ID"] = message_id
     message.set_content(body)
 
     if env.get("MAIL_MODE", "log") != "smtp":

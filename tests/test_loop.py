@@ -73,7 +73,7 @@ def test_replay_reaches_the_six_demo_outcomes(w):
     assert w.messages("K-1060") == {"ask_bank_reference": "sent"}
     assert w.messages("K-1041") == w.messages("K-1077") == {}
     assert w.messages("K-1089") == {"neutral_question": "sent"}
-    assert not any("godhuli" in to for to, _, _ in w.sent)
+    assert not any("godhuli" in to for to, *_ in w.sent)
 
 
 def test_replay_invariants(w):

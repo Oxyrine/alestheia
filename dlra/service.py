@@ -260,6 +260,7 @@ def decide_card(
     """Record a human decision, apply its effect and emit the event that re-runs the case.
 
     options: candidate, accept_tds (allocation); email (contact); close_dispute (dispute); pause / resume (any).
+    send_uncertain: approve = it was never sent, queue it again; reject = it did go out.
     """
     options = options or {}
     if decision not in DECISIONS:
@@ -298,6 +299,16 @@ def decide_card(
             human_evidence("contact_confirmed", {"email": email}, f"Supplier confirmed {email}")
         elif kind == "dispute_dossier" and decision == "approve" and options.get("close_dispute"):
             human_evidence("dispute_closed", {}, "Supplier marked the dispute resolved")
+        elif kind == "send_uncertain" and decision in ("approve", "reject"):
+            # approve: the supplier checked and it never went out, so queue it again (the outbox re-authorises it).
+            # reject: it did go out; record it as sent so it counts against the contact cap.
+            message = json.loads(card["payload"]).get("message_id")
+            if decision == "approve":
+                conn.execute("UPDATE messages SET status = 'queued', claimed_at = NULL WHERE id = ? "
+                             "AND status = 'uncertain'", (message,))
+            else:
+                conn.execute("UPDATE messages SET status = 'sent', sent_at = claimed_at WHERE id = ? "
+                             "AND status = 'uncertain'", (message,))
         elif kind == "out_of_policy_request" and decision == "approve":
             promise, _ = loader.load_promise(conn, case_id)
             if promise and promise.concessions:

@@ -163,11 +163,12 @@ def _facts(conn, case, invoice, customer, evidence, payments, promise, cash, tds
     week_ago = utc_iso(now - timedelta(days=7))
     sent_this_week = conn.execute(
         "SELECT COUNT(*) FROM messages m JOIN cases c ON c.id = m.case_id JOIN invoices i ON i.id = c.invoice_id "
-        "WHERE i.customer_id = ? AND m.status = 'sent' AND m.sent_at >= ?",
+        "WHERE i.customer_id = ? AND (m.status = 'sent' AND m.sent_at >= ? OR m.status IN ('sending', 'uncertain'))",
         (customer.id, week_ago),
     ).fetchone()[0]
     messages = conn.execute(
-        "SELECT action, intent FROM messages WHERE case_id = ? AND status IN ('queued', 'sent') AND id != ?",
+        "SELECT action, intent FROM messages WHERE case_id = ? "
+        "AND status IN ('queued', 'sending', 'uncertain', 'sent') AND id != ?",
         (case_id, exclude_message_id or ""),
     ).fetchall()
     confirmed_ids = [

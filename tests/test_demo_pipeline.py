@@ -67,7 +67,7 @@ def test_case_3_promise_refusal_without_leak(agent):
     assert state(conn, "K-882") == ("CASH_CONSTRAINT", 0.85, False)
     assert ("PROPOSE_PLAN", "L-CONCESSION") in refused(conn, "K-882")
     assert "out_of_policy_request" in cards(conn, "K-882")
-    bodies = [body for to, _, body in sent if to.startswith("finance@nilvarsha")]
+    bodies = [body for to, _, body, *_ in sent if to.startswith("finance@nilvarsha")]
     assert len(bodies) == 2 and not any("60 days" in b or "25%" in b for b in bodies)
 
 
@@ -87,7 +87,7 @@ def test_case_4_two_candidates_nothing_posted(agent):
 
 def test_case_5_refuses_to_send_and_names_the_fraud_pattern(agent):
     conn, sent = agent
-    assert not any("godhuli" in to for to, _, _ in sent)
+    assert not any("godhuli" in to for to, *_ in sent)
     assert ("NEUTRAL_QUESTION_ONCE", "H-02") in refused(conn, "K-1077")
     card = conn.execute("SELECT payload FROM cards WHERE case_id = 'K-1077' AND kind = 'low_conf_contact'").fetchone()
     assert "possible_redirection_fraud" in card["payload"]

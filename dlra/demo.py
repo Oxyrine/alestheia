@@ -125,7 +125,7 @@ def main() -> None:
     conn = connect(args.db)
     deps = make_deps(load_policy(), lambda: NOW, args.mode)
     sent = run(conn, deps, args.mode, pause=(lambda: input("Enter to continue")) if args.step else (lambda: None))
-    print(f"{len(sent)} messages handed to the (fake) mailer: {', '.join(to for to, _, _ in sent)}")
+    print(f"{len(sent)} messages handed to the (fake) mailer: {', '.join(to for to, *_ in sent)}")
 
 
 if __name__ == "__main__":

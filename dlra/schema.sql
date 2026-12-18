@@ -92,8 +92,9 @@ CREATE TABLE IF NOT EXISTS promises (
 CREATE TABLE IF NOT EXISTS messages (
   id TEXT PRIMARY KEY, case_id TEXT NOT NULL, contact_id TEXT, direction TEXT NOT NULL DEFAULT 'out',
   action TEXT, intent TEXT, subject TEXT, body TEXT, facts_text TEXT DEFAULT '',
-  status TEXT NOT NULL CHECK (status IN ('drafted', 'queued', 'blocked', 'sent', 'received')),
-  rule_id TEXT, simulated INTEGER NOT NULL DEFAULT 0, sent_at TEXT
+  -- sending: claimed by one flusher, handed to the mailer. uncertain: a flusher died mid-send; a human checks.
+  status TEXT NOT NULL CHECK (status IN ('drafted', 'queued', 'sending', 'uncertain', 'blocked', 'sent', 'received')),
+  rule_id TEXT, simulated INTEGER NOT NULL DEFAULT 0, sent_at TEXT, claimed_at TEXT
 );
 
 CREATE TABLE IF NOT EXISTS magic_links (

@@ -57,7 +57,7 @@ def main() -> None:
     world.seed(conn)
     deps = service.Deps(policy=load_policy(), propose=world.scripted_diagnosis)
     sent = replay(conn, deps, pause=(lambda: input("Enter to continue")) if args.step else (lambda: None))
-    print(f"{len(sent)} messages handed to the (fake) mailer: {', '.join(to for to, _, _ in sent)}")
+    print(f"{len(sent)} messages handed to the (fake) mailer: {', '.join(to for to, *_ in sent)}")
 
 
 if __name__ == "__main__":

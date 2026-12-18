@@ -6,6 +6,7 @@ the LLM never does. Every action passes through policy.authorise.
 """
 import json
 import sqlite3
+import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -33,6 +34,8 @@ from dlra.rules import OUTBOUND, check_transition, rule_text
 
 # (intent, bundle, facts) -> (subject, body, facts_text). Lane B's draft.py plugs in here.
 Drafter = Callable[[str, CaseBundle, dict], tuple[str, str, str]]
+
+RUN_LEASE_SECONDS = 15 * 60  # longer than any run, model waits included
 
 
 def stub_draft(intent: str, bundle: CaseBundle, facts: dict) -> tuple[str, str, str]:
@@ -451,8 +454,16 @@ def run_case(
     now: datetime,
     draft: Drafter = stub_draft,
 ) -> list[RunResult]:
-    """Single-flight per case. Events arriving mid-run are coalesced into one more run."""
-    claimed = conn.execute("UPDATE cases SET running = 1 WHERE id = ? AND running = 0", (case_id,)).rowcount
+    """Single-flight per case, across threads and processes. Events arriving mid-run are coalesced into one more run.
+
+    `running` holds the wall-clock time the run was claimed or last renewed: a lease. A claim older than
+    RUN_LEASE_SECONDS belongs to a process that died, so it may be taken over.
+    """
+    stamp = time.time()
+    claimed = conn.execute(
+        "UPDATE cases SET running = ? WHERE id = ? AND (running = 0 OR running < ?)",
+        (stamp, case_id, stamp - RUN_LEASE_SECONDS),
+    ).rowcount
     if not claimed:
         conn.execute("UPDATE cases SET rerun_pending = 1 WHERE id = ?", (case_id,))
         return []
@@ -468,7 +479,7 @@ def run_case(
             ).rowcount
             if released:
                 return results
-            conn.execute("UPDATE cases SET rerun_pending = 0 WHERE id = ?", (case_id,))
+            conn.execute("UPDATE cases SET rerun_pending = 0, running = ? WHERE id = ?", (time.time(), case_id))
     except BaseException:
         conn.execute("UPDATE cases SET running = 0 WHERE id = ?", (case_id,))
         raise

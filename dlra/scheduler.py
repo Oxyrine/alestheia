@@ -4,12 +4,13 @@ It never imports the mailer: whoever starts it hands the outbox its send functio
 and the outbox re-authorises every message.
 """
 import sqlite3
+import time
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from apscheduler.schedulers.background import BackgroundScheduler
 
-from dlra import events, loader, outbox, promises, service
+from dlra import engine, events, loader, outbox, promises, service
 from dlra.db import connect
 from dlra.models import PromiseStatus
 from dlra.policy import Policy
@@ -68,13 +69,11 @@ def tick(conn: sqlite3.Connection, deps: service.Deps, now: datetime):
 
 
 def release_stale_runs(db_path: str) -> None:
-    """At startup nothing is running, so a flag left by a killed process would lock its case for good.
-
-    ponytail: assumes one service process; a lease with a timestamp if there are ever two.
-    """
+    """Free run leases left by a killed process. A live lease from another process is left alone."""
     conn = connect(db_path)
     try:
-        conn.execute("UPDATE cases SET running = 0, rerun_pending = 0")
+        conn.execute("UPDATE cases SET running = 0, rerun_pending = 0 WHERE running != 0 AND running < ?",
+                     (time.time() - engine.RUN_LEASE_SECONDS,))
     finally:
         conn.close()
 
