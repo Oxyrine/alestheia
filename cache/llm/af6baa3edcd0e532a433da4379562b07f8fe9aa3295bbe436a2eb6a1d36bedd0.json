@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "subject": "Request for payment details - INV-3294",
+  "body": "Dear Ravini Traders, Thank you for informing us about the payment. Could you please share the bank reference (UTR) for the transaction, confirm the invoice numbers it settles, and provide any TDS certificate related to the payment? For our records, the invoice in question is INV-3294 for ₹1,55,170, due on 2026-11-03. Your assistance is appreciated. Regards, Accounts team, Shakti Industrial Supplies"
+ }
+}

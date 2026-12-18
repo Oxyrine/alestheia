@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "action": "DRAFT_CORRECTION",
+  "allocation": null,
+  "message": {
+   "subject": "Correction regarding GSTIN/Place of Supply for RHA/DEC/0061",
+   "body": "Dear Meera,\n\nThank you for pointing this out. We note that the goods were shipped to your Chakan plant in Maharashtra (GSTIN 27AAECR4412K1Z3), but the invoice was incorrectly billed with your Karnataka GSTIN.\n\nWe are currently drafting a corrected tax invoice reflecting the correct Ship-To and Bill-To details with Maharashtra state code so that it correctly populates in your GSTR-2B. We will share the revised invoice shortly.\n\nBest regards,\nAccounts Receivable Team"
+  }
+ }
+}

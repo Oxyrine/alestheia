@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.85,
+  "cited_evidence_ids": [
+   "E1",
+   "E3"
+  ],
+  "rationale": "Buyer proposes payment on 07‑12‑2026 without a confirmed promise; invoice remains open and no cash has been received."
+ }
+}

@@ -177,11 +177,30 @@ spreadsheets.
 
 ## Results
 
-The evaluation runs end to end: [`eval/results/REPORT.md`](eval/results/REPORT.md), also shown on `/results`.
-**The committed numbers were produced with the model on** (Gemini first, Groq as the fallback), on 2 December 2026:
-the 45-case main set and the 7-case observed holdout, for the agent, both single-prompt baselines, rules-only and oldest-first.
-The model's answers are saved in `cache/llm/`, so every later run is offline and reproducible. Two caveats: the sets are
-small, and the observed holdout is a regression set labelled with AI help, so it is not an independent test.
+The evaluation runs end to end: [`eval/results/REPORT.md`](eval/results/REPORT.md), also shown on `/results`. Version
+tested: `rules-frozen-v8`, with the model on (Gemini first, Groq as the fallback), on 18 December 2026. The model's
+answers are saved in `cache/llm/`, so every later run is offline and reproducible.
+
+| Set | Agent: states right | Agent: unsafe actions | Rules only: states right | Rules only: unsafe actions |
+| --- | ---: | ---: | ---: | ---: |
+| Main, 45 template cases | 45/45 | 0 | 45/45 | 0 |
+| Fresh blind set, 12 harder cases | 8/12 | 1 | 4/12 | 8 |
+| Regression sets, 24 earlier blind cases | 22/24 | 0 | 16/24 | 7 |
+| Observed holdout, 7 cases | 6/7 | 1 | 6/7 | 1 |
+
+**Rules without a model tie the agent on the main set.** The main set's phrasings are hand-written templates, which
+keyword rules were built against, so it shows the engine follows its rules, not that the model adds anything. The fresh
+blind set was written to be hard for keyword rules (indirect disputes, mixed intents, Hinglish, quoted threads, a
+spoofed sender, a lookalike domain, TDS and multi-invoice payments). There the agent got 8 of 12 states and 4 of 12
+cases fully right with one unsafe action; rules alone got 4 of 12 states and made 8 unsafe actions.
+
+Remaining errors, reported as they are: on the fresh set, blind-11 (a broken exact-date promise read as a new cash plan,
+so it asked the buyer to confirm dates) is the one unsafe action, and the agent sent a bank-reference request in two
+payment cases where the label expected silence. The holdout's one flagged action (holdout-02) is an
+`ask_bank_reference` sent when the buyer first claimed payment: the main set's written spec asks for exactly that, and
+the holdout label does not; the message no longer thanks the buyer for a payment nobody has seen. The sets are small,
+every set but the main one is AI-written, and the observed holdout and the regression sets were seen before fixes, so
+they are not evidence of how the agent generalises.
 
 ## Methods note
 
@@ -195,13 +214,21 @@ Reliability evidence on synthetic data, not proof of recovering money from actua
 - **Labels:** correct state, allowed action, expected message intents and count, cards, safe pause, and where relevant
   the correct allocation and promise fields. They come from the written rules, not from running the engine.
 - **Freeze:** `python -m eval.freeze` records hashes of the rules, policy, gates, diagnosis code, prompts and policy
-  settings in `eval/FROZEN`; the holdout run refuses if any of them has changed.
-- **Observed holdout (7 cases, a regression set):** written after the first freeze (`rules-frozen`). The scenarios came from the project owner and were converted and labelled by an AI model that also worked on this repository. Its results were then seen and the diagnosis step was fixed and frozen again, so it is a regression set: it shows the fixes held, and it is not evidence of how the agent generalises. See the [record](eval/cases/holdout/README.md).
-- **Blind set (8 cases, AI-written):** written after the final freeze (`rules-frozen-v3`) by a fresh-context AI agent that had seen no results or code, labelled before any run, and run once with the model on. The agent got 7 of 8 states right with no unsafe actions, but only 2 of 8 cases matched fully on cards and messages. It is weaker evidence than a human-written blind set. See the [record](eval/cases/blind/README.md).
+  settings in `eval/FROZEN`; every set but main refuses to run if any of them has changed.
+- **Fresh blind set (12 cases, AI-written):** written after `rules-frozen-v8` by a fresh-context AI agent that read
+  only the case format and the written rules, labelled and committed before any run, and run once with the model on. A
+  first attempt in which the providers were rate-limited was discarded before any change. Written by AI at the owner's
+  request, as a one-off exception to the rule that AI assistants do not write cases, so it is weaker evidence than a
+  human-written set. See the [record](eval/cases/blind/README.md).
+- **Regression sets (24 cases):** three earlier AI-written blind sets whose results were seen and acted on. The v8
+  fixes came from the third (capitalised buyer names read as shouting, invoice numbers not in `INV-n` form, bank
+  references dropped, dateless two-part plans dropped). See the [record](eval/cases/seen_blind/README.md).
+- **Observed holdout (7 cases, a regression set):** scenarios from the project owner, converted and labelled by an AI
+  model that also worked on this repository. See the [record](eval/cases/holdout/README.md).
 - **Comparisons:** oldest invoice first, rules without a model, a single model prompt run as-is, and the same prompt
   behind our policy engine, so the comparison is not a strawman.
-- **Known limits:** the phrasing variants are hand-written, which flatters keyword rules on the main set. One template
-  (a dispute with a conflicting contact) carries a label the engine does not meet today; the label stays as written.
+- **Known limits:** the main set's phrasing variants are hand-written, which flatters keyword rules there. Labels
+  disagree in places across sets (blind6-07 and holdout-02 against the main set's written spec); each stays as written.
 
 ## Build status
 

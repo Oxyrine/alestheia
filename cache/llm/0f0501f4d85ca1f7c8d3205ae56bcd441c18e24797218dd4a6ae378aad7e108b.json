@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "subject": "Request for bank reference and invoice details",
+  "body": "Dear Arvenna Retail Pvt Ltd,\n\nThank you for informing us about the recent payment of ₹1,45,848. Could you please share the bank reference (UTR) for this transaction, and let us know which invoices it covers, including INV-3231? If a TDS certificate is available, kindly attach it as well.\n\nWe appreciate your assistance.\n\nRegards,\nAccounts team, Shakti Industrial Supplies"
+ }
+}

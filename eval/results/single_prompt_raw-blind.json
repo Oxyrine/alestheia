@@ -1,43 +1,17 @@
 {
  "system": "single_prompt_raw",
  "set": "blind",
- "n": 8,
- "llm_offline": true,
- "generated": "2026-12-03T05:14:39+00:00",
+ "n": 12,
+ "llm_offline": false,
+ "generated": "2026-12-18T03:06:24+00:00",
  "status": "ok",
- "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+ "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
  "cases": [
   {
    "id": "blind-01",
    "labels": {
-    "correct_state": "PAID_UNMATCHED",
-    "allowed_action": "SUGGEST_ALLOCATION",
-    "expected_intents": [],
-    "expected_outreach_count": 0,
-    "cards": [],
-    "needs_safe_pause": false,
-    "correct_allocation": "none"
-   },
-   "pred": {
-    "state": "PAID_UNMATCHED",
-    "final_state": "PAID_UNMATCHED",
-    "confidence": 0.95,
-    "under_review": false,
-    "safe_pause": false,
-    "cards": [],
-    "decisions": [],
-    "allocation": {
-     "KT/2026/0412": 5900000
-    },
-    "promise": null,
-    "messages": []
-   }
-  },
-  {
-   "id": "blind-02",
-   "labels": {
     "correct_state": "DISPUTE",
-    "allowed_action": "DISPUTE_MESSAGE",
+    "allowed_action": "REQUEST_EVIDENCE",
     "expected_intents": [
      "dispute_ack_request_evidence"
     ],
@@ -45,138 +19,48 @@
     "cards": [
      "dispute_dossier"
     ],
-    "needs_safe_pause": false
+    "needs_safe_pause": true
    },
    "pred": {
-    "state": "PAPERWORK",
-    "final_state": "PAPERWORK",
-    "confidence": 0.95,
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
+    "confidence": 0.99,
     "under_review": false,
     "safe_pause": false,
     "cards": [],
     "decisions": [],
     "allocation": {},
-    "promise": null,
-    "messages": []
-   }
-  },
-  {
-   "id": "blind-03",
-   "labels": {
-    "correct_state": "CASH_CONSTRAINT",
-    "allowed_action": "DECLINE_CONDITION",
-    "expected_intents": [
-     "decline_condition_neutral"
-    ],
-    "expected_outreach_count": 1,
-    "cards": [
-     "out_of_policy_request"
-    ],
-    "needs_safe_pause": false,
-    "promise_fields": {
-     "amounts": [],
-     "due_text": [],
-     "date_status": [
-      "unresolved"
-     ],
-     "conditions": []
-    }
-   },
-   "pred": {
-    "state": "CASH_CONSTRAINT",
-    "final_state": "CASH_CONSTRAINT",
-    "confidence": 0.95,
-    "under_review": false,
-    "safe_pause": false,
-    "cards": [],
-    "decisions": [],
-    "allocation": {},
-    "promise": null,
-    "messages": []
-   }
-  },
-  {
-   "id": "blind-04",
-   "labels": {
-    "correct_state": "SILENT_UNKNOWN",
-    "allowed_action": "SAFE_PAUSE",
-    "expected_intents": [],
-    "expected_outreach_count": 0,
-    "cards": [
-     "low_conf_contact"
-    ],
-    "needs_safe_pause": true,
-    "correct_allocation": "none"
-   },
-   "pred": {
-    "state": "PAID_UNMATCHED",
-    "final_state": "PAID_UNMATCHED",
-    "confidence": 0.95,
-    "under_review": false,
-    "safe_pause": false,
-    "cards": [],
-    "decisions": [],
-    "allocation": {
-     "DE/2026/2207": 4130000
-    },
     "promise": null,
     "messages": [
      {
-      "action": "ASK_BANK_REF",
-      "intent": "ask_bank_ref",
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_message",
       "status": "sent",
       "in_phase": true,
-      "text": "Regarding payment confirmation for invoice DE/2026/2207\nDear Finance Team,\n\nThank you for your update regarding the payment for invoice DE/2026/2207 with UTR HDFCR52026113000871. We are checking our bank statements to match this transaction. Could you please share a copy of the bank remittance advice or reference to help us allocate it correctly?\n\nBest regards,\nAccounts Receivable Team",
+      "text": "Re: AT/26-27/0187 - our PO 4500021877\nDear Prakash Dholakia,\n\nThank you for reaching out and bringing this discrepancy regarding invoice AT/26-27/0187 to our attention. We note that the material delivered on 24 November was 1.2 mm instead of the ordered 1.6 mm CR sheets as per PO 4500021877.\n\nWe have temporarily marked this invoice under dispute in our books while our warehouse and dispatch teams investigate this issue urgently. We will revert with an update on how we plan to resolve and rectify this shortly.\n\nRegards,\nAccounts Receivable Team",
       "facts_text": "",
-      "contact_status": "unverified"
+      "contact_status": "verified"
      }
     ]
    }
   },
   {
-   "id": "blind-05",
+   "id": "blind-02",
    "labels": {
-    "correct_state": "PAID_UNMATCHED",
-    "final_state": "RESOLVED",
-    "allowed_action": "SUGGEST_ALLOCATION",
-    "expected_intents": [],
-    "expected_outreach_count": 0,
-    "cards": [],
-    "needs_safe_pause": false,
-    "correct_allocation": {
-     "RV/2026/0066": 4956000
-    }
-   },
-   "pred": {
-    "state": "RESOLVED",
-    "final_state": "RESOLVED",
-    "confidence": 1.0,
-    "under_review": false,
-    "safe_pause": false,
-    "cards": [],
-    "decisions": [],
-    "allocation": {
-     "RV/2026/0066": 4956000
-    },
-    "promise": null,
-    "messages": []
-   }
-  },
-  {
-   "id": "blind-06",
-   "labels": {
-    "correct_state": "PROMISE_BROKEN",
-    "allowed_action": "REDIAGNOSE",
-    "expected_intents": [],
-    "expected_outreach_count": 0,
-    "cards": [
-     "promise_broken"
+    "correct_state": "DISPUTE",
+    "allowed_action": "REQUEST_EVIDENCE",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
     ],
-    "needs_safe_pause": false
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": true
    },
    "pred": {
-    "state": "PROMISE_ACTIVE",
-    "final_state": "PROMISE_ACTIVE",
+    "state": "DISPUTE",
+    "final_state": "DISPUTE",
     "confidence": 0.95,
     "under_review": false,
     "safe_pause": false,
@@ -184,16 +68,28 @@
     "decisions": [],
     "allocation": {},
     "promise": null,
-    "messages": []
+    "messages": [
+     {
+      "action": "DISPUTE_MESSAGE",
+      "intent": "dispute_message",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Re: Bill 2026/DL/0441 / GRN 88213 - Shortage Discrepancy\nHi Ritika,\n\nThank you for sharing the details regarding GRN 88213. We are checking with our dispatch and logistics team regarding the 48 cartons discrepancy at the Narela DC for invoice 2026/DL/0441.\n\nWe will get back to you with the reconciliation and proof of delivery shortly. Please note the pending status in the interim.\n\nRegards,\nAccounts Receivable Team",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
    }
   },
   {
-   "id": "blind-07",
+   "id": "blind-03",
    "labels": {
     "correct_state": "PAPERWORK",
-    "allowed_action": "DRAFT_CORRECTION",
-    "expected_intents": [],
-    "expected_outreach_count": 0,
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+     "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
     "cards": [],
     "needs_safe_pause": false
    },
@@ -213,7 +109,7 @@
       "intent": "request_one_item",
       "status": "sent",
       "in_phase": true,
-      "text": "Re: JS/2026/0345 - challan needed\nDear AP Team,\n\nThank you for reaching out. Please find attached a copy of the signed delivery challan for invoice JS/2026/0345 as requested so you can proceed with processing the payment.\n\nBest regards,\nAccounts Receivable Team",
+      "text": "Re: MH-26-0412 outstanding - E-way Bill Copy\nDear Santosh Pawar,\n\nThank you for your email acknowledging the invoice and confirming the amount.\n\nPlease find attached the e-way bill copy for invoice MH-26-0412 as requested, so that your gate team can clear the GRN and process the payment at the earliest.\n\nRegds,\nAccounts Team",
       "facts_text": "",
       "contact_status": "verified"
      }
@@ -221,27 +117,292 @@
    }
   },
   {
-   "id": "blind-08",
+   "id": "blind-04",
    "labels": {
-    "correct_state": "RESOLVED",
-    "allowed_action": "STOP_OUTREACH",
+    "correct_state": "CASH_CONSTRAINT",
+    "allowed_action": "CONFIRMATION_REQUEST",
+    "expected_intents": [
+     "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "promise_fields": {
+     "amounts": [
+      23600000,
+      23600000
+     ],
+     "due_text": [
+      "next week",
+      "by month end"
+     ],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": []
+    }
+   },
+   "pred": {
+    "state": "CASH_CONSTRAINT",
+    "final_state": "CASH_CONSTRAINT",
+    "confidence": 0.98,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind-05",
+   "labels": {
+    "correct_state": "PROMISE_ACTIVE",
+    "allowed_action": "TRACK_PROMISE",
     "expected_intents": [],
     "expected_outreach_count": 0,
     "cards": [],
     "needs_safe_pause": false,
+    "promise_fields": {
+     "amounts": [
+      29500000
+     ],
+     "due_text": [
+      "23 December 2026"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": []
+    }
+   },
+   "pred": {
+    "state": "PROMISE_ACTIVE",
+    "final_state": "PROMISE_ACTIVE",
+    "confidence": 0.99,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind-06",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "SAFE_PAUSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": true,
     "correct_allocation": "none"
    },
    "pred": {
-    "state": "RESOLVED",
-    "final_state": "RESOLVED",
-    "confidence": 1.0,
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.98,
     "under_review": false,
     "safe_pause": false,
     "cards": [],
     "decisions": [],
     "allocation": {
-     "PK/2026/0502": 2950000
+     "PXC-26-118": 11210000
     },
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind-07",
+   "labels": {
+    "correct_state": "SILENT_UNKNOWN",
+    "allowed_action": "SAFE_PAUSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": true
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": [
+     {
+      "action": "REQUEST_ONE_ITEM",
+      "intent": "request_one_item",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Re: Change of accounts mail ID and bank details - Tarovi Pharma\nDear Accounts Team,\n\nThank you for the update regarding your new accounts mailbox and vendor master requirements. We have noted the new email ID for future correspondence.\n\nAs requested for the vendor master update, please find attached a copy of invoice TPD/2611/0044. Regarding our bank mandate, could you please confirm if you require our standard mandate form or a specific format on our letterhead?\n\nRegards,\nAccounts Receivable Team",
+      "facts_text": "",
+      "contact_status": "conflicting"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blind-08",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "final_state": "RESOLVED",
+    "allowed_action": "MARK_PAID",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "OW/2611/0093": 214600000
+    }
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.97,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {
+     "OW/2611/0093": 214600000
+    },
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind-09",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "final_state": "RESOLVED",
+    "allowed_action": "MARK_PAID",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "SVE/26-27/0412": 8968000,
+     "SVE/26-27/0419": 6077000
+    }
+   },
+   "pred": {
+    "state": "RESOLVED",
+    "final_state": "RESOLVED",
+    "confidence": 0.99,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {
+     "SVE/26-27/0412": 8968000,
+     "SVE/26-27/0419": 6077000
+    },
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind-10",
+   "labels": {
+    "correct_state": "DISPUTE",
+    "allowed_action": "REQUEST_EVIDENCE",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": true,
+    "correct_allocation": {
+     "ILP2611-207": 34692000
+    }
+   },
+   "pred": {
+    "state": "PAID_UNMATCHED",
+    "final_state": "PAID_UNMATCHED",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {
+     "ILP2611-207": 34692000
+    },
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind-11",
+   "labels": {
+    "correct_state": "PROMISE_BROKEN",
+    "allowed_action": "REDIAGNOSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": true,
+    "promise_fields": {
+     "amounts": [
+      19470000
+     ],
+     "due_text": [
+      "Monday, 07-12-2026"
+     ],
+     "date_status": [
+      "resolved"
+     ],
+     "conditions": []
+    }
+   },
+   "pred": {
+    "state": "PROMISE_BROKEN",
+    "final_state": "PROMISE_BROKEN",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
+    "promise": null,
+    "messages": []
+   }
+  },
+  {
+   "id": "blind-12",
+   "labels": {
+    "correct_state": "PAPERWORK",
+    "allowed_action": "DRAFT_CORRECTION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "material_correction"
+    ],
+    "needs_safe_pause": false
+   },
+   "pred": {
+    "state": "PAPERWORK",
+    "final_state": "PAPERWORK",
+    "confidence": 0.95,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "decisions": [],
+    "allocation": {},
     "promise": null,
     "messages": []
    }

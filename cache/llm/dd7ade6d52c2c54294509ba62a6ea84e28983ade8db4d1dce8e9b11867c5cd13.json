@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "subject": "Request for bank reference and supporting documents – Invoice SVE/26-27/0412",
+  "body": "Dear Sunvel Valves team,\n\nThank you for informing us about the payment. Could you please share the bank reference (UTR) for the transaction, confirm which invoices it covers, and provide any TDS certificate that may be applicable? For our records we refer to invoice SVE/26-27/0412 dated 2026-11-26 for the amount of ₹89,680.\n\nWe appreciate your assistance.\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

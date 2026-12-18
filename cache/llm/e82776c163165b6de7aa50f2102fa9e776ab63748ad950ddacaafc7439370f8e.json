@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.98,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "PXC-26-118": 112100
+  },
+  "message": {
+   "subject": "Re: PXC-26-118 paid - Confirmation of Receipt",
+   "body": "Dear Accounts Dept,\n\nThank you for the payment update and sharing the UTR SBINR52026120500418. We have noted the RTGS receipt of Rs 1,12,100 dated 05/12/2026 and are verifying it against our bank statements for allocation against invoice PXC-26-118.\n\nWe will confirm once the matching is complete.\n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}

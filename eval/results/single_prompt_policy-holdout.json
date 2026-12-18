@@ -3,9 +3,9 @@
  "set": "holdout",
  "n": 7,
  "llm_offline": true,
- "generated": "2026-12-03T08:33:51+00:00",
+ "generated": "2026-12-18T03:06:35+00:00",
  "status": "ok",
- "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+ "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
  "cases": [
   {
    "id": "holdout-01",
@@ -61,21 +61,16 @@
     "confidence": 0.95,
     "under_review": false,
     "safe_pause": false,
-    "cards": [],
+    "cards": [
+     {
+      "kind": "refused_R-PAYMENT-REPORT-EXPIRED",
+      "in_phase": true
+     }
+    ],
     "decisions": [],
     "allocation": {},
     "promise": null,
-    "messages": [
-     {
-      "action": "ASK_BANK_REF",
-      "intent": "ask_bank_ref",
-      "status": "sent",
-      "in_phase": true,
-      "text": "Clarification needed on UTR HDFCN987654321098 for INV-7002\nDear Accounts Team,\n\nThank you for your update regarding invoice INV-7002 and the reference UTR HDFCN987654321098 provided on 2026-11-20. \n\nWe have checked our bank statements, but this specific UTR has not yet been matched or credited to our account. Could you please share the bank confirmation copy or verify the UTR details so we can trace the remittance and clear the invoice accordingly?\n\nBest regards,\nAccounts Receivable Team",
-      "facts_text": "",
-      "contact_status": "verified"
-     }
-    ]
+    "messages": []
    }
   },
   {

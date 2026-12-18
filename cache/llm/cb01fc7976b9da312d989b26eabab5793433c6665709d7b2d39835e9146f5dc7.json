@@ -1,0 +1,34 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "dispute",
+    "reason": "quality",
+    "quote": "We are rejecting 40 units of the examination trolleys in this lot as damaged in transit."
+   },
+   {
+    "tag": "paperwork_gap",
+    "item": "other",
+    "quote": "Please do not chase payment on BRD-7731 until a debit note is agreed."
+   },
+   {
+    "tag": "promise_proposal",
+    "installments": [
+     {
+      "share": null,
+      "amount_rupees": 295000,
+      "due_text": "23 December 2026"
+     }
+    ],
+    "conditions": [],
+    "quote": "BRD-7731 is approved for the full Rs 2,95,000 and is scheduled in our payment run on 23 December 2026 (Wednesday)."
+   }
+  ],
+  "invoice_numbers": [
+   "BRD-7731"
+  ]
+ }
+}

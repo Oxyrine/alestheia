@@ -1,0 +1,13 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E3"
+  ],
+  "rationale": "The buyer cannot process the invoice because the e-way bill copy is missing at the gate, which prevents GRN completion."
+ }
+}

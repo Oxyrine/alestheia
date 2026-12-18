@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "subject": "Request for bank reference and supporting documents",
+  "body": "Dear Sir/Madam,\n\nThank you for informing us about the recent payment of ₹21,46,000 towards invoice OW/2611/0093. Could you please share the bank reference (UTR) for this transaction, confirm the invoice numbers it covers, and provide any TDS certificate issued? This will help us update our records promptly.\n\nWe appreciate your cooperation.\n\nRegards,\nAccounts team, Shakti Industrial Supplies"
+ }
+}

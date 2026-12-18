@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment update regarding invoice BL-2201 - Shakti Industrial Supplies",
+  "body": "Dear Rao Agro Traders,\n\nThank you for your update regarding the payment for invoice BL-2201 amounting to ₹23,600, which was due on 2026-10-31.\n\nAs the payment is not reflected in our accounts yet, could you please share the bank reference or UTR number, details of the invoices this covers, and any applicable TDS certificate so we can trace it.\n\nRegards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

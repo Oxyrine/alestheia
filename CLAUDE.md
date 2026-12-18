@@ -59,6 +59,8 @@ LLM_OFFLINE=1 uv run python -m eval.run --system all --set main && uv run python
   calls `about.install(app)`. Its CSP is `default-src 'self'`: pages that load htmx from cdnjs must widen it.
 - README: the rule table is generated; `tests/test_readme.py` fails if it drifts. Update "Build status" when a part lands.
 - Holdout procedure: `eval/cases/holdout/README.md`. AI assistants working on this repo must not write or label cases.
+  One exception, at the owner's request (2026-12-18): the v8 blind set (`eval/cases/blind/`) was written by a
+  fresh-context agent that read only the case format and the rules. Do not repeat it without the owner asking again.
 - Demo sources: edit `data/demo/world.yaml`, rerun the generator, commit the output. Never edit generated files.
 - `eval/scenario_spec.yaml` is draft 1, for B to review. The holdout set is written by hand after the freeze,
   by a person who wrote neither the rules nor the prompts.

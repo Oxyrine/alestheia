@@ -1,0 +1,23 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "tags": [
+   {
+    "tag": "payment_claim",
+    "amount_rupees": null,
+    "paid_on": null,
+    "utr": "HDFCR52026113000871",
+    "tds_rupees": null,
+    "invoice_numbers": [
+     "DE/2026/2207"
+    ],
+    "quote": "Payment for invoice DE/2026/2207 has been made. UTR HDFCR52026113000871."
+   }
+  ],
+  "invoice_numbers": [
+   "DE/2026/2207"
+  ]
+ }
+}

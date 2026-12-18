@@ -1,0 +1,13 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.85,
+  "cited_evidence_ids": [
+   "E4"
+  ],
+  "rationale": "Buyer reports payment for the invoice (E4); case fact payment_reported_by_buyer true triggers PAID_UNMATCHED despite no allocated receipt."
+ }
+}

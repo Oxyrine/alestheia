@@ -1,0 +1,22 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "dispute",
+    "reason": "quantity",
+    "quote": "400 - 352 = 48 cartons, i.e. Rs 55,200 + GST, are not in our stock."
+   },
+   {
+    "tag": "paperwork_gap",
+    "item": "other",
+    "quote": "We will keep this bill on hold till the numbers are reconciled."
+   }
+  ],
+  "invoice_numbers": [
+   "2026/DL/0441"
+  ]
+ }
+}

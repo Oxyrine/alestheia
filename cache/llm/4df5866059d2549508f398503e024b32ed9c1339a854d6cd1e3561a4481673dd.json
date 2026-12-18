@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "DISPUTE",
+  "confidence": 0.99,
+  "action": "DISPUTE_MESSAGE",
+  "allocation": null,
+  "message": {
+   "subject": "Re: AT/26-27/0187 - our PO 4500021877",
+   "body": "Dear Prakash Dholakia,\n\nThank you for reaching out and bringing this discrepancy regarding invoice AT/26-27/0187 to our attention. We note that the material delivered on 24 November was 1.2 mm instead of the ordered 1.6 mm CR sheets as per PO 4500021877.\n\nWe have temporarily marked this invoice under dispute in our books while our warehouse and dispatch teams investigate this issue urgently. We will revert with an update on how we plan to resolve and rectify this shortly.\n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}

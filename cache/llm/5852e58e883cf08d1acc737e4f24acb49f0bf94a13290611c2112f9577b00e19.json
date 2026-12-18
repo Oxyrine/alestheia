@@ -1,0 +1,35 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "tags": [
+   {
+    "tag": "cash_shortage",
+    "quote": "Amount is pending from our side due to fund crunch, our major buyer payment is stuck since last month. We are not running away, only thing is cash is tight right now."
+   },
+   {
+    "tag": "promise_proposal",
+    "installments": [
+     {
+      "share": 0.5,
+      "amount_rupees": null,
+      "due_text": "next week"
+     },
+     {
+      "share": null,
+      "amount_rupees": null,
+      "due_text": "month end"
+     }
+    ],
+    "conditions": [],
+    "quote": "We will do half payment next week and balance by month end."
+   },
+   {
+    "tag": "debt_ack",
+    "quote": "Amount is pending from our side due to fund crunch"
+   }
+  ],
+  "invoice_numbers": []
+ }
+}

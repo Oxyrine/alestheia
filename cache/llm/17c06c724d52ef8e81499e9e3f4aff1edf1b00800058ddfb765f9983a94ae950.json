@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment update for invoice INV-7007",
+  "body": "Dear Bramblewick Industrial Supplies team,\n\nThank you for sharing the update regarding the payment of ₹1,39,200 for invoice INV-7007, which is due on 2026-11-10.\n\nAs the amount is not yet reflected in our bank account, could you please share the bank reference or UTR number, details of the invoices this covers, and any TDS certificate at your earliest convenience so we can verify the transaction.\n\nThank you for your cooperation.\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

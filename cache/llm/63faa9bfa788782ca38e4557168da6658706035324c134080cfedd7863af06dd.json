@@ -1,0 +1,13 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E2"
+  ],
+  "rationale": "The buyer stated their tax team cannot process the invoice because it is not reflecting correctly under their Pune registration in 2B, indicating a missing or incorrect document detail."
+ }
+}

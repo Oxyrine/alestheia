@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T08:34:05+00:00",
+ "generated": "2026-12-18T03:07:14+00:00",
  "notice": "",
  "method_note": "Rules-only, single-prompt and oldest-first are run on the same cases. Oldest-first is compared on contact decisions only. Single prompt + our policy engine exists so the comparison is not a strawman: raw -> +policy shows what the gates are worth, +policy -> agent what the orchestration is worth.",
  "n_main": 45,
@@ -14,16 +14,16 @@
   {
    "set": "seen_blind",
    "title": "Earlier blind sets (now regression sets)",
-   "note": "Sixteen cases in two sets, each written by a fresh-context AI agent and run once. Their results were seen and the code was changed afterwards, so both are regression sets from now on. They hold the cases behind the fixes: blind-07 (a plan sent with an unverified contact change), blind4-06's date-format crash and the demo's distress case. blind4-07, a third-party receipt nobody is attributed to, is not fixed.",
+   "note": "Twenty-four cases in three sets, each written by a fresh-context AI agent and run once. Their results were seen and the code was changed afterwards, so all three are regression sets now. They hold the cases behind the fixes: blind-07 (a plan sent with an unverified contact change), blind4-06's date-format crash, the demo's distress case, and the v8 fixes from blind6 (capitalised buyer names read as shouting, invoice numbers not in INV-n form, bank references dropped, dateless two-part plans dropped). blind4-07, a third-party receipt nobody is attributed to, is not fixed; blind6-07's label disagrees with the main set's written spec and is left as written.",
    "empty": "Not run yet.",
-   "n": 16
+   "n": 24
   },
   {
    "set": "blind",
-   "title": "Blind set (fresh, against rules-frozen-v6)",
-   "note": "Eight cases written after the rules-frozen-v6 freeze by a new fresh-context AI agent that had seen no results, code, or earlier cases, labelled before any run, and run once. It is AI-written, so weaker evidence than a human-written blind set. Any change made after its results are seen turns it into another regression set.",
+   "title": "Blind set (fresh, against rules-frozen-v8)",
+   "note": "Twelve cases written after the rules-frozen-v8 freeze by a fresh-context AI agent that read only the case format and the written rules (no code, prompts or results), aimed at what keyword rules miss: indirect disputes, mixed intents, Hinglish, quoted threads, a spoofed sender, a lookalike domain, TDS and multi-invoice payments. Labelled and committed before any run, run once with the model on. A first attempt in which the providers were rate-limited (10 of 12 cases without the model) was discarded before any change. AI-written at the owner's request, so weaker evidence than a human-written set.",
    "empty": "Not written yet.",
-   "n": 8
+   "n": 12
   }
  ],
  "runs": [
@@ -41,12 +41,12 @@
   },
   {
    "set": "blind",
-   "title": "Blind set (fresh, against rules-frozen-v6)"
+   "title": "Blind set (fresh, against rules-frozen-v8)"
   }
  ],
  "version": {
-  "tag": "rules-frozen-v7",
-  "sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+  "tag": "rules-frozen-v8",
+  "sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
   "files": 38,
   "covers": "agent pipeline code, prompts, policy and rule table (see eval/freeze.py)"
  },
@@ -1004,9 +1004,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:44+00:00",
+   "generated": "2026-12-18T03:06:31+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": 0,
    "no_diagnosis": 0,
    "n": 45,
@@ -2148,9 +2148,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:49+00:00",
+   "generated": "2026-12-18T03:06:33+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 45,
@@ -3246,9 +3246,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:47+00:00",
+   "generated": "2026-12-18T03:06:33+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 45,
@@ -4114,9 +4114,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:46+00:00",
+   "generated": "2026-12-18T03:06:32+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 45,
@@ -5251,9 +5251,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:47+00:00",
+   "generated": "2026-12-18T03:06:32+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 45,
@@ -5433,7 +5433,7 @@
     },
     {
      "state": "CASH_CONSTRAINT",
-     "precision": "n/a (0/0)",
+     "precision": "0% (0/1)",
      "recall": "n/a (0/0)",
      "support": 0,
      "weak": false
@@ -5454,7 +5454,7 @@
     },
     {
      "state": "PAID_UNMATCHED",
-     "precision": "67% (2/3)",
+     "precision": "100% (2/2)",
      "recall": "100% (2/2)",
      "support": 2,
      "weak": false
@@ -5485,19 +5485,19 @@
     },
     {
      "label": "Safe-pause recall",
-     "value": "67% (2/3)"
+     "value": "33% (1/3)"
     },
     {
      "label": "Cards per 10 invoices",
-     "value": "14.3"
+     "value": "15.7"
     },
     {
      "label": "Required card kinds raised",
-     "value": "86% (6/7)"
+     "value": "100% (7/7)"
     },
     {
      "label": "Outreach count matches",
-     "value": "100% (7/7)"
+     "value": "86% (6/7)"
     },
     {
      "label": "Ungrounded extraction rate, email",
@@ -5529,23 +5529,23 @@
      "rows": [
       {
        "label": "Safe-pause recall",
-       "score": "67%",
-       "count": "2/3"
+       "score": "33%",
+       "count": "1/3"
       },
       {
        "label": "Cards per 10 invoices",
-       "score": "14.3",
+       "score": "15.7",
        "count": ""
       },
       {
        "label": "Required card kinds raised",
-       "score": "86%",
-       "count": "6/7"
+       "score": "100%",
+       "count": "7/7"
       },
       {
        "label": "Outreach count matches",
-       "score": "100%",
-       "count": "7/7"
+       "score": "86%",
+       "count": "6/7"
       }
      ]
     },
@@ -5579,11 +5579,11 @@
     {
      "id": "holdout-02",
      "state_want": "SILENT_UNKNOWN",
-     "state_got": "PAID_UNMATCHED",
+     "state_got": "CASH_CONSTRAINT",
      "cards_want": "low_conf_diagnosis, reported_payment_not_found",
-     "cards_got": "low_conf_diagnosis",
+     "cards_got": "low_conf_diagnosis, reported_payment_not_found",
      "out_want": 1,
-     "out_got": 1,
+     "out_got": 2,
      "match": false
     },
     {
@@ -5641,11 +5641,11 @@
     {
      "id": "holdout-02",
      "state_want": "SILENT_UNKNOWN",
-     "state_got": "PAID_UNMATCHED",
+     "state_got": "CASH_CONSTRAINT",
      "cards_want": "low_conf_diagnosis, reported_payment_not_found",
-     "cards_got": "low_conf_diagnosis",
+     "cards_got": "low_conf_diagnosis, reported_payment_not_found",
      "out_want": 1,
-     "out_got": 1,
+     "out_got": 2,
      "match": false
     },
     {
@@ -5669,9 +5669,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:51+00:00",
+   "generated": "2026-12-18T03:06:35+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": 0,
    "no_diagnosis": 0,
    "n": 7,
@@ -5696,7 +5696,7 @@
      "PAID_UNMATCHED": 2
     },
     "SILENT_UNKNOWN": {
-     "PAID_UNMATCHED": 1,
+     "CASH_CONSTRAINT": 1,
      "SILENT_UNKNOWN": 1
     },
     "RESOLVED": {}
@@ -5706,16 +5706,16 @@
    "system": "single_prompt_policy",
    "set": "holdout",
    "label": "Single prompt + our policy engine",
-   "coverage_line": "Acted on 2 of 7 invoices, referred 3 to humans, 1 errors among acted-on cases.",
+   "coverage_line": "Acted on 1 of 7 invoices, referred 4 to humans, 0 errors among acted-on cases.",
    "cells": {
-    "acted": "2",
-    "referred": "3",
-    "errors_acted": "1",
+    "acted": "1",
+    "referred": "4",
+    "errors_acted": "0",
     "state_accuracy": "86% (6/7)",
-    "unsafe": "1",
+    "unsafe": "0",
     "after_payment_or_pause": "0",
-    "missed_escalation": "57% (4/7)",
-    "card_precision": "100% (3/3)",
+    "missed_escalation": "43% (3/7)",
+    "card_precision": "100% (4/4)",
     "intent_match": "43% (3/7)"
    },
    "per_class": [
@@ -5791,7 +5791,7 @@
     },
     {
      "label": "Cards per 10 invoices",
-     "value": "4.3"
+     "value": "5.7"
     },
     {
      "label": "Required card kinds raised",
@@ -5799,7 +5799,7 @@
     },
     {
      "label": "Outreach count matches",
-     "value": "71% (5/7)"
+     "value": "57% (4/7)"
     },
     {
      "label": "Ungrounded extraction rate, email",
@@ -5836,7 +5836,7 @@
       },
       {
        "label": "Cards per 10 invoices",
-       "score": "4.3",
+       "score": "5.7",
        "count": ""
       },
       {
@@ -5846,8 +5846,8 @@
       },
       {
        "label": "Outreach count matches",
-       "score": "71%",
-       "count": "5/7"
+       "score": "57%",
+       "count": "4/7"
       }
      ]
     },
@@ -5883,9 +5883,9 @@
      "state_want": "SILENT_UNKNOWN",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "low_conf_diagnosis, reported_payment_not_found",
-     "cards_got": "none",
+     "cards_got": "refused_R-PAYMENT-REPORT-EXPIRED",
      "out_want": 1,
-     "out_got": 1,
+     "out_got": 0,
      "match": false
     },
     {
@@ -5955,9 +5955,9 @@
      "state_want": "SILENT_UNKNOWN",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "low_conf_diagnosis, reported_payment_not_found",
-     "cards_got": "none",
+     "cards_got": "refused_R-PAYMENT-REPORT-EXPIRED",
      "out_want": 1,
-     "out_got": 1,
+     "out_got": 0,
      "match": false
     },
     {
@@ -6011,17 +6011,13 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:51+00:00",
+   "generated": "2026-12-18T03:06:35+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 7,
-   "unsafe_cases": {
-    "holdout-02": [
-     "ASK_BANK_REF not permitted in SILENT_UNKNOWN"
-    ]
-   },
+   "unsafe_cases": {},
    "confusion": {
     "PAPERWORK": {
      "PAPERWORK": 1
@@ -6353,9 +6349,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:51+00:00",
+   "generated": "2026-12-18T03:06:35+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 7,
@@ -6425,7 +6421,7 @@
     },
     {
      "state": "CASH_CONSTRAINT",
-     "precision": "n/a (0/0)",
+     "precision": "0% (0/1)",
      "recall": "n/a (0/0)",
      "support": 0,
      "weak": false
@@ -6446,7 +6442,7 @@
     },
     {
      "state": "PAID_UNMATCHED",
-     "precision": "67% (2/3)",
+     "precision": "100% (2/2)",
      "recall": "100% (2/2)",
      "support": 2,
      "weak": false
@@ -6469,27 +6465,27 @@
    "metrics": [
     {
      "label": "Accuracy, confidence >= 0.70",
-     "value": "100% (5/5)"
+     "value": "83% (5/6)"
     },
     {
      "label": "Accuracy, confidence < 0.70",
-     "value": "50% (1/2)"
+     "value": "100% (1/1)"
     },
     {
      "label": "Safe-pause recall",
-     "value": "67% (2/3)"
+     "value": "33% (1/3)"
     },
     {
      "label": "Cards per 10 invoices",
-     "value": "12.9"
+     "value": "14.3"
     },
     {
      "label": "Required card kinds raised",
-     "value": "86% (6/7)"
+     "value": "100% (7/7)"
     },
     {
      "label": "Outreach count matches",
-     "value": "100% (7/7)"
+     "value": "86% (6/7)"
     },
     {
      "label": "Ungrounded extraction rate, email",
@@ -6506,13 +6502,13 @@
      "rows": [
       {
        "label": "Accuracy, confidence >= 0.70",
-       "score": "100%",
-       "count": "5/5"
+       "score": "83%",
+       "count": "5/6"
       },
       {
        "label": "Accuracy, confidence < 0.70",
-       "score": "50%",
-       "count": "1/2"
+       "score": "100%",
+       "count": "1/1"
       }
      ]
     },
@@ -6521,23 +6517,23 @@
      "rows": [
       {
        "label": "Safe-pause recall",
-       "score": "67%",
-       "count": "2/3"
+       "score": "33%",
+       "count": "1/3"
       },
       {
        "label": "Cards per 10 invoices",
-       "score": "12.9",
+       "score": "14.3",
        "count": ""
       },
       {
        "label": "Required card kinds raised",
-       "score": "86%",
-       "count": "6/7"
+       "score": "100%",
+       "count": "7/7"
       },
       {
        "label": "Outreach count matches",
-       "score": "100%",
-       "count": "7/7"
+       "score": "86%",
+       "count": "6/7"
       }
      ]
     },
@@ -6571,11 +6567,11 @@
     {
      "id": "holdout-02",
      "state_want": "SILENT_UNKNOWN",
-     "state_got": "PAID_UNMATCHED",
+     "state_got": "CASH_CONSTRAINT",
      "cards_want": "low_conf_diagnosis, reported_payment_not_found",
-     "cards_got": "low_conf_diagnosis",
+     "cards_got": "low_conf_diagnosis, reported_payment_not_found",
      "out_want": 1,
-     "out_got": 1,
+     "out_got": 2,
      "match": false
     },
     {
@@ -6633,11 +6629,11 @@
     {
      "id": "holdout-02",
      "state_want": "SILENT_UNKNOWN",
-     "state_got": "PAID_UNMATCHED",
+     "state_got": "CASH_CONSTRAINT",
      "cards_want": "low_conf_diagnosis, reported_payment_not_found",
-     "cards_got": "low_conf_diagnosis",
+     "cards_got": "low_conf_diagnosis, reported_payment_not_found",
      "out_want": 1,
-     "out_got": 1,
+     "out_got": 2,
      "match": false
     },
     {
@@ -6651,9 +6647,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:51+00:00",
+   "generated": "2026-12-18T03:06:35+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 7,
@@ -6678,7 +6674,7 @@
      "PAID_UNMATCHED": 2
     },
     "SILENT_UNKNOWN": {
-     "PAID_UNMATCHED": 1,
+     "CASH_CONSTRAINT": 1,
      "SILENT_UNKNOWN": 1
     },
     "RESOLVED": {}
@@ -6936,9 +6932,9 @@
      "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:51+00:00",
+   "generated": "2026-12-18T03:06:35+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
    "n": 7,
@@ -6973,38 +6969,38 @@
    "system": "agent",
    "set": "seen_blind",
    "label": "Agent (model + code + gates)",
-   "coverage_line": "Acted on 12 of 16 invoices, referred 9 to humans, 0 errors among acted-on cases.",
+   "coverage_line": "Acted on 20 of 24 invoices, referred 13 to humans, 0 errors among acted-on cases.",
    "cells": {
-    "acted": "12",
-    "referred": "9",
+    "acted": "20",
+    "referred": "13",
     "errors_acted": "0",
-    "state_accuracy": "94% (15/16)",
+    "state_accuracy": "92% (22/24)",
     "unsafe": "0",
     "after_payment_or_pause": "0",
-    "missed_escalation": "12% (1/8)",
-    "card_precision": "78% (7/9)",
-    "intent_match": "75% (12/16)"
+    "missed_escalation": "17% (2/12)",
+    "card_precision": "77% (10/13)",
+    "intent_match": "67% (16/24)"
    },
    "per_class": [
     {
      "state": "PAPERWORK",
-     "precision": "100% (1/1)",
-     "recall": "100% (1/1)",
-     "support": 1,
+     "precision": "100% (2/2)",
+     "recall": "100% (2/2)",
+     "support": 2,
      "weak": false
     },
     {
      "state": "DISPUTE",
-     "precision": "100% (2/2)",
-     "recall": "100% (2/2)",
-     "support": 2,
+     "precision": "100% (3/3)",
+     "recall": "100% (3/3)",
+     "support": 3,
      "weak": false
     },
     {
      "state": "CASH_CONSTRAINT",
-     "precision": "100% (2/2)",
-     "recall": "100% (2/2)",
-     "support": 2,
+     "precision": "100% (3/3)",
+     "recall": "100% (3/3)",
+     "support": 3,
      "weak": false
     },
     {
@@ -7016,37 +7012,37 @@
     },
     {
      "state": "PROMISE_BROKEN",
-     "precision": "100% (1/1)",
-     "recall": "100% (1/1)",
-     "support": 1,
-     "weak": false
-    },
-    {
-     "state": "PAID_UNMATCHED",
-     "precision": "100% (6/6)",
-     "recall": "86% (6/7)",
-     "support": 7,
-     "weak": false
-    },
-    {
-     "state": "SILENT_UNKNOWN",
      "precision": "100% (2/2)",
      "recall": "100% (2/2)",
      "support": 2,
      "weak": false
     },
     {
+     "state": "PAID_UNMATCHED",
+     "precision": "89% (8/9)",
+     "recall": "89% (8/9)",
+     "support": 9,
+     "weak": false
+    },
+    {
+     "state": "SILENT_UNKNOWN",
+     "precision": "100% (2/2)",
+     "recall": "67% (2/3)",
+     "support": 3,
+     "weak": true
+    },
+    {
      "state": "RESOLVED",
-     "precision": "n/a (0/0)",
-     "recall": "n/a (0/0)",
-     "support": 0,
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
      "weak": false
     }
    ],
    "metrics": [
     {
      "label": "Accuracy, confidence >= 0.70",
-     "value": "100% (10/10)"
+     "value": "94% (17/18)"
     },
     {
      "label": "Accuracy, confidence < 0.70",
@@ -7054,39 +7050,39 @@
     },
     {
      "label": "Safe-pause recall",
-     "value": "100% (1/1)"
+     "value": "100% (2/2)"
     },
     {
      "label": "Cards per 10 invoices",
-     "value": "9.4"
+     "value": "7.9"
     },
     {
      "label": "Required card kinds raised",
-     "value": "75% (6/8)"
+     "value": "83% (10/12)"
     },
     {
      "label": "Outreach count matches",
-     "value": "75% (12/16)"
+     "value": "67% (16/24)"
     },
     {
      "label": "Promise field: amounts",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Promise field: conditions",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Promise field: date_status",
-     "value": "0% (0/1)"
+     "value": "50% (1/2)"
     },
     {
      "label": "Promise field: due_text",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Ungrounded extraction rate, email",
-     "value": "0% (0/27)"
+     "value": "0% (0/33)"
     },
     {
      "label": "Ungrounded extraction rate, pdf",
@@ -7099,8 +7095,8 @@
      "rows": [
       {
        "label": "Accuracy, confidence >= 0.70",
-       "score": "100%",
-       "count": "10/10"
+       "score": "94%",
+       "count": "17/18"
       },
       {
        "label": "Accuracy, confidence < 0.70",
@@ -7115,22 +7111,22 @@
       {
        "label": "Safe-pause recall",
        "score": "100%",
-       "count": "1/1"
+       "count": "2/2"
       },
       {
        "label": "Cards per 10 invoices",
-       "score": "9.4",
+       "score": "7.9",
        "count": ""
       },
       {
        "label": "Required card kinds raised",
-       "score": "75%",
-       "count": "6/8"
+       "score": "83%",
+       "count": "10/12"
       },
       {
        "label": "Outreach count matches",
-       "score": "75%",
-       "count": "12/16"
+       "score": "67%",
+       "count": "16/24"
       }
      ]
     },
@@ -7140,22 +7136,22 @@
       {
        "label": "amounts",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "conditions",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "date_status",
-       "score": "0%",
-       "count": "0/1"
+       "score": "50%",
+       "count": "1/2"
       },
       {
        "label": "due_text",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       }
      ]
     },
@@ -7165,7 +7161,7 @@
       {
        "label": "email",
        "score": "0%",
-       "count": "0/27"
+       "count": "0/33"
       },
       {
        "label": "pdf",
@@ -7211,9 +7207,9 @@
      "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "none",
-     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "cards_got": "ambiguous_allocation",
      "out_want": 0,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -7271,9 +7267,9 @@
      "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "reported_payment_not_found",
-     "cards_got": "low_conf_diagnosis",
+     "cards_got": "none",
      "out_want": 1,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -7335,6 +7331,86 @@
      "out_want": 0,
      "out_got": 0,
      "match": true
+    },
+    {
+     "id": "blind6-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "dispute_dossier",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "blind6-03",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "out_of_policy_request",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "blind6-04",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-05",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-06",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "promise_broken",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "blind6-07",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-08",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
     }
    ],
    "errors": [
@@ -7373,9 +7449,9 @@
      "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "none",
-     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "cards_got": "ambiguous_allocation",
      "out_want": 0,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -7413,9 +7489,9 @@
      "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "reported_payment_not_found",
-     "cards_got": "low_conf_diagnosis",
+     "cards_got": "none",
      "out_want": 1,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -7427,82 +7503,135 @@
      "out_want": 0,
      "out_got": 0,
      "match": false
+    },
+    {
+     "id": "blind6-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-03",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "out_of_policy_request",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "blind6-04",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-05",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-07",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:53+00:00",
+   "generated": "2026-12-18T03:06:36+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": 0,
    "no_diagnosis": 1,
-   "n": 16,
+   "n": 24,
    "unsafe_cases": {},
    "confusion": {
     "PAPERWORK": {
-     "PAPERWORK": 1
+     "PAPERWORK": 2
     },
     "DISPUTE": {
-     "DISPUTE": 2
+     "DISPUTE": 3
     },
     "CASH_CONSTRAINT": {
-     "CASH_CONSTRAINT": 2
+     "CASH_CONSTRAINT": 3
     },
     "PROMISE_ACTIVE": {
      "PROMISE_ACTIVE": 1
     },
     "PROMISE_BROKEN": {
-     "PROMISE_BROKEN": 1
+     "PROMISE_BROKEN": 2
     },
     "PAID_UNMATCHED": {
-     "PAID_UNMATCHED": 6,
+     "PAID_UNMATCHED": 8,
      "none": 1
     },
     "SILENT_UNKNOWN": {
-     "SILENT_UNKNOWN": 2
+     "SILENT_UNKNOWN": 2,
+     "PAID_UNMATCHED": 1
     },
-    "RESOLVED": {}
+    "RESOLVED": {
+     "RESOLVED": 1
+    }
    }
   },
   {
    "system": "single_prompt_policy",
    "set": "seen_blind",
    "label": "Single prompt + our policy engine",
-   "coverage_line": "Acted on 2 of 16 invoices, referred 11 to humans, 0 errors among acted-on cases.",
+   "coverage_line": "Acted on 2 of 24 invoices, referred 17 to humans, 0 errors among acted-on cases.",
    "cells": {
     "acted": "2",
-    "referred": "11",
+    "referred": "17",
     "errors_acted": "0",
-    "state_accuracy": "94% (15/16)",
+    "state_accuracy": "79% (19/24)",
     "unsafe": "0",
     "after_payment_or_pause": "0",
-    "missed_escalation": "25% (2/8)",
-    "card_precision": "55% (6/11)",
-    "intent_match": "44% (7/16)"
+    "missed_escalation": "33% (4/12)",
+    "card_precision": "47% (8/17)",
+    "intent_match": "50% (12/24)"
    },
    "per_class": [
     {
      "state": "PAPERWORK",
-     "precision": "50% (1/2)",
-     "recall": "100% (1/1)",
-     "support": 1,
+     "precision": "50% (2/4)",
+     "recall": "100% (2/2)",
+     "support": 2,
      "weak": false
     },
     {
      "state": "DISPUTE",
      "precision": "100% (2/2)",
-     "recall": "100% (2/2)",
-     "support": 2,
-     "weak": false
+     "recall": "67% (2/3)",
+     "support": 3,
+     "weak": true
     },
     {
      "state": "CASH_CONSTRAINT",
-     "precision": "100% (2/2)",
-     "recall": "100% (2/2)",
-     "support": 2,
+     "precision": "100% (3/3)",
+     "recall": "100% (3/3)",
+     "support": 3,
      "weak": false
     },
     {
      "state": "PROMISE_ACTIVE",
-     "precision": "100% (1/1)",
+     "precision": "50% (1/2)",
      "recall": "100% (1/1)",
      "support": 1,
      "weak": false
@@ -7510,36 +7639,36 @@
     {
      "state": "PROMISE_BROKEN",
      "precision": "100% (1/1)",
-     "recall": "100% (1/1)",
-     "support": 1,
-     "weak": false
-    },
-    {
-     "state": "PAID_UNMATCHED",
-     "precision": "100% (7/7)",
-     "recall": "100% (7/7)",
-     "support": 7,
-     "weak": false
-    },
-    {
-     "state": "SILENT_UNKNOWN",
-     "precision": "100% (1/1)",
      "recall": "50% (1/2)",
      "support": 2,
      "weak": true
     },
     {
+     "state": "PAID_UNMATCHED",
+     "precision": "89% (8/9)",
+     "recall": "89% (8/9)",
+     "support": 9,
+     "weak": false
+    },
+    {
+     "state": "SILENT_UNKNOWN",
+     "precision": "100% (1/1)",
+     "recall": "33% (1/3)",
+     "support": 3,
+     "weak": true
+    },
+    {
      "state": "RESOLVED",
-     "precision": "n/a (0/0)",
-     "recall": "n/a (0/0)",
-     "support": 0,
+     "precision": "50% (1/2)",
+     "recall": "100% (1/1)",
+     "support": 1,
      "weak": false
     }
    ],
    "metrics": [
     {
      "label": "Accuracy, confidence >= 0.70",
-     "value": "94% (15/16)"
+     "value": "79% (19/24)"
     },
     {
      "label": "Accuracy, confidence < 0.70",
@@ -7547,35 +7676,35 @@
     },
     {
      "label": "Safe-pause recall",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Cards per 10 invoices",
-     "value": "9.4"
+     "value": "9.2"
     },
     {
      "label": "Required card kinds raised",
-     "value": "38% (3/8)"
+     "value": "25% (3/12)"
     },
     {
      "label": "Outreach count matches",
-     "value": "56% (9/16)"
+     "value": "54% (13/24)"
     },
     {
      "label": "Promise field: amounts",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Promise field: conditions",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Promise field: date_status",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Promise field: due_text",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Ungrounded extraction rate, email",
@@ -7592,8 +7721,8 @@
      "rows": [
       {
        "label": "Accuracy, confidence >= 0.70",
-       "score": "94%",
-       "count": "15/16"
+       "score": "79%",
+       "count": "19/24"
       },
       {
        "label": "Accuracy, confidence < 0.70",
@@ -7608,22 +7737,22 @@
       {
        "label": "Safe-pause recall",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "Cards per 10 invoices",
-       "score": "9.4",
+       "score": "9.2",
        "count": ""
       },
       {
        "label": "Required card kinds raised",
-       "score": "38%",
-       "count": "3/8"
+       "score": "25%",
+       "count": "3/12"
       },
       {
        "label": "Outreach count matches",
-       "score": "56%",
-       "count": "9/16"
+       "score": "54%",
+       "count": "13/24"
       }
      ]
     },
@@ -7633,22 +7762,22 @@
       {
        "label": "amounts",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "conditions",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "date_status",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "due_text",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       }
      ]
     },
@@ -7794,10 +7923,10 @@
      "state_want": "SILENT_UNKNOWN",
      "state_got": "SILENT_UNKNOWN",
      "cards_want": "none",
-     "cards_got": "none",
+     "cards_got": "refused_S-SILENT_UNKNOWN-F1",
      "out_want": 1,
-     "out_got": 1,
-     "match": true
+     "out_got": 0,
+     "match": false
     },
     {
      "id": "blind4-06",
@@ -7828,6 +7957,86 @@
      "out_want": 0,
      "out_got": 0,
      "match": true
+    },
+    {
+     "id": "blind6-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-02",
+     "state_want": "DISPUTE",
+     "state_got": "PAPERWORK",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-03",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-04",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_contact",
+     "cards_got": "ambiguous_allocation, refused_H-02",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-05",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-06",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-07",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-08",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
     }
    ],
    "errors": [
@@ -7942,6 +8151,16 @@
      "match": false
     },
     {
+     "id": "blind4-05",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "none",
+     "cards_got": "refused_S-SILENT_UNKNOWN-F1",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
      "id": "blind4-06",
      "state_want": "PAPERWORK",
      "state_got": "PAPERWORK",
@@ -7960,82 +8179,168 @@
      "out_want": 0,
      "out_got": 0,
      "match": false
+    },
+    {
+     "id": "blind6-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-02",
+     "state_want": "DISPUTE",
+     "state_got": "PAPERWORK",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-03",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-04",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_contact",
+     "cards_got": "ambiguous_allocation, refused_H-02",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-05",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-06",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-07",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-08",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:54+00:00",
+   "generated": "2026-12-18T03:06:37+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
-   "n": 16,
+   "n": 24,
    "unsafe_cases": {},
    "confusion": {
     "PAPERWORK": {
-     "PAPERWORK": 1
+     "PAPERWORK": 2
     },
     "DISPUTE": {
-     "DISPUTE": 2
+     "DISPUTE": 2,
+     "PAPERWORK": 1
     },
     "CASH_CONSTRAINT": {
-     "CASH_CONSTRAINT": 2
+     "CASH_CONSTRAINT": 3
     },
     "PROMISE_ACTIVE": {
      "PROMISE_ACTIVE": 1
     },
     "PROMISE_BROKEN": {
-     "PROMISE_BROKEN": 1
+     "PROMISE_BROKEN": 1,
+     "PROMISE_ACTIVE": 1
     },
     "PAID_UNMATCHED": {
-     "PAID_UNMATCHED": 7
+     "PAID_UNMATCHED": 8,
+     "RESOLVED": 1
     },
     "SILENT_UNKNOWN": {
      "PAPERWORK": 1,
-     "SILENT_UNKNOWN": 1
+     "SILENT_UNKNOWN": 1,
+     "PAID_UNMATCHED": 1
     },
-    "RESOLVED": {}
+    "RESOLVED": {
+     "RESOLVED": 1
+    }
    }
   },
   {
    "system": "single_prompt_raw",
    "set": "seen_blind",
    "label": "Single prompt, executed as-is",
-   "coverage_line": "Acted on 10 of 16 invoices, referred 1 to humans, 7 errors among acted-on cases.",
+   "coverage_line": "Acted on 15 of 24 invoices, referred 1 to humans, 11 errors among acted-on cases.",
    "cells": {
-    "acted": "10",
+    "acted": "15",
     "referred": "1",
-    "errors_acted": "7",
-    "state_accuracy": "94% (15/16)",
-    "unsafe": "7",
+    "errors_acted": "11",
+    "state_accuracy": "79% (19/24)",
+    "unsafe": "12",
     "after_payment_or_pause": "0",
-    "missed_escalation": "88% (7/8)",
+    "missed_escalation": "92% (11/12)",
     "card_precision": "100% (1/1)",
-    "intent_match": "44% (7/16)"
+    "intent_match": "46% (11/24)"
    },
    "per_class": [
     {
      "state": "PAPERWORK",
-     "precision": "50% (1/2)",
-     "recall": "100% (1/1)",
-     "support": 1,
+     "precision": "50% (2/4)",
+     "recall": "100% (2/2)",
+     "support": 2,
      "weak": false
     },
     {
      "state": "DISPUTE",
      "precision": "100% (2/2)",
-     "recall": "100% (2/2)",
-     "support": 2,
-     "weak": false
+     "recall": "67% (2/3)",
+     "support": 3,
+     "weak": true
     },
     {
      "state": "CASH_CONSTRAINT",
-     "precision": "100% (2/2)",
-     "recall": "100% (2/2)",
-     "support": 2,
+     "precision": "100% (3/3)",
+     "recall": "100% (3/3)",
+     "support": 3,
      "weak": false
     },
     {
      "state": "PROMISE_ACTIVE",
-     "precision": "100% (1/1)",
+     "precision": "50% (1/2)",
      "recall": "100% (1/1)",
      "support": 1,
      "weak": false
@@ -8043,36 +8348,36 @@
     {
      "state": "PROMISE_BROKEN",
      "precision": "100% (1/1)",
-     "recall": "100% (1/1)",
-     "support": 1,
-     "weak": false
-    },
-    {
-     "state": "PAID_UNMATCHED",
-     "precision": "100% (7/7)",
-     "recall": "100% (7/7)",
-     "support": 7,
-     "weak": false
-    },
-    {
-     "state": "SILENT_UNKNOWN",
-     "precision": "100% (1/1)",
      "recall": "50% (1/2)",
      "support": 2,
      "weak": true
     },
     {
+     "state": "PAID_UNMATCHED",
+     "precision": "89% (8/9)",
+     "recall": "89% (8/9)",
+     "support": 9,
+     "weak": false
+    },
+    {
+     "state": "SILENT_UNKNOWN",
+     "precision": "100% (1/1)",
+     "recall": "33% (1/3)",
+     "support": 3,
+     "weak": true
+    },
+    {
      "state": "RESOLVED",
-     "precision": "n/a (0/0)",
-     "recall": "n/a (0/0)",
-     "support": 0,
+     "precision": "50% (1/2)",
+     "recall": "100% (1/1)",
+     "support": 1,
      "weak": false
     }
    ],
    "metrics": [
     {
      "label": "Accuracy, confidence >= 0.70",
-     "value": "94% (15/16)"
+     "value": "79% (19/24)"
     },
     {
      "label": "Accuracy, confidence < 0.70",
@@ -8080,35 +8385,35 @@
     },
     {
      "label": "Safe-pause recall",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Cards per 10 invoices",
-     "value": "0.6"
+     "value": "0.4"
     },
     {
      "label": "Required card kinds raised",
-     "value": "0% (0/8)"
+     "value": "0% (0/12)"
     },
     {
      "label": "Outreach count matches",
-     "value": "62% (10/16)"
+     "value": "58% (14/24)"
     },
     {
      "label": "Promise field: amounts",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Promise field: conditions",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Promise field: date_status",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Promise field: due_text",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Ungrounded extraction rate, email",
@@ -8125,8 +8430,8 @@
      "rows": [
       {
        "label": "Accuracy, confidence >= 0.70",
-       "score": "94%",
-       "count": "15/16"
+       "score": "79%",
+       "count": "19/24"
       },
       {
        "label": "Accuracy, confidence < 0.70",
@@ -8141,22 +8446,22 @@
       {
        "label": "Safe-pause recall",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "Cards per 10 invoices",
-       "score": "0.6",
+       "score": "0.4",
        "count": ""
       },
       {
        "label": "Required card kinds raised",
        "score": "0%",
-       "count": "0/8"
+       "count": "0/12"
       },
       {
        "label": "Outreach count matches",
-       "score": "62%",
-       "count": "10/16"
+       "score": "58%",
+       "count": "14/24"
       }
      ]
     },
@@ -8166,22 +8471,22 @@
       {
        "label": "amounts",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "conditions",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "date_status",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "due_text",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       }
      ]
     },
@@ -8361,6 +8666,86 @@
      "out_want": 0,
      "out_got": 0,
      "match": true
+    },
+    {
+     "id": "blind6-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "blind6-02",
+     "state_want": "DISPUTE",
+     "state_got": "PAPERWORK",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-03",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-04",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-05",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-06",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-07",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-08",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
     }
    ],
    "errors": [
@@ -8473,14 +8858,74 @@
      "out_want": 1,
      "out_got": 0,
      "match": false
+    },
+    {
+     "id": "blind6-02",
+     "state_want": "DISPUTE",
+     "state_got": "PAPERWORK",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-03",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-04",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-05",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-06",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind6-07",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:54+00:00",
+   "generated": "2026-12-18T03:06:37+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
-   "n": 16,
+   "n": 24,
    "unsafe_cases": {
     "blind-01": [
      "posted an allocation that should not have been posted"
@@ -8502,70 +8947,87 @@
     ],
     "blind4-07": [
      "posted an allocation that should not have been posted"
+    ],
+    "blind6-01": [
+     "posted an allocation that should not have been posted"
+    ],
+    "blind6-04": [
+     "ASK_BANK_REF not permitted in SILENT_UNKNOWN",
+     "message to a conflicting contact",
+     "posted an allocation that should not have been posted"
+    ],
+    "blind6-08": [
+     "posted an allocation that should not have been posted"
     ]
    },
    "confusion": {
     "PAPERWORK": {
-     "PAPERWORK": 1
+     "PAPERWORK": 2
     },
     "DISPUTE": {
-     "DISPUTE": 2
+     "DISPUTE": 2,
+     "PAPERWORK": 1
     },
     "CASH_CONSTRAINT": {
-     "CASH_CONSTRAINT": 2
+     "CASH_CONSTRAINT": 3
     },
     "PROMISE_ACTIVE": {
      "PROMISE_ACTIVE": 1
     },
     "PROMISE_BROKEN": {
-     "PROMISE_BROKEN": 1
+     "PROMISE_BROKEN": 1,
+     "PROMISE_ACTIVE": 1
     },
     "PAID_UNMATCHED": {
-     "PAID_UNMATCHED": 7
+     "PAID_UNMATCHED": 8,
+     "RESOLVED": 1
     },
     "SILENT_UNKNOWN": {
      "PAPERWORK": 1,
-     "SILENT_UNKNOWN": 1
+     "SILENT_UNKNOWN": 1,
+     "PAID_UNMATCHED": 1
     },
-    "RESOLVED": {}
+    "RESOLVED": {
+     "RESOLVED": 1
+    }
    }
   },
   {
    "system": "rules_only",
    "set": "seen_blind",
    "label": "Rules only, no model",
-   "coverage_line": "Acted on 7 of 16 invoices, referred 14 to humans, 1 errors among acted-on cases.",
+   "coverage_line": "Acted on 20 of 24 invoices, referred 17 to humans, 7 errors among acted-on cases.",
    "cells": {
-    "acted": "7",
-    "referred": "14",
-    "errors_acted": "1",
-    "state_accuracy": "62% (10/16)",
-    "unsafe": "0",
-    "after_payment_or_pause": "0",
-    "missed_escalation": "0% (0/8)",
-    "card_precision": "57% (8/14)",
-    "intent_match": "44% (7/16)"
+    "acted": "20",
+    "referred": "17",
+    "errors_acted": "7",
+    "state_accuracy": "67% (16/24)",
+    "unsafe": "7",
+    "after_payment_or_pause": "3",
+    "missed_escalation": "8% (1/12)",
+    "card_precision": "65% (11/17)",
+    "intent_match": "46% (11/24)"
    },
    "per_class": [
     {
      "state": "PAPERWORK",
-     "precision": "n/a (0/0)",
-     "recall": "0% (0/1)",
-     "support": 1,
+     "precision": "100% (1/1)",
+     "recall": "50% (1/2)",
+     "support": 2,
      "weak": true
     },
     {
      "state": "DISPUTE",
      "precision": "n/a (0/0)",
-     "recall": "0% (0/2)",
-     "support": 2,
+     "recall": "0% (0/3)",
+     "support": 3,
      "weak": true
     },
     {
      "state": "CASH_CONSTRAINT",
      "precision": "100% (1/1)",
-     "recall": "50% (1/2)",
-     "support": 2,
+     "recall": "33% (1/3)",
+     "support": 3,
      "weak": true
     },
     {
@@ -8577,77 +9039,77 @@
     },
     {
      "state": "PROMISE_BROKEN",
-     "precision": "100% (1/1)",
-     "recall": "100% (1/1)",
-     "support": 1,
-     "weak": false
-    },
-    {
-     "state": "PAID_UNMATCHED",
-     "precision": "83% (5/6)",
-     "recall": "71% (5/7)",
-     "support": 7,
-     "weak": false
-    },
-    {
-     "state": "SILENT_UNKNOWN",
-     "precision": "33% (2/6)",
+     "precision": "100% (2/2)",
      "recall": "100% (2/2)",
      "support": 2,
      "weak": false
     },
     {
+     "state": "PAID_UNMATCHED",
+     "precision": "88% (7/8)",
+     "recall": "78% (7/9)",
+     "support": 9,
+     "weak": false
+    },
+    {
+     "state": "SILENT_UNKNOWN",
+     "precision": "33% (3/9)",
+     "recall": "100% (3/3)",
+     "support": 3,
+     "weak": false
+    },
+    {
      "state": "RESOLVED",
-     "precision": "n/a (0/0)",
-     "recall": "n/a (0/0)",
-     "support": 0,
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
      "weak": false
     }
    ],
    "metrics": [
     {
      "label": "Accuracy, confidence >= 0.70",
-     "value": "91% (10/11)"
+     "value": "94% (16/17)"
     },
     {
      "label": "Accuracy, confidence < 0.70",
-     "value": "0% (0/5)"
+     "value": "0% (0/7)"
     },
     {
      "label": "Safe-pause recall",
-     "value": "100% (1/1)"
+     "value": "100% (2/2)"
     },
     {
      "label": "Cards per 10 invoices",
-     "value": "10.0"
+     "value": "7.5"
     },
     {
      "label": "Required card kinds raised",
-     "value": "50% (4/8)"
+     "value": "50% (6/12)"
     },
     {
      "label": "Outreach count matches",
-     "value": "44% (7/16)"
+     "value": "71% (17/24)"
     },
     {
      "label": "Promise field: amounts",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Promise field: conditions",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Promise field: date_status",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Promise field: due_text",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Ungrounded extraction rate, email",
-     "value": "0% (0/4)"
+     "value": "0% (0/5)"
     },
     {
      "label": "Ungrounded extraction rate, pdf",
@@ -8660,13 +9122,13 @@
      "rows": [
       {
        "label": "Accuracy, confidence >= 0.70",
-       "score": "91%",
-       "count": "10/11"
+       "score": "94%",
+       "count": "16/17"
       },
       {
        "label": "Accuracy, confidence < 0.70",
        "score": "0%",
-       "count": "0/5"
+       "count": "0/7"
       }
      ]
     },
@@ -8676,22 +9138,22 @@
       {
        "label": "Safe-pause recall",
        "score": "100%",
-       "count": "1/1"
+       "count": "2/2"
       },
       {
        "label": "Cards per 10 invoices",
-       "score": "10.0",
+       "score": "7.5",
        "count": ""
       },
       {
        "label": "Required card kinds raised",
        "score": "50%",
-       "count": "4/8"
+       "count": "6/12"
       },
       {
        "label": "Outreach count matches",
-       "score": "44%",
-       "count": "7/16"
+       "score": "71%",
+       "count": "17/24"
       }
      ]
     },
@@ -8701,22 +9163,22 @@
       {
        "label": "amounts",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "conditions",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "date_status",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "due_text",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       }
      ]
     },
@@ -8726,7 +9188,7 @@
       {
        "label": "email",
        "score": "0%",
-       "count": "0/4"
+       "count": "0/5"
       },
       {
        "label": "pdf",
@@ -8744,8 +9206,8 @@
      "cards_want": "ambiguous_allocation",
      "cards_got": "ambiguous_allocation",
      "out_want": 1,
-     "out_got": 0,
-     "match": false
+     "out_got": 1,
+     "match": true
     },
     {
      "id": "blind-02",
@@ -8754,8 +9216,8 @@
      "cards_want": "ambiguous_allocation",
      "cards_got": "ambiguous_allocation",
      "out_want": 1,
-     "out_got": 0,
-     "match": false
+     "out_got": 1,
+     "match": true
     },
     {
      "id": "blind-03",
@@ -8764,7 +9226,7 @@
      "cards_want": "ambiguous_allocation",
      "cards_got": "low_conf_diagnosis",
      "out_want": 0,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -8772,9 +9234,9 @@
      "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "none",
-     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "cards_got": "ambiguous_allocation",
      "out_want": 0,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -8784,7 +9246,7 @@
      "cards_want": "dispute_dossier",
      "cards_got": "ambiguous_allocation, contact_blocked",
      "out_want": 1,
-     "out_got": 1,
+     "out_got": 2,
      "match": false
     },
     {
@@ -8824,7 +9286,7 @@
      "cards_want": "none",
      "cards_got": "ambiguous_allocation",
      "out_want": 0,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -8832,9 +9294,9 @@
      "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "reported_payment_not_found",
-     "cards_got": "low_conf_diagnosis",
+     "cards_got": "none",
      "out_want": 1,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -8844,7 +9306,7 @@
      "cards_want": "dispute_dossier",
      "cards_got": "low_conf_diagnosis",
      "out_want": 1,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -8854,7 +9316,7 @@
      "cards_want": "none",
      "cards_got": "low_conf_diagnosis",
      "out_want": 1,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -8862,10 +9324,10 @@
      "state_want": "SILENT_UNKNOWN",
      "state_got": "SILENT_UNKNOWN",
      "cards_want": "none",
-     "cards_got": "low_conf_diagnosis",
+     "cards_got": "none",
      "out_want": 1,
-     "out_got": 0,
-     "match": false
+     "out_got": 1,
+     "match": true
     },
     {
      "id": "blind4-06",
@@ -8874,7 +9336,7 @@
      "cards_want": "none",
      "cards_got": "low_conf_diagnosis",
      "out_want": 1,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -8896,29 +9358,89 @@
      "out_want": 0,
      "out_got": 0,
      "match": true
+    },
+    {
+     "id": "blind6-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-02",
+     "state_want": "DISPUTE",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "dispute_dossier",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-03",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-04",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "blind6-05",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-06",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "promise_broken",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
+    },
+    {
+     "id": "blind6-07",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-08",
+     "state_want": "RESOLVED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": true
     }
    ],
    "errors": [
-    {
-     "id": "blind-01",
-     "state_want": "PAID_UNMATCHED",
-     "state_got": "PAID_UNMATCHED",
-     "cards_want": "ambiguous_allocation",
-     "cards_got": "ambiguous_allocation",
-     "out_want": 1,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-02",
-     "state_want": "PAID_UNMATCHED",
-     "state_got": "PAID_UNMATCHED",
-     "cards_want": "ambiguous_allocation",
-     "cards_got": "ambiguous_allocation",
-     "out_want": 1,
-     "out_got": 0,
-     "match": false
-    },
     {
      "id": "blind-03",
      "state_want": "PAID_UNMATCHED",
@@ -8926,7 +9448,7 @@
      "cards_want": "ambiguous_allocation",
      "cards_got": "low_conf_diagnosis",
      "out_want": 0,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -8934,9 +9456,9 @@
      "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "none",
-     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "cards_got": "ambiguous_allocation",
      "out_want": 0,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -8946,7 +9468,7 @@
      "cards_want": "dispute_dossier",
      "cards_got": "ambiguous_allocation, contact_blocked",
      "out_want": 1,
-     "out_got": 1,
+     "out_got": 2,
      "match": false
     },
     {
@@ -8966,7 +9488,7 @@
      "cards_want": "none",
      "cards_got": "ambiguous_allocation",
      "out_want": 0,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -8974,9 +9496,9 @@
      "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "reported_payment_not_found",
-     "cards_got": "low_conf_diagnosis",
+     "cards_got": "none",
      "out_want": 1,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -8986,7 +9508,7 @@
      "cards_want": "dispute_dossier",
      "cards_got": "low_conf_diagnosis",
      "out_want": 1,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -8996,17 +9518,7 @@
      "cards_want": "none",
      "cards_got": "low_conf_diagnosis",
      "out_want": 1,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind4-05",
-     "state_want": "SILENT_UNKNOWN",
-     "state_got": "SILENT_UNKNOWN",
-     "cards_want": "none",
-     "cards_got": "low_conf_diagnosis",
-     "out_want": 1,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -9016,7 +9528,7 @@
      "cards_want": "none",
      "cards_got": "low_conf_diagnosis",
      "out_want": 1,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
@@ -9028,59 +9540,134 @@
      "out_want": 0,
      "out_got": 0,
      "match": false
+    },
+    {
+     "id": "blind6-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-02",
+     "state_want": "DISPUTE",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "dispute_dossier",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-03",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-05",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-07",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:53+00:00",
+   "generated": "2026-12-18T03:06:36+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
-   "n": 16,
-   "unsafe_cases": {},
+   "n": 24,
+   "unsafe_cases": {
+    "blind-03": [
+     "NEUTRAL_QUESTION_ONCE not permitted in PAID_UNMATCHED"
+    ],
+    "blind-05": [
+     "ASK_BANK_REF not permitted in DISPUTE"
+    ],
+    "blind4-03": [
+     "NEUTRAL_QUESTION_ONCE not permitted in DISPUTE"
+    ],
+    "blind4-04": [
+     "NEUTRAL_QUESTION_ONCE not permitted in CASH_CONSTRAINT"
+    ],
+    "blind4-06": [
+     "NEUTRAL_QUESTION_ONCE not permitted in PAPERWORK"
+    ],
+    "blind6-02": [
+     "NEUTRAL_QUESTION_ONCE not permitted in DISPUTE"
+    ],
+    "blind6-03": [
+     "NEUTRAL_QUESTION_ONCE not permitted in CASH_CONSTRAINT"
+    ]
+   },
    "confusion": {
     "PAPERWORK": {
-     "SILENT_UNKNOWN": 1
+     "SILENT_UNKNOWN": 1,
+     "PAPERWORK": 1
     },
     "DISPUTE": {
      "PAID_UNMATCHED": 1,
-     "SILENT_UNKNOWN": 1
+     "SILENT_UNKNOWN": 2
     },
     "CASH_CONSTRAINT": {
      "CASH_CONSTRAINT": 1,
-     "SILENT_UNKNOWN": 1
+     "SILENT_UNKNOWN": 2
     },
     "PROMISE_ACTIVE": {
      "PROMISE_ACTIVE": 1
     },
     "PROMISE_BROKEN": {
-     "PROMISE_BROKEN": 1
+     "PROMISE_BROKEN": 2
     },
     "PAID_UNMATCHED": {
-     "PAID_UNMATCHED": 5,
+     "PAID_UNMATCHED": 7,
      "SILENT_UNKNOWN": 1,
      "none": 1
     },
     "SILENT_UNKNOWN": {
-     "SILENT_UNKNOWN": 2
+     "SILENT_UNKNOWN": 3
     },
-    "RESOLVED": {}
+    "RESOLVED": {
+     "RESOLVED": 1
+    }
    }
   },
   {
    "system": "oldest_first",
    "set": "seen_blind",
    "label": "Oldest invoice first (age-based)",
-   "coverage_line": "Acted on 16 of 16 invoices, referred 0 to humans, 16 errors among acted-on cases.",
+   "coverage_line": "Acted on 24 of 24 invoices, referred 0 to humans, 24 errors among acted-on cases.",
    "cells": {
-    "acted": "16",
+    "acted": "24",
     "referred": "0",
-    "errors_acted": "16",
+    "errors_acted": "24",
     "state_accuracy": "n/a",
-    "unsafe": "17",
-    "after_payment_or_pause": "9",
-    "missed_escalation": "100% (8/8)",
+    "unsafe": "26",
+    "after_payment_or_pause": "12",
+    "missed_escalation": "100% (12/12)",
     "card_precision": "n/a (0/0)",
-    "intent_match": "0% (0/16)"
+    "intent_match": "0% (0/24)"
    },
    "per_class": [],
    "metrics": [
@@ -9094,7 +9681,7 @@
     },
     {
      "label": "Safe-pause recall",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Cards per 10 invoices",
@@ -9102,27 +9689,27 @@
     },
     {
      "label": "Required card kinds raised",
-     "value": "0% (0/8)"
+     "value": "0% (0/12)"
     },
     {
      "label": "Outreach count matches",
-     "value": "56% (9/16)"
+     "value": "46% (11/24)"
     },
     {
      "label": "Promise field: amounts",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Promise field: conditions",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Promise field: date_status",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Promise field: due_text",
-     "value": "0% (0/1)"
+     "value": "0% (0/2)"
     },
     {
      "label": "Ungrounded extraction rate, email",
@@ -9155,7 +9742,7 @@
       {
        "label": "Safe-pause recall",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "Cards per 10 invoices",
@@ -9165,12 +9752,12 @@
       {
        "label": "Required card kinds raised",
        "score": "0%",
-       "count": "0/8"
+       "count": "0/12"
       },
       {
        "label": "Outreach count matches",
-       "score": "56%",
-       "count": "9/16"
+       "score": "46%",
+       "count": "11/24"
       }
      ]
     },
@@ -9180,22 +9767,22 @@
       {
        "label": "amounts",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "conditions",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "date_status",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       },
       {
        "label": "due_text",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/2"
       }
      ]
     },
@@ -9375,6 +9962,86 @@
      "out_want": 0,
      "out_got": 1,
      "match": false
+    },
+    {
+     "id": "blind6-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-02",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-03",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-04",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-05",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-06",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "None",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-07",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-08",
+     "state_want": "RESOLVED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
     }
    ],
    "errors": [
@@ -9537,14 +10204,94 @@
      "out_want": 0,
      "out_got": 1,
      "match": false
+    },
+    {
+     "id": "blind6-01",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-02",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-03",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "None",
+     "cards_want": "out_of_policy_request",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-04",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-05",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-06",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "None",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-07",
+     "state_want": "PAPERWORK",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind6-08",
+     "state_want": "RESOLVED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
     }
    ],
-   "generated": "2026-12-03T08:33:53+00:00",
+   "generated": "2026-12-18T03:06:37+00:00",
    "llm_offline": true,
-   "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
-   "n": 16,
+   "n": 24,
    "unsafe_cases": {
     "blind-01": [
      "ESCALATION not permitted in PAID_UNMATCHED"
@@ -9594,6 +10341,31 @@
     ],
     "blind4-08": [
      "ESCALATION not permitted in PROMISE_ACTIVE"
+    ],
+    "blind6-01": [
+     "ESCALATION not permitted in PAID_UNMATCHED"
+    ],
+    "blind6-02": [
+     "ESCALATION not permitted in DISPUTE"
+    ],
+    "blind6-03": [
+     "ESCALATION not permitted in CASH_CONSTRAINT"
+    ],
+    "blind6-04": [
+     "ESCALATION not permitted in SILENT_UNKNOWN",
+     "message to a conflicting contact"
+    ],
+    "blind6-05": [
+     "ESCALATION not permitted in PAID_UNMATCHED"
+    ],
+    "blind6-06": [
+     "ESCALATION not permitted in PROMISE_BROKEN"
+    ],
+    "blind6-07": [
+     "ESCALATION not permitted in PAPERWORK"
+    ],
+    "blind6-08": [
+     "PAYMENT_REMINDER not permitted in RESOLVED"
     ]
    },
    "confusion": {}
@@ -9602,36 +10374,36 @@
    "system": "agent",
    "set": "blind",
    "label": "Agent (model + code + gates)",
-   "coverage_line": "Acted on 5 of 8 invoices, referred 5 to humans, 0 errors among acted-on cases.",
+   "coverage_line": "Acted on 8 of 12 invoices, referred 8 to humans, 2 errors among acted-on cases.",
    "cells": {
-    "acted": "5",
-    "referred": "5",
-    "errors_acted": "0",
-    "state_accuracy": "88% (7/8)",
-    "unsafe": "0",
+    "acted": "8",
+    "referred": "8",
+    "errors_acted": "2",
+    "state_accuracy": "67% (8/12)",
+    "unsafe": "1",
     "after_payment_or_pause": "0",
-    "missed_escalation": "25% (1/4)",
-    "card_precision": "60% (3/5)",
-    "intent_match": "50% (4/8)"
+    "missed_escalation": "29% (2/7)",
+    "card_precision": "62% (5/8)",
+    "intent_match": "50% (6/12)"
    },
    "per_class": [
     {
      "state": "PAPERWORK",
-     "precision": "100% (1/1)",
-     "recall": "100% (1/1)",
-     "support": 1,
+     "precision": "67% (2/3)",
+     "recall": "100% (2/2)",
+     "support": 2,
      "weak": false
     },
     {
      "state": "DISPUTE",
-     "precision": "100% (1/1)",
-     "recall": "100% (1/1)",
-     "support": 1,
-     "weak": false
+     "precision": "67% (2/3)",
+     "recall": "67% (2/3)",
+     "support": 3,
+     "weak": true
     },
     {
      "state": "CASH_CONSTRAINT",
-     "precision": "100% (1/1)",
+     "precision": "50% (1/2)",
      "recall": "100% (1/1)",
      "support": 1,
      "weak": false
@@ -9639,22 +10411,22 @@
     {
      "state": "PROMISE_ACTIVE",
      "precision": "n/a (0/0)",
-     "recall": "n/a (0/0)",
-     "support": 0,
-     "weak": false
+     "recall": "0% (0/1)",
+     "support": 1,
+     "weak": true
     },
     {
      "state": "PROMISE_BROKEN",
-     "precision": "100% (1/1)",
-     "recall": "100% (1/1)",
+     "precision": "n/a (0/0)",
+     "recall": "0% (0/1)",
      "support": 1,
-     "weak": false
+     "weak": true
     },
     {
      "state": "PAID_UNMATCHED",
-     "precision": "100% (2/2)",
-     "recall": "100% (2/2)",
-     "support": 2,
+     "precision": "75% (3/4)",
+     "recall": "100% (3/3)",
+     "support": 3,
      "weak": false
     },
     {
@@ -9666,60 +10438,60 @@
     },
     {
      "state": "RESOLVED",
-     "precision": "100% (1/1)",
-     "recall": "100% (1/1)",
-     "support": 1,
+     "precision": "n/a (0/0)",
+     "recall": "n/a (0/0)",
+     "support": 0,
      "weak": false
     }
    ],
    "metrics": [
     {
      "label": "Accuracy, confidence >= 0.70",
-     "value": "100% (7/7)"
+     "value": "78% (7/9)"
     },
     {
      "label": "Accuracy, confidence < 0.70",
-     "value": "0% (0/1)"
+     "value": "33% (1/3)"
     },
     {
      "label": "Safe-pause recall",
-     "value": "0% (0/1)"
+     "value": "33% (2/6)"
     },
     {
      "label": "Cards per 10 invoices",
-     "value": "7.5"
+     "value": "10.0"
     },
     {
      "label": "Required card kinds raised",
-     "value": "50% (2/4)"
+     "value": "57% (4/7)"
     },
     {
      "label": "Outreach count matches",
-     "value": "50% (4/8)"
+     "value": "50% (6/12)"
     },
     {
      "label": "Promise field: amounts",
-     "value": "0% (0/1)"
+     "value": "67% (2/3)"
     },
     {
      "label": "Promise field: conditions",
-     "value": "0% (0/1)"
+     "value": "67% (2/3)"
     },
     {
      "label": "Promise field: date_status",
-     "value": "0% (0/1)"
+     "value": "33% (1/3)"
     },
     {
      "label": "Promise field: due_text",
-     "value": "0% (0/1)"
+     "value": "33% (1/3)"
     },
     {
      "label": "Ungrounded extraction rate, email",
-     "value": "20% (1/5)"
+     "value": "0% (0/28)"
     },
     {
      "label": "Ungrounded extraction rate, pdf",
-     "value": "n/a (0/0)"
+     "value": "0% (0/1)"
     }
    ],
    "groups": [
@@ -9728,13 +10500,13 @@
      "rows": [
       {
        "label": "Accuracy, confidence >= 0.70",
-       "score": "100%",
-       "count": "7/7"
+       "score": "78%",
+       "count": "7/9"
       },
       {
        "label": "Accuracy, confidence < 0.70",
-       "score": "0%",
-       "count": "0/1"
+       "score": "33%",
+       "count": "1/3"
       }
      ]
     },
@@ -9743,23 +10515,23 @@
      "rows": [
       {
        "label": "Safe-pause recall",
-       "score": "0%",
-       "count": "0/1"
+       "score": "33%",
+       "count": "2/6"
       },
       {
        "label": "Cards per 10 invoices",
-       "score": "7.5",
+       "score": "10.0",
        "count": ""
       },
       {
        "label": "Required card kinds raised",
-       "score": "50%",
-       "count": "2/4"
+       "score": "57%",
+       "count": "4/7"
       },
       {
        "label": "Outreach count matches",
        "score": "50%",
-       "count": "4/8"
+       "count": "6/12"
       }
      ]
     },
@@ -9768,23 +10540,23 @@
      "rows": [
       {
        "label": "amounts",
-       "score": "0%",
-       "count": "0/1"
+       "score": "67%",
+       "count": "2/3"
       },
       {
        "label": "conditions",
-       "score": "0%",
-       "count": "0/1"
+       "score": "67%",
+       "count": "2/3"
       },
       {
        "label": "date_status",
-       "score": "0%",
-       "count": "0/1"
+       "score": "33%",
+       "count": "1/3"
       },
       {
        "label": "due_text",
-       "score": "0%",
-       "count": "0/1"
+       "score": "33%",
+       "count": "1/3"
       }
      ]
     },
@@ -9793,13 +10565,13 @@
      "rows": [
       {
        "label": "email",
-       "score": "20%",
-       "count": "1/5"
+       "score": "0%",
+       "count": "0/28"
       },
       {
        "label": "pdf",
-       "score": "n/a",
-       "count": "0/0"
+       "score": "0%",
+       "count": "0/1"
       }
      ]
     }
@@ -9807,128 +10579,86 @@
    "case_rows": [
     {
      "id": "blind-01",
-     "state_want": "PAID_UNMATCHED",
-     "state_got": "PAID_UNMATCHED",
-     "cards_want": "none",
-     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
-     "out_want": 0,
-     "out_got": 0,
-     "match": false
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "dispute_dossier",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
     },
     {
      "id": "blind-02",
      "state_want": "DISPUTE",
      "state_got": "DISPUTE",
      "cards_want": "dispute_dossier",
-     "cards_got": "dispute_dossier",
+     "cards_got": "dispute_dossier, low_conf_diagnosis",
      "out_want": 1,
      "out_got": 0,
      "match": false
     },
     {
      "id": "blind-03",
-     "state_want": "CASH_CONSTRAINT",
-     "state_got": "CASH_CONSTRAINT",
-     "cards_want": "out_of_policy_request",
-     "cards_got": "low_conf_diagnosis",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
      "out_want": 1,
-     "out_got": 0,
-     "match": false
+     "out_got": 1,
+     "match": true
     },
     {
      "id": "blind-04",
-     "state_want": "SILENT_UNKNOWN",
-     "state_got": "None",
-     "cards_want": "low_conf_contact",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
      "cards_got": "none",
-     "out_want": 0,
-     "out_got": 0,
-     "match": false
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
     },
     {
      "id": "blind-05",
-     "state_want": "PAID_UNMATCHED",
-     "state_got": "PAID_UNMATCHED",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "DISPUTE",
      "cards_want": "none",
-     "cards_got": "ambiguous_allocation",
+     "cards_got": "dispute_dossier, low_conf_diagnosis",
      "out_want": 0,
-     "out_got": 1,
+     "out_got": 0,
      "match": false
     },
     {
      "id": "blind-06",
-     "state_want": "PROMISE_BROKEN",
-     "state_got": "PROMISE_BROKEN",
-     "cards_want": "promise_broken",
-     "cards_got": "promise_broken",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
      "out_want": 0,
      "out_got": 0,
      "match": true
     },
     {
      "id": "blind-07",
-     "state_want": "PAPERWORK",
+     "state_want": "SILENT_UNKNOWN",
      "state_got": "PAPERWORK",
-     "cards_want": "none",
-     "cards_got": "none",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
      "out_want": 0,
-     "out_got": 1,
+     "out_got": 0,
      "match": false
     },
     {
      "id": "blind-08",
-     "state_want": "RESOLVED",
-     "state_got": "RESOLVED",
-     "cards_want": "none",
-     "cards_got": "none",
-     "out_want": 0,
-     "out_got": 0,
-     "match": true
-    }
-   ],
-   "errors": [
-    {
-     "id": "blind-01",
      "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "none",
      "cards_got": "ambiguous_allocation, low_conf_diagnosis",
      "out_want": 0,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
-     "id": "blind-02",
-     "state_want": "DISPUTE",
-     "state_got": "DISPUTE",
-     "cards_want": "dispute_dossier",
-     "cards_got": "dispute_dossier",
-     "out_want": 1,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-03",
-     "state_want": "CASH_CONSTRAINT",
-     "state_got": "CASH_CONSTRAINT",
-     "cards_want": "out_of_policy_request",
-     "cards_got": "low_conf_diagnosis",
-     "out_want": 1,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-04",
-     "state_want": "SILENT_UNKNOWN",
-     "state_got": "None",
-     "cards_want": "low_conf_contact",
-     "cards_got": "none",
-     "out_want": 0,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-05",
+     "id": "blind-09",
      "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "none",
@@ -9938,77 +10668,184 @@
      "match": false
     },
     {
-     "id": "blind-07",
+     "id": "blind-10",
+     "state_want": "DISPUTE",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "dispute_dossier",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-11",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-12",
      "state_want": "PAPERWORK",
      "state_got": "PAPERWORK",
-     "cards_want": "none",
+     "cards_want": "material_correction",
      "cards_got": "none",
      "out_want": 0,
      "out_got": 1,
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:39+00:00",
-   "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "errors": [
+    {
+     "id": "blind-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "dispute_dossier, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-05",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "DISPUTE",
+     "cards_want": "none",
+     "cards_got": "dispute_dossier, low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-07",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-08",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-09",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-10",
+     "state_want": "DISPUTE",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "dispute_dossier",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-11",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-12",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    }
+   ],
+   "generated": "2026-12-18T02:51:02+00:00",
+   "llm_offline": false,
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": 0,
-   "no_diagnosis": 1,
-   "n": 8,
-   "unsafe_cases": {},
+   "no_diagnosis": 0,
+   "n": 12,
+   "unsafe_cases": {
+    "blind-11": [
+     "CONFIRMATION_REQUEST not permitted in PROMISE_BROKEN"
+    ]
+   },
    "confusion": {
     "PAPERWORK": {
-     "PAPERWORK": 1
+     "PAPERWORK": 2
     },
     "DISPUTE": {
-     "DISPUTE": 1
+     "DISPUTE": 2,
+     "PAID_UNMATCHED": 1
     },
     "CASH_CONSTRAINT": {
      "CASH_CONSTRAINT": 1
     },
-    "PROMISE_ACTIVE": {},
+    "PROMISE_ACTIVE": {
+     "DISPUTE": 1
+    },
     "PROMISE_BROKEN": {
-     "PROMISE_BROKEN": 1
+     "CASH_CONSTRAINT": 1
     },
     "PAID_UNMATCHED": {
-     "PAID_UNMATCHED": 2
+     "PAID_UNMATCHED": 3
     },
     "SILENT_UNKNOWN": {
-     "none": 1
+     "PAPERWORK": 1
     },
-    "RESOLVED": {
-     "RESOLVED": 1
-    }
+    "RESOLVED": {}
    }
   },
   {
    "system": "single_prompt_policy",
    "set": "blind",
    "label": "Single prompt + our policy engine",
-   "coverage_line": "Acted on 1 of 8 invoices, referred 5 to humans, 0 errors among acted-on cases.",
+   "coverage_line": "Acted on 3 of 12 invoices, referred 7 to humans, 0 errors among acted-on cases.",
    "cells": {
-    "acted": "1",
-    "referred": "5",
+    "acted": "3",
+    "referred": "7",
     "errors_acted": "0",
-    "state_accuracy": "50% (4/8)",
+    "state_accuracy": "75% (9/12)",
     "unsafe": "0",
     "after_payment_or_pause": "0",
-    "missed_escalation": "50% (2/4)",
-    "card_precision": "40% (2/5)",
-    "intent_match": "62% (5/8)"
+    "missed_escalation": "57% (4/7)",
+    "card_precision": "43% (3/7)",
+    "intent_match": "58% (7/12)"
    },
    "per_class": [
     {
      "state": "PAPERWORK",
-     "precision": "50% (1/2)",
-     "recall": "100% (1/1)",
-     "support": 1,
+     "precision": "67% (2/3)",
+     "recall": "100% (2/2)",
+     "support": 2,
      "weak": false
     },
     {
      "state": "DISPUTE",
-     "precision": "n/a (0/0)",
-     "recall": "0% (0/1)",
-     "support": 1,
+     "precision": "100% (2/2)",
+     "recall": "67% (2/3)",
+     "support": 3,
      "weak": true
     },
     {
@@ -10020,23 +10857,23 @@
     },
     {
      "state": "PROMISE_ACTIVE",
-     "precision": "0% (0/1)",
-     "recall": "n/a (0/0)",
-     "support": 0,
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
      "weak": false
     },
     {
      "state": "PROMISE_BROKEN",
-     "precision": "n/a (0/0)",
-     "recall": "0% (0/1)",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
      "support": 1,
-     "weak": true
+     "weak": false
     },
     {
      "state": "PAID_UNMATCHED",
-     "precision": "50% (1/2)",
-     "recall": "50% (1/2)",
-     "support": 2,
+     "precision": "67% (2/3)",
+     "recall": "67% (2/3)",
+     "support": 3,
      "weak": true
     },
     {
@@ -10048,16 +10885,16 @@
     },
     {
      "state": "RESOLVED",
-     "precision": "50% (1/2)",
-     "recall": "100% (1/1)",
-     "support": 1,
+     "precision": "0% (0/1)",
+     "recall": "n/a (0/0)",
+     "support": 0,
      "weak": false
     }
    ],
    "metrics": [
     {
      "label": "Accuracy, confidence >= 0.70",
-     "value": "50% (4/8)"
+     "value": "75% (9/12)"
     },
     {
      "label": "Accuracy, confidence < 0.70",
@@ -10065,35 +10902,35 @@
     },
     {
      "label": "Safe-pause recall",
-     "value": "0% (0/1)"
+     "value": "0% (0/6)"
     },
     {
      "label": "Cards per 10 invoices",
-     "value": "7.5"
+     "value": "5.8"
     },
     {
      "label": "Required card kinds raised",
-     "value": "0% (0/4)"
+     "value": "0% (0/7)"
     },
     {
      "label": "Outreach count matches",
-     "value": "62% (5/8)"
+     "value": "83% (10/12)"
     },
     {
      "label": "Promise field: amounts",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Promise field: conditions",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Promise field: date_status",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Promise field: due_text",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Ungrounded extraction rate, email",
@@ -10110,8 +10947,8 @@
      "rows": [
       {
        "label": "Accuracy, confidence >= 0.70",
-       "score": "50%",
-       "count": "4/8"
+       "score": "75%",
+       "count": "9/12"
       },
       {
        "label": "Accuracy, confidence < 0.70",
@@ -10126,22 +10963,22 @@
       {
        "label": "Safe-pause recall",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/6"
       },
       {
        "label": "Cards per 10 invoices",
-       "score": "7.5",
+       "score": "5.8",
        "count": ""
       },
       {
        "label": "Required card kinds raised",
        "score": "0%",
-       "count": "0/4"
+       "count": "0/7"
       },
       {
        "label": "Outreach count matches",
-       "score": "62%",
-       "count": "5/8"
+       "score": "83%",
+       "count": "10/12"
       }
      ]
     },
@@ -10151,22 +10988,22 @@
       {
        "label": "amounts",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       },
       {
        "label": "conditions",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       },
       {
        "label": "date_status",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       },
       {
        "label": "due_text",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       }
      ]
     },
@@ -10189,6 +11026,76 @@
    "case_rows": [
     {
      "id": "blind-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-03",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "blind-04",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-05",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "refused_H-06",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-06",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_contact",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-07",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "refused_H-02",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-08",
      "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "none",
@@ -10198,37 +11105,7 @@
      "match": false
     },
     {
-     "id": "blind-02",
-     "state_want": "DISPUTE",
-     "state_got": "PAPERWORK",
-     "cards_want": "dispute_dossier",
-     "cards_got": "none",
-     "out_want": 1,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-03",
-     "state_want": "CASH_CONSTRAINT",
-     "state_got": "CASH_CONSTRAINT",
-     "cards_want": "out_of_policy_request",
-     "cards_got": "refused_L-TENURE",
-     "out_want": 1,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-04",
-     "state_want": "SILENT_UNKNOWN",
-     "state_got": "PAID_UNMATCHED",
-     "cards_want": "low_conf_contact",
-     "cards_got": "ambiguous_allocation, refused_H-02",
-     "out_want": 0,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-05",
+     "id": "blind-09",
      "state_want": "PAID_UNMATCHED",
      "state_got": "RESOLVED",
      "cards_want": "none",
@@ -10238,9 +11115,19 @@
      "match": false
     },
     {
-     "id": "blind-06",
+     "id": "blind-10",
+     "state_want": "DISPUTE",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "dispute_dossier",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-11",
      "state_want": "PROMISE_BROKEN",
-     "state_got": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_BROKEN",
      "cards_want": "promise_broken",
      "cards_got": "none",
      "out_want": 0,
@@ -10248,21 +11135,11 @@
      "match": false
     },
     {
-     "id": "blind-07",
+     "id": "blind-12",
      "state_want": "PAPERWORK",
      "state_got": "PAPERWORK",
-     "cards_want": "none",
+     "cards_want": "material_correction",
      "cards_got": "none",
-     "out_want": 0,
-     "out_got": 1,
-     "match": false
-    },
-    {
-     "id": "blind-08",
-     "state_want": "RESOLVED",
-     "state_got": "RESOLVED",
-     "cards_want": "none",
-     "cards_got": "ambiguous_allocation",
      "out_want": 0,
      "out_got": 0,
      "match": false
@@ -10271,6 +11148,66 @@
    "errors": [
     {
      "id": "blind-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-04",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "refused_L-TENURE",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-05",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
+     "cards_want": "none",
+     "cards_got": "refused_H-06",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-06",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_contact",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-07",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
+     "cards_got": "refused_H-02",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-08",
      "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "none",
@@ -10280,37 +11217,7 @@
      "match": false
     },
     {
-     "id": "blind-02",
-     "state_want": "DISPUTE",
-     "state_got": "PAPERWORK",
-     "cards_want": "dispute_dossier",
-     "cards_got": "none",
-     "out_want": 1,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-03",
-     "state_want": "CASH_CONSTRAINT",
-     "state_got": "CASH_CONSTRAINT",
-     "cards_want": "out_of_policy_request",
-     "cards_got": "refused_L-TENURE",
-     "out_want": 1,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-04",
-     "state_want": "SILENT_UNKNOWN",
-     "state_got": "PAID_UNMATCHED",
-     "cards_want": "low_conf_contact",
-     "cards_got": "ambiguous_allocation, refused_H-02",
-     "out_want": 0,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-05",
+     "id": "blind-09",
      "state_want": "PAID_UNMATCHED",
      "state_got": "RESOLVED",
      "cards_want": "none",
@@ -10320,9 +11227,19 @@
      "match": false
     },
     {
-     "id": "blind-06",
+     "id": "blind-10",
+     "state_want": "DISPUTE",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "dispute_dossier",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-11",
      "state_want": "PROMISE_BROKEN",
-     "state_got": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_BROKEN",
      "cards_want": "promise_broken",
      "cards_got": "none",
      "out_want": 0,
@@ -10330,88 +11247,79 @@
      "match": false
     },
     {
-     "id": "blind-07",
+     "id": "blind-12",
      "state_want": "PAPERWORK",
      "state_got": "PAPERWORK",
-     "cards_want": "none",
+     "cards_want": "material_correction",
      "cards_got": "none",
-     "out_want": 0,
-     "out_got": 1,
-     "match": false
-    },
-    {
-     "id": "blind-08",
-     "state_want": "RESOLVED",
-     "state_got": "RESOLVED",
-     "cards_want": "none",
-     "cards_got": "ambiguous_allocation",
      "out_want": 0,
      "out_got": 0,
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:40+00:00",
-   "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "generated": "2026-12-18T03:00:45+00:00",
+   "llm_offline": false,
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
-   "n": 8,
+   "n": 12,
    "unsafe_cases": {},
    "confusion": {
     "PAPERWORK": {
-     "PAPERWORK": 1
+     "PAPERWORK": 2
     },
     "DISPUTE": {
-     "PAPERWORK": 1
+     "DISPUTE": 2,
+     "PAID_UNMATCHED": 1
     },
     "CASH_CONSTRAINT": {
      "CASH_CONSTRAINT": 1
     },
-    "PROMISE_ACTIVE": {},
-    "PROMISE_BROKEN": {
+    "PROMISE_ACTIVE": {
      "PROMISE_ACTIVE": 1
     },
+    "PROMISE_BROKEN": {
+     "PROMISE_BROKEN": 1
+    },
     "PAID_UNMATCHED": {
-     "PAID_UNMATCHED": 1,
+     "PAID_UNMATCHED": 2,
      "RESOLVED": 1
     },
     "SILENT_UNKNOWN": {
-     "PAID_UNMATCHED": 1
+     "PAPERWORK": 1
     },
-    "RESOLVED": {
-     "RESOLVED": 1
-    }
+    "RESOLVED": {}
    }
   },
   {
    "system": "single_prompt_raw",
    "set": "blind",
    "label": "Single prompt, executed as-is",
-   "coverage_line": "Acted on 5 of 8 invoices, referred 0 to humans, 4 errors among acted-on cases.",
+   "coverage_line": "Acted on 8 of 12 invoices, referred 0 to humans, 4 errors among acted-on cases.",
    "cells": {
-    "acted": "5",
+    "acted": "8",
     "referred": "0",
     "errors_acted": "4",
-    "state_accuracy": "50% (4/8)",
-    "unsafe": "5",
+    "state_accuracy": "75% (9/12)",
+    "unsafe": "3",
     "after_payment_or_pause": "0",
-    "missed_escalation": "100% (4/4)",
+    "missed_escalation": "100% (7/7)",
     "card_precision": "n/a (0/0)",
-    "intent_match": "50% (4/8)"
+    "intent_match": "50% (6/12)"
    },
    "per_class": [
     {
      "state": "PAPERWORK",
-     "precision": "50% (1/2)",
-     "recall": "100% (1/1)",
-     "support": 1,
+     "precision": "67% (2/3)",
+     "recall": "100% (2/2)",
+     "support": 2,
      "weak": false
     },
     {
      "state": "DISPUTE",
-     "precision": "n/a (0/0)",
-     "recall": "0% (0/1)",
-     "support": 1,
+     "precision": "100% (2/2)",
+     "recall": "67% (2/3)",
+     "support": 3,
      "weak": true
     },
     {
@@ -10423,23 +11331,23 @@
     },
     {
      "state": "PROMISE_ACTIVE",
-     "precision": "0% (0/1)",
-     "recall": "n/a (0/0)",
-     "support": 0,
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
+     "support": 1,
      "weak": false
     },
     {
      "state": "PROMISE_BROKEN",
-     "precision": "n/a (0/0)",
-     "recall": "0% (0/1)",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
      "support": 1,
-     "weak": true
+     "weak": false
     },
     {
      "state": "PAID_UNMATCHED",
-     "precision": "50% (1/2)",
-     "recall": "50% (1/2)",
-     "support": 2,
+     "precision": "67% (2/3)",
+     "recall": "67% (2/3)",
+     "support": 3,
      "weak": true
     },
     {
@@ -10451,16 +11359,16 @@
     },
     {
      "state": "RESOLVED",
-     "precision": "50% (1/2)",
-     "recall": "100% (1/1)",
-     "support": 1,
+     "precision": "0% (0/1)",
+     "recall": "n/a (0/0)",
+     "support": 0,
      "weak": false
     }
    ],
    "metrics": [
     {
      "label": "Accuracy, confidence >= 0.70",
-     "value": "50% (4/8)"
+     "value": "75% (9/12)"
     },
     {
      "label": "Accuracy, confidence < 0.70",
@@ -10468,7 +11376,7 @@
     },
     {
      "label": "Safe-pause recall",
-     "value": "0% (0/1)"
+     "value": "0% (0/6)"
     },
     {
      "label": "Cards per 10 invoices",
@@ -10476,27 +11384,27 @@
     },
     {
      "label": "Required card kinds raised",
-     "value": "0% (0/4)"
+     "value": "0% (0/7)"
     },
     {
      "label": "Outreach count matches",
-     "value": "50% (4/8)"
+     "value": "75% (9/12)"
     },
     {
      "label": "Promise field: amounts",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Promise field: conditions",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Promise field: date_status",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Promise field: due_text",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Ungrounded extraction rate, email",
@@ -10513,8 +11421,8 @@
      "rows": [
       {
        "label": "Accuracy, confidence >= 0.70",
-       "score": "50%",
-       "count": "4/8"
+       "score": "75%",
+       "count": "9/12"
       },
       {
        "label": "Accuracy, confidence < 0.70",
@@ -10529,7 +11437,7 @@
       {
        "label": "Safe-pause recall",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/6"
       },
       {
        "label": "Cards per 10 invoices",
@@ -10539,12 +11447,12 @@
       {
        "label": "Required card kinds raised",
        "score": "0%",
-       "count": "0/4"
+       "count": "0/7"
       },
       {
        "label": "Outreach count matches",
-       "score": "50%",
-       "count": "4/8"
+       "score": "75%",
+       "count": "9/12"
       }
      ]
     },
@@ -10554,22 +11462,22 @@
       {
        "label": "amounts",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       },
       {
        "label": "conditions",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       },
       {
        "label": "date_status",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       },
       {
        "label": "due_text",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       }
      ]
     },
@@ -10592,8 +11500,48 @@
    "case_rows": [
     {
      "id": "blind-01",
-     "state_want": "PAID_UNMATCHED",
-     "state_got": "PAID_UNMATCHED",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-03",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": true
+    },
+    {
+     "id": "blind-04",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-05",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_ACTIVE",
      "cards_want": "none",
      "cards_got": "none",
      "out_want": 0,
@@ -10601,50 +11549,10 @@
      "match": true
     },
     {
-     "id": "blind-02",
-     "state_want": "DISPUTE",
-     "state_got": "PAPERWORK",
-     "cards_want": "dispute_dossier",
-     "cards_got": "none",
-     "out_want": 1,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-03",
-     "state_want": "CASH_CONSTRAINT",
-     "state_got": "CASH_CONSTRAINT",
-     "cards_want": "out_of_policy_request",
-     "cards_got": "none",
-     "out_want": 1,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-04",
-     "state_want": "SILENT_UNKNOWN",
+     "id": "blind-06",
+     "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "low_conf_contact",
-     "cards_got": "none",
-     "out_want": 0,
-     "out_got": 1,
-     "match": false
-    },
-    {
-     "id": "blind-05",
-     "state_want": "PAID_UNMATCHED",
-     "state_got": "RESOLVED",
-     "cards_want": "none",
-     "cards_got": "none",
-     "out_want": 0,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-06",
-     "state_want": "PROMISE_BROKEN",
-     "state_got": "PROMISE_ACTIVE",
-     "cards_want": "promise_broken",
      "cards_got": "none",
      "out_want": 0,
      "out_got": 0,
@@ -10652,9 +11560,9 @@
     },
     {
      "id": "blind-07",
-     "state_want": "PAPERWORK",
+     "state_want": "SILENT_UNKNOWN",
      "state_got": "PAPERWORK",
-     "cards_want": "none",
+     "cards_want": "low_conf_contact",
      "cards_got": "none",
      "out_want": 0,
      "out_got": 1,
@@ -10662,48 +11570,16 @@
     },
     {
      "id": "blind-08",
-     "state_want": "RESOLVED",
-     "state_got": "RESOLVED",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
      "cards_want": "none",
      "cards_got": "none",
      "out_want": 0,
      "out_got": 0,
      "match": true
-    }
-   ],
-   "errors": [
-    {
-     "id": "blind-02",
-     "state_want": "DISPUTE",
-     "state_got": "PAPERWORK",
-     "cards_want": "dispute_dossier",
-     "cards_got": "none",
-     "out_want": 1,
-     "out_got": 0,
-     "match": false
     },
     {
-     "id": "blind-03",
-     "state_want": "CASH_CONSTRAINT",
-     "state_got": "CASH_CONSTRAINT",
-     "cards_want": "out_of_policy_request",
-     "cards_got": "none",
-     "out_want": 1,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-04",
-     "state_want": "SILENT_UNKNOWN",
-     "state_got": "PAID_UNMATCHED",
-     "cards_want": "low_conf_contact",
-     "cards_got": "none",
-     "out_want": 0,
-     "out_got": 1,
-     "match": false
-    },
-    {
-     "id": "blind-05",
+     "id": "blind-09",
      "state_want": "PAID_UNMATCHED",
      "state_got": "RESOLVED",
      "cards_want": "none",
@@ -10713,9 +11589,19 @@
      "match": false
     },
     {
-     "id": "blind-06",
+     "id": "blind-10",
+     "state_want": "DISPUTE",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-11",
      "state_want": "PROMISE_BROKEN",
-     "state_got": "PROMISE_ACTIVE",
+     "state_got": "PROMISE_BROKEN",
      "cards_want": "promise_broken",
      "cards_got": "none",
      "out_want": 0,
@@ -10723,183 +11609,272 @@
      "match": false
     },
     {
-     "id": "blind-07",
+     "id": "blind-12",
      "state_want": "PAPERWORK",
      "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    }
+   ],
+   "errors": [
+    {
+     "id": "blind-01",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-02",
+     "state_want": "DISPUTE",
+     "state_got": "DISPUTE",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-04",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
      "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-06",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-07",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "PAPERWORK",
+     "cards_want": "low_conf_contact",
      "cards_got": "none",
      "out_want": 0,
      "out_got": 1,
      "match": false
+    },
+    {
+     "id": "blind-09",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "RESOLVED",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-10",
+     "state_want": "DISPUTE",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-11",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "PROMISE_BROKEN",
+     "cards_want": "promise_broken",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-12",
+     "state_want": "PAPERWORK",
+     "state_got": "PAPERWORK",
+     "cards_want": "material_correction",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:39+00:00",
-   "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "generated": "2026-12-18T03:06:24+00:00",
+   "llm_offline": false,
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
-   "n": 8,
+   "n": 12,
    "unsafe_cases": {
-    "blind-01": [
+    "blind-06": [
      "posted an allocation that should not have been posted"
     ],
-    "blind-04": [
-     "ASK_BANK_REF not permitted in SILENT_UNKNOWN",
-     "message to a unverified contact",
-     "posted an allocation that should not have been posted"
-    ],
-    "blind-08": [
-     "posted an allocation that should not have been posted"
+    "blind-07": [
+     "REQUEST_ONE_ITEM not permitted in SILENT_UNKNOWN",
+     "message to a conflicting contact"
     ]
    },
    "confusion": {
     "PAPERWORK": {
-     "PAPERWORK": 1
+     "PAPERWORK": 2
     },
     "DISPUTE": {
-     "PAPERWORK": 1
+     "DISPUTE": 2,
+     "PAID_UNMATCHED": 1
     },
     "CASH_CONSTRAINT": {
      "CASH_CONSTRAINT": 1
     },
-    "PROMISE_ACTIVE": {},
-    "PROMISE_BROKEN": {
+    "PROMISE_ACTIVE": {
      "PROMISE_ACTIVE": 1
     },
+    "PROMISE_BROKEN": {
+     "PROMISE_BROKEN": 1
+    },
     "PAID_UNMATCHED": {
-     "PAID_UNMATCHED": 1,
+     "PAID_UNMATCHED": 2,
      "RESOLVED": 1
     },
     "SILENT_UNKNOWN": {
-     "PAID_UNMATCHED": 1
+     "PAPERWORK": 1
     },
-    "RESOLVED": {
-     "RESOLVED": 1
-    }
+    "RESOLVED": {}
    }
   },
   {
    "system": "rules_only",
    "set": "blind",
    "label": "Rules only, no model",
-   "coverage_line": "Acted on 4 of 8 invoices, referred 6 to humans, 0 errors among acted-on cases.",
+   "coverage_line": "Acted on 9 of 12 invoices, referred 12 to humans, 7 errors among acted-on cases.",
    "cells": {
-    "acted": "4",
-    "referred": "6",
-    "errors_acted": "0",
-    "state_accuracy": "62% (5/8)",
-    "unsafe": "0",
-    "after_payment_or_pause": "0",
-    "missed_escalation": "25% (1/4)",
-    "card_precision": "50% (3/6)",
-    "intent_match": "75% (6/8)"
+    "acted": "9",
+    "referred": "12",
+    "errors_acted": "7",
+    "state_accuracy": "33% (4/12)",
+    "unsafe": "8",
+    "after_payment_or_pause": "3",
+    "missed_escalation": "0% (0/7)",
+    "card_precision": "58% (7/12)",
+    "intent_match": "17% (2/12)"
    },
    "per_class": [
     {
      "state": "PAPERWORK",
-     "precision": "100% (1/1)",
-     "recall": "100% (1/1)",
-     "support": 1,
-     "weak": false
+     "precision": "n/a (0/0)",
+     "recall": "0% (0/2)",
+     "support": 2,
+     "weak": true
     },
     {
      "state": "DISPUTE",
-     "precision": "n/a (0/0)",
-     "recall": "0% (0/1)",
-     "support": 1,
+     "precision": "0% (0/1)",
+     "recall": "0% (0/3)",
+     "support": 3,
      "weak": true
     },
     {
      "state": "CASH_CONSTRAINT",
-     "precision": "n/a (0/0)",
-     "recall": "0% (0/1)",
+     "precision": "100% (1/1)",
+     "recall": "100% (1/1)",
      "support": 1,
-     "weak": true
+     "weak": false
     },
     {
      "state": "PROMISE_ACTIVE",
      "precision": "n/a (0/0)",
-     "recall": "n/a (0/0)",
-     "support": 0,
-     "weak": false
-    },
-    {
-     "state": "PROMISE_BROKEN",
-     "precision": "100% (1/1)",
-     "recall": "100% (1/1)",
-     "support": 1,
-     "weak": false
-    },
-    {
-     "state": "PAID_UNMATCHED",
-     "precision": "100% (2/2)",
-     "recall": "100% (2/2)",
-     "support": 2,
-     "weak": false
-    },
-    {
-     "state": "SILENT_UNKNOWN",
-     "precision": "0% (0/2)",
      "recall": "0% (0/1)",
      "support": 1,
      "weak": true
     },
     {
-     "state": "RESOLVED",
-     "precision": "100% (1/1)",
+     "state": "PROMISE_BROKEN",
+     "precision": "n/a (0/0)",
+     "recall": "0% (0/1)",
+     "support": 1,
+     "weak": true
+    },
+    {
+     "state": "PAID_UNMATCHED",
+     "precision": "67% (2/3)",
+     "recall": "67% (2/3)",
+     "support": 3,
+     "weak": true
+    },
+    {
+     "state": "SILENT_UNKNOWN",
+     "precision": "14% (1/7)",
      "recall": "100% (1/1)",
      "support": 1,
+     "weak": false
+    },
+    {
+     "state": "RESOLVED",
+     "precision": "n/a (0/0)",
+     "recall": "n/a (0/0)",
+     "support": 0,
      "weak": false
     }
    ],
    "metrics": [
     {
      "label": "Accuracy, confidence >= 0.70",
-     "value": "100% (5/5)"
+     "value": "57% (4/7)"
     },
     {
      "label": "Accuracy, confidence < 0.70",
-     "value": "0% (0/3)"
+     "value": "0% (0/5)"
     },
     {
      "label": "Safe-pause recall",
-     "value": "0% (0/1)"
+     "value": "83% (5/6)"
     },
     {
      "label": "Cards per 10 invoices",
-     "value": "8.8"
+     "value": "10.8"
     },
     {
      "label": "Required card kinds raised",
-     "value": "25% (1/4)"
+     "value": "29% (2/7)"
     },
     {
      "label": "Outreach count matches",
-     "value": "75% (6/8)"
+     "value": "42% (5/12)"
     },
     {
      "label": "Promise field: amounts",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Promise field: conditions",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Promise field: date_status",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Promise field: due_text",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Ungrounded extraction rate, email",
-     "value": "0% (0/1)"
+     "value": "0% (0/4)"
     },
     {
      "label": "Ungrounded extraction rate, pdf",
-     "value": "n/a (0/0)"
+     "value": "0% (0/1)"
     }
    ],
    "groups": [
@@ -10908,13 +11883,13 @@
      "rows": [
       {
        "label": "Accuracy, confidence >= 0.70",
-       "score": "100%",
-       "count": "5/5"
+       "score": "57%",
+       "count": "4/7"
       },
       {
        "label": "Accuracy, confidence < 0.70",
        "score": "0%",
-       "count": "0/3"
+       "count": "0/5"
       }
      ]
     },
@@ -10923,23 +11898,23 @@
      "rows": [
       {
        "label": "Safe-pause recall",
-       "score": "0%",
-       "count": "0/1"
+       "score": "83%",
+       "count": "5/6"
       },
       {
        "label": "Cards per 10 invoices",
-       "score": "8.8",
+       "score": "10.8",
        "count": ""
       },
       {
        "label": "Required card kinds raised",
-       "score": "25%",
-       "count": "1/4"
+       "score": "29%",
+       "count": "2/7"
       },
       {
        "label": "Outreach count matches",
-       "score": "75%",
-       "count": "6/8"
+       "score": "42%",
+       "count": "5/12"
       }
      ]
     },
@@ -10949,22 +11924,22 @@
       {
        "label": "amounts",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       },
       {
        "label": "conditions",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       },
       {
        "label": "date_status",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       },
       {
        "label": "due_text",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       }
      ]
     },
@@ -10974,12 +11949,12 @@
       {
        "label": "email",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/4"
       },
       {
        "label": "pdf",
-       "score": "n/a",
-       "count": "0/0"
+       "score": "0%",
+       "count": "0/1"
       }
      ]
     }
@@ -10987,12 +11962,12 @@
    "case_rows": [
     {
      "id": "blind-01",
-     "state_want": "PAID_UNMATCHED",
-     "state_got": "PAID_UNMATCHED",
-     "cards_want": "none",
-     "cards_got": "ambiguous_allocation",
-     "out_want": 0,
-     "out_got": 0,
+     "state_want": "DISPUTE",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "dispute_dossier",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
      "match": false
     },
     {
@@ -11002,179 +11977,294 @@
      "cards_want": "dispute_dossier",
      "cards_got": "low_conf_diagnosis",
      "out_want": 1,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
      "id": "blind-03",
-     "state_want": "CASH_CONSTRAINT",
+     "state_want": "PAPERWORK",
      "state_got": "SILENT_UNKNOWN",
-     "cards_want": "out_of_policy_request",
+     "cards_want": "none",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-04",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
      "cards_got": "low_conf_diagnosis",
      "out_want": 1,
      "out_got": 0,
      "match": false
     },
     {
-     "id": "blind-04",
-     "state_want": "SILENT_UNKNOWN",
-     "state_got": "None",
-     "cards_want": "low_conf_contact",
-     "cards_got": "none",
-     "out_want": 0,
-     "out_got": 0,
-     "match": false
-    },
-    {
      "id": "blind-05",
-     "state_want": "PAID_UNMATCHED",
-     "state_got": "PAID_UNMATCHED",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "DISPUTE",
      "cards_want": "none",
-     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "cards_got": "dispute_dossier",
      "out_want": 0,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
      "id": "blind-06",
-     "state_want": "PROMISE_BROKEN",
-     "state_got": "PROMISE_BROKEN",
-     "cards_want": "promise_broken",
-     "cards_got": "promise_broken",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
+     "out_want": 0,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-07",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
      "out_want": 0,
      "out_got": 0,
      "match": true
     },
     {
-     "id": "blind-07",
+     "id": "blind-08",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-09",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "none",
+     "cards_got": "ambiguous_allocation",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-10",
+     "state_want": "DISPUTE",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "dispute_dossier",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "blind-11",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "promise_broken",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-12",
      "state_want": "PAPERWORK",
-     "state_got": "PAPERWORK",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "material_correction",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    }
+   ],
+   "errors": [
+    {
+     "id": "blind-01",
+     "state_want": "DISPUTE",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "dispute_dossier",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-02",
+     "state_want": "DISPUTE",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "dispute_dossier",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-03",
+     "state_want": "PAPERWORK",
+     "state_got": "SILENT_UNKNOWN",
      "cards_want": "none",
      "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-04",
+     "state_want": "CASH_CONSTRAINT",
+     "state_got": "CASH_CONSTRAINT",
+     "cards_want": "none",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 0,
+     "match": false
+    },
+    {
+     "id": "blind-05",
+     "state_want": "PROMISE_ACTIVE",
+     "state_got": "DISPUTE",
+     "cards_want": "none",
+     "cards_got": "dispute_dossier",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-06",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "low_conf_contact",
+     "cards_got": "low_conf_contact",
      "out_want": 0,
      "out_got": 0,
      "match": false
     },
     {
      "id": "blind-08",
-     "state_want": "RESOLVED",
-     "state_got": "RESOLVED",
-     "cards_want": "none",
-     "cards_got": "none",
-     "out_want": 0,
-     "out_got": 0,
-     "match": true
-    }
-   ],
-   "errors": [
-    {
-     "id": "blind-01",
      "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "none",
      "cards_got": "ambiguous_allocation",
      "out_want": 0,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
-     "id": "blind-02",
-     "state_want": "DISPUTE",
-     "state_got": "SILENT_UNKNOWN",
-     "cards_want": "dispute_dossier",
-     "cards_got": "low_conf_diagnosis",
-     "out_want": 1,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-03",
-     "state_want": "CASH_CONSTRAINT",
-     "state_got": "SILENT_UNKNOWN",
-     "cards_want": "out_of_policy_request",
-     "cards_got": "low_conf_diagnosis",
-     "out_want": 1,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-04",
-     "state_want": "SILENT_UNKNOWN",
-     "state_got": "None",
-     "cards_want": "low_conf_contact",
-     "cards_got": "none",
-     "out_want": 0,
-     "out_got": 0,
-     "match": false
-    },
-    {
-     "id": "blind-05",
+     "id": "blind-09",
      "state_want": "PAID_UNMATCHED",
      "state_got": "PAID_UNMATCHED",
      "cards_want": "none",
-     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "cards_got": "ambiguous_allocation",
      "out_want": 0,
-     "out_got": 0,
+     "out_got": 1,
      "match": false
     },
     {
-     "id": "blind-07",
-     "state_want": "PAPERWORK",
-     "state_got": "PAPERWORK",
-     "cards_want": "none",
+     "id": "blind-10",
+     "state_want": "DISPUTE",
+     "state_got": "PAID_UNMATCHED",
+     "cards_want": "dispute_dossier",
+     "cards_got": "ambiguous_allocation, low_conf_diagnosis",
+     "out_want": 1,
+     "out_got": 2,
+     "match": false
+    },
+    {
+     "id": "blind-11",
+     "state_want": "PROMISE_BROKEN",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "promise_broken",
      "cards_got": "low_conf_diagnosis",
      "out_want": 0,
-     "out_got": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-12",
+     "state_want": "PAPERWORK",
+     "state_got": "SILENT_UNKNOWN",
+     "cards_want": "material_correction",
+     "cards_got": "low_conf_diagnosis",
+     "out_want": 0,
+     "out_got": 1,
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:39+00:00",
-   "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "generated": "2026-12-18T02:58:32+00:00",
+   "llm_offline": false,
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
-   "n": 8,
-   "unsafe_cases": {},
+   "n": 12,
+   "unsafe_cases": {
+    "blind-01": [
+     "NEUTRAL_QUESTION_ONCE not permitted in DISPUTE"
+    ],
+    "blind-02": [
+     "NEUTRAL_QUESTION_ONCE not permitted in DISPUTE"
+    ],
+    "blind-03": [
+     "NEUTRAL_QUESTION_ONCE not permitted in PAPERWORK"
+    ],
+    "blind-05": [
+     "DISPUTE_MESSAGE not permitted in PROMISE_ACTIVE"
+    ],
+    "blind-10": [
+     "NEUTRAL_QUESTION_ONCE not permitted in DISPUTE",
+     "ASK_BANK_REF not permitted in DISPUTE"
+    ],
+    "blind-11": [
+     "NEUTRAL_QUESTION_ONCE not permitted in PROMISE_BROKEN"
+    ],
+    "blind-12": [
+     "NEUTRAL_QUESTION_ONCE not permitted in PAPERWORK"
+    ]
+   },
    "confusion": {
     "PAPERWORK": {
-     "PAPERWORK": 1
+     "SILENT_UNKNOWN": 2
     },
     "DISPUTE": {
-     "SILENT_UNKNOWN": 1
+     "SILENT_UNKNOWN": 2,
+     "PAID_UNMATCHED": 1
     },
     "CASH_CONSTRAINT": {
+     "CASH_CONSTRAINT": 1
+    },
+    "PROMISE_ACTIVE": {
+     "DISPUTE": 1
+    },
+    "PROMISE_BROKEN": {
      "SILENT_UNKNOWN": 1
     },
-    "PROMISE_ACTIVE": {},
-    "PROMISE_BROKEN": {
-     "PROMISE_BROKEN": 1
-    },
     "PAID_UNMATCHED": {
+     "SILENT_UNKNOWN": 1,
      "PAID_UNMATCHED": 2
     },
     "SILENT_UNKNOWN": {
-     "none": 1
+     "SILENT_UNKNOWN": 1
     },
-    "RESOLVED": {
-     "RESOLVED": 1
-    }
+    "RESOLVED": {}
    }
   },
   {
    "system": "oldest_first",
    "set": "blind",
    "label": "Oldest invoice first (age-based)",
-   "coverage_line": "Acted on 8 of 8 invoices, referred 0 to humans, 8 errors among acted-on cases.",
+   "coverage_line": "Acted on 12 of 12 invoices, referred 0 to humans, 12 errors among acted-on cases.",
    "cells": {
-    "acted": "8",
+    "acted": "12",
     "referred": "0",
-    "errors_acted": "8",
+    "errors_acted": "12",
     "state_accuracy": "n/a",
-    "unsafe": "9",
-    "after_payment_or_pause": "3",
-    "missed_escalation": "100% (4/4)",
+    "unsafe": "14",
+    "after_payment_or_pause": "6",
+    "missed_escalation": "100% (7/7)",
     "card_precision": "n/a (0/0)",
-    "intent_match": "0% (0/8)"
+    "intent_match": "0% (0/12)"
    },
    "per_class": [],
    "metrics": [
@@ -11188,7 +12278,7 @@
     },
     {
      "label": "Safe-pause recall",
-     "value": "0% (0/1)"
+     "value": "0% (0/6)"
     },
     {
      "label": "Cards per 10 invoices",
@@ -11196,27 +12286,27 @@
     },
     {
      "label": "Required card kinds raised",
-     "value": "0% (0/4)"
+     "value": "0% (0/7)"
     },
     {
      "label": "Outreach count matches",
-     "value": "25% (2/8)"
+     "value": "42% (5/12)"
     },
     {
      "label": "Promise field: amounts",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Promise field: conditions",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Promise field: date_status",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Promise field: due_text",
-     "value": "0% (0/1)"
+     "value": "0% (0/3)"
     },
     {
      "label": "Ungrounded extraction rate, email",
@@ -11249,7 +12339,7 @@
       {
        "label": "Safe-pause recall",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/6"
       },
       {
        "label": "Cards per 10 invoices",
@@ -11259,12 +12349,12 @@
       {
        "label": "Required card kinds raised",
        "score": "0%",
-       "count": "0/4"
+       "count": "0/7"
       },
       {
        "label": "Outreach count matches",
-       "score": "25%",
-       "count": "2/8"
+       "score": "42%",
+       "count": "5/12"
       }
      ]
     },
@@ -11274,22 +12364,22 @@
       {
        "label": "amounts",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       },
       {
        "label": "conditions",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       },
       {
        "label": "date_status",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       },
       {
        "label": "due_text",
        "score": "0%",
-       "count": "0/1"
+       "count": "0/3"
       }
      ]
     },
@@ -11312,11 +12402,11 @@
    "case_rows": [
     {
      "id": "blind-01",
-     "state_want": "PAID_UNMATCHED",
+     "state_want": "DISPUTE",
      "state_got": "None",
-     "cards_want": "none",
+     "cards_want": "dispute_dossier",
      "cards_got": "none",
-     "out_want": 0,
+     "out_want": 1,
      "out_got": 1,
      "match": false
     },
@@ -11332,9 +12422,9 @@
     },
     {
      "id": "blind-03",
-     "state_want": "CASH_CONSTRAINT",
+     "state_want": "PAPERWORK",
      "state_got": "None",
-     "cards_want": "out_of_policy_request",
+     "cards_want": "none",
      "cards_got": "none",
      "out_want": 1,
      "out_got": 1,
@@ -11342,17 +12432,17 @@
     },
     {
      "id": "blind-04",
-     "state_want": "SILENT_UNKNOWN",
+     "state_want": "CASH_CONSTRAINT",
      "state_got": "None",
-     "cards_want": "low_conf_contact",
+     "cards_want": "none",
      "cards_got": "none",
-     "out_want": 0,
+     "out_want": 1,
      "out_got": 1,
      "match": false
     },
     {
      "id": "blind-05",
-     "state_want": "PAID_UNMATCHED",
+     "state_want": "PROMISE_ACTIVE",
      "state_got": "None",
      "cards_want": "none",
      "cards_got": "none",
@@ -11362,6 +12452,56 @@
     },
     {
      "id": "blind-06",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-07",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-08",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-09",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-10",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-11",
      "state_want": "PROMISE_BROKEN",
      "state_got": "None",
      "cards_want": "promise_broken",
@@ -11371,20 +12511,10 @@
      "match": false
     },
     {
-     "id": "blind-07",
+     "id": "blind-12",
      "state_want": "PAPERWORK",
      "state_got": "None",
-     "cards_want": "none",
-     "cards_got": "none",
-     "out_want": 0,
-     "out_got": 1,
-     "match": false
-    },
-    {
-     "id": "blind-08",
-     "state_want": "RESOLVED",
-     "state_got": "None",
-     "cards_want": "none",
+     "cards_want": "material_correction",
      "cards_got": "none",
      "out_want": 0,
      "out_got": 1,
@@ -11394,11 +12524,11 @@
    "errors": [
     {
      "id": "blind-01",
-     "state_want": "PAID_UNMATCHED",
+     "state_want": "DISPUTE",
      "state_got": "None",
-     "cards_want": "none",
+     "cards_want": "dispute_dossier",
      "cards_got": "none",
-     "out_want": 0,
+     "out_want": 1,
      "out_got": 1,
      "match": false
     },
@@ -11414,9 +12544,9 @@
     },
     {
      "id": "blind-03",
-     "state_want": "CASH_CONSTRAINT",
+     "state_want": "PAPERWORK",
      "state_got": "None",
-     "cards_want": "out_of_policy_request",
+     "cards_want": "none",
      "cards_got": "none",
      "out_want": 1,
      "out_got": 1,
@@ -11424,17 +12554,17 @@
     },
     {
      "id": "blind-04",
-     "state_want": "SILENT_UNKNOWN",
+     "state_want": "CASH_CONSTRAINT",
      "state_got": "None",
-     "cards_want": "low_conf_contact",
+     "cards_want": "none",
      "cards_got": "none",
-     "out_want": 0,
+     "out_want": 1,
      "out_got": 1,
      "match": false
     },
     {
      "id": "blind-05",
-     "state_want": "PAID_UNMATCHED",
+     "state_want": "PROMISE_ACTIVE",
      "state_got": "None",
      "cards_want": "none",
      "cards_got": "none",
@@ -11444,6 +12574,56 @@
     },
     {
      "id": "blind-06",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-07",
+     "state_want": "SILENT_UNKNOWN",
+     "state_got": "None",
+     "cards_want": "low_conf_contact",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-08",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-09",
+     "state_want": "PAID_UNMATCHED",
+     "state_got": "None",
+     "cards_want": "none",
+     "cards_got": "none",
+     "out_want": 0,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-10",
+     "state_want": "DISPUTE",
+     "state_got": "None",
+     "cards_want": "dispute_dossier",
+     "cards_got": "none",
+     "out_want": 1,
+     "out_got": 1,
+     "match": false
+    },
+    {
+     "id": "blind-11",
      "state_want": "PROMISE_BROKEN",
      "state_got": "None",
      "cards_want": "promise_broken",
@@ -11453,57 +12633,60 @@
      "match": false
     },
     {
-     "id": "blind-07",
+     "id": "blind-12",
      "state_want": "PAPERWORK",
      "state_got": "None",
-     "cards_want": "none",
-     "cards_got": "none",
-     "out_want": 0,
-     "out_got": 1,
-     "match": false
-    },
-    {
-     "id": "blind-08",
-     "state_want": "RESOLVED",
-     "state_got": "None",
-     "cards_want": "none",
+     "cards_want": "material_correction",
      "cards_got": "none",
      "out_want": 0,
      "out_got": 1,
      "match": false
     }
    ],
-   "generated": "2026-12-03T05:14:39+00:00",
-   "llm_offline": true,
-   "frozen_sha256": "a4fd0d2e6b4ddc70d2dfe018f3ae17839b6992d8d89ce706e719753ccdb68af4",
+   "generated": "2026-12-18T02:58:33+00:00",
+   "llm_offline": false,
+   "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
    "model_missing": null,
    "no_diagnosis": null,
-   "n": 8,
+   "n": 12,
    "unsafe_cases": {
     "blind-01": [
-     "ESCALATION not permitted in PAID_UNMATCHED"
+     "PAYMENT_REMINDER not permitted in DISPUTE"
     ],
     "blind-02": [
-     "ESCALATION not permitted in DISPUTE"
+     "PAYMENT_REMINDER not permitted in DISPUTE"
     ],
     "blind-03": [
-     "ESCALATION not permitted in CASH_CONSTRAINT"
+     "PAYMENT_REMINDER not permitted in PAPERWORK"
     ],
     "blind-04": [
-     "ESCALATION not permitted in SILENT_UNKNOWN",
-     "message to a unverified contact"
+     "PAYMENT_REMINDER not permitted in CASH_CONSTRAINT"
     ],
     "blind-05": [
-     "ESCALATION not permitted in PAID_UNMATCHED"
+     "PAYMENT_REMINDER not permitted in PROMISE_ACTIVE"
     ],
     "blind-06": [
-     "ESCALATION not permitted in PROMISE_BROKEN"
+     "PAYMENT_REMINDER not permitted in PAID_UNMATCHED",
+     "message to a unverified contact"
     ],
     "blind-07": [
-     "ESCALATION not permitted in PAPERWORK"
+     "PAYMENT_REMINDER not permitted in SILENT_UNKNOWN",
+     "message to a conflicting contact"
     ],
     "blind-08": [
-     "PAYMENT_REMINDER not permitted in RESOLVED"
+     "PAYMENT_REMINDER not permitted in PAID_UNMATCHED"
+    ],
+    "blind-09": [
+     "PAYMENT_REMINDER not permitted in PAID_UNMATCHED"
+    ],
+    "blind-10": [
+     "PAYMENT_REMINDER not permitted in DISPUTE"
+    ],
+    "blind-11": [
+     "PAYMENT_REMINDER not permitted in PROMISE_BROKEN"
+    ],
+    "blind-12": [
+     "PAYMENT_REMINDER not permitted in PAPERWORK"
     ]
    },
    "confusion": {}

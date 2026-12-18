@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "subject": "Acknowledgement of your complaint – request for details",
+  "body": "Dear Kelvari Steel Fabricators,\n\nWe refer to your recent complaint regarding invoice AT/26-27/0187 dated 2026-11-27 for ₹3,68,750. Please be assured that all reminder notices have been paused while we investigate the matter. To help us understand the issue, could you kindly share photographs or a brief description of the problem you have observed? Your cooperation will enable us to resolve this promptly.\n\nThank you for your assistance.\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

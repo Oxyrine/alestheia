@@ -1,0 +1,21 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "tags": [
+   {
+    "tag": "debt_ack",
+    "quote": "Your invoice MH-26-0412 for Rs 1,51,040 is acknowledged and the amount is payable from our side, no issue with material."
+   },
+   {
+    "tag": "paperwork_gap",
+    "item": "delivery_proof",
+    "quote": "GRN is pending only because e-way bill copy did not come with the vehicle and our gate team will not close the inward without it. Kindly share the e-way bill copy at the earliest and do the needful."
+   }
+  ],
+  "invoice_numbers": [
+   "MH-26-0412"
+  ]
+ }
+}

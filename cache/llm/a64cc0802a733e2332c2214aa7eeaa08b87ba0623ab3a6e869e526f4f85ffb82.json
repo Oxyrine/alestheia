@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.9,
+  "cited_evidence_ids": [
+   "E2",
+   "E5"
+  ],
+  "rationale": "Buyer reports payment (E2) yet invoice remains open in ledger (E5); no receipt allocated, so case facts map to PAID_UNMATCHED."
+ }
+}

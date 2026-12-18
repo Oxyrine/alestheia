@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "subject": "Request for bank reference and invoice details",
+  "body": "Dear Quenaro Polymers team,\n\nThank you for informing us about the recent payment. Could you please share the bank reference (UTR) for the transaction, confirm the invoice numbers it settles, and provide any TDS certificate related to the payment? For our records we note invoice INV-3210 for ₹1,87,030. Your assistance is appreciated.\n\nRegards,\nAccounts team, Shakti Industrial Supplies"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.98,
+  "action": "REQUEST_ONE_ITEM",
+  "allocation": null,
+  "message": {
+   "subject": "Re: MH-26-0412 outstanding - E-way Bill Copy",
+   "body": "Dear Santosh Pawar,\n\nThank you for your email acknowledging the invoice and confirming the amount.\n\nPlease find attached the e-way bill copy for invoice MH-26-0412 as requested, so that your gate team can clear the GRN and process the payment at the earliest.\n\nRegds,\nAccounts Team"
+  }
+ }
+}

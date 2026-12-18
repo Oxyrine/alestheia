@@ -54,3 +54,17 @@ prompt or label has been changed since, and none may be, or this set becomes a r
   (a September reply was read as a plan for an October invoice). That fix is `rules-frozen-v6`. Because the code
   changed after these results were seen, this set is a regression set from here, and a third blind set was written
   against v6.
+
+## Third set, `blind6-01` to `blind6-08` (a regression set from rules-frozen-v8)
+
+- Written by a fresh-context AI agent (Claude) against `rules-frozen-v6`, labelled before any run, run once on v7:
+  7 of 8 states right, 0 unsafe actions, 2 of 8 fully right. Moved here (ids renamed from `blind-0n`, labels unchanged)
+  because the code was then changed in response to its results.
+- Fixes made from it (`rules-frozen-v8`): the tone check read a buyer name spelled in capitals as shouting and refused
+  the reply (blind6-01, blind6-02); invoice numbers in formats other than `INV-n` were not found, so mail citing
+  `DE/2026/2207` was never filed (blind6-04); bank lines lost their reference column, so a buyer-link report giving the
+  UTR the bank shows could not settle the invoice (blind6-05); a two-part plan with no dates was dropped as ungrounded
+  (blind6-03).
+- Left as is, because its label disagrees with the main set's written spec: blind6-07 (the buyer asks for a signed
+  delivery challan; the main template `paper-delivery-proof` labels a `request_missing_item` reply, this label expects
+  none).

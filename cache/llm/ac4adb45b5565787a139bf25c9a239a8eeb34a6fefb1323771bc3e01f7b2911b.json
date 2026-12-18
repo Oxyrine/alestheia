@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "subject": "Request for payment details – INV-3203",
+  "body": "Dear Hesvani Foods,\n\nThank you for informing us about the recent payment. Could you please share the bank reference (UTR) for the transaction, confirm which invoices it covers, and provide any TDS certificate that may be applicable? This will help us reconcile the amount of ₹4,44,860 with our records for invoice INV-3203 dated 13‑Nov‑2026.\n\nWe appreciate your assistance.\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

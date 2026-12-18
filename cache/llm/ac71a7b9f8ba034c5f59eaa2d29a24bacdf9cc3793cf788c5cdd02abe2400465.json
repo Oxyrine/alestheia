@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "state": "DISPUTE",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E1",
+   "E2"
+  ],
+  "rationale": "Buyer explicitly disputes quality of 40 units, and case facts show dispute_open true, indicating the invoice is held up by a quality dispute."
+ }
+}

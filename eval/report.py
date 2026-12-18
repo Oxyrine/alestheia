@@ -42,17 +42,21 @@ SETS = [
               "It is a regression set: it shows the fixes held, and it is not evidence of how the agent generalises."),
      "empty": "Not run yet."},
     {"set": "seen_blind", "title": "Earlier blind sets (now regression sets)",
-     "note": ("Sixteen cases in two sets, each written by a fresh-context AI agent and run once. Their results were "
-              "seen and the code was changed afterwards, so both are regression sets from now on. They hold the cases "
-              "behind the fixes: blind-07 (a plan sent with an unverified contact change), blind4-06's date-format "
-              "crash and the demo's distress case. blind4-07, a third-party receipt nobody is attributed to, is not "
-              "fixed."),
+     "note": ("Twenty-four cases in three sets, each written by a fresh-context AI agent and run once. Their results "
+              "were seen and the code was changed afterwards, so all three are regression sets now. They hold the "
+              "cases behind the fixes: blind-07 (a plan sent with an unverified contact change), blind4-06's "
+              "date-format crash, the demo's distress case, and the v8 fixes from blind6 (capitalised buyer names "
+              "read as shouting, invoice numbers not in INV-n form, bank references dropped, dateless two-part plans "
+              "dropped). blind4-07, a third-party receipt nobody is attributed to, is not fixed; blind6-07's label "
+              "disagrees with the main set's written spec and is left as written."),
      "empty": "Not run yet."},
-    {"set": "blind", "title": "Blind set (fresh, against rules-frozen-v6)",
-     "note": ("Eight cases written after the rules-frozen-v6 freeze by a new fresh-context AI agent that had seen no "
-              "results, code, or earlier cases, labelled before any run, and run once. It is AI-written, so weaker "
-              "evidence than a human-written blind set. Any change made after its results are seen turns it into "
-              "another regression set."),
+    {"set": "blind", "title": "Blind set (fresh, against rules-frozen-v8)",
+     "note": ("Twelve cases written after the rules-frozen-v8 freeze by a fresh-context AI agent that read only the "
+              "case format and the written rules (no code, prompts or results), aimed at what keyword rules miss: "
+              "indirect disputes, mixed intents, Hinglish, quoted threads, a spoofed sender, a lookalike domain, TDS "
+              "and multi-invoice payments. Labelled and committed before any run, run once with the model on. A first "
+              "attempt in which the providers were rate-limited (10 of 12 cases without the model) was discarded "
+              "before any change. AI-written at the owner's request, so weaker evidence than a human-written set."),
      "empty": "Not written yet."},
 ]
 

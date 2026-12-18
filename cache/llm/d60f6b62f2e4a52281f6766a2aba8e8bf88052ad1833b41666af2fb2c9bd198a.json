@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment plan confirmation for invoice MP/2026/0931",
+  "body": "Dear Malnad Packaging Industries,\n\nThank you for sharing the proposed payment plan for invoice MP/2026/0931 amounting to ₹94,400, which was due on 2026-09-04.\n\nWe have assumed equal instalments of ₹47,200 and ₹47,200 for now, so please confirm the amount of each part too. Kindly also let us know the exact calendar date of each payment so that we may update our records accordingly.\n\nThank you for your cooperation.\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

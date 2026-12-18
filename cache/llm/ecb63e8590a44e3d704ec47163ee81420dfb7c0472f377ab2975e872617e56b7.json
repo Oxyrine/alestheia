@@ -1,0 +1,27 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "payment_claim",
+    "amount_rupees": 150450,
+    "paid_on": null,
+    "utr": "HDFCN52026121400991",
+    "tds_rupees": null,
+    "invoice_numbers": [
+     "0412",
+     "0419",
+     "0431"
+    ],
+    "quote": "Payment of Rs 1,50,450 released today by NEFT against your bills 0412 and 0419 (89,680 + 60,770). UTR HDFCN52026121400991."
+   }
+  ],
+  "invoice_numbers": [
+   "0412",
+   "0419",
+   "0431"
+  ]
+ }
+}

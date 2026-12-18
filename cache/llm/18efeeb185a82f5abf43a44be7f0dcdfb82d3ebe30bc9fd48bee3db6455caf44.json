@@ -1,0 +1,9 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [],
+  "invoice_numbers": []
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment update for invoice INV-3182",
+  "body": "Dear Cadrelo Traders,\n\nThank you for your update regarding the payment of ₹4,04,986 against invoice INV-3182, which is due on 2026-10-20 (total amount ₹4,05,330).\n\nAs we are yet to confirm the credit in our bank account, could you please share the bank reference or UTR number, the specific invoices this payment covers, and any applicable TDS certificate at your earliest convenience?\n\nLooking forward to your kind response.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

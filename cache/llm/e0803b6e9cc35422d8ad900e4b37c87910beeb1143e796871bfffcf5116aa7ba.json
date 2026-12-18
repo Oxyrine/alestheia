@@ -1,0 +1,23 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "payment_claim",
+    "amount_rupees": 112100,
+    "paid_on": null,
+    "utr": "SBINR52026120500418",
+    "tds_rupees": null,
+    "invoice_numbers": [
+     "PXC-26-118"
+    ],
+    "quote": "Payment of Rs 1,12,100 against PXC-26-118 is done on 05/12 by RTGS, UTR SBINR52026120500418."
+   }
+  ],
+  "invoice_numbers": [
+   "PXC-26-118"
+  ]
+ }
+}

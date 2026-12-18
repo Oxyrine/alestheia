@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "CASH_CONSTRAINT",
+  "confidence": 0.98,
+  "action": "PROPOSE_PLAN",
+  "allocation": null,
+  "message": {
+   "subject": "Re: VT/2026/1187 - Payment Plan Acceptance",
+   "body": "Dear K. Murugesan,\n\nThank you for sharing the update regarding your cash flow situation. We understand your position.\n\nWe acknowledge your proposal to make a 50% payment next week and clear the remaining balance by the end of the month for invoice VT/2026/1187 (Gross: ₹4,72,000).\n\nPlease proceed with the part payment next week as committed, and share the payment reference once done. \n\nThanks & regards,\nAccounts Receivable Team"
+  }
+ }
+}

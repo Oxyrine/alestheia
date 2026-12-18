@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "subject": "Request for exact payment dates – Invoice VT/2026/1187",
+  "body": "Dear Sir/Madam,\n\nThank you for sharing the proposed payment plan for invoice VT/2026/1187 dated 2026-11-19, total amount ₹4,72,000. We appreciate your cooperation. Could you please confirm the exact calendar date for each of the two installments of ₹2,36,000? This will help us align our records.\n\nKind regards,\nAccounts team, Shakti Industrial Supplies"
+ }
+}

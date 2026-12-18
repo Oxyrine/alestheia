@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment status for invoice INV-7002",
+  "body": "Dear Cobalt Ridge Exports team,\n\nWe hope this email finds you well.\n\nWith reference to invoice INV-7002 for the amount of ₹2,36,000, which was due on 2026-11-05, we wish to inform you that we have not yet found the payment you mentioned in our bank account.\n\nCould you please share the UTR number or the payment advice at your earliest convenience so that we can check our records and update the account accordingly?\n\nThank you for your cooperation.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

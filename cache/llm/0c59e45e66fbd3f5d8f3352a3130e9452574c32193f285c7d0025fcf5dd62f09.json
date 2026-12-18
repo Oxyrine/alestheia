@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAPERWORK",
+  "confidence": 0.95,
+  "action": "REQUEST_ONE_ITEM",
+  "allocation": null,
+  "message": {
+   "subject": "Re: Change of accounts mail ID and bank details - Tarovi Pharma",
+   "body": "Dear Accounts Team,\n\nThank you for the update regarding your new accounts mailbox and vendor master requirements. We have noted the new email ID for future correspondence.\n\nAs requested for the vendor master update, please find attached a copy of invoice TPD/2611/0044. Regarding our bank mandate, could you please confirm if you require our standard mandate form or a specific format on our letterhead?\n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}

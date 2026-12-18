@@ -1,0 +1,23 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "payment_claim",
+    "amount_rupees": 2146000,
+    "paid_on": "2026-12-11",
+    "utr": "UTIBR52026121100772",
+    "tds_rupees": 37000,
+    "invoice_numbers": [
+     "OW/2611/0093"
+    ],
+    "quote": "OW/2611/0093    21,83,000.00    37,000.00                        21,46,000.00"
+   }
+  ],
+  "invoice_numbers": [
+   "OW/2611/0093"
+  ]
+ }
+}

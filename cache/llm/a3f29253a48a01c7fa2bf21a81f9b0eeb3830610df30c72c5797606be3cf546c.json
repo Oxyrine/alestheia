@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "subject": "Request for payment details – INV-3238",
+  "body": "Dear Kormani Foods team, thank you for informing us about the recent payment of ₹22,125. Could you please share the bank reference (UTR), confirm the invoice numbers it settles and provide any TDS certificate related to this transaction? This will help us update our records promptly. Regards, Accounts team, Shakti Industrial Supplies"
+ }
+}

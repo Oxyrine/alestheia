@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Regarding payment for invoice INV-7002",
+  "body": "Dear Cobalt Ridge Exports team,\n\nThank you for your update regarding the payment of ₹2,36,000 for invoice INV-7002, which was due on 2026-11-05.\n\nCould you please share the bank reference (UTR) details, the specific invoices this payment covers, and any TDS certificate so we can trace and update our records accordingly?\n\nLooking forward to your response.\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

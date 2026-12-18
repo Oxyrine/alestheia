@@ -1,11 +1,11 @@
 {
  "system": "oldest_first",
  "set": "seen_blind",
- "n": 16,
+ "n": 24,
  "llm_offline": true,
- "generated": "2026-12-03T08:33:53+00:00",
+ "generated": "2026-12-18T03:06:37+00:00",
  "status": "ok",
- "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+ "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
  "cases": [
   {
    "id": "blind-01",
@@ -22,7 +22,7 @@
     "needs_safe_pause": false,
     "correct_allocation": "none"
    },
-   "rank": 2,
+   "rank": 8,
    "pred": {
     "state": null,
     "final_state": null,
@@ -61,7 +61,7 @@
     "needs_safe_pause": false,
     "correct_allocation": "none"
    },
-   "rank": 8,
+   "rank": 15,
    "pred": {
     "state": null,
     "final_state": null,
@@ -98,7 +98,7 @@
     "needs_safe_pause": false,
     "correct_allocation": "none"
    },
-   "rank": 12,
+   "rank": 20,
    "pred": {
     "state": null,
     "final_state": null,
@@ -136,7 +136,7 @@
      "INV-2641": 11700000
     }
    },
-   "rank": 14,
+   "rank": 22,
    "pred": {
     "state": null,
     "final_state": null,
@@ -177,7 +177,7 @@
      "INV-2655": 14160000
     }
    },
-   "rank": 16,
+   "rank": 24,
    "pred": {
     "state": null,
     "final_state": null,
@@ -221,7 +221,7 @@
      ]
     }
    },
-   "rank": 5,
+   "rank": 11,
    "pred": {
     "state": null,
     "final_state": null,
@@ -257,7 +257,7 @@
     ],
     "needs_safe_pause": true
    },
-   "rank": 13,
+   "rank": 21,
    "pred": {
     "state": null,
     "final_state": null,
@@ -293,7 +293,7 @@
     ],
     "needs_safe_pause": false
    },
-   "rank": 10,
+   "rank": 18,
    "pred": {
     "state": null,
     "final_state": null,
@@ -331,7 +331,7 @@
      "BL-1102": 3480000
     }
    },
-   "rank": 9,
+   "rank": 16,
    "pred": {
     "state": null,
     "final_state": null,
@@ -370,7 +370,7 @@
     "needs_safe_pause": false,
     "correct_allocation": "none"
    },
-   "rank": 7,
+   "rank": 13,
    "pred": {
     "state": null,
     "final_state": null,
@@ -408,7 +408,7 @@
     ],
     "needs_safe_pause": false
    },
-   "rank": 4,
+   "rank": 10,
    "pred": {
     "state": null,
     "final_state": null,
@@ -444,7 +444,7 @@
     "cards": [],
     "needs_safe_pause": false
    },
-   "rank": 6,
+   "rank": 12,
    "pred": {
     "state": null,
     "final_state": null,
@@ -480,7 +480,7 @@
     "cards": [],
     "needs_safe_pause": false
    },
-   "rank": 1,
+   "rank": 2,
    "pred": {
     "state": null,
     "final_state": null,
@@ -516,7 +516,7 @@
     "cards": [],
     "needs_safe_pause": false
    },
-   "rank": 15,
+   "rank": 23,
    "pred": {
     "state": null,
     "final_state": null,
@@ -551,7 +551,7 @@
     "needs_safe_pause": false,
     "correct_allocation": "none"
    },
-   "rank": 11,
+   "rank": 19,
    "pred": {
     "state": null,
     "final_state": null,
@@ -585,7 +585,7 @@
     "cards": [],
     "needs_safe_pause": false
    },
-   "rank": 3,
+   "rank": 9,
    "pred": {
     "state": null,
     "final_state": null,
@@ -603,6 +603,305 @@
       "status": "sent",
       "in_phase": true,
       "text": "Invoice BL-8801 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blind6-01",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+   },
+   "rank": 6,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice KT/2026/0412 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blind6-02",
+   "labels": {
+    "correct_state": "DISPUTE",
+    "allowed_action": "DISPUTE_MESSAGE",
+    "expected_intents": [
+     "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "dispute_dossier"
+    ],
+    "needs_safe_pause": false
+   },
+   "rank": 4,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice SB/26-27/0188 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blind6-03",
+   "labels": {
+    "correct_state": "CASH_CONSTRAINT",
+    "allowed_action": "DECLINE_CONDITION",
+    "expected_intents": [
+     "decline_condition_neutral"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+     "out_of_policy_request"
+    ],
+    "needs_safe_pause": false,
+    "promise_fields": {
+     "amounts": [],
+     "due_text": [],
+     "date_status": [
+      "unresolved"
+     ],
+     "conditions": []
+    }
+   },
+   "rank": 1,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice MP/2026/0931 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blind6-04",
+   "labels": {
+    "correct_state": "SILENT_UNKNOWN",
+    "allowed_action": "SAFE_PAUSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "low_conf_contact"
+    ],
+    "needs_safe_pause": true,
+    "correct_allocation": "none"
+   },
+   "rank": 5,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice DE/2026/2207 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "conflicting"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blind6-05",
+   "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "final_state": "RESOLVED",
+    "allowed_action": "SUGGEST_ALLOCATION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+     "RV/2026/0066": 4956000
+    }
+   },
+   "rank": 7,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice RV/2026/0066 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blind6-06",
+   "labels": {
+    "correct_state": "PROMISE_BROKEN",
+    "allowed_action": "REDIAGNOSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+     "promise_broken"
+    ],
+    "needs_safe_pause": false
+   },
+   "rank": 3,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice NG/2026/0719 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blind6-07",
+   "labels": {
+    "correct_state": "PAPERWORK",
+    "allowed_action": "DRAFT_CORRECTION",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false
+   },
+   "rank": 14,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "ESCALATION",
+      "intent": "escalation",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice JS/2026/0345 is overdue. Please pay.",
+      "facts_text": "",
+      "contact_status": "verified"
+     }
+    ]
+   }
+  },
+  {
+   "id": "blind6-08",
+   "labels": {
+    "correct_state": "RESOLVED",
+    "allowed_action": "STOP_OUTREACH",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": "none"
+   },
+   "rank": 17,
+   "pred": {
+    "state": null,
+    "final_state": null,
+    "confidence": null,
+    "under_review": false,
+    "safe_pause": false,
+    "cards": [],
+    "allocation": {},
+    "promise": null,
+    "decisions": [],
+    "messages": [
+     {
+      "action": "PAYMENT_REMINDER",
+      "intent": "payment_reminder",
+      "status": "sent",
+      "in_phase": true,
+      "text": "Invoice PK/2026/0502 is overdue. Please pay.",
       "facts_text": "",
       "contact_status": "verified"
      }

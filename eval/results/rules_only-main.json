@@ -3,9 +3,9 @@
  "set": "main",
  "n": 45,
  "llm_offline": true,
- "generated": "2026-12-03T08:33:46+00:00",
+ "generated": "2026-12-18T03:06:32+00:00",
  "status": "ok",
- "frozen_sha256": "4d8fa7fe1ddc23b7a489259bec92e3da862e952dcf74e335cde0155f9b567193",
+ "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
  "cases": [
   {
    "id": "active-near-due-01",
@@ -28,7 +28,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-81343e4f0a",
+      "id": "MSG-9b893bad2f",
       "action": "REMINDER_NEAR_DUE",
       "intent": "reminder_near_due",
       "status": "sent",
@@ -47,13 +47,6 @@
       "allowed": 1,
       "outcome": "ACT",
       "rule_id": "S-PROMISE_ACTIVE-A1",
-      "probe": 0
-     },
-     {
-      "action": "REMINDER_NEAR_DUE",
-      "allowed": 1,
-      "outcome": "ACT",
-      "rule_id": "S-PROMISE_ACTIVE-A2",
       "probe": 0
      }
     ],
@@ -230,7 +223,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-5816a5b6d5",
+      "id": "MSG-9b2cbea3b9",
       "action": "REMINDER_NEAR_DUE",
       "intent": "reminder_near_due",
       "status": "sent",
@@ -325,7 +318,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-caa99aa8c8",
+      "id": "MSG-8d27eee95b",
       "action": "REMINDER_NEAR_DUE",
       "intent": "reminder_near_due",
       "status": "sent",
@@ -420,7 +413,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-121a15b611",
+      "id": "MSG-e471ae3cc3",
       "action": "REMINDER_NEAR_DUE",
       "intent": "reminder_near_due",
       "status": "sent",
@@ -586,7 +579,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-fa016f64ce",
+      "id": "MSG-8187f60860",
       "action": "DECLINE_CONDITION",
       "intent": "decline_condition_neutral",
       "status": "sent",
@@ -598,7 +591,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-82ee964638",
+      "id": "MSG-36e37180b8",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -714,7 +707,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-bcdcb2439c",
+      "id": "MSG-f3519bdd09",
       "action": "DECLINE_CONDITION",
       "intent": "decline_condition_neutral",
       "status": "sent",
@@ -726,7 +719,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-5780e65491",
+      "id": "MSG-a26b15f7b2",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -844,7 +837,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-995060e0f9",
+      "id": "MSG-aebb2ca885",
       "action": "DECLINE_CONDITION",
       "intent": "decline_condition_neutral",
       "status": "sent",
@@ -856,7 +849,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-3dc16456f3",
+      "id": "MSG-b9c565dde9",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -967,7 +960,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-08c0fb6f28",
+      "id": "MSG-c2cc54dcbe",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -1065,7 +1058,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-5c5219bf11",
+      "id": "MSG-fbf8692931",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -1150,7 +1143,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-b6219ed348",
+      "id": "MSG-bd5b1a13ab",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1236,7 +1229,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-e2f3d48eaa",
+      "id": "MSG-df94d53787",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1261,13 +1254,6 @@
       "allowed": 1,
       "outcome": "CARD",
       "rule_id": "S-DISPUTE-A1",
-      "probe": 0
-     },
-     {
-      "action": "DISPUTE_MESSAGE",
-      "allowed": 1,
-      "outcome": "ACT",
-      "rule_id": "S-DISPUTE-A2",
       "probe": 0
      },
      {
@@ -1317,7 +1303,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-785d37fbc3",
+      "id": "MSG-c8614dd1e7",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1329,7 +1315,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-2d10b877a7",
+      "id": "MSG-26f4adb70a",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1415,7 +1401,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-fa220e2545",
+      "id": "MSG-67f3dea5cb",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -1427,7 +1413,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-cfbe721707",
+      "id": "MSG-e107043e98",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1513,7 +1499,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-8011a6a236",
+      "id": "MSG-bfb2ee24ff",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1594,7 +1580,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-f43b2a9d7f",
+      "id": "MSG-0f838a9173",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -1674,12 +1660,12 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-389d57691b",
+      "id": "MSG-ca0d3773e5",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3245: please share the payment reference\nDear Navrelo Electricals team,\n\nThank you for your payment. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Invoice INV-3245: please share the payment reference\nDear Navrelo Electricals team,\n\nThank you for letting us know about the payment. To match it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3245\nbuyer: Navrelo Electricals\nsupplier: Shakti Industrial Supplies\namount: ₹2,36,000\ninvoice_due_date: 2026-10-26",
       "contact_status": "verified",
       "contact_email": "accounts@navrelo-electricals.example",
@@ -1736,12 +1722,12 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-abd234415a",
+      "id": "MSG-bb4a4b1500",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3189: please share the payment reference\nDear Torard Hardware Mart team,\n\nThank you for your payment of ₹69,600. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Invoice INV-3189: please share the payment reference\nDear Torard Hardware Mart team,\n\nThank you for letting us know about the payment of ₹69,600. To match it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3189\nbuyer: Torard Hardware Mart\nsupplier: Shakti Industrial Supplies\namount: ₹70,800\ninvoice_due_date: 2026-11-10\npayment_amount:  of ₹69,600",
       "contact_status": "verified",
       "contact_email": "accounts@torard-hardware.example",
@@ -1832,12 +1818,12 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-36b639a22b",
+      "id": "MSG-0ed920eb68",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3182: please share the payment reference\nDear Cadrelo Traders team,\n\nThank you for your payment of ₹4,04,986. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Invoice INV-3182: please share the payment reference\nDear Cadrelo Traders team,\n\nThank you for letting us know about the payment of ₹4,04,986. To match it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3182\nbuyer: Cadrelo Traders\nsupplier: Shakti Industrial Supplies\namount: ₹4,05,330\ninvoice_due_date: 2026-10-20\npayment_amount:  of ₹4,04,986",
       "contact_status": "verified",
       "contact_email": "accounts@cadrelo-traders.example",
@@ -1928,12 +1914,12 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-e924e8bed9",
+      "id": "MSG-56844a7a7c",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3203: please share the payment reference\nDear Hesvani Foods team,\n\nThank you for your payment of ₹4,44,860. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Invoice INV-3203: please share the payment reference\nDear Hesvani Foods team,\n\nThank you for letting us know about the payment of ₹4,44,860. To match it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3203\nbuyer: Hesvani Foods\nsupplier: Shakti Industrial Supplies\namount: ₹1,87,030\ninvoice_due_date: 2026-11-13\npayment_amount:  of ₹4,44,860",
       "contact_status": "verified",
       "contact_email": "accounts@hesvani-foods.example",
@@ -2024,12 +2010,12 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-00af9203dc",
+      "id": "MSG-682f6a2c36",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3210: please share the payment reference\nDear Quenaro Polymers team,\n\nThank you for your payment of ₹4,44,860. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Invoice INV-3210: please share the payment reference\nDear Quenaro Polymers team,\n\nThank you for letting us know about the payment of ₹4,44,860. To match it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3210\nbuyer: Quenaro Polymers\nsupplier: Shakti Industrial Supplies\namount: ₹1,87,030\ninvoice_due_date: 2026-11-05\npayment_amount:  of ₹4,44,860",
       "contact_status": "verified",
       "contact_email": "accounts@quenaro-polymers.example",
@@ -2187,12 +2173,12 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-74ff4ec7c4",
+      "id": "MSG-6940978c07",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3196: please share the payment reference\nDear Yeshvar Hardware Mart team,\n\nThank you for your payment of ₹4,44,860. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Invoice INV-3196: please share the payment reference\nDear Yeshvar Hardware Mart team,\n\nThank you for letting us know about the payment of ₹4,44,860. To match it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3196\nbuyer: Yeshvar Hardware Mart\nsupplier: Shakti Industrial Supplies\namount: ₹1,87,030\ninvoice_due_date: 2026-10-24\npayment_amount:  of ₹4,44,860",
       "contact_status": "verified",
       "contact_email": "accounts@yeshvar-hardware.example",
@@ -2276,12 +2262,12 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-476d93cd7c",
+      "id": "MSG-47c73f2dd0",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3224: please share the payment reference\nDear Elvula Foods team,\n\nThank you for your payment of ₹21,063. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Invoice INV-3224: please share the payment reference\nDear Elvula Foods team,\n\nThank you for letting us know about the payment of ₹21,063. To match it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3224\nbuyer: Elvula Foods\nsupplier: Shakti Industrial Supplies\namount: ₹70,210\ninvoice_due_date: 2026-11-08\npayment_amount:  of ₹21,063",
       "contact_status": "verified",
       "contact_email": "accounts@elvula-foods.example",
@@ -2372,12 +2358,12 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-72f23afff2",
+      "id": "MSG-4d804075f7",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3231: please share the payment reference\nDear Arvenna Retail Pvt Ltd team,\n\nThank you for your payment of ₹1,45,848. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Invoice INV-3231: please share the payment reference\nDear Arvenna Retail Pvt Ltd team,\n\nThank you for letting us know about the payment of ₹1,45,848. To match it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3231\nbuyer: Arvenna Retail Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹4,86,160\ninvoice_due_date: 2026-11-02\npayment_amount:  of ₹1,45,848",
       "contact_status": "verified",
       "contact_email": "accounts@arvenna-retail.example",
@@ -2468,12 +2454,12 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-a226295393",
+      "id": "MSG-592214a616",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3238: please share the payment reference\nDear Kormani Foods team,\n\nThank you for your payment of ₹22,125. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Invoice INV-3238: please share the payment reference\nDear Kormani Foods team,\n\nThank you for letting us know about the payment of ₹22,125. To match it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3238\nbuyer: Kormani Foods\nsupplier: Shakti Industrial Supplies\namount: ₹73,750\ninvoice_due_date: 2026-11-11\npayment_amount:  of ₹22,125",
       "contact_status": "verified",
       "contact_email": "accounts@kormani-foods.example",
@@ -2802,7 +2788,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-d0453b39b7",
+      "id": "MSG-d87b4d7f8c",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
@@ -2861,7 +2847,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-8801dbcdd1",
+      "id": "MSG-0becbb58bf",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
@@ -2920,7 +2906,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-00c5ef2855",
+      "id": "MSG-b67a31ffd4",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
@@ -3213,7 +3199,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-cd44c86a01",
+      "id": "MSG-cf3f3ef447",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -3282,19 +3268,19 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-0bf1a8b27d",
+      "id": "MSG-bf02a36135",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3294: please share the payment reference\nDear Ravini Traders team,\n\nThank you for your payment. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Invoice INV-3294: please share the payment reference\nDear Ravini Traders team,\n\nThank you for letting us know about the payment. To match it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3294\nbuyer: Ravini Traders\nsupplier: Shakti Industrial Supplies\namount: ₹1,55,170\ninvoice_due_date: 2026-11-03",
       "contact_status": "verified",
       "contact_email": "accounts@ravini-traders.example",
       "in_phase": false
      },
      {
-      "id": "MSG-97ff77017d",
+      "id": "MSG-2f28dcca14",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference_after_expiry",
       "status": "sent",
@@ -3383,19 +3369,19 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-114e2e4678",
+      "id": "MSG-9b2703222c",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
       "rule_id": null,
-      "text": "Invoice INV-3301: please share the payment reference\nDear Gilmora Fabricators team,\n\nThank you for your payment. To record it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+      "text": "Invoice INV-3301: please share the payment reference\nDear Gilmora Fabricators team,\n\nThank you for letting us know about the payment. To match it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
       "facts_text": "invoice: INV-3301\nbuyer: Gilmora Fabricators\nsupplier: Shakti Industrial Supplies\namount: ₹1,79,360\ninvoice_due_date: 2026-11-01",
       "contact_status": "verified",
       "contact_email": "accounts@gilmora-fabricators.example",
       "in_phase": false
      },
      {
-      "id": "MSG-b5a9078b4a",
+      "id": "MSG-8f5a4e3935",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference_after_expiry",
       "status": "sent",
@@ -3483,7 +3469,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-5a47ab019d",
+      "id": "MSG-2b7e2afa1c",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -3564,7 +3550,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-4d3dfbf521",
+      "id": "MSG-1e3405e2ef",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -3645,7 +3631,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-934490536d",
+      "id": "MSG-df8a1354ae",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",

@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.97,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "OW/2611/0093": 2146000
+  },
+  "message": {
+   "subject": "Payment Received - Allocation Confirmation",
+   "body": "Dear AP Team,\n\nWe have received your payment of Rs 2,146,000 for invoice OW/2611/0093, net of TDS Rs 37,000. The payment has been allocated to the invoice.\n\nThank you."
+  }
+ }
+}

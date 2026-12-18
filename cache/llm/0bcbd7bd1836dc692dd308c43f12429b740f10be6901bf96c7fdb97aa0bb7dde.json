@@ -1,0 +1,13 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "state": "DISPUTE",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E2"
+  ],
+  "rationale": "Buyer disputes quality of delivered goods (E2); case facts show dispute_open true."
+ }
+}

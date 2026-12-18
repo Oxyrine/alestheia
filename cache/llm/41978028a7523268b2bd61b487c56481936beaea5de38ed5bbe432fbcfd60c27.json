@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment update for invoice INV-3189",
+  "body": "Dear Torard Hardware Mart,\n\nThank you for letting us know about the payment of ₹69,600 towards invoice INV-3189, which is due on 2026-11-10.\n\nAs the amount of ₹70,800 is not yet confirmed in our bank account, could you please share the bank reference or UTR number, the specific invoices this covers, and any TDS certificate?\n\nLooking forward to your reply.\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

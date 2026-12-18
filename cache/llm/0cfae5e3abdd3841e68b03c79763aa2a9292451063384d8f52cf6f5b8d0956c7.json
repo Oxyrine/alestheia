@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PROMISE_BROKEN",
+  "confidence": 0.95,
+  "action": "REDIAGNOSE",
+  "allocation": null,
+  "message": {
+   "subject": "Follow-up: Overdue Payment for Invoice NE/2611/076",
+   "body": "Dear Anil Verma,\n\nWe note that the payment of Rs 1,94,700 against invoice NE/2611/076, which was promised for 07-12-2026, is now overdue. Please update us on the revised payment date or share the transaction reference at the earliest.\n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}

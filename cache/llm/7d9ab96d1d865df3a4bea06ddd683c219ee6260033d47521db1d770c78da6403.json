@@ -1,0 +1,13 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E3"
+  ],
+  "rationale": "The buyer reported payment with a UTR, but case facts confirm reported_payment_never_arrived is true. Since the payment never arrived and no valid promise or cash constraint overrides this, it defaults to SILENT_UNKNOWN."
+ }
+}

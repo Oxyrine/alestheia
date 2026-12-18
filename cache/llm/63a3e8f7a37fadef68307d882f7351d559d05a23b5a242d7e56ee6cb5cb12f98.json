@@ -1,0 +1,15 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "state": "RESOLVED",
+  "confidence": 0.99,
+  "action": "STOP_OUTREACH",
+  "allocation": {
+   "SVE/26-27/0412": 89680,
+   "SVE/26-27/0419": 60770
+  },
+  "message": null
+ }
+}

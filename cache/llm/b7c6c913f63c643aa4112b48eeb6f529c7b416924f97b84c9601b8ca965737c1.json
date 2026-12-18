@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.85,
+  "cited_evidence_ids": [
+   "E4",
+   "E7"
+  ],
+  "rationale": "Buyer reported payment (E4) and ledger shows invoice still open (E7); unallocated receipt flag confirms payment not yet matched."
+ }
+}

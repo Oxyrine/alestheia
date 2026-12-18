@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "subject": "Request for bank reference and invoice details",
+  "body": "Dear Yeshvar Hardware Mart team, Thank you for informing us about the recent payment of ₹4,44,860. Could you kindly share the bank reference (UTR) for this transaction, and confirm which invoices it settles, for example INV-3196? We would also appreciate receiving any TDS certificate related to the payment. Your assistance will help us update our records promptly. Regards, Accounts team, Shakti Industrial Supplies"
+ }
+}

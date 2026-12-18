@@ -1,0 +1,24 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "groq",
+ "model": "openai/gpt-oss-120b",
+ "response": {
+  "tags": [
+   {
+    "tag": "promise_proposal",
+    "installments": [
+     {
+      "share": null,
+      "amount_rupees": 194700,
+      "due_text": "Monday, 07-12-2026"
+     }
+    ],
+    "conditions": [],
+    "quote": "Payment of Rs 1,94,700 against NE/2611/076 will be done on Monday, 07-12-2026 positively."
+   }
+  ],
+  "invoice_numbers": [
+   "NE/2611/076"
+  ]
+ }
+}

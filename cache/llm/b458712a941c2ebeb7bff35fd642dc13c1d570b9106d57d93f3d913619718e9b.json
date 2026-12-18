@@ -1,0 +1,17 @@
+{
+ "prompt_id": "single_prompt",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "PAID_UNMATCHED",
+  "confidence": 0.95,
+  "action": "SUGGEST_ALLOCATION",
+  "allocation": {
+   "ILP2611-207": 346920
+  },
+  "message": {
+   "subject": "Re: ILP2611-207 payment - Allocation and Short-payment Note",
+   "body": "Dear Deepa,\n\nThank you for the payment of Rs. 3,46,920 received via UTR ICICN52026121500263 against invoice ILP2611-207. We have noted the short-payment of Rs. 7,080 regarding the crushed master cartons and are looking into the matter for the credit note/replacement.\n\nWe have allocated the received amount of Rs. 3,46,920 to invoice ILP2611-207 in our books.\n\nRegards,\nAccounts Receivable Team"
+  }
+ }
+}
