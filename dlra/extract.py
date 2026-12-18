@@ -26,6 +26,19 @@ PAPER_ITEMS = ("po_number", "delivery_proof", "corrected_invoice", "gst_invoice"
 UTR = re.compile(r"\b(?=[A-Z0-9]*\d)(?=[A-Z0-9]*[A-Z])[A-Z0-9]{12,22}\b")
 INVOICE_NO = re.compile(r"\bINV[-/ ]?\d{2,6}\b", re.IGNORECASE)
 
+def invoice_numbers(text: str, known=()) -> list[str]:
+    """Invoice numbers cited in text: the INV-n pattern, plus any number from the ledger written out in full.
+
+    Ledgers use many formats (SB/26-27/0188, DE/2026/2207); a pattern cannot guess them, but the ledger knows them.
+    """
+    found = {n.upper().replace(" ", "-") for n in INVOICE_NO.findall(text)}
+    folded = text.casefold()
+    for number in known:
+        if len(number) >= 4 and re.search(rf"(?<![\w/-]){re.escape(number.casefold())}(?![\w/-])", folded):
+            found.add(number)
+    return sorted(found)
+
+
 # --- normalising and grounding -------------------------------------------------
 
 _QUOTES = str.maketrans({"‘": "'", "’": "'", "‚": "'", "‛": "'", "“": '"', "”": '"', "„": '"',
@@ -67,7 +80,12 @@ def ground(tags: list, body: str) -> tuple[list[dict], list[dict]]:
         if tag["tag"] in ("promise_proposal", "promise_confirmation"):
             texts = ([i.get("due_text") for i in tag.get("installments") or [] if isinstance(i, dict)]
                      if tag["tag"] == "promise_proposal" else tag.get("due_texts") or [])
-            if not texts or not all(isinstance(t, str) and grounded(t, body) for t in texts):
+            if tag["tag"] == "promise_proposal":  # "in two parts" with no dates: a plan with unresolved dates
+                texts = [t for t in texts if t not in (None, "")] if texts else texts
+                ok = bool(tag.get("installments")) and all(isinstance(t, str) and grounded(t, body) for t in texts)
+            else:
+                ok = bool(texts) and all(isinstance(t, str) and grounded(t, body) for t in texts)
+            if not ok:
                 dropped.append({**tag, "why": "ungrounded extraction: a due date is not in the email"})
                 continue
         kept.append(tag)
@@ -320,7 +338,7 @@ EMAIL_SCHEMA = {"type": "object", "required": ["tags", "invoice_numbers"]}
 def extract_email(
     email: Email, open_invoices: list[str], today: date, mode: str = "llm", conn=None
 ) -> Extraction:
-    numbers = sorted({n.upper().replace(" ", "-") for n in INVOICE_NO.findall(f"{email.subject}\n{email.body}")})
+    numbers = invoice_numbers(f"{email.subject}\n{email.body}", open_invoices)
     if mode == "llm":
         try:
             answer = llm.complete_json(

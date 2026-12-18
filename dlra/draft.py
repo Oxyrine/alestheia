@@ -27,8 +27,9 @@ PURPOSES = {
     "confirmation_request_exact_dates": "Thank the buyer for the proposed plan and ask for the exact calendar date "
                                         "of each payment.",
     "reminder_near_due": "Gently note that a payment the buyer confirmed is due soon.",
-    "ask_bank_reference": "Thank the buyer for the payment and ask for the bank reference (UTR), the invoices it "
-                          "covers and any TDS certificate.",
+    "ask_bank_reference": "Thank the buyer for letting us know about the payment and ask for the bank reference "
+                          "(UTR), the invoices it covers and any TDS certificate. The payment is not confirmed yet: "
+                          "do not thank them for it or say it was received.",
     "ask_bank_reference_after_expiry": "Say the payment the buyer mentioned has not been found and ask for the UTR "
                                        "or payment advice.",
     "neutral_question": "Ask, without any pressure, whether the invoice reached them and whether anything is needed.",
@@ -83,14 +84,22 @@ def template(intent: str, facts: dict[str, str]) -> tuple[str, str]:
     return head.removeprefix("Subject:").strip(), body.strip()
 
 
+_ASSERTS_PAYMENT = re.compile(
+    r"\b(thank(s| you) for (the|your) (payment|remittance)|payment (has been |was )?received|received (the|your) payment)\b",
+    re.IGNORECASE,
+)
+
+
 def problems(subject: str, body: str, facts: dict[str, str], policy: Policy) -> list[str]:
     text = f"{subject}\n{body}"
-    out = [f"tone: {h}" for h in lint_tone(text)]
+    out = [f"tone: {h}" for h in lint_tone(text, facts_text(facts))]
     out += [f"reveals a limit: {h}" for h in lint_leak(text, facts_text(facts), policy.limits)]
     if len(body) > MAX_BODY:
         out.append("too long")
     if facts["invoice"] not in text:
         out.append("does not name the invoice")
+    if _ASSERTS_PAYMENT.search(text):  # nothing is drafted after a payment is confirmed, so it never is when we write
+        out.append("says a payment was received, which is not confirmed")
     if re.search(r"https?://", text):
         out.append("contains a link the code did not supply")
     return out

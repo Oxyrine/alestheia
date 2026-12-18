@@ -377,7 +377,7 @@ def iso_date(text) -> str | None:
 def _promise_value(tag: dict, invoice_id: str) -> dict:
     parts = []
     for item in tag.get("installments") or []:
-        part = {"due_text": item["due_text"]}
+        part = {"due_text": item.get("due_text") or ""}  # no date stated: stays unresolved
         if item.get("amount_rupees") is not None:
             part["amount_paise"] = round(float(item["amount_rupees"]) * 100)
         elif item.get("share") is not None:
@@ -435,7 +435,8 @@ def ingest_email(conn, email: extract.Email, mode: str, report: Report, today: d
     """Returns the case ids the email was filed against."""
     ts = email.sent.astimezone(IST)
     today = today or ts.date()
-    numbers = sorted({n.upper().replace(" ", "-") for n in extract.INVOICE_NO.findall(f"{email.subject} {email.body}")})
+    known = [r["number"] for r in conn.execute("SELECT number FROM invoices")]
+    numbers = extract.invoice_numbers(f"{email.subject} {email.body}", known)
     customer_id, how = _customer_for_email(conn, email, numbers)
     if customer_id is None:
         report.notes.append(f"{email.message_id}: {how}, not filed")
@@ -504,7 +505,8 @@ def ingest_bank_line(conn, value_date: date, amount_paise: int, narration: str, 
                      report: Report, now: datetime | None = None) -> None:
     key = events.bank_key(value_date.isoformat(), amount_paise, narration, ref)
     payment = Payment(id="PAY-" + hashlib.sha256(key.encode()).hexdigest()[:10], amount_paise=amount_paise,
-                      value_date=value_date, narration=narration, payer_name=payer, source="bank")
+                      value_date=value_date, narration=narration, payer_name=payer, source="bank",
+                      utr=ref.strip().upper() or None)
     report.count(service.record_payment(conn, payment, key, now=now or _local(value_date)))
 
 

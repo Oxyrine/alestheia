@@ -235,3 +235,11 @@ def test_unresolved_dates_can_be_proposed_but_not_activated(make_ctx):
     exact = plan((210000, date(2026, 12, 10)), (210000, date(2027, 1, 5)))
     exact = exact.model_copy(update={"buyer_confirmed": True})
     assert run(ctx, A.ACTIVATE_PROMISE, plan=exact).allowed
+
+
+def test_a_buyer_name_in_capitals_is_not_shouting():
+    facts = "invoice: SB/26-27/0188\nbuyer: SARAS BUILDWELL TRADERS"
+    text = "Dear SARAS BUILDWELL TRADERS team, thank you for raising the rate on SB/26-27/0188."
+    assert lint_tone(text, facts) == []
+    assert lint_tone(text) == ["all-caps"]
+    assert lint_tone("PLEASE PAY THIS NOW", facts) == ["all-caps"]  # capitals the code did not supply still count

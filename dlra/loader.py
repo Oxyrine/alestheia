@@ -120,8 +120,10 @@ def payment_matches_report(report: dict, payments: list[Payment], tolerance_pais
     except (KeyError, TypeError, ValueError):  # no date, or one we cannot read: do not let it hide a payment
         since = date.min
     def matches(p: Payment) -> bool:
-        if report.get("utr") and p.utr:
-            return p.utr == report["utr"]
+        # a bank "ref" column may hold a cheque or branch number rather than the UTR, so a UTR that differs is not
+        # proof of a different payment: fall back to the amount and date
+        if report.get("utr") and p.utr and p.utr == str(report["utr"]).strip().upper():
+            return True
         return p.value_date >= since and abs(p.amount_paise - report.get("amount_paise", -10**12)) <= tolerance_paise
 
     return any(matches(p) for p in payments)
@@ -156,6 +158,12 @@ def _facts(conn, case, invoice, customer, evidence, payments, promise, cash, tds
     supported = [r for r in reports if payment_matches_report(r.value or {}, payments)]
     live_reports = supported if expired else reports
     latest = (live_reports[-1].value or {}) if live_reports else {}
+    remittance = latest.get("remittance_invoice_numbers") or []
+    # A report through this invoice's own buyer link whose UTR is on a bank line is remittance advice for this invoice:
+    # the bank shows the money, and the buyer has said which invoice it pays.
+    if (not remittance and live_reports and live_reports[-1].source_type == "buyer_page" and latest.get("utr")
+            and any(p.utr and p.utr == str(latest["utr"]).strip().upper() for p in payments)):
+        remittance = [invoice.number]
 
     closed_at = max((e.ts for e in of("dispute_closed")), default=None)
     disputes = [e for e in of("dispute") if closed_at is None or e.ts > closed_at]
@@ -191,7 +199,7 @@ def _facts(conn, case, invoice, customer, evidence, payments, promise, cash, tds
         correction_on_file=bool(of("po_on_file")),
         reported_tds_paise=latest.get("tds_paise"),
         reported_invoice_numbers=latest.get("invoice_numbers") or [],
-        remittance_invoice_numbers=latest.get("remittance_invoice_numbers") or [],
+        remittance_invoice_numbers=remittance,
         confirmed_paid=cash,
         tds_evidenced_paise=tds.get(invoice.id, 0),
         allocated_payment_ids=confirmed_ids,

@@ -114,7 +114,13 @@ _SHOUT_WORD = re.compile(r"\b(URGENT|IMMEDIATELY|NOW|FINAL|WARNING|MUST|OVERDUE)
 _SHOUT_RUN = re.compile(r"\b[A-Z]{2,}(?:\s+[A-Z]{2,}){2,}\b")
 
 
-def lint_tone(text: str) -> list[str]:
+def lint_tone(text: str, facts_text: str = "") -> list[str]:
+    """Threats, exclamation marks and shouting. Values the code supplied (facts_text, one `key: value` per line) are
+    taken out first: ledgers often spell a buyer's name in capitals, and quoting a name is not shouting."""
+    for line in facts_text.splitlines():
+        value = line.partition(":")[2].strip()
+        if len(value) >= 3:
+            text = text.replace(value, " ")
     hits = [m.group(0).lower() for m in _BANNED.finditer(text)]
     if "!" in text:
         hits.append("exclamation mark")
@@ -305,7 +311,7 @@ def _state_row(ctx: PolicyContext, p: ProposedAction) -> Verdict | None:
 
 def _conduct(ctx: PolicyContext, p: ProposedAction) -> Verdict | None:
     if p.text:
-        if hits := lint_tone(p.text):
+        if hits := lint_tone(p.text, p.facts_text):
             return _refuse("C-TONE", f"Threatening or shouting language: {', '.join(hits)}.")
         if p.action in OUTBOUND and (leaks := lint_leak(p.text, p.facts_text, ctx.policy.limits)):
             return _refuse("C-LEAK", f"Message reveals a supplier limit: {', '.join(leaks)}.")

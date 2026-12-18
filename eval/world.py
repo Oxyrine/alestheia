@@ -163,6 +163,9 @@ def build(case: dict, deps_for, mode: str) -> tuple[Built, service.Deps]:
         _apply(built, item, mode)
         step()
     clock.now = datetime.fromisoformat(case["now"])
+    # by `now` the production scheduler has scanned deadlines many times; anything that fell due has fired
+    if scheduler.scan_deadlines(conn, deps.policy, clock.now):
+        step()
     return built, deps
 
 
