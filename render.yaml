@@ -16,8 +16,12 @@ services:
         generateValue: true
       - key: DLRA_MODE
         value: auto
-      - key: LLM_OFFLINE
-        value: "1"
+      - key: LLM_OFFLINE  # "0": call the model for anything not already in cache/llm/
+        value: "0"
+      - key: GEMINI_API_KEY  # paste in the Render dashboard; without a key the badge reads "replaying saved answers"
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
       - key: DEMO_MODE  # "1" opens the dashboard to anyone as a public demo; left unset until you set it
         sync: false
       - key: SUPPLIER_PASSWORD_HASH

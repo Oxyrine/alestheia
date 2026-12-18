@@ -27,11 +27,15 @@ HEADERS = {
 
 
 MOODS = {"idle", "read", "propose", "allow", "refuse", "wait"}
-MODE_NOTES = {
-    "llm": "A language model reads the emails and proposes diagnoses. The rules, gates and payment matcher are code. "
-           "The model runs on free tiers and may run out, in which case the rules carry on without it.",
-    "keyword": "This site runs without a language model, so keyword and rule signals read the evidence. "
-               "The rules, gates and payment matcher run as written.",
+MODE_NOTES = {  # keyed by llm.model_state()
+    "live": "A language model reads the emails and proposes diagnoses. The rules, gates and payment matcher are code. "
+            "The model runs on free tiers and may run out, in which case the rules carry on without it.",
+    "exhausted": "A language model normally reads the emails, but today's free budget is spent, so the keyword rules "
+                 "read new input until it resets. The rules, gates and payment matcher run as written.",
+    "replay": "This server cannot reach a language model right now. It replays the model's saved answers for the demo "
+              "inputs, and keyword rules read anything new. The rules, gates and payment matcher run as written.",
+    "off": "This site runs without a language model, so keyword and rule signals read the evidence. "
+           "The rules, gates and payment matcher run as written.",
 }
 # (case, invoice, buyer, amount, what happened, state, the step the agent wants, evidence the engine holds,
 #  the human card it raises, rule that refuses the step, what it does instead)
@@ -207,7 +211,7 @@ def _video() -> str:
     )
 
 
-def render(base_url: str, mode: str = "keyword") -> str:
+def render(base_url: str, mode: str = "off") -> str:
     demo = os.environ.get("DEMO_MODE") == "1"
     page = (ASSETS / "about.html").read_text(encoding="utf-8")
     values = {
@@ -232,7 +236,7 @@ def render(base_url: str, mode: str = "keyword") -> str:
     return page
 
 
-def install(app: FastAPI, mode: str = "keyword") -> None:
+def install(app: FastAPI, model_state=lambda: "off") -> None:
     @app.middleware("http")
     async def security_headers(request: Request, call_next):
         response = await call_next(request)
@@ -243,7 +247,7 @@ def install(app: FastAPI, mode: str = "keyword") -> None:
     async def about(request: Request):
         # BASE_URL is set in production: behind a proxy the request's own URL says http
         base = os.environ.get("BASE_URL") or os.environ.get("RENDER_EXTERNAL_URL") or str(request.base_url)
-        return render(base, mode)
+        return render(base, model_state())
 
     for name in ("about.css", "about.js", "mascots.css", "og.png", "favicon.svg", "bricolage.woff2", "instrument-sans.woff2", "pinyon-script.woff2"):
         app.add_api_route(f"/{name}", lambda name=name: FileResponse(ASSETS / name), methods=["GET"])

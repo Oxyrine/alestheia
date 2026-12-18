@@ -13,7 +13,7 @@
 <p>No results yet. Run <code>uv run python -m eval.run --system all --set main</code>, then <code>uv run python -m eval.report</code>.</p>
 {% else %}
 {% if report.notice %}<p class="refusal">{{ report.notice }}</p>{% endif %}
-{% if llm_status().live %}<p class="muted">The model runs on free tiers (Gemini first, Groq as the fallback). If both run out the site falls back to its rules, and answers already given are reused from a saved cache.</p>
+{% if model_state() in ("live", "exhausted") %}<p class="muted">The model runs on free tiers (Gemini first, Groq as the fallback). If both run out the site falls back to its rules, and answers already given are reused from a saved cache.</p>
 {% endif %}
 <h2>What was tested, and on which version</h2>
 <p class="muted">Version: <code>{{ report.version.tag or "unreleased" }}</code>, frozen digest <code>{{ report.version.sha256[:16] }}</code> over {{ report.version.files }} files ({{ report.version.covers }}). Every result below carries the digest it was produced from. The case pages on this site run the same pipeline: the model's answers are recorded from the run and replayed, so a judge never depends on a live model call.</p>

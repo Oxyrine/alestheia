@@ -31,6 +31,13 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 IST = ZoneInfo("Asia/Kolkata")
 MODES = {"llm": "Model extraction and drafting, checked by code", "keyword": "No model: keyword rules only"}
+MODEL_TITLES = {
+    "live": "Gemini first, Groq as the fallback, both on free tiers. If they run out, the site keeps working on its rules.",
+    "exhausted": "Today's free model budget is spent, so new input is read by the keyword rules until it resets.",
+    "replay": "No model provider is reachable from this server. Inputs it has seen before use the model answers saved "
+              "in cache/llm/; anything new is read by the keyword rules.",
+    "off": "No model: keyword extraction, rule signals and template drafts.",
+}
 
 
 def pick_mode(requested: str | None = None) -> str:
@@ -95,7 +102,8 @@ def create_app(
 
     templates = Jinja2Templates(directory=HERE / "templates")
     templates.env.filters.update(inr=views.inr, ist=views.ist, rule_text=views.safe_rule_text)
-    templates.env.globals.update(test_mode=razorpay.test_mode, llm_status=llm.status, mode=mode, mode_label=MODES[mode],
+    templates.env.globals.update(test_mode=razorpay.test_mode, model_state=lambda: llm.model_state(mode),
+                                 model_badges=llm.MODEL_BADGES, model_titles=MODEL_TITLES, mode=mode, mode_label=MODES[mode],
                                  demo_mode=auth.demo_mode, mascot=about.mascot, wordmark=about.wordmark)
 
     async def db():  # async so the connection is made on the handler's thread
@@ -140,7 +148,7 @@ def create_app(
 
     @app.get("/healthz")
     async def healthz():
-        return {"ok": True, "data": "synthetic", "mode": mode}
+        return {"ok": True, "data": "synthetic", "mode": mode, "model": llm.model_state(mode)}
 
-    about.install(app, mode)  # security headers (CSP default-src 'self': every script and style here is a file)
+    about.install(app, lambda: llm.model_state(mode))  # security headers (CSP default-src 'self': every script and style here is a file)
     return app

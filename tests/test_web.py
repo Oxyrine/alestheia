@@ -237,3 +237,9 @@ def test_security_headers_and_robots(server):
     assert response.headers["X-Frame-Options"] == "DENY"
     assert "default-src 'self'" in response.headers["Content-Security-Policy"]
     assert "Disallow: /b/" in client.get("/robots.txt").text
+
+
+def test_badge_and_healthz_say_what_the_model_is_doing(supplier, server):
+    client, _, _ = server
+    assert "AI off: keyword rules" in supplier.get("/").text
+    assert client.get("/healthz").json()["model"] == "off"

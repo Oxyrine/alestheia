@@ -269,8 +269,15 @@ Nothing is emailed unless `MAIL_MODE=smtp`, and then only to `.example` addresse
 
 `render.yaml` describes a Render web service. Every boot rebuilds the database from `data/demo/` and replays the six
 cases; mail only logs. `/about` and `/healthz` are public, `/b/...` needs a buyer link, the dashboard needs the supplier
-password and `/api` needs `OPS_TOKEN`. Every page shows whether the model is in use, and **TEST MODE** whenever the
-Razorpay key is a test key.
+password and `/api` needs `OPS_TOKEN`. Every page and `/healthz` say what the model is really doing, and **TEST MODE**
+shows whenever the Razorpay key is a test key:
+
+| Badge | Meaning |
+| --- | --- |
+| AI model live (free tier) | A provider key is set and online. New input goes to the model; inputs seen before use the saved answer. |
+| AI model: free tier used up, rules only | Today's free budget is spent or the provider is cooling down; keyword rules read new input. |
+| AI: replaying saved model answers | No provider is reachable (`LLM_OFFLINE=1` or no key). Saved answers in `cache/llm/` only; anything new falls back to keyword rules. |
+| AI off: keyword rules | `DLRA_MODE=keyword`: no model at all. |
 
 | Variable | What it does |
 | --- | --- |

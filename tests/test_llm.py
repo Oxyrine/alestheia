@@ -107,3 +107,18 @@ def test_an_oversized_prompt_is_not_sent_to_a_small_tier(cache, monkeypatch, fre
     monkeypatch.setattr(llm, "_providers", lambda: [("groq", lambda p, s: ("m", "{}"))])
     with pytest.raises(llm.LLMUnavailable, match="prompt too large"):
         llm.complete_json(*ASK)
+
+
+def test_model_state_never_claims_a_live_model_it_does_not_have(monkeypatch):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setenv("LLM_OFFLINE", "1")
+    assert llm.model_state("llm") == "replay"  # the hosted demo's old setting: cached answers, not a live model
+    assert llm.model_state("keyword") == "off"
+    monkeypatch.setenv("LLM_OFFLINE", "0")
+    assert llm.model_state("llm") == "live"
+    monkeypatch.setenv("LLM_DAILY_GEMINI", "0")
+    assert llm.model_state("llm") == "exhausted"
+    monkeypatch.delenv("GEMINI_API_KEY")
+    assert llm.model_state("llm") == "replay"
+    assert "live" not in llm.MODEL_BADGES["replay"] and "on" not in llm.MODEL_BADGES["replay"].split()

@@ -170,6 +170,29 @@ def status() -> dict:
             "exhausted": online and bool(rows) and all(r["spent"] or r["cooling"] for r in rows)}
 
 
+MODEL_BADGES = {
+    "live": "AI model live (free tier)",
+    "exhausted": "AI model: free tier used up, rules only",
+    "replay": "AI: replaying saved model answers",
+    "off": "AI off: keyword rules",
+}
+
+
+def model_state(mode: str) -> str:
+    """What the model is really doing, for every page that mentions it.
+
+    live: a provider is configured and online. exhausted: it is, but today's budget is spent or it is cooling down.
+    replay: the pipeline is the model one, but no provider can be reached (LLM_OFFLINE=1 or no key), so only answers
+    already saved in cache/llm/ are used. off: the keyword pipeline, no model at all.
+    """
+    if mode != "llm":
+        return "off"
+    now = status()
+    if not now["live"]:
+        return "replay"
+    return "exhausted" if now["exhausted"] else "live"
+
+
 def _gemini(prompt: str, schema: dict) -> tuple[str, str]:
     model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     _bucket("gemini").wait()
