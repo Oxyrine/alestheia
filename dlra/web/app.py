@@ -2,7 +2,8 @@
 
     uv run uvicorn dlra.web.app:create_app --factory --reload
 
-The SQLite file is rebuilt from data/demo/ at boot (all data is synthetic). DLRA_MODE picks the pipeline:
+The SQLite file is kept across restarts. It is built from data/demo/ (all data is synthetic) when it is missing, when
+it was made by an older schema, or when RESET_ON_BOOT=1. DLRA_MODE picks the pipeline:
   llm      the agent: model extraction, diagnosis and drafting, checked by code
   keyword  no model at all: keyword extraction, rule signals only, template drafts
   auto     llm when a provider key is set or LLM_OFFLINE=1 with a cache, else keyword (the default)
@@ -22,7 +23,7 @@ from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
 
 from dlra import about, api, demo, events, llm, mailer, scheduler, service
-from dlra.db import connect
+from dlra.db import SCHEMA_VERSION, connect, schema_version
 from dlra.integrations import razorpay
 from dlra.policy import load_policy
 from dlra.web import auth, routes_buyer, routes_dashboard, routes_tools, views
@@ -67,13 +68,18 @@ def seed_demo(db_path: str, policy, mode: str) -> None:
             fresh.backup(live)
 
 
+def needs_seed(db_path: str) -> bool:
+    """Build the demo data only when there is nothing usable to keep."""
+    return os.environ.get("RESET_ON_BOOT") == "1" or schema_version(db_path) != SCHEMA_VERSION
+
+
 def create_app(
     db_path: str | None = None, *, mode: str | None = None, seed: bool = True, run_scheduler: bool = True,
     clock: Clock | None = None, docs_dir: Path | None = None, upload_dir: Path | None = None,
 ) -> FastAPI:
     db_path = db_path or os.environ.get("DB_PATH", "demo.db")
     if Path(db_path).suffix != ".db":
-        raise ValueError("DB_PATH must end in .db: it is deleted and rebuilt at boot")
+        raise ValueError("DB_PATH must end in .db: it may be deleted and rebuilt at boot")
     if auth.demo_mode() and os.environ.get("MAIL_MODE", "log") != "log":
         raise ValueError("DEMO_MODE=1 needs MAIL_MODE=log: a public demo must never send mail")
     mode = pick_mode(mode)
@@ -83,7 +89,7 @@ def create_app(
     docs_dir = docs_dir or ROOT / "data" / "demo" / "pdfs"
     upload_dir = upload_dir or Path(os.environ.get("UPLOAD_DIR", ROOT / "uploads"))
 
-    if seed:
+    if seed and needs_seed(db_path):
         Path(db_path).unlink(missing_ok=True)
         seed_demo(db_path, policy, mode)
 

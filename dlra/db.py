@@ -29,8 +29,11 @@ def schema_version(path: str | Path) -> int | None:
     """The schema version of an existing database file, without touching it; None if there is no file."""
     if not Path(path).exists():
         return None
-    with sqlite3.connect(f"file:{Path(path).as_posix()}?mode=ro", uri=True) as conn:
+    conn = sqlite3.connect(f"file:{Path(path).as_posix()}?mode=ro", uri=True)
+    try:
         return conn.execute("PRAGMA user_version").fetchone()[0]
+    finally:
+        conn.close()
 
 
 class transaction:

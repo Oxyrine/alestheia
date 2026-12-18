@@ -3,6 +3,7 @@ import hashlib
 import hmac
 import json
 import re
+from contextlib import closing
 from datetime import timedelta
 
 import pytest
@@ -243,3 +244,20 @@ def test_badge_and_healthz_say_what_the_model_is_doing(supplier, server):
     client, _, _ = server
     assert "AI off: keyword rules" in supplier.get("/").text
     assert client.get("/healthz").json()["model"] == "off"
+
+
+def test_boot_keeps_an_existing_database_and_rebuilds_an_outdated_one(tmp_path, monkeypatch):
+    path = str(tmp_path / "keep.db")
+    monkeypatch.delenv("RESET_ON_BOOT", raising=False)
+    web.create_app(path, mode="keyword", run_scheduler=False)
+    with closing(connect(path)) as conn:
+        conn.execute("INSERT INTO cards (id, case_id, kind, reason) VALUES ('C-keep', 'K-882', 'note', 'kept')")
+    web.create_app(path, mode="keyword", run_scheduler=False)
+    with closing(connect(path)) as conn:
+        assert conn.execute("SELECT 1 FROM cards WHERE id = 'C-keep'").fetchone()
+        conn.execute("PRAGMA user_version = 1")
+    web.create_app(path, mode="keyword", run_scheduler=False)
+    with closing(connect(path)) as conn:
+        assert not conn.execute("SELECT 1 FROM cards WHERE id = 'C-keep'").fetchone()
+    monkeypatch.setenv("RESET_ON_BOOT", "1")
+    assert web.needs_seed(path)

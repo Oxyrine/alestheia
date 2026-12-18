@@ -155,8 +155,8 @@ mailer refuses other domains unless `ALLOW_REAL_DOMAINS=1` is set. The two integ
 `data/demo/signals/` are hand-written stand-ins, not output from either API.
 
 Proposed retention policy, to be confirmed by the team and **not yet enforced by code**: delete case data 90 days after
-a case is resolved, expire buyer links after 30 days and keep the event log for the life of the case. The deployed demo
-rebuilds its database on every boot.
+a case is resolved, expire buyer links after 30 days and keep the event log for the life of the case. The service keeps
+its database across restarts; the hosted demo still starts fresh after it sleeps (see [Deploy](#deploy)).
 
 ## Positioning
 
@@ -267,8 +267,12 @@ Nothing is emailed unless `MAIL_MODE=smtp`, and then only to `.example` addresse
 
 ## Deploy
 
-`render.yaml` describes a Render web service. Every boot rebuilds the database from `data/demo/` and replays the six
-cases; mail only logs. `/about` and `/healthz` are public, `/b/...` needs a buyer link, the dashboard needs the supplier
+`render.yaml` describes a Render web service. The database is kept across restarts and is built from `data/demo/`
+(replaying the six cases) only when the file is missing, was made by an older schema, or `RESET_ON_BOOT=1`; mail only
+logs. Render's free plan has no persistent disk and wipes the file when the service sleeps, so the hosted demo starts
+fresh after each sleep; mount a disk at `DB_PATH` on a paid plan to keep it. Several workers may share the file: the
+outbox claims each message before sending it, a crash mid-send raises a card instead of resending, and case runs hold
+a lease that a dead process gives up after 15 minutes. `/about` and `/healthz` are public, `/b/...` needs a buyer link, the dashboard needs the supplier
 password and `/api` needs `OPS_TOKEN`. Every page and `/healthz` say what the model is really doing, and **TEST MODE**
 shows whenever the Razorpay key is a test key:
 
@@ -285,6 +289,7 @@ shows whenever the Razorpay key is a test key:
 | `SUPPLIER_PASSWORD_HASH` | The dashboard login, from `python -m dlra.web.auth`. Without it nobody can log in. |
 | `SESSION_SECRET` | Signs the session cookie and the buyer-page form tokens. Render generates it. |
 | `DEMO_MODE` | `1` opens the dashboard to anyone through `/demo`, with a guided tour. Mail must stay in `log` mode; payment links and uploads are off. Visitors share one set of synthetic data, which they can reset. |
+| `DB_PATH`, `RESET_ON_BOOT` | Where the SQLite file lives (default `demo.db`). `RESET_ON_BOOT=1` rebuilds the demo data at every boot. |
 | `DLRA_MODE` | `llm`, `keyword` or `auto` (model if a key or a filled cache is present, else keyword). |
 | `GEMINI_API_KEY`, `GROQ_API_KEY`, `LLM_OFFLINE` | The model. With `LLM_OFFLINE=1` only cached answers are used. |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | Test-mode payment links and the webhook at `/webhooks/razorpay`. Live keys are refused unless `ALLOW_LIVE=1`. |

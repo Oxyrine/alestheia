@@ -38,6 +38,12 @@ LLM_OFFLINE=1 uv run python -m eval.run --system all --set main && uv run python
 - Model calls go through `llm.complete_json` only. Tests use `llm.use(FakeLLM())` (tests/fake_llm.py); never write
   a stand-in answer into `cache/llm/`, which holds real provider answers only.
 - Eval cases: format in `eval/README.md`. Regenerate the main set only before the freeze.
+- Outbox: a message is claimed (`sending`) before the mailer gets it; one left in `sending` becomes `uncertain` and a
+  `send_uncertain` card, never an automatic resend. Case runs hold a lease in `cases.running` (wall-clock time).
+- Boot: the DB is kept; it is rebuilt only if missing, `PRAGMA user_version` != `db.SCHEMA_VERSION` or `RESET_ON_BOOT=1`.
+  Bump `SCHEMA_VERSION` when `schema.sql` changes in a way `IF NOT EXISTS` cannot apply.
+- Contacts: a `reply_from` verifies only if `extract.Email.authenticated` (the receiving server's Authentication-Results).
+- Model badge: `llm.model_state(mode)` (live / exhausted / replay / off) is the only source for what pages say.
 - Public demo: `DEMO_MODE=1` lets anyone into the dashboard through `/demo`. It must keep mail, payment links and
   uploads off (`tests/test_demo_mode.py`). Never add an action with an outside effect without a demo guard.
 - Live tools: `/tools` (`web/routes_tools.py`) lets a demo visitor run one Crustdata and one Olostep lookup. It is the one outside
