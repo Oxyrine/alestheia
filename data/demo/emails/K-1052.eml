@@ -1,3 +1,5 @@
+Authentication-Results:
+ mx.shakti-industrial.example; dmarc=pass header.from=deccan-hardware.example
 From: pay@deccan-hardware.example
 To: accounts@shakti-industrial.example
 Subject: Damaged cartons against INV-1052

@@ -79,7 +79,9 @@ def _email(item: dict) -> extract.Email:
     return extract.Email(message_id=item.get("message_id") or f"<{new_id('M')}@eval.example>",
                          sender=item["from"].casefold(), sender_name=item.get("name", ""),
                          sent=datetime.fromisoformat(item["date"]), subject=item.get("subject", ""),
-                         body=item["body"])
+                         body=item["body"],
+                         # a case email stands for mail our server received and authenticated, unless it says otherwise
+                         authenticated=item.get("authenticated", True))
 
 
 def _apply(b: Built, item: dict, mode: str) -> None:

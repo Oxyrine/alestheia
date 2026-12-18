@@ -220,13 +220,16 @@ def load_bundle(
     # of this buyer's cases counts.
     emails = {"reply_from": set(), "contact_confirmed": set(), "opt_out": set()}
     for row in conn.execute(
-        "SELECT e.field, e.value, e.source_type FROM evidence e JOIN cases c ON c.id = e.case_id "
+        "SELECT e.field, e.value, e.source_type, e.status FROM evidence e JOIN cases c ON c.id = e.case_id "
         "JOIN invoices i ON i.id = c.invoice_id WHERE i.customer_id = ? "
         "AND e.field IN ('reply_from', 'contact_confirmed', 'opt_out') AND e.status IN ('verified', 'unverified')",
         (customer.id,),
     ):
-        if row["field"] != "contact_confirmed" or row["source_type"] == "human":
-            emails[row["field"]].add(json.loads(row["value"])["email"].casefold())
+        if row["field"] == "contact_confirmed" and row["source_type"] != "human":
+            continue
+        if row["field"] == "reply_from" and row["status"] != "verified":  # an unauthenticated From line proves nothing
+            continue
+        emails[row["field"]].add(json.loads(row["value"])["email"].casefold())
     contacts = [
         Contact(**{k: r[k] if r[k] is not None else Contact.model_fields[k].default for k in Contact.model_fields})
         for r in conn.execute("SELECT * FROM contacts WHERE customer_id = ? ORDER BY id", (customer.id,))

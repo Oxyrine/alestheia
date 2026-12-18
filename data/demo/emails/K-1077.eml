@@ -1,3 +1,5 @@
+Authentication-Results:
+ mx.shakti-industrial.example; dmarc=pass header.from=mailbox.example
 From: godhuli.accts@mailbox.example
 To: accounts@shakti-industrial.example
 Subject: Change of accounts email

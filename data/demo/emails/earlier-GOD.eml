@@ -1,3 +1,5 @@
+Authentication-Results:
+ mx.shakti-industrial.example; dmarc=pass header.from=godhuli-elec.example
 From: accounts@godhuli-elec.example
 To: accounts@shakti-industrial.example
 Subject: Re: Price list from September

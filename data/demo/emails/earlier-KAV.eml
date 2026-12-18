@@ -1,3 +1,5 @@
+Authentication-Results:
+ mx.shakti-industrial.example; dmarc=pass header.from=kaveri-agro.example
 From: accounts@kaveri-agro.example
 To: accounts@shakti-industrial.example
 Subject: Re: August statement of account

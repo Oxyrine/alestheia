@@ -103,7 +103,10 @@ pause blocks everything.
 | Diagnosis: confidence is low or key evidence conflicts | Human review card |
 | Payment match: low confidence, no invoice reference or an unevidenced gap | Suggest only, never post |
 
-A contact is verified when it is on the ledger and the buyer has replied from it, or when a human confirms it.
+A contact is verified when it is on the ledger and the buyer has replied from it, or when a human confirms it. A reply
+counts only if our receiving mail server authenticated the sender (an `Authentication-Results` header with DMARC, or
+DKIM aligned to the From domain, passing). A From line alone proves nothing, so a spoofed reply leaves the contact
+unverified and nothing is sent to it.
 
 ## Payment reconciliation
 

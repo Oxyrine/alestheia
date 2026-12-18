@@ -41,7 +41,7 @@ Input kinds (in `history` or `inputs`; any input may carry `at`, the time it arr
 
 | `kind` | Fields |
 | --- | --- |
-| `email` | `from`, `date`, `subject`, `body`, optional `message_id`. Raw text; extraction and grounding run on it |
+| `email` | `from`, `date`, `subject`, `body`, optional `message_id`, optional `authenticated` (default `true`; `false` means the receiving server could not authenticate the From domain, as with a spoofed sender). Raw text; extraction and grounding run on it |
 | `pdf` | `name`, `date`, `text`: the document as a PDF text extractor returns it |
 | `bank_line` | `date`, `amount_paise`, `narration`, `payer`, `ref` |
 | `buyer_report` | `submitted`, `amount_paise`, `paid_on`, optional `utr`, `tds_paise` |

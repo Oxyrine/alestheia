@@ -465,9 +465,12 @@ def ingest_email(conn, email: extract.Email, mode: str, report: Report, today: d
     ref = f"email:{email.message_id}"
     for case in targets:
         items = []
-        if email.sender in ledger:
-            items.append(_ev(case["id"], "email", ref, ts, "reply_from", f"Buyer wrote from {email.sender}",
-                             {"email": email.sender}, V))
+        if email.sender in ledger:  # only a reply our mail server authenticated can verify the address
+            items.append(_ev(case["id"], "email", ref, ts, "reply_from",
+                             f"Buyer wrote from {email.sender}" if email.authenticated
+                             else f"Mail claims to be from {email.sender}, but the sender was not authenticated",
+                             {"email": email.sender, "authenticated": email.authenticated},
+                             V if email.authenticated else U))
         for tag in result.tags:
             if item := _tag_evidence(tag, case["id"], case["invoice_id"], ref, ts, email.sender, confidence):
                 items.append(item)

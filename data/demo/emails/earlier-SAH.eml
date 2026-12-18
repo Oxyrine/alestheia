@@ -1,3 +1,5 @@
+Authentication-Results:
+ mx.shakti-industrial.example; dmarc=pass header.from=sahyadri-retail.example
 From: accounts@sahyadri-retail.example
 To: accounts@shakti-industrial.example
 Subject: Re: Site measurement visit

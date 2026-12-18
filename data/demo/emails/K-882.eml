@@ -1,3 +1,5 @@
+Authentication-Results: mx.shakti-industrial.example; dmarc=pass
+ header.from=nilvarsha-polymers.example
 From: finance@nilvarsha-polymers.example
 To: accounts@shakti-industrial.example
 Subject: Re: INV-882

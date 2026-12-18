@@ -1,3 +1,5 @@
+Authentication-Results:
+ mx.shakti-industrial.example; dmarc=pass header.from=konkan-marine.example
 From: ap@konkan-marine.example
 To: accounts@shakti-industrial.example
 Subject: Re: September statement of account

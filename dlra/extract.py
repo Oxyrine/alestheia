@@ -8,6 +8,7 @@ Two extractors produce the same tag shapes (see prompts/extract_email.md):
 dropped and reported, so it can never become a rule signal. Absences (a blank PO box) are checked in code by
 `check_absence`: an absent field has nothing to quote.
 """
+import os
 import re
 from dataclasses import dataclass, field
 from datetime import date, datetime
@@ -185,11 +186,33 @@ class Email:
     subject: str
     body: str
     in_reply_to: str | None = None
+    authenticated: bool = False  # the receiving server checked the From domain (DMARC, or DKIM aligned with it)
+
+
+def sender_authenticated(results: str | None, sender: str, authserv_id: str = "") -> bool:
+    """Read the top Authentication-Results header, the one our own receiving server added.
+
+    A From line alone proves nothing: anyone can write any address there. Only a pass that the receiving server
+    recorded for the From domain counts. `authserv_id` (env TRUSTED_AUTHSERV_ID) pins which server's header to trust.
+    """
+    if not results or "@" not in sender:
+        return False
+    server, _, rest = str(results).partition(";")
+    if authserv_id and server.strip().casefold() != authserv_id.casefold():
+        return False
+    domain = sender.rsplit("@", 1)[1].casefold()
+    for clause in (c.strip().casefold() for c in rest.split(";")):
+        if re.match(r"dmarc\s*=\s*pass\b", clause) and re.search(rf"header\.from\s*=\s*{re.escape(domain)}\b", clause):
+            return True
+        if re.match(r"dkim\s*=\s*pass\b", clause) and re.search(rf"header\.d\s*=\s*{re.escape(domain)}\b", clause):
+            return True
+    return False
 
 
 def parse_eml(raw: bytes) -> Email:
     message = BytesParser(policy=email_policy.default).parsebytes(raw)
     name, address = parseaddr(str(message["From"] or ""))
+    results = message.get_all("Authentication-Results") or []  # the receiving server prepends, so [0] is ours
     part = message.get_body(preferencelist=("plain",))
     return Email(
         message_id=str(message["Message-ID"] or "").strip(),
@@ -198,6 +221,8 @@ def parse_eml(raw: bytes) -> Email:
         subject=str(message["Subject"] or ""),
         body=part.get_content() if part else "",
         in_reply_to=str(message["In-Reply-To"]) if message["In-Reply-To"] else None,
+        authenticated=sender_authenticated(results[0] if results else None, address.casefold(),
+                                           os.environ.get("TRUSTED_AUTHSERV_ID", "")),
     )
 
 

@@ -165,6 +165,8 @@ def write_pdfs(world: dict, out: Path) -> None:
 
 def _eml(path: Path, sender: str, to: str, when: str, subject: str, body: str, reply_to: str | None = None) -> None:
     message = EmailMessage()
+    # what the supplier's receiving server would prepend for a buyer whose domain passes DMARC
+    message["Authentication-Results"] = f"mx.{to.rsplit('@', 1)[1]}; dmarc=pass header.from={sender.rsplit('@', 1)[1]}"
     message["From"], message["To"], message["Subject"] = sender, to, subject
     message["Date"] = format_datetime(datetime.fromisoformat(when))
     message["Message-ID"] = f"<{path.stem}@{sender.rsplit('@', 1)[1]}>"
