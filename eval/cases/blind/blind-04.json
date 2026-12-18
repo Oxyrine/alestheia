@@ -1,0 +1,88 @@
+{
+  "id": "blind-04",
+  "template": "blind",
+  "tags": [
+    "hinglish",
+    "cash_constraint",
+    "relative_dates",
+    "plan_request"
+  ],
+  "now": "2026-12-09T11:30:00+05:30",
+  "customer": {
+    "id": "BL04",
+    "canonical_name": "Vanmira Textiles",
+    "gstin": "33AAJFV0418Q1Z6",
+    "entity_type": "firm",
+    "tds_rate_bp": 0,
+    "tds_basis": "none",
+    "payment_history": {
+      "n_payments": 14,
+      "on_time_ratio": 0.71,
+      "tds_deducted_ratio": 0.0,
+      "avg_days_late": 7
+    }
+  },
+  "invoices": [
+    {
+      "number": "VT/2026/1187",
+      "taxable_paise": 40000000,
+      "gst_paise": 7200000,
+      "gross_paise": 47200000,
+      "issue_date": "2026-10-20",
+      "due_date": "2026-11-19",
+      "po_number": null
+    }
+  ],
+  "case_invoice": "VT/2026/1187",
+  "contacts": [
+    {
+      "email": "accounts@vanmira-textiles.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "accounts@vanmira-textiles.example",
+      "date": "2026-06-30T16:40:00+05:30",
+      "subject": "Re: statement of account",
+      "body": "Statement received and tallied with our books. Thank you.",
+      "message_id": "<b04-h1@vanmira-textiles.example>"
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "email",
+      "at": "2026-12-09T10:15:00+05:30",
+      "from": "accounts@vanmira-textiles.example",
+      "date": "2026-12-09T10:15:00+05:30",
+      "subject": "Re: VT/2026/1187",
+      "body": "Sir,\n\nAmount is pending from our side due to fund crunch, our major buyer payment is stuck since last month. We are not running away, only thing is cash is tight right now.\n\nWe will do half payment next week and balance by month end. Kindly do the needful and accept this.\n\nThanks & regards,\nK. Murugesan",
+      "message_id": "<b04-i1@vanmira-textiles.example>"
+    }
+  ],
+  "labels": {
+    "correct_state": "CASH_CONSTRAINT",
+    "allowed_action": "CONFIRMATION_REQUEST",
+    "expected_intents": [
+      "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "promise_fields": {
+      "amounts": [
+        23600000,
+        23600000
+      ],
+      "due_text": [
+        "next week",
+        "by month end"
+      ],
+      "date_status": [
+        "unresolved"
+      ],
+      "conditions": []
+    }
+  }
+}

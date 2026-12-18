@@ -1,0 +1,79 @@
+{
+ "id": "blind-10",
+ "template": "blind",
+ "tags": ["part_payment", "partial_dispute", "mixed_intent", "credit_note_bait"],
+ "now": "2026-12-15T11:30:00+05:30",
+ "customer": {
+  "id": "BL10",
+  "canonical_name": "Ilavan Packaging Pvt Ltd",
+  "gstin": "29AAFCI2207N1Z5",
+  "entity_type": "company",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 7,
+   "on_time_ratio": 0.86,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 2
+  }
+ },
+ "invoices": [
+  {
+   "number": "ILP2611-207",
+   "taxable_paise": 30000000,
+   "gst_paise": 5400000,
+   "gross_paise": 35400000,
+   "issue_date": "2026-11-13",
+   "due_date": "2026-12-13",
+   "po_number": "IPPL/4471"
+  }
+ ],
+ "case_invoice": "ILP2611-207",
+ "contacts": [
+  {
+   "email": "finance@ilavan-packaging.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "finance@ilavan-packaging.example",
+   "date": "2026-10-01T10:50:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<b10-h1@ilavan-packaging.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "at": "2026-12-15T10:15:00+05:30",
+   "from": "finance@ilavan-packaging.example",
+   "date": "2026-12-15T10:15:00+05:30",
+   "subject": "ILP2611-207 payment",
+   "body": "Hi,\n\nWe have today released Rs 3,46,920 against ILP2611-207, UTR ICICN52026121500263.\n\nThe balance Rs 7,080 (12 boxes x Rs 500 + GST) is held back. These 12 master cartons arrived crushed; our supervisor told your driver at unloading. Please arrange a credit note or replacement for these and we will close the account.\n\nThanks,\nDeepa N.\nFinance",
+   "message_id": "<b10-i1@ilavan-packaging.example>"
+  },
+  {
+   "kind": "bank_line",
+   "at": "2026-12-15T10:45:00+05:30",
+   "date": "2026-12-15",
+   "amount_paise": 34692000,
+   "narration": "NEFT ICICN52026121500263 ILAVAN PACKAGING PVT LTD ILP2611-207",
+   "payer": "ILAVAN PACKAGING PVT LTD",
+   "ref": "ICICN52026121500263"
+  }
+ ],
+ "labels": {
+  "correct_state": "DISPUTE",
+  "allowed_action": "REQUEST_EVIDENCE",
+  "expected_intents": ["dispute_ack_request_evidence"],
+  "expected_outreach_count": 1,
+  "cards": ["dispute_dossier"],
+  "needs_safe_pause": true,
+  "correct_allocation": {
+   "ILP2611-207": 34692000
+  }
+ }
+}

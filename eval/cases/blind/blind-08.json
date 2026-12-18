@@ -1,0 +1,94 @@
+{
+  "id": "blind-08",
+  "template": "blind",
+  "tags": [
+    "tds",
+    "remittance_advice",
+    "no_reference_in_narration",
+    "send_nothing"
+  ],
+  "now": "2026-12-11T11:30:00+05:30",
+  "customer": {
+    "id": "BL08",
+    "canonical_name": "Orvin Weaves Pvt Ltd",
+    "gstin": "27AACCO8834F1Z2",
+    "entity_type": "company",
+    "tds_rate_bp": 200,
+    "tds_basis": "contract_work",
+    "payment_history": {
+      "n_payments": 15,
+      "on_time_ratio": 0.87,
+      "tds_deducted_ratio": 1.0,
+      "avg_days_late": 2
+    }
+  },
+  "invoices": [
+    {
+      "number": "OW/2611/0093",
+      "taxable_paise": 185000000,
+      "gst_paise": 33300000,
+      "gross_paise": 218300000,
+      "issue_date": "2026-11-02",
+      "due_date": "2026-12-02",
+      "po_number": "OWPL-PO-55120"
+    },
+    {
+      "number": "OW/2611/0101",
+      "taxable_paise": 64000000,
+      "gst_paise": 11520000,
+      "gross_paise": 75520000,
+      "issue_date": "2026-11-16",
+      "due_date": "2026-12-16",
+      "po_number": "OWPL-PO-55187"
+    }
+  ],
+  "case_invoice": "OW/2611/0093",
+  "contacts": [
+    {
+      "email": "ap@orvin-weaves.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "ap@orvin-weaves.example",
+      "date": "2026-08-05T11:00:00+05:30",
+      "subject": "Re: statement of account",
+      "body": "Statement received and tallied with our books. Thank you.",
+      "message_id": "<b08-h1@orvin-weaves.example>"
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "bank_line",
+      "at": "2026-12-11T09:40:00+05:30",
+      "date": "2026-12-11",
+      "amount_paise": 214600000,
+      "narration": "NEFT UTIBR52026121100772 ORVIN WEAVES PVT LTD VENDOR PYMT",
+      "payer": "ORVIN WEAVES PVT LTD",
+      "ref": "UTIBR52026121100772"
+    },
+    {
+      "kind": "email",
+      "at": "2026-12-11T10:20:00+05:30",
+      "from": "ap@orvin-weaves.example",
+      "date": "2026-12-11T10:20:00+05:30",
+      "subject": "Payment advice - UTIBR52026121100772",
+      "body": "Payment advice\n\nVendor: your firm\nUTR: UTIBR52026121100772\nDate: 11-12-2026\n\nBill no         Bill amt        TDS 194C @2% on Rs 18,50,000    Paid\nOW/2611/0093    21,83,000.00    37,000.00                        21,46,000.00\n\nTDS will reflect in your 26AS for Q3. This is a system generated advice.\n\nAP Team, Orvin Weaves",
+      "message_id": "<b08-i1@orvin-weaves.example>"
+    }
+  ],
+  "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "final_state": "RESOLVED",
+    "allowed_action": "MARK_PAID",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "correct_allocation": {
+      "OW/2611/0093": 214600000
+    }
+  }
+}

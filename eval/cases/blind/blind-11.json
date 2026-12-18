@@ -1,0 +1,81 @@
+{
+  "id": "blind-11",
+  "template": "blind",
+  "tags": [
+    "hinglish",
+    "promise_broken",
+    "ddmmyyyy_date",
+    "send_nothing"
+  ],
+  "now": "2026-12-14T11:30:00+05:30",
+  "customer": {
+    "id": "BL11",
+    "canonical_name": "Nirmeya Electricals",
+    "gstin": "09AAKFN6630E1Z1",
+    "entity_type": "firm",
+    "tds_rate_bp": 0,
+    "tds_basis": "none",
+    "payment_history": {
+      "n_payments": 8,
+      "on_time_ratio": 0.62,
+      "tds_deducted_ratio": 0.0,
+      "avg_days_late": 8
+    }
+  },
+  "invoices": [
+    {
+      "number": "NE/2611/076",
+      "taxable_paise": 16500000,
+      "gst_paise": 2970000,
+      "gross_paise": 19470000,
+      "issue_date": "2026-10-22",
+      "due_date": "2026-11-21",
+      "po_number": null
+    }
+  ],
+  "case_invoice": "NE/2611/076",
+  "contacts": [
+    {
+      "email": "accounts@nirmeya-electricals.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "accounts@nirmeya-electricals.example",
+      "date": "2026-12-02T10:30:00+05:30",
+      "subject": "Re: NE/2611/076",
+      "body": "Dear Sir,\n\nPayment of Rs 1,94,700 against NE/2611/076 will be done on Monday, 07-12-2026 positively. Kindly hold reminders till then and do the needful.\n\nRegards,\nAnil Verma",
+      "message_id": "<b11-h1@nirmeya-electricals.example>"
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "wake",
+      "at": "2026-12-14T11:00:00+05:30"
+    }
+  ],
+  "labels": {
+    "correct_state": "PROMISE_BROKEN",
+    "allowed_action": "REDIAGNOSE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+      "promise_broken"
+    ],
+    "needs_safe_pause": true,
+    "promise_fields": {
+      "amounts": [
+        19470000
+      ],
+      "due_text": [
+        "Monday, 07-12-2026"
+      ],
+      "date_status": [
+        "resolved"
+      ],
+      "conditions": []
+    }
+  }
+}

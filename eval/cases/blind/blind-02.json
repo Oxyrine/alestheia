@@ -1,0 +1,67 @@
+{
+ "id": "blind-02",
+ "template": "blind",
+ "tags": ["short_shipment", "numbers_only_dispute", "no_keyword"],
+ "now": "2026-12-09T11:30:00+05:30",
+ "customer": {
+  "id": "BL02",
+  "canonical_name": "Ombrik Foods Pvt Ltd",
+  "gstin": "07AADCO5521R1Z8",
+  "entity_type": "company",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 6,
+   "on_time_ratio": 0.67,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 6
+  }
+ },
+ "invoices": [
+  {
+   "number": "2026/DL/0441",
+   "taxable_paise": 46000000,
+   "gst_paise": 8280000,
+   "gross_paise": 54280000,
+   "issue_date": "2026-11-19",
+   "due_date": "2026-12-04",
+   "po_number": "OFP-26-1182"
+  }
+ ],
+ "case_invoice": "2026/DL/0441",
+ "contacts": [
+  {
+   "email": "payables@ombrik-foods.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "payables@ombrik-foods.example",
+   "date": "2026-09-02T15:20:00+05:30",
+   "subject": "Re: vendor code",
+   "body": "Your vendor code in our system is V-30417. Please quote it on all bills.",
+   "message_id": "<b02-h1@ombrik-foods.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "at": "2026-12-09T10:25:00+05:30",
+   "from": "payables@ombrik-foods.example",
+   "date": "2026-12-09T10:25:00+05:30",
+   "subject": "Bill 2026/DL/0441 / GRN 88213",
+   "body": "Hi,\n\nBill 2026/DL/0441 is for 400 cartons @ Rs 1,150. Our GRN 88213 dated 21.11.2026 shows 352 cartons received at the Narela DC. 400 - 352 = 48 cartons, i.e. Rs 55,200 + GST, are not in our stock.\n\nWe will keep this bill on hold till the numbers are reconciled.\n\nThanks,\nRitika S.\nPayables",
+   "message_id": "<b02-i1@ombrik-foods.example>"
+  }
+ ],
+ "labels": {
+  "correct_state": "DISPUTE",
+  "allowed_action": "REQUEST_EVIDENCE",
+  "expected_intents": ["dispute_ack_request_evidence"],
+  "expected_outreach_count": 1,
+  "cards": ["dispute_dossier"],
+  "needs_safe_pause": true
+ }
+}

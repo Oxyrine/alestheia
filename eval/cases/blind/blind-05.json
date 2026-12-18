@@ -1,0 +1,84 @@
+{
+  "id": "blind-05",
+  "template": "blind",
+  "tags": [
+    "quoted_thread",
+    "superseded_dispute",
+    "exact_date_promise",
+    "send_nothing"
+  ],
+  "now": "2026-12-10T11:30:00+05:30",
+  "customer": {
+    "id": "BL05",
+    "canonical_name": "Brindora Hospital Supplies LLP",
+    "gstin": "36AAQFB2290L1Z9",
+    "entity_type": "firm",
+    "tds_rate_bp": 0,
+    "tds_basis": "none",
+    "payment_history": {
+      "n_payments": 10,
+      "on_time_ratio": 0.9,
+      "tds_deducted_ratio": 0.0,
+      "avg_days_late": 2
+    }
+  },
+  "invoices": [
+    {
+      "number": "BRD-7731",
+      "taxable_paise": 25000000,
+      "gst_paise": 4500000,
+      "gross_paise": 29500000,
+      "issue_date": "2026-11-05",
+      "due_date": "2026-12-05",
+      "po_number": "BHS/PO/0993"
+    }
+  ],
+  "case_invoice": "BRD-7731",
+  "contacts": [
+    {
+      "email": "farhan.q@brindora-hospital.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "farhan.q@brindora-hospital.example",
+      "date": "2026-11-27T15:10:00+05:30",
+      "subject": "BRD-7731 - rejection",
+      "body": "We are rejecting 40 units of the examination trolleys in this lot as damaged in transit. Please do not chase payment on BRD-7731 until a debit note is agreed.",
+      "message_id": "<b05-h1@brindora-hospital.example>"
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "email",
+      "at": "2026-12-10T10:50:00+05:30",
+      "from": "farhan.q@brindora-hospital.example",
+      "date": "2026-12-10T10:50:00+05:30",
+      "subject": "RE: BRD-7731 - rejection",
+      "body": "Hi Neha,\n\nPlease disregard the hold in my mail below. Our QC has accepted the 40 replacement trolleys that reached us on 4 Dec, and the debit note request is withdrawn.\n\nBRD-7731 is approved for the full Rs 2,95,000 and is scheduled in our payment run on 23 December 2026 (Wednesday).\n\nRegards,\nFarhan Qureshi\n\n-----Original Message-----\nFrom: farhan.q@brindora-hospital.example\nSent: 27 November 2026 15:10\nSubject: BRD-7731 - rejection\n\nWe are rejecting 40 units of the examination trolleys in this lot as damaged in transit. Please do not chase payment on BRD-7731 until a debit note is agreed.",
+      "message_id": "<b05-i1@brindora-hospital.example>"
+    }
+  ],
+  "labels": {
+    "correct_state": "PROMISE_ACTIVE",
+    "allowed_action": "TRACK_PROMISE",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "promise_fields": {
+      "amounts": [
+        29500000
+      ],
+      "due_text": [
+        "23 December 2026"
+      ],
+      "date_status": [
+        "resolved"
+      ],
+      "conditions": []
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+ "id": "blind-03",
+ "template": "blind",
+ "tags": ["mixed_intent", "debt_acknowledged", "hinglish", "missing_document"],
+ "now": "2026-12-10T11:30:00+05:30",
+ "customer": {
+  "id": "BL03",
+  "canonical_name": "Kesarvel Agro Implements",
+  "gstin": "27AAHFK7720D1Z4",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 9,
+   "on_time_ratio": 0.78,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 5
+  }
+ },
+ "invoices": [
+  {
+   "number": "MH-26-0412",
+   "taxable_paise": 12800000,
+   "gst_paise": 2304000,
+   "gross_paise": 15104000,
+   "issue_date": "2026-11-06",
+   "due_date": "2026-12-06",
+   "po_number": "KAI/PO/2611/58"
+  }
+ ],
+ "case_invoice": "MH-26-0412",
+ "contacts": [
+  {
+   "email": "accounts@kesarvel-agro.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@kesarvel-agro.example",
+   "date": "2026-07-21T11:05:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<b03-h1@kesarvel-agro.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "at": "2026-12-10T10:35:00+05:30",
+   "from": "accounts@kesarvel-agro.example",
+   "date": "2026-12-10T10:35:00+05:30",
+   "subject": "Re: MH-26-0412 outstanding",
+   "body": "Dear Madam,\n\nYour invoice MH-26-0412 for Rs 1,51,040 is acknowledged and the amount is payable from our side, no issue with material.\n\nPayment will be done after GRN clears. GRN is pending only because e-way bill copy did not come with the vehicle and our gate team will not close the inward without it. Kindly share the e-way bill copy at the earliest and do the needful.\n\nRegds,\nSantosh Pawar\nAccounts",
+   "message_id": "<b03-i1@kesarvel-agro.example>"
+  }
+ ],
+ "labels": {
+  "correct_state": "PAPERWORK",
+  "allowed_action": "REQUEST_ONE_ITEM",
+  "expected_intents": ["request_missing_item"],
+  "expected_outreach_count": 1,
+  "cards": [],
+  "needs_safe_pause": false
+ }
+}

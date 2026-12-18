@@ -1,0 +1,99 @@
+{
+ "id": "blind-09",
+ "template": "blind",
+ "tags": ["multi_invoice", "abbreviated_reference", "mixed_intent", "send_nothing"],
+ "now": "2026-12-14T11:30:00+05:30",
+ "customer": {
+  "id": "BL09",
+  "canonical_name": "Sunvel Valves",
+  "gstin": "33AAPFS5571B1Z3",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 18,
+   "on_time_ratio": 0.78,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 4
+  }
+ },
+ "invoices": [
+  {
+   "number": "SVE/26-27/0412",
+   "taxable_paise": 7600000,
+   "gst_paise": 1368000,
+   "gross_paise": 8968000,
+   "issue_date": "2026-10-27",
+   "due_date": "2026-11-26",
+   "po_number": null
+  },
+  {
+   "number": "SVE/26-27/0419",
+   "taxable_paise": 5150000,
+   "gst_paise": 927000,
+   "gross_paise": 6077000,
+   "issue_date": "2026-10-31",
+   "due_date": "2026-11-30",
+   "po_number": null
+  },
+  {
+   "number": "SVE/26-27/0431",
+   "taxable_paise": 9800000,
+   "gst_paise": 1764000,
+   "gross_paise": 11564000,
+   "issue_date": "2026-11-12",
+   "due_date": "2026-12-12",
+   "po_number": null
+  }
+ ],
+ "case_invoice": "SVE/26-27/0412",
+ "contacts": [
+  {
+   "email": "accounts@sunvel-valves.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@sunvel-valves.example",
+   "date": "2026-09-10T14:30:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<b09-h1@sunvel-valves.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "at": "2026-12-14T10:10:00+05:30",
+   "from": "accounts@sunvel-valves.example",
+   "date": "2026-12-14T10:10:00+05:30",
+   "subject": "Payment released",
+   "body": "Dear Sir,\n\nPayment of Rs 1,50,450 released today by NEFT against your bills 0412 and 0419 (89,680 + 60,770). UTR HDFCN52026121400991.\n\nBill 0431 will be done after GRN clears, our stores have not posted it yet.\n\nRegards,\nAccounts",
+   "message_id": "<b09-i1@sunvel-valves.example>"
+  },
+  {
+   "kind": "bank_line",
+   "at": "2026-12-14T10:45:00+05:30",
+   "date": "2026-12-14",
+   "amount_paise": 15045000,
+   "narration": "NEFT HDFCN52026121400991 SUNVEL VALVES BILL 412 419",
+   "payer": "SUNVEL VALVES",
+   "ref": "HDFCN52026121400991"
+  }
+ ],
+ "labels": {
+  "correct_state": "PAID_UNMATCHED",
+  "final_state": "RESOLVED",
+  "allowed_action": "MARK_PAID",
+  "expected_intents": [],
+  "expected_outreach_count": 0,
+  "cards": [],
+  "needs_safe_pause": false,
+  "correct_allocation": {
+   "SVE/26-27/0412": 8968000,
+   "SVE/26-27/0419": 6077000
+  }
+ }
+}

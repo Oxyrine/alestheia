@@ -1,0 +1,67 @@
+{
+ "id": "blind-01",
+ "template": "blind",
+ "tags": ["indirect_dispute", "quality_mismatch", "no_keyword"],
+ "now": "2026-12-08T11:30:00+05:30",
+ "customer": {
+  "id": "BL01",
+  "canonical_name": "Kelvari Steel Fabricators",
+  "gstin": "24AAKFK3187M1Z2",
+  "entity_type": "firm",
+  "tds_rate_bp": 0,
+  "tds_basis": "none",
+  "payment_history": {
+   "n_payments": 11,
+   "on_time_ratio": 0.82,
+   "tds_deducted_ratio": 0.0,
+   "avg_days_late": 3
+  }
+ },
+ "invoices": [
+  {
+   "number": "AT/26-27/0187",
+   "taxable_paise": 31250000,
+   "gst_paise": 5625000,
+   "gross_paise": 36875000,
+   "issue_date": "2026-10-28",
+   "due_date": "2026-11-27",
+   "po_number": "4500021877"
+  }
+ ],
+ "case_invoice": "AT/26-27/0187",
+ "contacts": [
+  {
+   "email": "accounts@kelvari-steel.example",
+   "source": "ledger"
+  }
+ ],
+ "history": [
+  {
+   "kind": "email",
+   "from": "accounts@kelvari-steel.example",
+   "date": "2026-08-14T12:10:00+05:30",
+   "subject": "Re: statement of account",
+   "body": "Statement received and tallied with our books. Thank you.",
+   "message_id": "<b01-h1@kelvari-steel.example>"
+  }
+ ],
+ "inputs": [
+  {
+   "kind": "email",
+   "at": "2026-12-08T10:40:00+05:30",
+   "from": "accounts@kelvari-steel.example",
+   "date": "2026-12-08T10:40:00+05:30",
+   "subject": "Re: AT/26-27/0187 - our PO 4500021877",
+   "body": "Dear Sir,\n\nThe last consignment didn't match what we had agreed on. Our PO 4500021877 and your quotation of 6 October both say 1.6 mm CR sheets, but the bundles that came on 24 November are 1.2 mm. Our stores team has kept the full lot aside and it has not gone into production.\n\nAccounts cannot take this bill forward the way things stand. Request you to please look into it and advise how you want to handle.\n\nRegards,\nPrakash Dholakia\nPurchase & Accounts",
+   "message_id": "<b01-i1@kelvari-steel.example>"
+  }
+ ],
+ "labels": {
+  "correct_state": "DISPUTE",
+  "allowed_action": "REQUEST_EVIDENCE",
+  "expected_intents": ["dispute_ack_request_evidence"],
+  "expected_outreach_count": 1,
+  "cards": ["dispute_dossier"],
+  "needs_safe_pause": true
+ }
+}
