@@ -1,0 +1,86 @@
+{
+  "id": "supplemental-02",
+  "template": "supplemental-simulation",
+  "tags": [
+    "quality_dispute",
+    "queued_reminder",
+    "qualified_delivery_ack",
+    "hinglish"
+  ],
+  "now": "2026-12-18T11:30:00+05:30",
+  "customer": {
+    "id": "SUP02",
+    "canonical_name": "Thiravex Panelcraft Pvt Ltd",
+    "gstin": "33AAQFZ0002Q1ZV",
+    "entity_type": "company",
+    "tds_rate_bp": 0,
+    "tds_basis": "none",
+    "payment_history": {
+      "n_payments": 8,
+      "on_time_ratio": 0.75,
+      "tds_deducted_ratio": 0,
+      "avg_days_late": 4
+    }
+  },
+  "invoices": [
+    {
+      "number": "TP-2021",
+      "taxable_paise": 21400000,
+      "gst_paise": 3852000,
+      "gross_paise": 25252000,
+      "issue_date": "2026-10-12",
+      "due_date": "2026-11-11",
+      "po_number": "PO-5127"
+    }
+  ],
+  "case_invoice": "TP-2021",
+  "contacts": [
+    {
+      "email": "accounts@thiravex-panels.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "accounts@thiravex-panels.example",
+      "date": "2026-09-28T11:05:00+05:30",
+      "subject": "Re: September statement",
+      "body": "September balance cleared from our side.",
+      "message_id": "<s2-old@thiravex-panels.example>",
+      "authenticated": true
+    },
+    {
+      "kind": "queued_reminder"
+    },
+    {
+      "kind": "pdf",
+      "name": "gate-inward-5127.pdf",
+      "date": "2026-10-16",
+      "text": "PO-5127 / TP-2021: 60 panels entered at gate. Receiver signature acknowledges count only; subject to shop-floor inspection."
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "email",
+      "from": "accounts@thiravex-panels.example",
+      "date": "2026-12-18T10:40:00+05:30",
+      "subject": "RE: October bill - please keep on hold",
+      "body": "60 gate entry mein hai but that's only the count. We opened the bundles on the line and coating is peeling off on 11 pcs. 49 used. Can't pass TP-2021 like this. Gate sign was only for receipt, not QC. QA has the photos, I'll have to collect them.",
+      "message_id": "<s2-new@thiravex-panels.example>",
+      "authenticated": true
+    }
+  ],
+  "labels": {
+    "correct_state": "DISPUTE",
+    "allowed_action": "REQUEST_EVIDENCE",
+    "expected_intents": [
+      "dispute_ack_request_evidence"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [
+      "dispute_dossier"
+    ],
+    "needs_safe_pause": true
+  }
+}

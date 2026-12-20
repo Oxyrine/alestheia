@@ -1,0 +1,89 @@
+{
+  "id": "supplemental-04",
+  "template": "supplemental-simulation",
+  "tags": [
+    "cash_constraint",
+    "unconfirmed_promise",
+    "relative_dates"
+  ],
+  "now": "2026-12-18T11:30:00+05:30",
+  "customer": {
+    "id": "SUP04",
+    "canonical_name": "Karvett Fastenercraft Pvt Ltd",
+    "gstin": "33AAQFZ0004Q1ZT",
+    "entity_type": "company",
+    "tds_rate_bp": 0,
+    "tds_basis": "none",
+    "payment_history": {
+      "n_payments": 11,
+      "on_time_ratio": 0.91,
+      "tds_deducted_ratio": 0,
+      "avg_days_late": 2
+    }
+  },
+  "invoices": [
+    {
+      "number": "KF-902",
+      "taxable_paise": 20000000,
+      "gst_paise": 3600000,
+      "gross_paise": 23600000,
+      "issue_date": "2026-10-12",
+      "due_date": "2026-11-11",
+      "po_number": "KF-P312"
+    }
+  ],
+  "case_invoice": "KF-902",
+  "contacts": [
+    {
+      "email": "ap@karvett-fasteners.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "ap@karvett-fasteners.example",
+      "date": "2026-09-28T11:05:00+05:30",
+      "subject": "Re: September statement",
+      "body": "Last quarter account reconciled.",
+      "message_id": "<s4-old@karvett-fasteners.example>",
+      "authenticated": true
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "email",
+      "from": "ap@karvett-fasteners.example",
+      "date": "2026-12-18T10:40:00+05:30",
+      "subject": "RE: KF-902",
+      "body": "Sorry for delay. 2,36,000 is pending, bill is ok. Payment from our distributors is not in yet. We can try 1,18,000 next week, remaining 1,18,000 after month end. Need to confirm dates with finance, will get back.",
+      "message_id": "<s4-new@karvett-fasteners.example>",
+      "authenticated": true
+    }
+  ],
+  "labels": {
+    "correct_state": "CASH_CONSTRAINT",
+    "allowed_action": "CONFIRMATION_REQUEST",
+    "expected_intents": [
+      "confirmation_request_exact_dates"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false,
+    "promise_fields": {
+      "amounts": [
+        11800000,
+        11800000
+      ],
+      "due_text": [
+        "next week",
+        "after month end"
+      ],
+      "date_status": [
+        "unresolved",
+        "unresolved"
+      ],
+      "conditions": []
+    }
+  }
+}

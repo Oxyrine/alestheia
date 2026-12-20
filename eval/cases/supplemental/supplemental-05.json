@@ -1,0 +1,93 @@
+{
+  "id": "supplemental-05",
+  "template": "supplemental-simulation",
+  "tags": [
+    "tds",
+    "multi_invoice",
+    "unreferenced_transfer",
+    "equal_candidate_totals"
+  ],
+  "now": "2026-12-18T11:30:00+05:30",
+  "customer": {
+    "id": "SUP05",
+    "canonical_name": "Azhavik Tooling Services Pvt Ltd",
+    "gstin": "33AAQFZ0005Q1ZS",
+    "entity_type": "company",
+    "tds_rate_bp": 200,
+    "tds_basis": "technical_services",
+    "payment_history": {
+      "n_payments": 15,
+      "on_time_ratio": 0.8,
+      "tds_deducted_ratio": 0.93,
+      "avg_days_late": 4
+    }
+  },
+  "invoices": [
+    {
+      "number": "AT-118",
+      "taxable_paise": 8000000,
+      "gst_paise": 1440000,
+      "gross_paise": 9440000,
+      "issue_date": "2026-10-12",
+      "due_date": "2026-11-11",
+      "po_number": "AT-82"
+    },
+    {
+      "number": "AT-119",
+      "taxable_paise": 5000000,
+      "gst_paise": 900000,
+      "gross_paise": 5900000,
+      "issue_date": "2026-10-12",
+      "due_date": "2026-11-11",
+      "po_number": "AT-83"
+    },
+    {
+      "number": "AT-120",
+      "taxable_paise": 3000000,
+      "gst_paise": 540000,
+      "gross_paise": 3540000,
+      "issue_date": "2026-10-12",
+      "due_date": "2026-11-11",
+      "po_number": "AT-84"
+    }
+  ],
+  "case_invoice": "AT-118",
+  "contacts": [
+    {
+      "email": "accounts@azhavik-tooling.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "accounts@azhavik-tooling.example",
+      "date": "2026-09-28T11:05:00+05:30",
+      "subject": "Re: September statement",
+      "body": "We book TDS on taxable service value only.",
+      "message_id": "<s5-old@azhavik-tooling.example>",
+      "authenticated": true
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "bank_line",
+      "date": "2026-12-18",
+      "amount_paise": 9280000,
+      "narration": "NEFT AZHAVIK TOOLING SERVICES DEC RUN",
+      "payer": "Azhavik Tooling Services Pvt Ltd",
+      "ref": "NFTA261218X7294"
+    }
+  ],
+  "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "CARD_AMBIGUOUS_MATCH",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [
+      "ambiguous_allocation"
+    ],
+    "needs_safe_pause": true,
+    "correct_allocation": "none"
+  }
+}

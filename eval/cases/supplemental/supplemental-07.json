@@ -1,0 +1,86 @@
+{
+  "id": "supplemental-07",
+  "template": "supplemental-simulation",
+  "tags": [
+    "exact_reference",
+    "duplicate_bank_event",
+    "resolved_no_outreach"
+  ],
+  "now": "2026-12-18T11:30:00+05:30",
+  "customer": {
+    "id": "SUP07",
+    "canonical_name": "Irevathi Cableworks Pvt Ltd",
+    "gstin": "33AAQFZ0007Q1ZQ",
+    "entity_type": "company",
+    "tds_rate_bp": 0,
+    "tds_basis": "none",
+    "payment_history": {
+      "n_payments": 8,
+      "on_time_ratio": 0.75,
+      "tds_deducted_ratio": 0,
+      "avg_days_late": 4
+    }
+  },
+  "invoices": [
+    {
+      "number": "IC-663",
+      "taxable_paise": 6750000,
+      "gst_paise": 1215000,
+      "gross_paise": 7965000,
+      "issue_date": "2026-10-12",
+      "due_date": "2026-11-11",
+      "po_number": "IC-226"
+    }
+  ],
+  "case_invoice": "IC-663",
+  "contacts": [
+    {
+      "email": "accounts@irevathi-cableworks.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "accounts@irevathi-cableworks.example",
+      "date": "2026-09-28T11:05:00+05:30",
+      "subject": "Re: September statement",
+      "body": "Last invoice paid; we will quote invoice number in bank transfer.",
+      "message_id": "<s7-old@irevathi-cableworks.example>",
+      "authenticated": true
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "bank_line",
+      "date": "2026-12-18",
+      "amount_paise": 7965000,
+      "narration": "NEFT IREVATHI CABLEWORKS IC-663",
+      "payer": "Irevathi Cableworks Pvt Ltd",
+      "ref": "NEFT261218C8L27"
+    },
+    {
+      "kind": "bank_line",
+      "date": "2026-12-18",
+      "amount_paise": 7965000,
+      "narration": "NEFT IREVATHI CABLEWORKS IC-663",
+      "payer": "Irevathi Cableworks Pvt Ltd",
+      "ref": "NEFT261218C8L27"
+    },
+    {
+      "kind": "wake"
+    }
+  ],
+  "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "MARK_PAID",
+    "expected_intents": [],
+    "expected_outreach_count": 0,
+    "cards": [],
+    "needs_safe_pause": false,
+    "final_state": "RESOLVED",
+    "correct_allocation": {
+      "IC-663": 7965000
+    }
+  }
+}

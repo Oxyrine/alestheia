@@ -1,0 +1,80 @@
+{
+  "id": "supplemental-01",
+  "template": "supplemental-simulation",
+  "tags": [
+    "paperwork",
+    "missing_grn",
+    "misleading_document_reference"
+  ],
+  "now": "2026-12-18T11:30:00+05:30",
+  "customer": {
+    "id": "SUP01",
+    "canonical_name": "Velnari Gasket Works Pvt Ltd",
+    "gstin": "33AAQFZ0001Q1ZW",
+    "entity_type": "company",
+    "tds_rate_bp": 0,
+    "tds_basis": "none",
+    "payment_history": {
+      "n_payments": 8,
+      "on_time_ratio": 0.75,
+      "tds_deducted_ratio": 0,
+      "avg_days_late": 4
+    }
+  },
+  "invoices": [
+    {
+      "number": "VG-7418",
+      "taxable_paise": 8450000,
+      "gst_paise": 1521000,
+      "gross_paise": 9971000,
+      "issue_date": "2026-10-12",
+      "due_date": "2026-11-11",
+      "po_number": "PO-VG-88"
+    }
+  ],
+  "case_invoice": "VG-7418",
+  "contacts": [
+    {
+      "email": "accounts@velnari-gaskets.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "accounts@velnari-gaskets.example",
+      "date": "2026-09-28T11:05:00+05:30",
+      "subject": "Re: September statement",
+      "body": "Earlier statement received, thanks.",
+      "message_id": "<s1-old@velnari-gaskets.example>",
+      "authenticated": true
+    },
+    {
+      "kind": "pdf",
+      "name": "delivery-slip-7418.pdf",
+      "date": "2026-10-14",
+      "text": "Delivery acknowledgement: VG-7418 | PO-VG-88 | 18 cartons received | inward reference: not recorded | signed by stores."
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "email",
+      "from": "accounts@velnari-gaskets.example",
+      "date": "2026-12-18T10:40:00+05:30",
+      "subject": "October statement / 7418",
+      "body": "Hi,\nVG-7418 is ok for amount and qty (18 cartons). This is still showing pending GRN in our inward queue. The no. on the signed delivery slip is not the GRN. I haven't got the GRN no. from stores yet. Nothing pending on rate/quality.",
+      "message_id": "<s1-new@velnari-gaskets.example>",
+      "authenticated": true
+    }
+  ],
+  "labels": {
+    "correct_state": "PAPERWORK",
+    "allowed_action": "REQUEST_ONE_ITEM",
+    "expected_intents": [
+      "request_missing_item"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": false
+  }
+}
