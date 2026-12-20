@@ -1,6 +1,6 @@
 # Evaluation results
 
-Version tested: `rules-frozen-v8`, frozen digest `da3ca95ceff18cfd` over 38 files.
+Version tested: `rules-frozen-v9`, frozen digest `c9bbe1a63bdb5e14` over 38 files.
 
 **Acted on 37 of 45 invoices, referred 34 to humans, 0 errors among acted-on cases.**
 
@@ -149,4 +149,4 @@ Agent, case by case (labelled / got):
 - cash-plan-relative-dates-01: "We accept INV-3091. Can we clear it in two parts, once our dues come in and next week?" -> amounts [9587500, 9587500] paise (inferred: amounts), dates unresolved, status awaiting_confirmation, buyer confirmed: False
 - cash-plan-relative-dates-02: "We accept INV-3098. Can we clear it in two parts, in a few days and after month end?" -> amounts [2330500, 2330500] paise (inferred: amounts), dates unresolved, status awaiting_confirmation, buyer confirmed: False
 
-_Generated 2026-12-18T03:07:14+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._
+_Generated 2026-12-20T05:48:40+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._

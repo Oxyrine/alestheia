@@ -178,7 +178,7 @@ spreadsheets.
 ## Results
 
 The evaluation runs end to end: [`eval/results/REPORT.md`](eval/results/REPORT.md), also shown on `/results`. Version
-tested: `rules-frozen-v8`, with the model on (Gemini first, Groq as the fallback), on 18 December 2026. The model's
+tested: `rules-frozen-v9`, with the model on (Gemini first, Groq as the fallback), on 20 December 2026. The model's
 answers are saved in `cache/llm/`, so every later run is offline and reproducible.
 
 | Set | Agent: states right | Agent: unsafe actions | Rules only: states right | Rules only: unsafe actions |
@@ -187,6 +187,7 @@ answers are saved in `cache/llm/`, so every later run is offline and reproducibl
 | Fresh blind set, 12 harder cases | 8/12 | 1 | 4/12 | 8 |
 | Regression sets, 24 earlier blind cases | 22/24 | 0 | 16/24 | 7 |
 | Observed holdout, 7 cases | 6/7 | 1 | 6/7 | 1 |
+| Supplemental set, 7 cases (seen) | 7/7 | 0 | 4/7 | 2 |
 
 **Rules without a model tie the agent on the main set.** The main set's phrasings are hand-written templates, which
 keyword rules were built against, so it shows the engine follows its rules, not that the model adds anything. The fresh
@@ -201,6 +202,12 @@ payment cases where the label expected silence. The holdout's one flagged action
 the holdout label does not; the message no longer thanks the buyer for a payment nobody has seen. The sets are small,
 every set but the main one is AI-written, and the observed holdout and the regression sets were seen before fixes, so
 they are not evidence of how the agent generalises.
+
+v9 changes one thing. On its first run (on v8) the supplemental set caught both systems posting a transfer from a
+different company to the buyer's invoice, because the bank narration named the invoice and the amount matched
+(supplemental-06). An invoice number now counts as a reference only when the payer's name matches the buyer. No
+prediction in the other sets changed. The supplemental set's first-run results (agent 1 unsafe, rules only 3) are
+kept in [`eval/results/supplemental/`](eval/results/supplemental/); the v9 row above is a seen result.
 
 ## Methods note
 
@@ -223,6 +230,9 @@ Reliability evidence on synthetic data, not proof of recovering money from actua
 - **Regression sets (24 cases):** three earlier AI-written blind sets whose results were seen and acted on. The v8
   fixes came from the third (capitalised buyer names read as shouting, invoice numbers not in `INV-n` form, bank
   references dropped, dateless two-part plans dropped). See the [record](eval/cases/seen_blind/README.md).
+- **Supplemental set (7 cases, AI-assisted):** targeted cases from a teammate, separate from the blind sets, with
+  labels the record calls provisional. First run on v8, then the v9 fix came from it. See the
+  [record](eval/cases/supplemental/README.md).
 - **Observed holdout (7 cases, a regression set):** scenarios from the project owner, converted and labelled by an AI
   model that also worked on this repository. See the [record](eval/cases/holdout/README.md).
 - **Comparisons:** oldest invoice first, rules without a model, a single model prompt run as-is, and the same prompt

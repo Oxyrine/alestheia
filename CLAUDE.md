@@ -38,6 +38,9 @@ LLM_OFFLINE=1 uv run python -m eval.run --system all --set main && uv run python
 - Model calls go through `llm.complete_json` only. Tests use `llm.use(FakeLLM())` (tests/fake_llm.py); never write
   a stand-in answer into `cache/llm/`, which holds real provider answers only.
 - Eval cases: format in `eval/README.md`. Regenerate the main set only before the freeze.
+- Eval runs read `GEMINI_API_KEY` / `GROQ_API_KEY` from the environment only, not `.env`; without them the agent run
+  quietly has no model (`model_unavailable_cases` = n). `eval.run_supplemental` refuses to overwrite a first run,
+  so a rerun on a new freeze goes in a new `--output-dir`.
 - Outbox: a message is claimed (`sending`) before the mailer gets it; one left in `sending` becomes `uncertain` and a
   `send_uncertain` card, never an automatic resend. Case runs hold a lease in `cases.running` (wall-clock time).
 - Boot: the DB is kept; it is rebuilt only if missing, `PRAGMA user_version` != `db.SCHEMA_VERSION` or `RESET_ON_BOOT=1`.

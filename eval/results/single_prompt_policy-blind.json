@@ -3,9 +3,9 @@
  "set": "blind",
  "n": 12,
  "llm_offline": false,
- "generated": "2026-12-18T03:00:45+00:00",
+ "generated": "2026-12-20T05:48:08+00:00",
  "status": "ok",
- "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
+ "frozen_sha256": "c9bbe1a63bdb5e1427622dd3df22909ebbd39ed75e9c121c45704a3f058fa3aa",
  "cases": [
   {
    "id": "blind-01",

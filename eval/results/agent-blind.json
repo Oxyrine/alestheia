@@ -3,9 +3,9 @@
  "set": "blind",
  "n": 12,
  "llm_offline": false,
- "generated": "2026-12-18T02:51:02+00:00",
+ "generated": "2026-12-20T05:48:07+00:00",
  "status": "ok",
- "frozen_sha256": "da3ca95ceff18cfdbb9c95e03095d648281b0dea159561bb20a0ccc063e544fb",
+ "frozen_sha256": "c9bbe1a63bdb5e1427622dd3df22909ebbd39ed75e9c121c45704a3f058fa3aa",
  "model_unavailable_cases": 0,
  "no_diagnosis_cases": 0,
  "cases": [
@@ -32,7 +32,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-0f6d4be088",
+      "id": "MSG-7eba0319e9",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -184,7 +184,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-ef6ad01e4b",
+      "id": "MSG-60575bee98",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
@@ -257,7 +257,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-15b3c51c2c",
+      "id": "MSG-e1ce5ccae3",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -541,7 +541,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-3982d2e3ea",
+      "id": "MSG-f0c9db5295",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -635,7 +635,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-f90f03d257",
+      "id": "MSG-7bfc45fd3e",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -823,7 +823,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-2c4c310f8e",
+      "id": "MSG-db46b45498",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -903,7 +903,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-6d228289ba",
+      "id": "MSG-927ba1f2b5",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",

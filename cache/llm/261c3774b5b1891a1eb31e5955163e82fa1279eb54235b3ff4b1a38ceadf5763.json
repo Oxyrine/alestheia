@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment update regarding invoice PM-517",
+  "body": "Dear Perunav Mouldcraft Pvt Ltd team,\n\nThank you for letting us know about the payment of ₹1,47,500 towards invoice PM-517 due on 2026-11-11.\n\nCould you please share the bank reference (UTR) for this payment, confirm the specific invoices it covers, and provide any applicable TDS certificate so we can trace and update our records accordingly.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

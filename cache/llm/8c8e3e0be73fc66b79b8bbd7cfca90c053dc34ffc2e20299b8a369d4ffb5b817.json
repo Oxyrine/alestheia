@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Bank reference for payment regarding invoice INV-3301",
+  "body": "Dear Gilmora Fabricators,\n\nGreetings from Shakti Industrial Supplies.\n\nThank you for your update regarding the payment for invoice INV-3301 amounting to ₹1,79,360, which was due on 2026-11-01.\n\nCould you please share the bank reference or UTR number for this transaction, along with the details of the invoices it covers and any applicable TDS certificate, so that we can check and update our records.\n\nLooking forward to your kind response.\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}
