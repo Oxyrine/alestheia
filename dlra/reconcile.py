@@ -11,6 +11,7 @@ MAX_OPEN_INVOICES = 12
 MAX_SUBSET = 4
 AMBIGUOUS_GAP = 0.15
 REFERENCE_CONFIDENCE = 0.98
+PAYER_FLOOR = 0.8  # name similarity below this means the payer is someone else
 UNREFERENCED_CAP = 0.90  # an unreferenced match can never reach the auto-post threshold
 _SUFFIXES = {"pvt", "private", "ltd", "limited", "llp", "co", "and"}
 
@@ -34,7 +35,7 @@ def payer_score(payment: Payment, customer: Customer) -> float:
     return name_score(payment.payer_name, customer) if payment.payer_name else 0.5
 
 
-def resolve_payer(payment: Payment, customers: list[Customer], floor: float = 0.8) -> Customer | None:
+def resolve_payer(payment: Payment, customers: list[Customer], floor: float = PAYER_FLOOR) -> Customer | None:
     best = max(customers, key=lambda c: payer_score(payment, c), default=None)
     return best if best and payer_score(payment, best) >= floor else None
 
@@ -152,7 +153,9 @@ def match(
     cited = cited_numbers(payment.narration, open_invoices) or (
         set(remittance_invoice_numbers) & {i.number for i in open_invoices}
     )
-    if cited:
+    # an invoice number in someone else's transfer is not this buyer's reference
+    other_payer = bool(payment.payer_name) and payer_score(payment, customer) < PAYER_FLOOR
+    if cited and not other_payer:
         subset = [i for i in open_invoices if i.number in cited]
         hits = _exact_candidates(payment, subset, balances, customer, tds)
         if len(hits) == 1:

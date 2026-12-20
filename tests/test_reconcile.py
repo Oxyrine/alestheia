@@ -121,6 +121,14 @@ def test_credit_note_with_reference_is_postable(policy):
     assert g_pay(got.candidates[0], open_balance(invoice)).allowed
 
 
+def test_another_payers_reference_is_not_postable(policy):
+    invoice = inv("INV-1041", 100000)
+    got = match(pay(118000, narration="NEFT KONKAN MARINE INV-1041", payer="KONKAN MARINE"), [invoice],
+                customer(rate=0), policy.tds)
+    assert got.outcome != "reference"
+    assert not g_pay(got.candidates[0], open_balance(invoice)).allowed
+
+
 def test_reference_with_unevidenced_tds_is_not_postable(policy):
     invoice = inv("INV-1", 100000)
     got = match(pay(116000, narration="INV-1"), [invoice], customer(), policy.tds)
