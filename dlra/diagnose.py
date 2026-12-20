@@ -10,7 +10,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from dlra import llm, reconcile
+from dlra import llm, promises, reconcile
 from dlra.models import CaseBundle, Diagnosis, EvidenceStatus, PromiseStatus, State
 from dlra.policy import Policy
 
@@ -78,6 +78,9 @@ def rule_signals(bundle: CaseBundle, policy: Policy, now: datetime) -> list[Sign
     if promise and promise.status == PromiseStatus.BROKEN:
         out.append(Signal(S.PROMISE_BROKEN, "an instalment was missed", _ids(bundle, "promise_proposal",
                                                                                "promise_confirmation")))
+    elif promise_lapsed(bundle, policy, today):
+        out.append(Signal(S.PROMISE_BROKEN, "the buyer's own exact-date promise passed with no payment",
+                          _ids(bundle, "promise_proposal")))
     elif promise and promise.status == PromiseStatus.ACTIVE:
         out.append(Signal(S.PROMISE_ACTIVE, "confirmed promise with dates ahead",
                           _ids(bundle, "promise_confirmation", "promise_proposal")))
@@ -125,6 +128,23 @@ def rule_signals(bundle: CaseBundle, policy: Policy, now: datetime) -> list[Sign
             out.append(Signal(S.SILENT_UNKNOWN, "a payment plan came with an unverified request to change the contact",
                               redirect, strong=True))
     return out
+
+
+def promise_lapsed(bundle: CaseBundle, policy: Policy, today) -> bool:
+    """An unconfirmed but unconditional promise whose exact dates all passed, plus grace, with no cash."""
+    f, promise = bundle.facts, bundle.promise
+    # ponytail: any confirmed cash on the invoice leaves it to the existing paths; compare to the promised
+    # amounts if a short payment after an unconfirmed promise needs to count as broken too
+    if f.confirmed_paid.get(bundle.invoice.id):
+        return False
+    if promise and promise.status in (PromiseStatus.PROPOSED, PromiseStatus.AWAITING_CONFIRMATION):
+        texts, conditions = [i.due_text for i in promise.installments], promise.conditions
+    elif promise is None and f.promise_extract:
+        parts = f.promise_extract.get("installments") or []
+        texts, conditions = [p.get("due_text") for p in parts], f.promise_extract.get("conditions") or []
+    else:
+        return False
+    return promises.lapsed(texts, conditions, today, policy.promise_grace_days)
 
 
 def rule_state(signals: list[Signal]) -> RuleResult:

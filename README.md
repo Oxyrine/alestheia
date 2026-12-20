@@ -123,7 +123,9 @@ A reply becomes a structured promise, and it is active only after the buyer conf
 the plan. Relative dates such as "next week" stay unresolved. The policy checks instalment count, tenure, minimum
 upfront share, discounts and forbidden concessions. An out-of-policy request is declined without revealing the limit and
 goes to the supplier as a card. A missed instalment moves the case to Promise broken and triggers a new diagnosis, never
-an automatic harsher message.
+an automatic harsher message. The buyer's own unconditional promise with exact dates ("on Monday, 07-12-2026
+positively") also counts as broken once every date and the two grace days pass with no payment, even though it was
+never confirmed: the buyer is not asked to confirm a date that has gone, and a person gets the card.
 
 ## Human loop
 
@@ -142,7 +144,8 @@ The buyer page and the supplier dashboard are not built yet. There is no Bitsbee
 - No contact after opt-out, a reported payment, an open dispute or a human pause, apart from the two resolving replies
   described under [the rule table](#the-rule-table).
 - Distress signals never prove inability or unwillingness to pay.
-- A payment promise is not treated as binding unless the buyer confirms and the supplier's process accepts it.
+- A payment promise is not treated as binding unless the buyer confirms and the supplier's process accepts it. A
+  missed unconfirmed promise only raises a card for a person; nothing is sent because of it.
 - RBI recovery-agent and TRAI rules are not cited: they govern regulated lenders, not a supplier chasing a trade
   receivable. Our conduct rules are our own policy.
 

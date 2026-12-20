@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from dlra import events, gates, promises, reconcile
+from dlra import diagnose, events, gates, promises, reconcile
 from dlra.db import new_id, transaction, utc_iso
 from dlra.models import Action as A
 from dlra.models import (
@@ -281,6 +281,16 @@ class _Run:
             self.attempt(A.REMINDER_NEAR_DUE, intent=f"reminder_near_due:{context.next_due}")
 
     def promise_broken(self) -> None:
+        if self.result.promise is None and self.facts.promise_extract:  # keep the lapsed promise on the record
+            try:
+                built = promises.build_promise(self.facts.promise_extract, reconcile.open_balance(
+                    self.b.invoice, self.facts.confirmed_paid), self.today, f"PRM-{self.b.case_id}", allow_past=True)
+                self.result.promise = built.model_copy(update={"status": PromiseStatus.BROKEN})
+            except (ValueError, KeyError, TypeError):
+                pass
+        elif self.result.promise and self.result.promise.status in (
+                PromiseStatus.PROPOSED, PromiseStatus.AWAITING_CONFIRMATION):
+            self.result.promise = self.result.promise.model_copy(update={"status": PromiseStatus.BROKEN})
         self.attempt(A.REDIAGNOSE)
         self.attempt(A.CARD_SUPPLIER, card="promise_broken", card_reason="A promised instalment was missed.")
 
@@ -385,7 +395,7 @@ def decide(
         bundle.state, diagnosis.state,
         human_reopen=facts.human_reopen, settled=view.status == "settled",
         promise_active=bool(bundle.promise and bundle.promise.status == PromiseStatus.ACTIVE),
-        deadline_missed=facts.deadline_missed,
+        deadline_missed=facts.deadline_missed or diagnose.promise_lapsed(bundle, policy, run.today),
     )
     if not ok:
         result.state, result.under_review = bundle.state, True

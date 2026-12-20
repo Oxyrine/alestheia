@@ -27,9 +27,14 @@ _DATE_FORMS = [
 ]
 
 
-def parse_due(text: str, today: date) -> date | None:
-    """Only a complete absolute date resolves. 'next week' and 'after 15 Dec' never do."""
+_WEEKDAY = r"^(mon|tue|tues|wed|wednes|thu|thur|thurs|fri|sat|satur|sun)(day)?\.?,?\s+"
+
+
+def exact_date(text: str, today: date) -> date | None:
+    """A complete absolute date, past or future. 'next week' and 'after 15 Dec' never are.
+    `today` only fills in a missing year (the next such date)."""
     cleaned = re.sub(r"^(by|on)\s+", "", text.strip().casefold().rstrip("."))
+    cleaned = re.sub(_WEEKDAY, "", cleaned)  # "Monday, 07-12-2026": the date decides, not the weekday
     for form in _DATE_FORMS:
         m = form.fullmatch(cleaned)
         if not m:
@@ -44,8 +49,20 @@ def parse_due(text: str, today: date) -> date | None:
                 due = due.replace(year=year + 1)
         except ValueError:
             return None
-        return due if due >= today else None
+        return due
     return None
+
+
+def parse_due(text: str, today: date) -> date | None:
+    """An exact date that is still ahead; only these can make a promise active."""
+    due = exact_date(text, today)
+    return due if due and due >= today else None
+
+
+def lapsed(due_texts: list[str], conditions: list, today: date, grace_days: int) -> bool:
+    """The buyer's own unconditional promise, every date exact and past the grace days."""
+    dates = [exact_date(t or "", today) for t in due_texts]
+    return bool(dates) and not conditions and all(d and (today - d).days > grace_days for d in dates)
 
 
 def map_condition(text: str, llm_code: str | None = None) -> list[str]:
@@ -56,15 +73,15 @@ def map_condition(text: str, llm_code: str | None = None) -> list[str]:
     return sorted(codes) or ["unknown_condition"]
 
 
-def _installment(amount: int, due_text: str, today: date) -> Installment:
-    due = parse_due(due_text, today)
+def _installment(amount: int, due_text: str, today: date, allow_past: bool = False) -> Installment:
+    due = (exact_date if allow_past else parse_due)(due_text, today)
     status = DateStatus.RESOLVED if due else DateStatus.UNRESOLVED
     return Installment(amount_paise=amount, due_text=due_text, due_date=due, date_status=status)
 
 
 def build_promise(
     extracted: dict, outstanding_paise: int, today: date, promise_id: str, evidence_id: str | None = None,
-    infer_equal: bool = False,
+    infer_equal: bool = False, allow_past: bool = False,
 ) -> Promise:
     """`extracted`: {invoice_ids, installments: [{amount_paise? | share?, due_text}],
     conditions: [str | {text, code}]}. Raises ValueError if the amounts make no sense."""
@@ -101,7 +118,7 @@ def build_promise(
     return Promise(
         id=promise_id,
         invoice_ids=extracted["invoice_ids"],
-        installments=[_installment(a, p["due_text"], today) for a, p in zip(amounts, parts, strict=True)],
+        installments=[_installment(a, p["due_text"], today, allow_past) for a, p in zip(amounts, parts, strict=True)],
         conditions=conditions,
         concessions=sorted(concessions),
         source_evidence_id=evidence_id,

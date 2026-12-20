@@ -15,8 +15,8 @@ def test_resolved_needs_a_settled_invoice(prev):
     assert check_transition(prev, S.RESOLVED, settled=True)[0]
 
 
-def test_promise_broken_only_from_active_on_a_missed_deadline():
-    assert not check_transition(S.CASH_CONSTRAINT, S.PROMISE_BROKEN, deadline_missed=True)[0]
+def test_promise_broken_only_from_a_promise_on_a_missed_deadline():
+    assert not check_transition(S.SILENT_UNKNOWN, S.PROMISE_BROKEN, deadline_missed=True)[0]
     assert not check_transition(S.PROMISE_ACTIVE, S.PROMISE_BROKEN)[0]
     assert check_transition(S.PROMISE_ACTIVE, S.PROMISE_BROKEN, deadline_missed=True)[0]
 

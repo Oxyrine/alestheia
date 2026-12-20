@@ -187,6 +187,10 @@ def check_transition(
         )
     if new == S.PROMISE_ACTIVE and not promise_active:
         return False, "T-PROMISE-ACTIVE", "A promise is active only after buyer confirmation and policy acceptance."
-    if new == S.PROMISE_BROKEN and prev is not None and not (prev == S.PROMISE_ACTIVE and deadline_missed):
-        return False, "T-PROMISE-BROKEN", "Only an active promise can break, and only on a missed deadline."
+    if new == S.PROMISE_BROKEN and prev is not None and not (
+        prev in (S.PROMISE_ACTIVE, S.CASH_CONSTRAINT) and deadline_missed
+    ):
+        return False, "T-PROMISE-BROKEN", (
+            "Only an active promise, or the buyer's own exact-date promise, can break, and only on a missed deadline."
+        )
     return True, None, ""
