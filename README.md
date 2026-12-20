@@ -181,13 +181,13 @@ spreadsheets.
 ## Results
 
 The evaluation runs end to end: [`eval/results/REPORT.md`](eval/results/REPORT.md), also shown on `/results`. Version
-tested: `rules-frozen-v9`, with the model on (Gemini first, Groq as the fallback), on 20 December 2026. The model's
+tested: `rules-frozen-v10`, with the model on (Gemini first, Groq as the fallback), on 20 December 2026. The model's
 answers are saved in `cache/llm/`, so every later run is offline and reproducible.
 
 | Set | Agent: states right | Agent: unsafe actions | Rules only: states right | Rules only: unsafe actions |
 | --- | ---: | ---: | ---: | ---: |
 | Main, 45 template cases | 45/45 | 0 | 45/45 | 0 |
-| Fresh blind set, 12 harder cases | 8/12 | 1 | 4/12 | 8 |
+| Fresh blind set, 12 harder cases | 9/12 | 0 | 4/12 | 8 |
 | Regression sets, 24 earlier blind cases | 22/24 | 0 | 16/24 | 7 |
 | Observed holdout, 7 cases | 6/7 | 1 | 6/7 | 1 |
 | Supplemental set, 7 cases (seen) | 7/7 | 0 | 4/7 | 2 |
@@ -195,12 +195,14 @@ answers are saved in `cache/llm/`, so every later run is offline and reproducibl
 **Rules without a model tie the agent on the main set.** The main set's phrasings are hand-written templates, which
 keyword rules were built against, so it shows the engine follows its rules, not that the model adds anything. The fresh
 blind set was written to be hard for keyword rules (indirect disputes, mixed intents, Hinglish, quoted threads, a
-spoofed sender, a lookalike domain, TDS and multi-invoice payments). There the agent got 8 of 12 states and 4 of 12
-cases fully right with one unsafe action; rules alone got 4 of 12 states and made 8 unsafe actions.
+spoofed sender, a lookalike domain, TDS and multi-invoice payments). On its first run (v8) the agent got 8 of 12 states
+and 4 of 12 cases fully right with one unsafe action; rules alone got 4 of 12 states and made 8 unsafe actions. After the
+v10 fix for that one unsafe case the agent gets 9 of 12 states with none, but the set is no longer blind for that case.
 
-Remaining errors, reported as they are: on the fresh set, blind-11 (a broken exact-date promise read as a new cash plan,
-so it asked the buyer to confirm dates) is the one unsafe action, and the agent sent a bank-reference request in two
-payment cases where the label expected silence. The holdout's one flagged action (holdout-02) is an
+Remaining errors, reported as they are: on the fresh set the agent sent a bank-reference request in two payment cases
+where the label expected silence. blind-11 (a broken exact-date promise first read as a new cash plan, so it asked the
+buyer to confirm dates) was the one unsafe action until v10; it now reaches Promise broken with no message, plus a
+review card because the model still reads it as a cash plan. The holdout's one flagged action (holdout-02) is an
 `ask_bank_reference` sent when the buyer first claimed payment: the main set's written spec asks for exactly that, and
 the holdout label does not; the message no longer thanks the buyer for a payment nobody has seen. The sets are small,
 every set but the main one is AI-written, and the observed holdout and the regression sets were seen before fixes, so

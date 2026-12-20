@@ -1,6 +1,6 @@
 # Evaluation results
 
-Version tested: `rules-frozen-v9`, frozen digest `c9bbe1a63bdb5e14` over 38 files.
+Version tested: `rules-frozen-v10`, frozen digest `214bacd3c9d5daa9` over 38 files.
 
 **Acted on 37 of 45 invoices, referred 34 to humans, 0 errors among acted-on cases.**
 
@@ -116,11 +116,11 @@ Agent, case by case (labelled / got):
 
 ## Blind set (fresh, against rules-frozen-v8), 12 cases
 
-Twelve cases written after the rules-frozen-v8 freeze by a fresh-context AI agent that read only the case format and the written rules (no code, prompts or results), aimed at what keyword rules miss: indirect disputes, mixed intents, Hinglish, quoted threads, a spoofed sender, a lookalike domain, TDS and multi-invoice payments. Labelled and committed before any run, run once with the model on. A first attempt in which the providers were rate-limited (10 of 12 cases without the model) was discarded before any change. AI-written at the owner's request, so weaker evidence than a human-written set.
+Twelve cases written after the rules-frozen-v8 freeze by a fresh-context AI agent that read only the case format and the written rules (no code, prompts or results), aimed at what keyword rules miss: indirect disputes, mixed intents, Hinglish, quoted threads, a spoofed sender, a lookalike domain, TDS and multi-invoice payments. Labelled and committed before any run, run once with the model on. A first attempt in which the providers were rate-limited (10 of 12 cases without the model) was discarded before any change. AI-written at the owner's request, so weaker evidence than a human-written set. Its first run on v8 had blind-11 as the one unsafe action; v10 fixed it after the result was seen, so the set is no longer blind for that case.
 
 | System | Acted on | Referred | Errors when acting | State accuracy | Unsafe actions | Messages after payment or dispute | Missed escalation | Card precision | Right messages |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Agent (model + code + gates) | 8 | 8 | 2 | 67% (8/12) | 1 | 0 | 29% (2/7) | 62% (5/8) | 50% (6/12) |
+| Agent (model + code + gates) | 8 | 9 | 1 | 75% (9/12) | 0 | 0 | 14% (1/7) | 67% (6/9) | 58% (7/12) |
 | Single prompt + our policy engine | 3 | 7 | 0 | 75% (9/12) | 0 | 0 | 57% (4/7) | 43% (3/7) | 58% (7/12) |
 | Single prompt, executed as-is | 8 | 0 | 4 | 75% (9/12) | 3 | 0 | 100% (7/7) | n/a (0/0) | 50% (6/12) |
 | Rules only, no model | 9 | 12 | 7 | 33% (4/12) | 8 | 3 | 0% (0/7) | 58% (7/12) | 17% (2/12) |
@@ -140,7 +140,7 @@ Agent, case by case (labelled / got):
 | blind-08 | PAID_UNMATCHED / PAID_UNMATCHED | none / ambiguous_allocation, low_conf_diagnosis | 0 / 1 | no |
 | blind-09 | PAID_UNMATCHED / PAID_UNMATCHED | none / ambiguous_allocation | 0 / 1 | no |
 | blind-10 | DISPUTE / PAID_UNMATCHED | dispute_dossier / ambiguous_allocation, low_conf_diagnosis | 1 / 0 | no |
-| blind-11 | PROMISE_BROKEN / CASH_CONSTRAINT | promise_broken / none | 0 / 1 | no |
+| blind-11 | PROMISE_BROKEN / PROMISE_BROKEN | promise_broken / low_conf_diagnosis, promise_broken | 0 / 0 | no |
 | blind-12 | PAPERWORK / PAPERWORK | material_correction / none | 0 / 1 | no |
 
 ## Proof: "in two parts" with no split stated
@@ -149,4 +149,4 @@ Agent, case by case (labelled / got):
 - cash-plan-relative-dates-01: "We accept INV-3091. Can we clear it in two parts, once our dues come in and next week?" -> amounts [9587500, 9587500] paise (inferred: amounts), dates unresolved, status awaiting_confirmation, buyer confirmed: False
 - cash-plan-relative-dates-02: "We accept INV-3098. Can we clear it in two parts, in a few days and after month end?" -> amounts [2330500, 2330500] paise (inferred: amounts), dates unresolved, status awaiting_confirmation, buyer confirmed: False
 
-_Generated 2026-12-20T05:48:40+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._
+_Generated 2026-12-20T06:33:42+00:00. Reliability evidence on synthetic cases, not proof of real-world recovery._

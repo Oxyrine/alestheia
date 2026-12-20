@@ -56,7 +56,9 @@ SETS = [
               "indirect disputes, mixed intents, Hinglish, quoted threads, a spoofed sender, a lookalike domain, TDS "
               "and multi-invoice payments. Labelled and committed before any run, run once with the model on. A first "
               "attempt in which the providers were rate-limited (10 of 12 cases without the model) was discarded "
-              "before any change. AI-written at the owner's request, so weaker evidence than a human-written set."),
+              "before any change. AI-written at the owner's request, so weaker evidence than a human-written set. "
+              "Its first run on v8 had blind-11 as the one unsafe action; v10 fixed it after the result was seen, "
+              "so the set is no longer blind for that case."),
      "empty": "Not written yet."},
 ]
 

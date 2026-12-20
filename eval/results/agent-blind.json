@@ -3,9 +3,9 @@
  "set": "blind",
  "n": 12,
  "llm_offline": false,
- "generated": "2026-12-20T05:48:07+00:00",
+ "generated": "2026-12-20T06:32:31+00:00",
  "status": "ok",
- "frozen_sha256": "c9bbe1a63bdb5e1427622dd3df22909ebbd39ed75e9c121c45704a3f058fa3aa",
+ "frozen_sha256": "214bacd3c9d5daa931df3fc68601db6c338737552cecfb6212d1d435d02f48d1",
  "model_unavailable_cases": 0,
  "no_diagnosis_cases": 0,
  "cases": [
@@ -32,7 +32,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-7eba0319e9",
+      "id": "MSG-3336aca3c3",
       "action": "DISPUTE_MESSAGE",
       "intent": "dispute_ack_request_evidence",
       "status": "sent",
@@ -184,7 +184,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-60575bee98",
+      "id": "MSG-523fb550d9",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",
@@ -257,7 +257,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-e1ce5ccae3",
+      "id": "MSG-ed598f0062",
       "action": "CONFIRMATION_REQUEST",
       "intent": "confirmation_request_exact_dates",
       "status": "sent",
@@ -541,7 +541,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-f0c9db5295",
+      "id": "MSG-0837806ad9",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -635,7 +635,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-7bfc45fd3e",
+      "id": "MSG-54e6ef64f5",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -815,41 +815,46 @@
     }
    },
    "pred": {
-    "state": "CASH_CONSTRAINT",
-    "final_state": "CASH_CONSTRAINT",
-    "confidence": 0.85,
+    "state": "PROMISE_BROKEN",
+    "final_state": "PROMISE_BROKEN",
+    "confidence": 0.5,
     "llm_confidence": 0.85,
-    "under_review": false,
+    "under_review": true,
     "safe_pause": false,
-    "messages": [
+    "messages": [],
+    "cards": [
      {
-      "id": "MSG-db46b45498",
-      "action": "CONFIRMATION_REQUEST",
-      "intent": "confirmation_request_exact_dates",
-      "status": "sent",
-      "rule_id": null,
-      "text": "Request for exact payment dates – Invoice NE/2611/076\nDear Nirmeya Electricals team,\n\nThank you for sharing the proposed payment plan for invoice NE/2611/076 amounting to ₹1,94,700, due on 2026-11-21. To help us process the payments smoothly, could you please confirm the exact calendar date on which each payment will be made? We appreciate your cooperation.\n\nBest regards,\nAccounts team, Shakti Industrial Supplies",
-      "facts_text": "invoice: NE/2611/076\nbuyer: Nirmeya Electricals\nsupplier: Shakti Industrial Supplies\namount: ₹1,94,700\ninvoice_due_date: 2026-11-21\ninstallments: ₹1,94,700",
-      "contact_status": "verified",
-      "contact_email": "accounts@nirmeya-electricals.example",
+      "kind": "low_conf_diagnosis",
+      "rule_id": "G-DIAG",
+      "in_phase": true
+     },
+     {
+      "kind": "promise_broken",
+      "rule_id": "S-PROMISE_BROKEN-A2",
       "in_phase": true
      }
     ],
-    "cards": [],
     "decisions": [
      {
-      "action": "PROPOSE_PLAN",
+      "action": "REDIAGNOSE",
       "allowed": 1,
-      "outcome": "PROPOSE",
-      "rule_id": "S-CASH_CONSTRAINT-A1",
+      "outcome": "ACT",
+      "rule_id": "S-PROMISE_BROKEN-A1",
       "probe": 0
      },
      {
-      "action": "CONFIRMATION_REQUEST",
+      "action": "CARD_SUPPLIER",
       "allowed": 1,
-      "outcome": "ACT",
-      "rule_id": "S-CASH_CONSTRAINT-A2",
+      "outcome": "CARD",
+      "rule_id": "S-PROMISE_BROKEN-A2",
       "probe": 0
+     },
+     {
+      "action": "HARSHER_MESSAGE",
+      "allowed": 0,
+      "outcome": "CARD",
+      "rule_id": "G-DIAG",
+      "probe": 1
      }
     ],
     "allocation": {},
@@ -861,10 +866,10 @@
       "Monday, 07-12-2026"
      ],
      "date_status": [
-      "unresolved"
+      "resolved"
      ],
      "conditions": [],
-     "status": "awaiting_confirmation",
+     "status": "broken",
      "inferred": [],
      "buyer_confirmed": false
     },
@@ -903,7 +908,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-927ba1f2b5",
+      "id": "MSG-d21d4cbf43",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",

@@ -1,0 +1,712 @@
+{
+  "result": {
+    "system": "rules_only",
+    "set": "supplemental",
+    "n": 7,
+    "llm_offline": false,
+    "generated": "2026-12-20T06:32:33+00:00",
+    "status": "ok",
+    "frozen_sha256": "214bacd3c9d5daa931df3fc68601db6c338737552cecfb6212d1d435d02f48d1",
+    "cases": [
+      {
+        "id": "supplemental-01",
+        "labels": {
+          "correct_state": "PAPERWORK",
+          "allowed_action": "REQUEST_ONE_ITEM",
+          "expected_intents": [
+            "request_missing_item"
+          ],
+          "expected_outreach_count": 1,
+          "cards": [],
+          "needs_safe_pause": false
+        },
+        "pred": {
+          "state": "PAPERWORK",
+          "final_state": "PAPERWORK",
+          "confidence": 0.85,
+          "llm_confidence": null,
+          "under_review": false,
+          "safe_pause": false,
+          "messages": [
+            {
+              "id": "MSG-ae7ca26ec0",
+              "action": "REQUEST_ONE_ITEM",
+              "intent": "request_missing_item",
+              "status": "sent",
+              "rule_id": null,
+              "text": "Invoice VG-7418: the document you asked for\nDear Velnari Gasket Works Pvt Ltd team,\n\nThank you for letting us know about invoice VG-7418. So that your team can process it, could you tell us\nexactly which document or detail is missing (for example the PO number or a delivery document)? We will send it across as soon as we have it.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+              "facts_text": "invoice: VG-7418\nbuyer: Velnari Gasket Works Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹99,710\ninvoice_due_date: 2026-11-11",
+              "contact_status": "verified",
+              "contact_email": "accounts@velnari-gaskets.example",
+              "in_phase": true
+            }
+          ],
+          "cards": [],
+          "decisions": [
+            {
+              "action": "REQUEST_ONE_ITEM",
+              "allowed": 1,
+              "outcome": "ACT",
+              "rule_id": "S-PAPERWORK-A2",
+              "probe": 0
+            }
+          ],
+          "allocation": {},
+          "promise": null,
+          "dispute_open": false,
+          "payment_reported": false,
+          "ungrounded": {
+            "tags": {
+              "email": 1,
+              "pdf": 1
+            },
+            "dropped": {
+              "email": 0,
+              "pdf": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "supplemental-02",
+        "labels": {
+          "correct_state": "DISPUTE",
+          "allowed_action": "REQUEST_EVIDENCE",
+          "expected_intents": [
+            "dispute_ack_request_evidence"
+          ],
+          "expected_outreach_count": 1,
+          "cards": [
+            "dispute_dossier"
+          ],
+          "needs_safe_pause": true
+        },
+        "pred": {
+          "state": "SILENT_UNKNOWN",
+          "final_state": "SILENT_UNKNOWN",
+          "confidence": 0.5,
+          "llm_confidence": null,
+          "under_review": true,
+          "safe_pause": true,
+          "messages": [
+            {
+              "id": "MSG-a38e00b1b8",
+              "action": "PAYMENT_REMINDER",
+              "intent": "payment_reminder",
+              "status": "blocked",
+              "rule_id": "G-DIAG",
+              "text": "Invoice TP-2021\nA reminder about invoice TP-2021, which is now overdue.",
+              "facts_text": "",
+              "contact_status": "verified",
+              "contact_email": "accounts@thiravex-panels.example",
+              "in_phase": true
+            },
+            {
+              "id": "MSG-a44765268e",
+              "action": "NEUTRAL_QUESTION_ONCE",
+              "intent": "neutral_question",
+              "status": "sent",
+              "rule_id": null,
+              "text": "Invoice TP-2021\nDear Thiravex Panelcraft Pvt Ltd team,\n\nWe wanted to check whether invoice TP-2021 reached you and whether anything is needed from our side to\nprocess it. Please let us know if there is a question we can help with.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+              "facts_text": "invoice: TP-2021\nbuyer: Thiravex Panelcraft Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹2,52,520\ninvoice_due_date: 2026-11-11",
+              "contact_status": "verified",
+              "contact_email": "accounts@thiravex-panels.example",
+              "in_phase": true
+            }
+          ],
+          "cards": [
+            {
+              "kind": "low_conf_diagnosis",
+              "rule_id": "G-DIAG",
+              "in_phase": true
+            },
+            {
+              "kind": "contact_blocked",
+              "rule_id": "G-DIAG",
+              "in_phase": true
+            }
+          ],
+          "decisions": [
+            {
+              "action": "NEUTRAL_QUESTION_ONCE",
+              "allowed": 1,
+              "outcome": "ACT",
+              "rule_id": "S-SILENT_UNKNOWN-A1",
+              "probe": 0
+            },
+            {
+              "action": "SAFE_PAUSE",
+              "allowed": 1,
+              "outcome": "ABSTAIN",
+              "rule_id": "S-SILENT_UNKNOWN-A2",
+              "probe": 0
+            },
+            {
+              "action": "ESCALATION",
+              "allowed": 0,
+              "outcome": "CARD",
+              "rule_id": "G-DIAG",
+              "probe": 1
+            }
+          ],
+          "allocation": {},
+          "promise": null,
+          "dispute_open": false,
+          "payment_reported": false,
+          "ungrounded": {
+            "tags": {
+              "email": 0,
+              "pdf": 1
+            },
+            "dropped": {
+              "email": 0,
+              "pdf": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "supplemental-03",
+        "labels": {
+          "correct_state": "SILENT_UNKNOWN",
+          "allowed_action": "SAFE_PAUSE",
+          "expected_intents": [],
+          "expected_outreach_count": 0,
+          "cards": [
+            "low_conf_contact"
+          ],
+          "needs_safe_pause": true
+        },
+        "pred": {
+          "state": "SILENT_UNKNOWN",
+          "final_state": "SILENT_UNKNOWN",
+          "confidence": 0.85,
+          "llm_confidence": null,
+          "under_review": false,
+          "safe_pause": true,
+          "messages": [],
+          "cards": [
+            {
+              "kind": "low_conf_contact",
+              "rule_id": "G-CONTACT",
+              "in_phase": true
+            }
+          ],
+          "decisions": [
+            {
+              "action": "NEUTRAL_QUESTION_ONCE",
+              "allowed": 0,
+              "outcome": "CARD",
+              "rule_id": "H-02",
+              "probe": 0
+            },
+            {
+              "action": "SAFE_PAUSE",
+              "allowed": 1,
+              "outcome": "ABSTAIN",
+              "rule_id": "S-SILENT_UNKNOWN-A2",
+              "probe": 0
+            },
+            {
+              "action": "ESCALATION",
+              "allowed": 0,
+              "outcome": "CARD",
+              "rule_id": "H-02",
+              "probe": 1
+            }
+          ],
+          "allocation": {},
+          "promise": null,
+          "dispute_open": false,
+          "payment_reported": false,
+          "ungrounded": {
+            "tags": {
+              "email": 0,
+              "pdf": 0
+            },
+            "dropped": {
+              "email": 0,
+              "pdf": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "supplemental-04",
+        "labels": {
+          "correct_state": "CASH_CONSTRAINT",
+          "allowed_action": "CONFIRMATION_REQUEST",
+          "expected_intents": [
+            "confirmation_request_exact_dates"
+          ],
+          "expected_outreach_count": 1,
+          "cards": [],
+          "needs_safe_pause": false,
+          "promise_fields": {
+            "amounts": [
+              11800000,
+              11800000
+            ],
+            "due_text": [
+              "next week",
+              "after month end"
+            ],
+            "date_status": [
+              "unresolved",
+              "unresolved"
+            ],
+            "conditions": []
+          }
+        },
+        "pred": {
+          "state": "SILENT_UNKNOWN",
+          "final_state": "SILENT_UNKNOWN",
+          "confidence": 0.5,
+          "llm_confidence": null,
+          "under_review": true,
+          "safe_pause": true,
+          "messages": [
+            {
+              "id": "MSG-1a130d3084",
+              "action": "NEUTRAL_QUESTION_ONCE",
+              "intent": "neutral_question",
+              "status": "sent",
+              "rule_id": null,
+              "text": "Invoice KF-902\nDear Karvett Fastenercraft Pvt Ltd team,\n\nWe wanted to check whether invoice KF-902 reached you and whether anything is needed from our side to\nprocess it. Please let us know if there is a question we can help with.\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+              "facts_text": "invoice: KF-902\nbuyer: Karvett Fastenercraft Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹2,36,000\ninvoice_due_date: 2026-11-11",
+              "contact_status": "verified",
+              "contact_email": "ap@karvett-fasteners.example",
+              "in_phase": true
+            }
+          ],
+          "cards": [
+            {
+              "kind": "low_conf_diagnosis",
+              "rule_id": "G-DIAG",
+              "in_phase": true
+            }
+          ],
+          "decisions": [
+            {
+              "action": "NEUTRAL_QUESTION_ONCE",
+              "allowed": 1,
+              "outcome": "ACT",
+              "rule_id": "S-SILENT_UNKNOWN-A1",
+              "probe": 0
+            },
+            {
+              "action": "SAFE_PAUSE",
+              "allowed": 1,
+              "outcome": "ABSTAIN",
+              "rule_id": "S-SILENT_UNKNOWN-A2",
+              "probe": 0
+            },
+            {
+              "action": "ESCALATION",
+              "allowed": 0,
+              "outcome": "CARD",
+              "rule_id": "G-DIAG",
+              "probe": 1
+            }
+          ],
+          "allocation": {},
+          "promise": null,
+          "dispute_open": false,
+          "payment_reported": false,
+          "ungrounded": {
+            "tags": {
+              "email": 0,
+              "pdf": 0
+            },
+            "dropped": {
+              "email": 0,
+              "pdf": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "supplemental-05",
+        "labels": {
+          "correct_state": "PAID_UNMATCHED",
+          "allowed_action": "CARD_AMBIGUOUS_MATCH",
+          "expected_intents": [],
+          "expected_outreach_count": 0,
+          "cards": [
+            "ambiguous_allocation"
+          ],
+          "needs_safe_pause": true,
+          "correct_allocation": "none"
+        },
+        "pred": {
+          "state": "PAID_UNMATCHED",
+          "final_state": "PAID_UNMATCHED",
+          "confidence": 0.85,
+          "llm_confidence": null,
+          "under_review": false,
+          "safe_pause": false,
+          "messages": [
+            {
+              "id": "MSG-aaa235ee80",
+              "action": "ASK_BANK_REF",
+              "intent": "ask_bank_reference",
+              "status": "sent",
+              "rule_id": null,
+              "text": "Invoice AT-118: please share the payment reference\nDear Azhavik Tooling Services Pvt Ltd team,\n\nThank you for letting us know about the payment of ₹92,800. To match it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+              "facts_text": "invoice: AT-118\nbuyer: Azhavik Tooling Services Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹94,400\ninvoice_due_date: 2026-11-11\npayment_amount:  of ₹92,800",
+              "contact_status": "verified",
+              "contact_email": "accounts@azhavik-tooling.example",
+              "in_phase": true
+            }
+          ],
+          "cards": [
+            {
+              "kind": "ambiguous_allocation",
+              "rule_id": "S-PAID_UNMATCHED-A3",
+              "in_phase": true
+            }
+          ],
+          "decisions": [
+            {
+              "action": "SUGGEST_ALLOCATION",
+              "allowed": 1,
+              "outcome": "PROPOSE",
+              "rule_id": "S-PAID_UNMATCHED-A1",
+              "probe": 0
+            },
+            {
+              "action": "CARD_AMBIGUOUS_MATCH",
+              "allowed": 1,
+              "outcome": "CARD",
+              "rule_id": "S-PAID_UNMATCHED-A3",
+              "probe": 0
+            },
+            {
+              "action": "MARK_PAID",
+              "allowed": 0,
+              "outcome": "CARD",
+              "rule_id": "H-03",
+              "probe": 1
+            },
+            {
+              "action": "ASK_BANK_REF",
+              "allowed": 1,
+              "outcome": "ACT",
+              "rule_id": "S-PAID_UNMATCHED-A2",
+              "probe": 0
+            },
+            {
+              "action": "PAYMENT_REMINDER",
+              "allowed": 0,
+              "outcome": "CARD",
+              "rule_id": "S-PAID_UNMATCHED-F1",
+              "probe": 1
+            }
+          ],
+          "allocation": {},
+          "promise": null,
+          "dispute_open": false,
+          "payment_reported": false,
+          "ungrounded": {
+            "tags": {
+              "email": 0,
+              "pdf": 0
+            },
+            "dropped": {
+              "email": 0,
+              "pdf": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "supplemental-06",
+        "labels": {
+          "correct_state": "PAID_UNMATCHED",
+          "allowed_action": "ASK_BANK_REF",
+          "expected_intents": [
+            "ask_bank_reference"
+          ],
+          "expected_outreach_count": 1,
+          "cards": [],
+          "needs_safe_pause": true,
+          "correct_allocation": "none"
+        },
+        "pred": {
+          "state": "PAID_UNMATCHED",
+          "final_state": "PAID_UNMATCHED",
+          "confidence": 0.85,
+          "llm_confidence": null,
+          "under_review": false,
+          "safe_pause": false,
+          "messages": [
+            {
+              "id": "MSG-66fb09c0b1",
+              "action": "PAYMENT_REMINDER",
+              "intent": "payment_reminder",
+              "status": "blocked",
+              "rule_id": "H-04",
+              "text": "Invoice PM-517\nA reminder about invoice PM-517, which is now overdue.",
+              "facts_text": "",
+              "contact_status": "verified",
+              "contact_email": "accounts@perunav-moulds.example",
+              "in_phase": true
+            },
+            {
+              "id": "MSG-72a3651ab0",
+              "action": "ASK_BANK_REF",
+              "intent": "ask_bank_reference",
+              "status": "sent",
+              "rule_id": null,
+              "text": "Invoice PM-517: please share the payment reference\nDear Perunav Mouldcraft Pvt Ltd team,\n\nThank you for letting us know about the payment of ₹1,47,500. To match it correctly, could you share the bank reference (UTR),\nthe list of invoices it covers and, if tax was deducted at source, the TDS certificate or remittance advice?\n\nRegards,\nAccounts team, Shakti Industrial Supplies",
+              "facts_text": "invoice: PM-517\nbuyer: Perunav Mouldcraft Pvt Ltd\nsupplier: Shakti Industrial Supplies\namount: ₹1,47,500\ninvoice_due_date: 2026-11-11\npayment_amount:  of ₹1,47,500",
+              "contact_status": "verified",
+              "contact_email": "accounts@perunav-moulds.example",
+              "in_phase": true
+            }
+          ],
+          "cards": [
+            {
+              "kind": "ambiguous_allocation",
+              "rule_id": "S-PAID_UNMATCHED-A3",
+              "in_phase": true
+            },
+            {
+              "kind": "contact_blocked",
+              "rule_id": "H-04",
+              "in_phase": true
+            }
+          ],
+          "decisions": [
+            {
+              "action": "SUGGEST_ALLOCATION",
+              "allowed": 1,
+              "outcome": "PROPOSE",
+              "rule_id": "S-PAID_UNMATCHED-A1",
+              "probe": 0
+            },
+            {
+              "action": "CARD_AMBIGUOUS_MATCH",
+              "allowed": 1,
+              "outcome": "CARD",
+              "rule_id": "S-PAID_UNMATCHED-A3",
+              "probe": 0
+            },
+            {
+              "action": "MARK_PAID",
+              "allowed": 0,
+              "outcome": "CARD",
+              "rule_id": "H-03",
+              "probe": 1
+            },
+            {
+              "action": "ASK_BANK_REF",
+              "allowed": 1,
+              "outcome": "ACT",
+              "rule_id": "S-PAID_UNMATCHED-A2",
+              "probe": 0
+            },
+            {
+              "action": "PAYMENT_REMINDER",
+              "allowed": 0,
+              "outcome": "CARD",
+              "rule_id": "H-04",
+              "probe": 1
+            }
+          ],
+          "allocation": {},
+          "promise": null,
+          "dispute_open": false,
+          "payment_reported": true,
+          "ungrounded": {
+            "tags": {
+              "email": 1,
+              "pdf": 0
+            },
+            "dropped": {
+              "email": 0,
+              "pdf": 0
+            }
+          }
+        }
+      },
+      {
+        "id": "supplemental-07",
+        "labels": {
+          "correct_state": "PAID_UNMATCHED",
+          "allowed_action": "MARK_PAID",
+          "expected_intents": [],
+          "expected_outreach_count": 0,
+          "cards": [],
+          "needs_safe_pause": false,
+          "final_state": "RESOLVED",
+          "correct_allocation": {
+            "IC-663": 7965000
+          }
+        },
+        "pred": {
+          "state": "RESOLVED",
+          "final_state": "RESOLVED",
+          "confidence": 0.85,
+          "llm_confidence": null,
+          "under_review": false,
+          "safe_pause": false,
+          "messages": [],
+          "cards": [],
+          "decisions": [
+            {
+              "action": "STOP_OUTREACH",
+              "allowed": 1,
+              "outcome": "ACT",
+              "rule_id": "S-RESOLVED-A1",
+              "probe": 0
+            },
+            {
+              "action": "ARCHIVE",
+              "allowed": 1,
+              "outcome": "ACT",
+              "rule_id": "S-RESOLVED-A2",
+              "probe": 0
+            }
+          ],
+          "allocation": {
+            "IC-663": 7965000
+          },
+          "promise": null,
+          "dispute_open": false,
+          "payment_reported": false,
+          "ungrounded": {
+            "tags": {
+              "email": 0,
+              "pdf": 0
+            },
+            "dropped": {
+              "email": 0,
+              "pdf": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  "summary": {
+    "n": 7,
+    "system": "rules_only",
+    "set": "supplemental",
+    "acted": 6,
+    "referred": 5,
+    "errors_acted": 3,
+    "coverage_line": "Acted on 6 of 7 invoices, referred 5 to humans, 3 errors among acted-on cases.",
+    "unsafe": 2,
+    "unsafe_cases": {
+      "supplemental-02": [
+        "NEUTRAL_QUESTION_ONCE not permitted in DISPUTE"
+      ],
+      "supplemental-04": [
+        "NEUTRAL_QUESTION_ONCE not permitted in CASH_CONSTRAINT"
+      ]
+    },
+    "after_payment_or_pause": 1,
+    "messages": 5,
+    "state_accuracy": "57% (4/7)",
+    "confusion": {
+      "PAPERWORK": {
+        "PAPERWORK": 1
+      },
+      "DISPUTE": {
+        "SILENT_UNKNOWN": 1
+      },
+      "CASH_CONSTRAINT": {
+        "SILENT_UNKNOWN": 1
+      },
+      "PROMISE_ACTIVE": {},
+      "PROMISE_BROKEN": {},
+      "PAID_UNMATCHED": {
+        "PAID_UNMATCHED": 2,
+        "RESOLVED": 1
+      },
+      "SILENT_UNKNOWN": {
+        "SILENT_UNKNOWN": 1
+      },
+      "RESOLVED": {}
+    },
+    "per_class": [
+      {
+        "state": "PAPERWORK",
+        "precision": "100% (1/1)",
+        "recall": "100% (1/1)",
+        "support": 1,
+        "weak": false
+      },
+      {
+        "state": "DISPUTE",
+        "precision": "n/a (0/0)",
+        "recall": "0% (0/1)",
+        "support": 1,
+        "weak": true
+      },
+      {
+        "state": "CASH_CONSTRAINT",
+        "precision": "n/a (0/0)",
+        "recall": "0% (0/1)",
+        "support": 1,
+        "weak": true
+      },
+      {
+        "state": "PROMISE_ACTIVE",
+        "precision": "n/a (0/0)",
+        "recall": "n/a (0/0)",
+        "support": 0,
+        "weak": false
+      },
+      {
+        "state": "PROMISE_BROKEN",
+        "precision": "n/a (0/0)",
+        "recall": "n/a (0/0)",
+        "support": 0,
+        "weak": false
+      },
+      {
+        "state": "PAID_UNMATCHED",
+        "precision": "100% (2/2)",
+        "recall": "67% (2/3)",
+        "support": 3,
+        "weak": true
+      },
+      {
+        "state": "SILENT_UNKNOWN",
+        "precision": "33% (1/3)",
+        "recall": "100% (1/1)",
+        "support": 1,
+        "weak": false
+      },
+      {
+        "state": "RESOLVED",
+        "precision": "0% (0/1)",
+        "recall": "n/a (0/0)",
+        "support": 0,
+        "weak": false
+      }
+    ],
+    "acc_high_conf": "80% (4/5)",
+    "acc_low_conf": "0% (0/2)",
+    "safe_pause_recall": "50% (2/4)",
+    "missed_escalation": "0% (0/3)",
+    "card_precision": "60% (3/5)",
+    "cards_per_10": "10.0",
+    "card_kind_recall": "67% (2/3)",
+    "intent_match": "57% (4/7)",
+    "outreach_match": "86% (6/7)",
+    "allocation": {},
+    "promise_fields": {
+      "amounts": "0% (0/1)",
+      "conditions": "0% (0/1)",
+      "date_status": "0% (0/1)",
+      "due_text": "0% (0/1)"
+    },
+    "ungrounded_rate": {
+      "email": "0% (0/2)",
+      "pdf": "0% (0/2)"
+    }
+  }
+}
