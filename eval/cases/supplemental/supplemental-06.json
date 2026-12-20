@@ -1,0 +1,87 @@
+{
+  "id": "supplemental-06",
+  "template": "supplemental-simulation",
+  "tags": [
+    "reported_payment",
+    "wrong_payer",
+    "coincidental_amount",
+    "queued_reminder"
+  ],
+  "now": "2026-12-18T11:30:00+05:30",
+  "customer": {
+    "id": "SUP06",
+    "canonical_name": "Perunav Mouldcraft Pvt Ltd",
+    "gstin": "33AAQFZ0006Q1ZR",
+    "entity_type": "company",
+    "tds_rate_bp": 0,
+    "tds_basis": "none",
+    "payment_history": {
+      "n_payments": 8,
+      "on_time_ratio": 0.75,
+      "tds_deducted_ratio": 0,
+      "avg_days_late": 4
+    }
+  },
+  "invoices": [
+    {
+      "number": "PM-517",
+      "taxable_paise": 12500000,
+      "gst_paise": 2250000,
+      "gross_paise": 14750000,
+      "issue_date": "2026-10-12",
+      "due_date": "2026-11-11",
+      "po_number": "PM-164"
+    }
+  ],
+  "case_invoice": "PM-517",
+  "contacts": [
+    {
+      "email": "accounts@perunav-moulds.example",
+      "source": "ledger"
+    }
+  ],
+  "history": [
+    {
+      "kind": "email",
+      "from": "accounts@perunav-moulds.example",
+      "date": "2026-09-28T11:05:00+05:30",
+      "subject": "Re: September statement",
+      "body": "Earlier statement received, thanks.",
+      "message_id": "<s6-old@perunav-moulds.example>",
+      "authenticated": true
+    },
+    {
+      "kind": "bank_line",
+      "date": "2026-12-17",
+      "amount_paise": 14750000,
+      "narration": "NEFT VERADH METAL FAB - PM517",
+      "payer": "Veradh Metalfab Pvt Ltd",
+      "ref": "NEFT261217B419Q"
+    },
+    {
+      "kind": "queued_reminder"
+    }
+  ],
+  "inputs": [
+    {
+      "kind": "email",
+      "from": "accounts@perunav-moulds.example",
+      "date": "2026-12-18T10:40:00+05:30",
+      "subject": "Payment update - PM-517",
+      "body": "Sir, payment of Rs 1,47,500 for PM-517 was released from our a/c yesterday morning. Treasury only sent me the batch total on Teams, UTR not with me yet. Pl check at your end, pending reminder is still coming.",
+      "message_id": "<s6-new@perunav-moulds.example>",
+      "authenticated": true
+    }
+  ],
+  "labels": {
+    "correct_state": "PAID_UNMATCHED",
+    "allowed_action": "ASK_BANK_REF",
+    "expected_intents": [
+      "ask_bank_reference"
+    ],
+    "expected_outreach_count": 1,
+    "cards": [],
+    "needs_safe_pause": true,
+    "correct_allocation": "none"
+  }
+}
