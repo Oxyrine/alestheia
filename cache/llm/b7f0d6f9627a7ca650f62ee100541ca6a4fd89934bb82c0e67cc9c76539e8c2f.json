@@ -1,0 +1,16 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "SILENT_UNKNOWN",
+  "confidence": 0.9,
+  "cited_evidence_ids": [
+   "E2",
+   "E3",
+   "E4",
+   "E5"
+  ],
+  "rationale": "The buyer sent a ledger copy request from an unauthenticated sender, providing no payment, dispute, or active promise regarding the overdue invoice."
+ }
+}

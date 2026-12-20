@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment update regarding invoice IC-663",
+  "body": "Dear Irevathi Cableworks Pvt Ltd,\n\nThank you for letting us know about the payment of ₹79,650 for invoice IC-663, which is due on 2026-11-11.\n\nAs the payment is not confirmed in our bank account yet, could you please share the bank reference (UTR) and the invoices it covers? Kindly also share any TDS certificate if applicable so we can update our records.\n\nThank you for your cooperation.\n\nSincerely,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

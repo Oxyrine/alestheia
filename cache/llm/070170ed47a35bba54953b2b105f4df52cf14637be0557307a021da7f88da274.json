@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "payment plan confirmation for invoice KF-902",
+  "body": "dear karvett fastenercraft pvt ltd,\n\nthank you for sharing the proposed payment plan of ₹1,18,000 and ₹1,18,000 for invoice KF-902 amounting to ₹2,36,000 due on 2026-11-11.\n\nkindly let us know the exact calendar date for each payment so that we can update our records accordingly.\n\nwarm regards,\n\naccounts team, shakti industrial supplies"
+ }
+}

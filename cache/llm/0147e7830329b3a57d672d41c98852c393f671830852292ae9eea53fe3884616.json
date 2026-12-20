@@ -1,0 +1,17 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "tags": [
+   {
+    "tag": "dispute",
+    "reason": "quality",
+    "quote": "We opened the bundles on the line and coating is peeling off on 11 pcs."
+   }
+  ],
+  "invoice_numbers": [
+   "TP-2021"
+  ]
+ }
+}

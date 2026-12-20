@@ -1,0 +1,9 @@
+{
+ "prompt_id": "draft",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "subject": "Payment update regarding invoice AT-118",
+  "body": "Dear Azhavik Tooling Services Pvt Ltd team,\n\nThank you for your update regarding the payment of ₹92,800 for invoice AT-118. As the amount is not yet reflected in our bank statement, could you please share the bank reference or UTR number, the specific invoices this payment covers, and any TDS certificate applicable to this transaction?\n\nThis will help us trace the remittance and update our records accordingly.\n\nWarm regards,\n\nAccounts team, Shakti Industrial Supplies"
+ }
+}

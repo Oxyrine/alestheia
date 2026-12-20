@@ -1,0 +1,14 @@
+{
+ "prompt_id": "diagnose",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "state": "DISPUTE",
+  "confidence": 0.95,
+  "cited_evidence_ids": [
+   "E1",
+   "E5"
+  ],
+  "rationale": "The buyer explicitly contests the quality of the goods delivered, as supported by E1, and the invoice remains open in the ledger according to E5."
+ }
+}

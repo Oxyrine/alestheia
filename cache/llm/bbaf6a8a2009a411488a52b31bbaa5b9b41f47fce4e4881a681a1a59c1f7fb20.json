@@ -1,0 +1,21 @@
+{
+ "prompt_id": "extract_email",
+ "provider": "gemini",
+ "model": "gemini-3.5-flash-lite",
+ "response": {
+  "tags": [
+   {
+    "tag": "debt_ack",
+    "quote": "VG-7418 is ok for amount and qty (18 cartons)."
+   },
+   {
+    "tag": "paperwork_gap",
+    "item": "other",
+    "quote": "This is still showing pending GRN in our inward queue. The no. on the signed delivery slip is not the GRN. I haven't got the GRN no. from stores yet."
+   }
+  ],
+  "invoice_numbers": [
+   "VG-7418"
+  ]
+ }
+}
