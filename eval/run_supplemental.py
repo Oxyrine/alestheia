@@ -2,7 +2,9 @@
 import argparse
 import json
 from pathlib import Path
+
 from eval import freeze, metrics, run, world
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
