@@ -130,11 +130,11 @@ never confirmed: the buyer is not asked to confirm a date that has gone, and a p
 ## Human loop
 
 Cards show the reason, the rule that fired and the evidence. The supplier can approve, reject or ask for changes, and
-each decision is logged as an event that wakes the engine. Today the cards are reachable through a token-protected JSON
-API and through MCP tools for Claude Code (`.mcp.json`). The tools call a running API with `OPS_TOKEN`; with no token
-set, the API refuses every request.
+each decision is logged as an event that wakes the engine. The cards are on the supplier dashboard (Ops card stack),
+behind the supplier login. They are also reachable through a token-protected JSON API and through MCP tools for Claude
+Code (`.mcp.json`). The tools call a running API with `OPS_TOKEN`; with no token set, the API refuses every request.
 
-The buyer page and the supplier dashboard are not built yet. There is no Bitsbee Ops integration.
+Buyers reach their own page (`/b/...`) only through a buyer link. There is no Bitsbee Ops integration.
 
 ## Hard boundaries
 
