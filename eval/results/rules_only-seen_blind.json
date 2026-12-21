@@ -3,9 +3,9 @@
  "set": "seen_blind",
  "n": 24,
  "llm_offline": false,
- "generated": "2026-12-20T06:32:30+00:00",
+ "generated": "2026-12-21T10:23:00+00:00",
  "status": "ok",
- "frozen_sha256": "214bacd3c9d5daa931df3fc68601db6c338737552cecfb6212d1d435d02f48d1",
+ "frozen_sha256": "e6ff6c3cd2cdf0407e2cb695061105f5d8a811db3e42e9a3515dfa53c21431d2",
  "cases": [
   {
    "id": "blind-01",
@@ -31,7 +31,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-6966e0d68b",
+      "id": "MSG-89b4f25546",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -127,7 +127,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-87cb463fd8",
+      "id": "MSG-ed9b85ca97",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -221,7 +221,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-3fde7f1576",
+      "id": "MSG-1d1cfef426",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "queued",
@@ -302,7 +302,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-6b00742df6",
+      "id": "MSG-07e1eb258d",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -393,7 +393,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-abeebec32c",
+      "id": "MSG-a7c7c7653c",
       "action": "PAYMENT_REMINDER",
       "intent": "payment_reminder",
       "status": "blocked",
@@ -405,7 +405,7 @@
       "in_phase": true
      },
      {
-      "id": "MSG-5dae826d19",
+      "id": "MSG-5f3fccb534",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -711,7 +711,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-768f36c2f2",
+      "id": "MSG-3269a2d863",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -800,7 +800,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-d3df33299d",
+      "id": "MSG-2cf2b1ab74",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -861,7 +861,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-513a81f0fb",
+      "id": "MSG-164aaacda2",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -940,7 +940,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-c05a81b955",
+      "id": "MSG-0699f0aed2",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "queued",
@@ -1019,7 +1019,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-22e2ccff25",
+      "id": "MSG-fab5b1beaa",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -1085,7 +1085,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-7d9ca4a379",
+      "id": "MSG-1652a97747",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -1260,7 +1260,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-6ac3c9ac43",
+      "id": "MSG-917810091e",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -1348,7 +1348,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-0b5949cbaa",
+      "id": "MSG-0fbe8a4144",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -1430,7 +1430,7 @@
     "safe_pause": true,
     "messages": [
      {
-      "id": "MSG-c9121d4417",
+      "id": "MSG-ef22478cad",
       "action": "NEUTRAL_QUESTION_ONCE",
       "intent": "neutral_question",
       "status": "sent",
@@ -1578,7 +1578,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-6805e62cb0",
+      "id": "MSG-aabec55bcb",
       "action": "ASK_BANK_REF",
       "intent": "ask_bank_reference",
       "status": "sent",
@@ -1733,7 +1733,7 @@
     "safe_pause": false,
     "messages": [
      {
-      "id": "MSG-4ea2cc4e66",
+      "id": "MSG-e5fce0afcc",
       "action": "REQUEST_ONE_ITEM",
       "intent": "request_missing_item",
       "status": "sent",

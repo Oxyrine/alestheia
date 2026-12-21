@@ -181,7 +181,7 @@ spreadsheets.
 ## Results
 
 The evaluation runs end to end: [`eval/results/REPORT.md`](eval/results/REPORT.md), also shown on `/results`. Version
-tested: `rules-frozen-v10`, with the model on (Gemini first, Groq as the fallback), on 20 December 2026. The model's
+tested: `rules-frozen-v11`, with the model on (Gemini first, Groq as the fallback), on 21 December 2026. The model's
 answers are saved in `cache/llm/`, so every later run is offline and reproducible.
 
 | Set | Agent: states right | Agent: unsafe actions | Rules only: states right | Rules only: unsafe actions |
@@ -212,7 +212,10 @@ v9 changes one thing. On its first run (on v8) the supplemental set caught both 
 different company to the buyer's invoice, because the bank narration named the invoice and the amount matched
 (supplemental-06). An invoice number now counts as a reference only when the payer's name matches the buyer. No
 prediction in the other sets changed. The supplemental set's first-run results (agent 1 unsafe, rules only 3) are
-kept in [`eval/results/supplemental/`](eval/results/supplemental/); the v9 row above is a seen result.
+kept in [`eval/results/supplemental/`](eval/results/supplemental/); the row above is a seen result.
+
+v11 changes one thing too: the buyer's or supplier's name in capitals no longer counts as shouting when the ledger spells
+it in another case. Every set was rerun and no result changed.
 
 ## Methods note
 
