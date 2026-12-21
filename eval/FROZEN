@@ -1,5 +1,5 @@
 {
- "sha256": "214bacd3c9d5daa931df3fc68601db6c338737552cecfb6212d1d435d02f48d1",
+ "sha256": "e6ff6c3cd2cdf0407e2cb695061105f5d8a811db3e42e9a3515dfa53c21431d2",
  "files": {
   "dlra/diagnose.py": "1c0f2c1a8d957bd1be4ab4856b0476c44030745dbf0e17af0608f7a182ab68b4",
   "dlra/draft.py": "208ba27286eab4a7f95a885acfa3cc781c222191ee0e980db9d83cd82b88dbb5",
@@ -11,7 +11,7 @@
   "dlra/loader.py": "8052a45d99eb39f4631ae5488b23a94da9faf8534a9aa199866355324da7d9d9",
   "dlra/models.py": "2171fdbe8efbfc8d519db649b07b73c0e7d5ad04e4d16e554e427edbd12040f9",
   "dlra/outbox.py": "05ffb9c44d2839ffdab242ed972c3f2fb5b9ed84ed58ddb44bcfa6fd7a779007",
-  "dlra/policy.py": "98a81b9eff5ea5c9fcc8494abe6bcf32a0b04243d0b59608da44a4b7e2c23d97",
+  "dlra/policy.py": "395c22c4ba4fc3a542db0fef11c6bf76686fdcbe9ecaf756f7e6d2020d6690f9",
   "dlra/promises.py": "4f3581ee5d57712ff2e7f5c57db48d7ada43c98cd50f649a8b0240a805893a28",
   "dlra/reconcile.py": "1f5bc188fb76cfcec1b1ab463c7af1c0e1c7f1931938c4d7247a31b3200614a8",
   "dlra/reconstruct.py": "1bbdffbd47191b4259e0e6fa317719ba1caed6cead2384ccd538851d983b0e19",
