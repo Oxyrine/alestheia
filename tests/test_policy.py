@@ -243,3 +243,8 @@ def test_a_buyer_name_in_capitals_is_not_shouting():
     assert lint_tone(text, facts) == []
     assert lint_tone(text) == ["all-caps"]
     assert lint_tone("PLEASE PAY THIS NOW", facts) == ["all-caps"]  # capitals the code did not supply still count
+    # the ledger's spelling need not match the message's, for the buyer or for us
+    names = "buyer: ABC Textiles Pvt Ltd\nsupplier: Saraswati Bearings Pvt Ltd\nitem: final bill copy"
+    assert lint_tone("Dear ABC TEXTILES PVT LTD team, regards, SARASWATI BEARINGS PVT LTD", names) == []
+    assert lint_tone("Dear XYZ TEXTILES PVT LTD team", names) == ["all-caps"]  # somebody else's name
+    assert lint_tone("Send the FINAL BILL COPY", names) == ["all-caps"]  # only names are excused in any case

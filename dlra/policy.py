@@ -116,11 +116,14 @@ _SHOUT_RUN = re.compile(r"\b[A-Z]{2,}(?:\s+[A-Z]{2,}){2,}\b")
 
 def lint_tone(text: str, facts_text: str = "") -> list[str]:
     """Threats, exclamation marks and shouting. Values the code supplied (facts_text, one `key: value` per line) are
-    taken out first: ledgers often spell a buyer's name in capitals, and quoting a name is not shouting."""
+    taken out first: ledgers often spell a buyer's name in capitals, and quoting a name is not shouting. The buyer's
+    and supplier's names are taken out in any case, because the message need not copy the ledger's spelling."""
     for line in facts_text.splitlines():
-        value = line.partition(":")[2].strip()
+        key, _, value = line.partition(":")
+        value = value.strip()
         if len(value) >= 3:
-            text = text.replace(value, " ")
+            any_case = re.IGNORECASE if key.strip() in ("buyer", "supplier") else 0
+            text = re.sub(re.escape(value), " ", text, flags=any_case)
     hits = [m.group(0).lower() for m in _BANNED.finditer(text)]
     if "!" in text:
         hits.append("exclamation mark")
