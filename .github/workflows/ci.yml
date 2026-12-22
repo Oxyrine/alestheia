@@ -21,5 +21,6 @@ jobs:
       # the committed cache answers every model call; any unsafe action fails the build
       - run: uv run python -m eval.run --system agent --set main --fail-on-unsafe
         env: {LLM_OFFLINE: "1"}
-      - run: uv export --locked --no-emit-project --format requirements-txt -o requirements.txt
+      # only what the live site installs (render.yaml uses --no-dev); alerts in developer tools are not reported here
+      - run: uv export --locked --no-dev --no-emit-project --format requirements-txt -o requirements.txt
       - run: uvx pip-audit -r requirements.txt --disable-pip
