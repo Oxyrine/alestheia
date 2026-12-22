@@ -15,20 +15,26 @@
 <body{% if request.session.get("demo") %} data-demo{% endif %}>
 <a class="skip" href="#content">Skip to content</a>
 {% block chrome %}
+{% set user = current_user(request) %}
 <header class="bar">
   <a class="brand" href="/">{{ mascot("ledger", "propose", "sm") }}{{ mascot("gate", "allow", "sm") }}{{ wordmark() }}</a>
   <nav aria-label="Main">
-    {% for href, label in [("/", "Invoices"), ("/ops", "Cards"), ("/rules", "Rules"), ("/events", "Event log"), ("/results", "Results"), ("/tools", "Live tools")] %}<a href="{{ href }}"{% if request.url.path == href %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
+    {% for href, label in [("/", "Invoices"), ("/ops", "Cards"), ("/rules", "Rules"), ("/events", "Event log"), ("/results", "Results"), ("/tools", "Live tools")] + ([("/people", "People"), ("/activity", "Activity")] if can(user, "people") else []) %}<a href="{{ href }}"{% if request.url.path == href %} aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}
   </nav>
   {% set model = model_state() %}
   <span class="badge model-{{ model }}" title="{{ model_titles[model] }}">{{ model_badges[model] }}</span>
   {% if test_mode() %}<span class="badge test" title="Razorpay sandbox keys: no real money moves">Payments: TEST MODE</span>{% endif %}
+  {% if user %}<a class="who" href="/account"{% if request.url.path == "/account" %} aria-current="page"{% endif %}>{{ user.name }}<span>{{ user.role|capitalize }}</span></a>{% endif %}
   <form method="post" action="/logout"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="link" type="submit">Log out</button></form>
 </header>
 {% if demo_mode() and request.session.get("demo") %}
 <div class="demo-bar">
   <p><strong>Shared public demo.</strong> Everyone sees the same synthetic data, so don't type anything personal.</p>
   <div class="row">
+    <form method="post" action="/demo/role" class="view-as"><input type="hidden" name="csrf" value="{{ csrf }}">
+      <label for="view-as">View as</label>
+      <select id="view-as" name="role">{% for r in ["admin", "manager", "accountant", "viewer"] %}<option value="{{ r }}"{% if user and user.role == r %} selected{% endif %}>{{ r|capitalize }}</option>{% endfor %}</select>
+      <button type="submit" class="secondary">Switch</button></form>
     <button type="button" class="secondary" data-tour-start>Replay the tour</button>
     <form method="post" action="/demo/reset"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit" class="secondary">Reset demo data</button></form>
   </div>

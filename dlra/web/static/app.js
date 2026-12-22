@@ -15,7 +15,7 @@
 
   function place(stop, gate, who) {
     rail.className = `rail at-${stop} gate-${gate} who-${who}`;
-    rail.querySelector(".stop-4").textContent = who === "you" ? "Your card" : "Done";
+    rail.querySelector(".stop-4").textContent = who === "you" ? "Open card" : "Done";
   }
 
   function current() {

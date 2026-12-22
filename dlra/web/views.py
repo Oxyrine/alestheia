@@ -46,7 +46,7 @@ def stage(state: str | None, decisions: list, open_cards: int) -> dict:
         return {"stop": 2, "gate": None, "who": "agent", "label": "Diagnosed, not checked yet"}
     shut = any(not d["allowed"] and d["rule_id"] != "C-HOURS" for d in decisions)
     return {"stop": 4, "gate": "shut" if shut else "open", "who": "you" if open_cards else "agent",
-            "label": "Waiting for you" if open_cards else "No decision needed from you"}
+            "label": "Waiting for a decision" if open_cards else "No decision needed"}
 
 
 def overview(conn: sqlite3.Connection) -> dict:
@@ -73,6 +73,14 @@ def overview(conn: sqlite3.Connection) -> dict:
                       "refused_actions": [d["action"] for d in refusals],
                       "stage": stage(row["state"], decisions, row["open_cards"])})
     return {"cases": cases, "acted": acted, "referred": referred, "total": len(rows)}
+
+
+def owned(items: list[dict], owners: dict, choice: str, me: str, key: str) -> list[dict]:
+    """Each item with its case's `owner` (or None), kept if it fits the choice: 'mine', 'none', anything else is all."""
+    items = [{**item, "owner": owners.get(item[key])} for item in items]
+    if choice == "mine":
+        return [i for i in items if i["owner"] and i["owner"]["id"] == me]
+    return [i for i in items if not i["owner"]] if choice == "none" else items
 
 
 def case_view(conn: sqlite3.Connection, case_id: str, now: datetime) -> dict:

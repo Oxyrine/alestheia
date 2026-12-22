@@ -60,7 +60,8 @@ def failure(tool: str, error: Exception) -> str:
 
 
 def build(templates) -> APIRouter:
-    router = APIRouter(dependencies=[Depends(auth.require_supplier)])
+    router = APIRouter(dependencies=[Depends(auth.require())])
+    may_look_up = [Depends(auth.require("work"))]  # a lookup spends the owner's credits
 
     def page(request: Request, **context) -> HTMLResponse:
         left = max(PER_VISITOR - request.session.get("lookups", 0), 0)
@@ -73,7 +74,7 @@ def build(templates) -> APIRouter:
     async def tools(request: Request):
         return page(request)
 
-    @router.post("/tools/crustdata", response_class=HTMLResponse)
+    @router.post("/tools/crustdata", response_class=HTMLResponse, dependencies=may_look_up)
     async def company(request: Request, domain: str = Form(""), csrf: str = Form("")):
         auth.check_csrf(request, csrf)
         domain = domain.strip().casefold()
@@ -93,7 +94,7 @@ def build(templates) -> APIRouter:
             "name": (data.get("basic_info") or {}).get("name"), "total": head.get("total"),
             "growth": head.get("growth_percent") or {}})
 
-    @router.post("/tools/olostep", response_class=HTMLResponse)
+    @router.post("/tools/olostep", response_class=HTMLResponse, dependencies=may_look_up)
     async def scrape(request: Request, url: str = Form(""), csrf: str = Form("")):
         auth.check_csrf(request, csrf)
         url = url.strip()

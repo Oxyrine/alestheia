@@ -1,12 +1,19 @@
 """Magic links for the buyer page: one invoice each, 30 days, revocable. Only the token's SHA-256 is stored."""
 import hashlib
+import os
 import secrets
 import sqlite3
 from datetime import datetime, timedelta
 
+from fastapi import Request
+
 from dlra.db import utc_iso
 
 DAYS = 30
+
+
+def base_url(request: Request) -> str:
+    return (os.environ.get("BASE_URL") or str(request.base_url)).rstrip("/")
 
 
 def digest(token: str) -> str:

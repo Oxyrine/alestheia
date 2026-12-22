@@ -1,6 +1,7 @@
-"""The supplier dashboard: overview, case view, Ops card stack, rules, event log, results. Login required."""
+"""The supplier dashboard: overview, case view, Ops card stack, rules, event log, results. Login required.
+
+Reading needs any role; each write names the permission it needs (web/auth.py)."""
 import json
-import os
 from collections.abc import Callable
 from datetime import datetime
 
@@ -8,12 +9,12 @@ from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
 
 from dlra import engine, loader, service
-from dlra.db import new_id
+from dlra.db import new_id, utc_iso
 from dlra.draft import supplier, template
 from dlra.integrations import razorpay
 from dlra.models import Action, Diagnosis, Evidence, EvidenceStatus, PromiseStatus, State
 from dlra.policy import ProposedAction, authorise
-from dlra.web import auth, links, views
+from dlra.web import accounts, auth, links, views
 
 reset_limiter = auth.RateLimiter(3, 3600)
 
@@ -27,29 +28,44 @@ def local_path(target: str, fallback: str) -> str:
 def build(templates, db, deps: service.Deps, clock: Callable[[], datetime],
           reset: Callable[[], None]) -> APIRouter:
     router = APIRouter()
-    supplier_only = [Depends(auth.require_supplier)]
+    signed_in = [Depends(auth.require())]
+    worker = Depends(auth.require("work"))
 
     def page(request: Request, name: str, **context) -> HTMLResponse:
         return templates.TemplateResponse(request, name, {"csrf": auth.csrf_token(request), **context})
 
+    def _has_people(request: Request) -> bool:
+        with accounts.opened(request.app.state.staff_accounts) as conn:
+            return bool(accounts.people(conn))
+
     @router.get("/login", response_class=HTMLResponse)
     async def login_form(request: Request, next: str = "/"):
         return page(request, "login.html", next=local_path(next, "/"),
-                    configured=bool(auth.configured_hash()), error="")
+                    configured=_has_people(request), error="", email="")
 
     @router.post("/login")
-    async def login(request: Request, password: str = Form(""), next: str = Form("/"), csrf: str = Form("")):
+    async def login(request: Request, email: str = Form("", max_length=254), password: str = Form("", max_length=1000),
+                    next: str = Form("/"), csrf: str = Form("")):
         auth.check_csrf(request, csrf)
-        target = local_path(next, "/")
+        target, email = local_path(next, "/"), email.strip()
+
+        def again(error: str) -> HTMLResponse:
+            return page(request, "login.html", next=target, configured=True, error=error, email=email)
+
         client = request.client.host if request.client else "?"
-        if not auth.login_limiter.allow(client):
-            return page(request, "login.html", next=target, configured=True,
-                        error="Too many attempts. Wait a minute and try again.")
-        stored = auth.configured_hash()
-        if not stored or not auth.verify_password(password, stored):
-            return page(request, "login.html", next=target, configured=bool(stored), error="That password is wrong.")
-        request.session.clear()
-        request.session["user"] = "supplier"
+        if not auth.address_limiter.allow(client) or not auth.login_limiter.allow(email.casefold()):
+            return again("Too many attempts. Wait a minute and try again.")
+        # always the staff file, even if this browser was in the demo a moment ago
+        with accounts.opened(request.app.state.staff_accounts) as conn:
+            user = accounts.by_email(conn, email)
+            known = user is not None and user["active"] and user["password_hash"]
+            if not auth.verify_password(password, user["password_hash"] if known else auth.UNKNOWN) or not known:
+                if known:
+                    accounts.log(conn, user["id"], "sign_in_failed", clock())
+                return again("That email and password do not match.")
+            conn.execute("UPDATE users SET last_login_at = ? WHERE id = ?", (utc_iso(clock()), user["id"]))
+            accounts.log(conn, user["id"], "signed_in", clock())
+        auth.sign_in(request, user)
         return RedirectResponse(target, 303)
 
     @router.post("/logout")
@@ -62,18 +78,37 @@ def build(templates, db, deps: service.Deps, clock: Callable[[], datetime],
         if not auth.demo_mode():
             raise HTTPException(404)
 
+    def _view_as(request: Request, role: str) -> None:
+        with accounts.opened(request.app.state.demo_accounts) as conn:
+            user = accounts.get(conn, f"U-demo-{role}")
+        if user is None:
+            raise HTTPException(404)
+        auth.sign_in(request, user, demo=True)
+
+    @router.post("/demo/role", dependencies=[Depends(demo_only), *signed_in])
+    async def view_as(request: Request, role: str = Form(""), csrf: str = Form("")):
+        auth.check_csrf(request, csrf)
+        if not request.session.get("demo"):  # staff have one role: their own
+            raise auth.Denied
+        lookups = request.session.get("lookups", 0)  # switching role must not refill the live-lookup allowance
+        _view_as(request, role)
+        request.session["lookups"] = lookups
+        request.session["flash"] = f"You are viewing the demo as {role}."
+        return RedirectResponse("/", 303)
+
     @router.get("/demo", dependencies=[Depends(demo_only)])
     async def enter_demo(request: Request, next: str = "/"):
         """A GET so the static /about page can link here. The most a forged link can do is open the public demo."""
-        if not auth.is_supplier(request):  # a signed-in supplier keeps their own session
-            request.session.clear()
-            request.session.update(user="supplier", demo=True)
+        if auth.current_user(request) is None:  # someone signed in keeps their own session
+            _view_as(request, "admin")
         target = local_path(next, "/")
         return RedirectResponse("/?tour=1" if target == "/" else target, 303)
 
-    @router.post("/demo/reset", dependencies=[Depends(demo_only), *supplier_only])
-    async def reset_demo(request: Request, csrf: str = Form("")):
+    @router.post("/demo/reset", dependencies=[Depends(demo_only)])
+    async def reset_demo(request: Request, csrf: str = Form(""), user=Depends(auth.require())):
         auth.check_csrf(request, csrf)
+        if not request.session.get("demo") and not auth.can(user, "people"):
+            raise auth.Denied
         if reset_limiter.allow("demo"):
             reset()
             request.session["flash"] = "The demo data is back to its starting point."
@@ -81,16 +116,19 @@ def build(templates, db, deps: service.Deps, clock: Callable[[], datetime],
             request.session["flash"] = "The demo was reset recently. Try again later."
         return RedirectResponse("/", 303)
 
-    @router.post("/cases/{case_id}/buyer-demo", dependencies=[Depends(demo_only), *supplier_only])
+    @router.post("/cases/{case_id}/buyer-demo", dependencies=[Depends(demo_only), worker])
     async def play_buyer(request: Request, case_id: str, csrf: str = Form(""), conn=Depends(db)):
         auth.check_csrf(request, csrf)
         return RedirectResponse(f"/b/{links.create(conn, _case(conn, case_id)['invoice'].id, clock())}", 303)
 
     @router.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
-    async def overview(request: Request, conn=Depends(db)):
-        if not auth.is_supplier(request):  # visitors land on the public page; it links to the login
+    async def overview(request: Request, owner: str = "", conn=Depends(db), team=Depends(auth.team)):
+        user = auth.current_user(request)
+        if user is None:  # visitors land on the public page; it links to the login
             return RedirectResponse("/about", 307)
-        return page(request, "overview.html", data=views.overview(conn), flash=request.session.pop("flash", ""))
+        data, owners = views.overview(conn), accounts.owners(team)
+        data["cases"] = views.owned(data["cases"], owners, owner, user["id"], "id")
+        return page(request, "overview.html", data=data, owner=owner, flash=request.session.pop("flash", ""))
 
     def _case(conn, case_id: str) -> dict:
         try:
@@ -98,39 +136,75 @@ def build(templates, db, deps: service.Deps, clock: Callable[[], datetime],
         except KeyError:
             raise HTTPException(404) from None
 
-    @router.get("/cases/{case_id}", response_class=HTMLResponse, dependencies=supplier_only)
-    async def case(request: Request, case_id: str, conn=Depends(db)):
+    def _names(team) -> dict[str, str]:
+        return {"api": "the API", **{p["id"]: p["name"] for p in accounts.people(team)}}
+
+    @router.get("/cases/{case_id}", response_class=HTMLResponse, dependencies=signed_in)
+    async def case(request: Request, case_id: str, conn=Depends(db), team=Depends(auth.team)):
         data = _case(conn, case_id)
         new_link = request.session.pop("new_link", None)
         return page(request, "case.html", v=data, rules=views.rule_tables(), new_link=new_link,
                     links=links.for_invoice(conn, data["invoice"].id), now=clock(),
+                    names=_names(team), owner=accounts.owners(team).get(case_id), notes=accounts.notes(team, case_id),
+                    colleagues=accounts.assignable(team), note_max=accounts.NOTE_MAX,
                     flash=request.session.pop("flash", ""))
 
-    @router.get("/cases/{case_id}/panels", response_class=HTMLResponse, dependencies=supplier_only)
-    async def panels(request: Request, case_id: str, conn=Depends(db)):
-        return page(request, "_case_panels.html", v=_case(conn, case_id), rules=views.rule_tables(), now=clock())
+    @router.get("/cases/{case_id}/panels", response_class=HTMLResponse, dependencies=signed_in)
+    async def panels(request: Request, case_id: str, conn=Depends(db), team=Depends(auth.team)):
+        return page(request, "_case_panels.html", v=_case(conn, case_id), rules=views.rule_tables(), now=clock(),
+                    names=_names(team))
 
-    @router.post("/cases/{case_id}/link", dependencies=supplier_only)
-    async def make_link(request: Request, case_id: str, csrf: str = Form(""), conn=Depends(db)):
+    @router.post("/cases/{case_id}/owner")
+    async def set_owner(request: Request, case_id: str, owner: str = Form(""), csrf: str = Form(""), user=worker,
+                        conn=Depends(db), team=Depends(auth.team)):
+        auth.check_csrf(request, csrf)
+        _case(conn, case_id)
+        try:
+            name = accounts.assign(team, case_id, owner, user, auth.can(user, "sensitive"), clock())
+        except accounts.AccountError as error:
+            request.session["flash"] = f"Not changed: {error}"
+        else:
+            accounts.log(team, user["id"], "assigned_case" if name else "released_case", clock(), case_id, name)
+            request.session["flash"] = f"{name} now owns this case." if name else "This case has no owner now."
+        return RedirectResponse(f"/cases/{case_id}", 303)
+
+    @router.post("/cases/{case_id}/notes", dependencies=[Depends(auth.not_in_demo)])
+    async def add_note(request: Request, case_id: str, body: str = Form(""), csrf: str = Form(""), user=worker,
+                       conn=Depends(db), team=Depends(auth.team)):
+        auth.check_csrf(request, csrf)
+        _case(conn, case_id)
+        try:
+            accounts.add_note(team, case_id, user["id"], body, clock())
+            accounts.log(team, user["id"], "added_note", clock(), case_id)
+        except accounts.AccountError as error:
+            request.session["flash"] = f"Not saved: {error}"
+        return RedirectResponse(f"/cases/{case_id}#notes", 303)
+
+    @router.post("/cases/{case_id}/link")
+    async def make_link(request: Request, case_id: str, csrf: str = Form(""), user=worker, conn=Depends(db),
+                        team=Depends(auth.team)):
         auth.check_csrf(request, csrf)
         data = _case(conn, case_id)
         token = links.create(conn, data["invoice"].id, clock())
-        base = (os.environ.get("BASE_URL") or str(request.base_url)).rstrip("/")
-        url = f"{base}/b/{token}"
+        accounts.log(team, user["id"], "created_buyer_link", clock(), case_id)
+        url = f"{links.base_url(request)}/b/{token}"
         who = supplier()
         _, intro = template("buyer_intro", {"invoice": data["invoice"].number, "buyer": data["customer"].canonical_name,
                                             "supplier": who["name"], "supplier_email": who["email"], "link": url})
         request.session["new_link"] = {"url": url, "intro": intro}  # shown once, never stored in clear
         return RedirectResponse(f"/cases/{case_id}#links", 303)
 
-    @router.post("/cases/{case_id}/link/{digest}/revoke", dependencies=supplier_only)
-    async def revoke_link(request: Request, case_id: str, digest: str, csrf: str = Form(""), conn=Depends(db)):
+    @router.post("/cases/{case_id}/link/{digest}/revoke")
+    async def revoke_link(request: Request, case_id: str, digest: str, csrf: str = Form(""), user=worker,
+                          conn=Depends(db), team=Depends(auth.team)):
         auth.check_csrf(request, csrf)
-        links.revoke(conn, digest)
+        if links.revoke(conn, digest):
+            accounts.log(team, user["id"], "revoked_buyer_link", clock(), case_id)
         return RedirectResponse(f"/cases/{case_id}#links", 303)
 
-    @router.post("/cases/{case_id}/payment-link", dependencies=supplier_only)
-    async def payment_link(request: Request, case_id: str, csrf: str = Form(""), conn=Depends(db)):
+    @router.post("/cases/{case_id}/payment-link")
+    async def payment_link(request: Request, case_id: str, csrf: str = Form(""), user=Depends(auth.require("sensitive")),
+                           conn=Depends(db), team=Depends(auth.team)):
         """A Razorpay test link for the next confirmed instalment, only if policy permits PAYMENT_LINK."""
         auth.check_csrf(request, csrf)
         if auth.demo_mode():
@@ -167,26 +241,36 @@ def build(templates, db, deps: service.Deps, clock: Callable[[], datetime],
             field="payment_link", claim=f"Test-mode payment link for {views.inr(amount)}", value=made,
             status=EvidenceStatus.VERIFIED,
         )], now=now)
+        accounts.log(team, user["id"], "created_payment_link", clock(), case_id, views.inr(amount))
         request.session["flash"] = f"Test-mode payment link created: {made['short_url']}"
         return RedirectResponse(f"/cases/{case_id}", 303)
 
-    @router.get("/ops", response_class=HTMLResponse, dependencies=supplier_only)
-    async def ops(request: Request, conn=Depends(db)):
-        return page(request, "ops.html", cards=views.open_cards(conn), flash=request.session.pop("flash", ""))
+    @router.get("/ops", response_class=HTMLResponse, dependencies=signed_in)
+    async def ops(request: Request, owner: str = "", conn=Depends(db), team=Depends(auth.team)):
+        cards = views.owned(views.open_cards(conn), accounts.owners(team), owner, auth.current_user(request)["id"],
+                            "case_id")
+        return page(request, "ops.html", cards=cards, owner=owner, flash=request.session.pop("flash", ""))
 
-    @router.post("/ops/cards/{card_id}", dependencies=supplier_only)
+    @router.post("/ops/cards/{card_id}")
     async def decide(
         request: Request, card_id: str, decision: str = Form(...), note: str = Form("", max_length=1000),
         candidate: int | None = Form(None), accept_tds: bool = Form(False), email: str = Form(""),
         close_dispute: bool = Form(False), pause: bool = Form(False), csrf: str = Form(""),
-        back: str = Form("/ops"), conn=Depends(db),
+        back: str = Form("/ops"), user=Depends(auth.require("routine")), conn=Depends(db), team=Depends(auth.team),
     ):
         auth.check_csrf(request, csrf)
+        card = conn.execute("SELECT kind, case_id FROM cards WHERE id = ?", (card_id,)).fetchone()
+        if card is None:
+            raise HTTPException(404)
+        if not auth.can(user, auth.card_permission(card["kind"], close_dispute)):
+            raise auth.Denied("This decision needs a manager.")
         options = {k: v for k, v in {"candidate": candidate, "accept_tds": accept_tds, "email": email,
                                      "close_dispute": close_dispute, "pause": pause}.items() if v not in (None, "", False)}
         now = clock()
         try:
-            service.decide_card(conn, card_id, decision, deps, now, note, options=options)
+            service.decide_card(conn, card_id, decision, deps, now, note, decided_by=user["id"], options=options)
+            accounts.log(team, user["id"], "decided_card", now, card["case_id"],
+                         f"{card['kind'].replace('_', ' ')}: {service.DECISIONS[decision].replace('_', ' ')}")
             service.dispatch(conn, deps, now)
             request.session["flash"] = f"Recorded: {decision}. The case has been re-run."
         except KeyError:
@@ -195,11 +279,11 @@ def build(templates, db, deps: service.Deps, clock: Callable[[], datetime],
             request.session["flash"] = f"Not recorded: {error}"
         return RedirectResponse(local_path(back, "/ops"), 303)
 
-    @router.get("/rules", response_class=HTMLResponse, dependencies=supplier_only)
+    @router.get("/rules", response_class=HTMLResponse, dependencies=signed_in)
     async def rules(request: Request):
         return page(request, "rules.html", rules=views.rule_tables(), limits=deps.policy.limits, policy=deps.policy)
 
-    @router.get("/events", response_class=HTMLResponse, dependencies=supplier_only)
+    @router.get("/events", response_class=HTMLResponse, dependencies=signed_in)
     async def event_log(request: Request, kind: str = "", case: str = "", conn=Depends(db)):
         rows = conn.execute(
             "SELECT * FROM events WHERE (?1 = '' OR kind = ?1) AND (?2 = '' OR case_id = ?2) ORDER BY rowid DESC "
@@ -209,7 +293,7 @@ def build(templates, db, deps: service.Deps, clock: Callable[[], datetime],
         return page(request, "events.html", rows=rows, kinds=kinds, kind=kind, case=case,
                     payload=lambda p: json.dumps(json.loads(p), ensure_ascii=False)[:240])
 
-    @router.get("/results", response_class=HTMLResponse, dependencies=supplier_only)
+    @router.get("/results", response_class=HTMLResponse, dependencies=signed_in)
     async def results(request: Request):
         return page(request, "results.html", report=views.results())
 

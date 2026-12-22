@@ -4,21 +4,24 @@
 {% block content %}
 <div class="login panel">
   <div class="login-cast">{{ mascot("ledger", "propose", "md") }}{{ mascot("gate", "allow", "md") }}</div>
-  <h1>Supplier log in</h1>
+  <h1>Log in</h1>
   {% if demo_mode() %}<p><a class="button" href="/demo">Try the demo without a password</a></p>{% endif %}
   {% if not configured %}
-  <p>No password is set. Run <code>uv run python -m dlra.web.auth</code> and put the result in <code>SUPPLIER_PASSWORD_HASH</code>.</p>
+  <p>There are no accounts yet. Run <code>uv run python -m dlra.web.auth</code>, put the result in <code>SUPPLIER_PASSWORD_HASH</code> and your address in <code>ADMIN_EMAIL</code>, then restart.</p>
   {% endif %}
   <form method="post" action="/login">
     <input type="hidden" name="csrf" value="{{ csrf }}">
     <input type="hidden" name="next" value="{{ next }}">
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" value="{{ email }}" autocomplete="username" required maxlength="254"{% if not email %} autofocus{% endif %}>
     <label for="password">Password</label>
     <div class="password-row">
-      <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
+      <input id="password" name="password" type="password" autocomplete="current-password" required{% if email %} autofocus{% endif %}>
       <button type="button" class="secondary" data-toggle-password="password" aria-pressed="false">Show</button>
     </div>
     {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
     <p><button type="submit">Log in</button></p>
+    <p class="muted">Forgotten it? An admin in your office can create a new password link.</p>
   </form>
 </div>
 {% endblock %}

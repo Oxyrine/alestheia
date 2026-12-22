@@ -15,6 +15,7 @@ from dlra.web import app as web
 from dlra.web import auth, links, routes_buyer
 
 PASSWORD = "correct horse battery"
+EMAIL = "accounts@shakti-industrial.example"  # the default ADMIN_EMAIL
 SECRET = "whsec_test"
 
 
@@ -39,9 +40,10 @@ def csrf_of(html: str) -> str:
 def supplier(server):
     client, _, _ = server
     client.cookies.clear()
-    auth.login_limiter.hits.clear()  # each test logs in afresh; the limiter itself is tested below
+    auth.login_limiter.hits.clear()
+    auth.address_limiter.hits.clear()  # each test logs in afresh; the limiter itself is tested below
     page = client.get("/login")
-    response = client.post("/login", data={"password": PASSWORD, "next": "/", "csrf": csrf_of(page.text)},
+    response = client.post("/login", data={"email": EMAIL, "password": PASSWORD, "next": "/", "csrf": csrf_of(page.text)},
                            follow_redirects=False)
     assert response.status_code == 303
     return client
@@ -60,9 +62,9 @@ def test_wrong_password_and_missing_csrf(server):
     client, _, _ = server
     client.cookies.clear()
     page = client.get("/login")
-    assert "That password is wrong" in client.post(
-        "/login", data={"password": "nope", "csrf": csrf_of(page.text)}).text
-    assert client.post("/login", data={"password": PASSWORD, "csrf": "forged"}).status_code == 400
+    assert "do not match" in client.post(
+        "/login", data={"email": EMAIL, "password": "nope", "csrf": csrf_of(page.text)}).text
+    assert client.post("/login", data={"email": EMAIL, "password": PASSWORD, "csrf": "forged"}).status_code == 400
 
 
 def test_login_is_rate_limited(server):
@@ -70,7 +72,7 @@ def test_login_is_rate_limited(server):
     client.cookies.clear()
     auth.login_limiter.hits.clear()
     page = client.get("/login")
-    texts = [client.post("/login", data={"password": "nope", "csrf": csrf_of(page.text)}).text for _ in range(6)]
+    texts = [client.post("/login", data={"email": EMAIL, "password": "nope", "csrf": csrf_of(page.text)}).text for _ in range(6)]
     assert "Too many attempts" in texts[-1] and "Too many attempts" not in texts[0]
     auth.login_limiter.hits.clear()
 

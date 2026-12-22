@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Activity{% endblock %}
+{% block content %}
+<h1>Activity</h1>
+<p>What each person did, newest first, up to 500 entries. The database refuses edits and deletions. What the agent did is in the <a href="/events">event log</a>.</p>
+<form method="get" class="row">
+  <label for="person">Person</label>
+  <select id="person" name="person"><option value="">Everyone</option>{% for p in people %}<option value="{{ p.id }}"{% if p.id == person %} selected{% endif %}>{{ p.name }}</option>{% endfor %}</select>
+  <button type="submit" class="secondary">Filter</button>
+</form>
+<table class="wide-table"><thead><tr><th>Time</th><th>Person</th><th>Action</th><th>Case or person</th><th>Detail</th></tr></thead><tbody>
+{% for a in rows %}
+<tr><td class="when">{{ a.at|ist }}</td><td>{{ a.name }}</td><td>{{ a.action.replace("_", " ")|capitalize }}</td><td>{{ a.target }}</td><td>{{ a.detail }}</td></tr>
+{% else %}<tr><td colspan="5">Nothing recorded yet.</td></tr>
+{% endfor %}
+</tbody></table>
+{% endblock %}

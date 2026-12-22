@@ -1,26 +1,33 @@
 {% extends "base.html" %}
+{% from "_ui.html" import owner_filter %}
 {% block title %}Cards{% endblock %}
 {% block content %}
 <div class="ops">
   <div class="intro page-head">
     <div>
-      <h1>Cards for you</h1>
-      <p>Every card says why the agent stopped and which rule fired. Your decision is logged as an event and the case is re-run.</p>
+      <h1>Cards to decide</h1>
+      <p>Every card says why the agent stopped and which rule fired. Each decision is recorded with the name of the person who made it, and the case is re-run.</p>
     </div>
     {{ mascot("gate", "wait" if cards else "allow", "lg") }}
   </div>
   {% if flash %}<p class="flash" role="status">{{ flash }}</p>{% endif %}
+  {{ owner_filter("/ops", owner) }}
+  {% set user = current_user(request) %}
   <div data-tour="cards">
   {% for c in cards %}
   <article class="card" id="{{ c.id }}">
     <h2>{{ c.kind.replace("_", " ")|capitalize }} <a class="mono" href="/cases/{{ c.case_id }}">{{ c.number }}</a></h2>
-    <p class="muted">{{ c.buyer }}{% if c.payload.sub_tag %}: <strong>{{ c.payload.sub_tag.replace("_", " ") }}</strong>{% endif %}</p>
+    <p class="muted">{{ c.buyer }}{% if c.payload.sub_tag %}: <strong>{{ c.payload.sub_tag.replace("_", " ") }}</strong>{% endif %}. {{ "Owner: " ~ c.owner.name if c.owner else "No owner" }}.</p>
     <p>{{ c.reason }}</p>
     {% if c.rule_id %}<p class="rule"><code>{{ c.rule_id }}</code> {{ c.rule_text }}</p>{% endif %}
     {% if c.evidence %}<ul class="proof">{% for e in c.evidence %}<li><a href="/cases/{{ c.case_id }}#{{ e.id }}"><span class="claim">{{ e.claim }}</span><span class="meta"><span class="badge {{ e.status }}">{{ e.status }}</span><span class="go">View evidence</span></span></a></li>{% endfor %}</ul>{% endif %}
     {% if c.payload.addresses %}<ul>{% for a in c.payload.addresses %}<li>{{ a }}</li>{% endfor %}</ul>{% endif %}
+    {% if not can(user, card_permission(c.kind)) %}
+    <p class="needs"><strong>{{ "Needs a manager." if card_permission(c.kind) == "sensitive" else "Needs an accountant or a manager." }}</strong> Your role can read this card but not decide it.{% if can(user, "work") %} <a href="/cases/{{ c.case_id }}#notes">Leave a note on the case</a>{% endif %}</p>
+    {% else %}
     <form method="post" action="/ops/cards/{{ c.id }}">
       <input type="hidden" name="csrf" value="{{ csrf }}">
+      {% if owner %}<input type="hidden" name="back" value="/ops?owner={{ owner|urlencode }}">{% endif %}
       {% if c.kind == "ambiguous_allocation" and c.payload.candidates %}
         <fieldset><legend>Which allocation is right?</legend>
         {% for cand in c.payload.candidates %}
@@ -34,7 +41,8 @@
         {% for ct in c.contacts|unique(attribute="email") %}<label class="check"><input type="radio" name="email" value="{{ ct.email }}">{{ ct.email }} ({{ ct.source }})</label>{% endfor %}
         </fieldset>
       {% elif c.kind == "dispute_dossier" %}
-        <label class="check"><input type="checkbox" name="close_dispute" value="true">The dispute is resolved</label>
+        {% if can(user, "sensitive") %}<label class="check"><input type="checkbox" name="close_dispute" value="true">The dispute is resolved</label>
+        {% else %}<p class="muted">Closing the dispute needs a manager.</p>{% endif %}
       {% endif %}
       <label class="check"><input type="checkbox" name="pause" value="true">Pause all contact on this case</label>
       <label for="note-{{ c.id }}">Note</label>
@@ -46,9 +54,10 @@
       </div>
       <div class="confirm" id="confirm-{{ c.id }}"><p>Reject this card?</p><button type="submit" name="decision" value="reject" class="warn">Yes, reject</button></div>
     </form>
+    {% endif %}
   </article>
   {% else %}
-  <p class="empty">No open cards. When the rules refuse something or the evidence is thin, it lands here.</p>
+  <p class="empty">No open cards{{ " in this view" if owner }}. When the rules refuse something or the evidence is thin, it lands here.</p>
   {% endfor %}
   </div>
 </div>

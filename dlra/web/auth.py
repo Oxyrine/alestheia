@@ -1,4 +1,6 @@
-"""Supplier login: one user, an scrypt hash in SUPPLIER_PASSWORD_HASH, a signed session cookie.
+"""Who is signed in and what they may do: scrypt passwords, a signed session cookie, four roles.
+
+People live in web/accounts.py. The first admin comes from SUPPLIER_PASSWORD_HASH and ADMIN_EMAIL.
 
     uv run python -m dlra.web.auth            # prompts for a password, prints the value for SUPPLIER_PASSWORD_HASH
 """
@@ -7,10 +9,14 @@ import hashlib
 import hmac
 import os
 import secrets
+import sqlite3
 import time
 from collections import defaultdict, deque
+from collections.abc import Callable
 
 from fastapi import HTTPException, Request
+
+from dlra.web import accounts
 
 N, R, P = 2**14, 8, 1
 
@@ -49,7 +55,26 @@ class RateLimiter:
         return True
 
 
+# Per account, and wider per address: a whole office shares one address and signs in at nine.
 login_limiter = RateLimiter(5, 60)
+address_limiter = RateLimiter(30, 60)
+UNKNOWN = hash_password(secrets.token_urlsafe(16))  # checked when there is no such account, so timing says nothing
+
+# Every role may read. These are the things a role may also do.
+PERMISSIONS = {
+    "viewer": frozenset(),
+    "accountant": frozenset({"work", "routine"}),
+    "manager": frozenset({"work", "routine", "sensitive"}),
+    "admin": frozenset({"work", "routine", "sensitive", "people"}),
+}
+# Everything else needs a manager: a contact change can redirect money, a concession gives it away, and a reissued
+# invoice, a formal notice or a distress review speaks for the firm. So does any new kind until someone lists it here.
+ROUTINE_CARDS = {"ambiguous_allocation", "contact_blocked", "dispute_dossier", "low_conf_diagnosis", "promise_broken",
+                 "send_uncertain"}
+
+
+class Denied(Exception):
+    """Signed in, but not allowed. The app answers with a 403 page."""
 
 
 def configured_hash() -> str:
@@ -61,15 +86,66 @@ def demo_mode() -> bool:
     return os.environ.get("DEMO_MODE") == "1"
 
 
-def is_supplier(request: Request) -> bool:
-    # a demo session stops working the moment DEMO_MODE is turned off
-    return request.session.get("user") == "supplier" and (demo_mode() or not request.session.get("demo"))
+def password_problem(password: str) -> str:
+    return "" if 10 <= len(password) <= 200 else "Use between 10 and 200 characters."
 
 
-def require_supplier(request: Request) -> str:
-    if not is_supplier(request):
-        raise HTTPException(303, headers={"Location": f"/login?next={request.url.path}"})
-    return "supplier"
+def team_path(request: Request) -> str:
+    """A demo session only ever opens the demo team's file."""
+    state = request.app.state
+    return state.demo_accounts if request.session.get("demo") else state.staff_accounts
+
+
+async def team(request: Request):
+    """The accounts file this session may use, as a route dependency."""
+    with accounts.opened(team_path(request)) as conn:
+        yield conn
+
+
+def current_user(request: Request) -> sqlite3.Row | None:
+    """Read from the file on every request, so a changed role or a removed person takes effect at once."""
+    if not hasattr(request.state, "user"):
+        request.state.user = None
+        user_id = request.session.get("uid")
+        # a demo session stops working the moment DEMO_MODE is turned off
+        if user_id and (demo_mode() or not request.session.get("demo")):
+            with accounts.opened(team_path(request)) as conn:
+                user = accounts.get(conn, user_id)
+            if user and user["active"] and user["session_version"] == request.session.get("v"):
+                request.state.user = user
+    return request.state.user
+
+
+def sign_in(request: Request, user: sqlite3.Row, demo: bool = False) -> None:
+    request.session.clear()
+    request.session.update(uid=user["id"], v=user["session_version"])
+    if demo:
+        request.session["demo"] = True
+
+
+def can(user: sqlite3.Row | None, permission: str) -> bool:
+    return user is not None and permission in PERMISSIONS[user["role"]]
+
+
+def card_permission(kind: str, close_dispute: bool = False) -> str:
+    return "routine" if kind in ROUTINE_CARDS and not close_dispute else "sensitive"
+
+
+def require(permission: str = "") -> Callable[[Request], sqlite3.Row]:
+    """A route dependency: signed in, and holding the permission if one is named."""
+    def check(request: Request) -> sqlite3.Row:
+        user = current_user(request)
+        if user is None:
+            raise HTTPException(303, headers={"Location": f"/login?next={request.url.path}"})
+        if permission and not can(user, permission):
+            raise Denied
+        return user
+    return check
+
+
+def not_in_demo(request: Request) -> None:
+    if request.session.get("demo"):
+        raise Denied("This is off in the public demo, because everyone would see what you type.")
 
 
 def csrf_token(request: Request) -> str:
@@ -85,7 +161,7 @@ def check_csrf(request: Request, token: str) -> None:
 
 
 if __name__ == "__main__":
-    first = getpass.getpass("Supplier password: ")
+    first = getpass.getpass("First admin's password: ")
     if first != getpass.getpass("Again: ") or len(first) < 10:
         raise SystemExit("passwords differ or are shorter than 10 characters")
     print(hash_password(first))

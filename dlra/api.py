@@ -89,7 +89,8 @@ def build_router(
     async def decision(card_id: str, body: DecisionBody, conn=Depends(db)):
         now = clock()
         try:
-            service.decide_card(conn, card_id, body.decision, deps, now, body.note, options=body.options)
+            service.decide_card(conn, card_id, body.decision, deps, now, body.note, decided_by="api",
+                                options=body.options)
         except KeyError:
             raise HTTPException(404, "no such card") from None
         except service.DecisionError as error:

@@ -5,11 +5,22 @@
 <p class="muted"><a href="/">Invoices</a> / {{ v.invoice.number }}, last checked <span data-updated>{{ now|ist }}</span></p>
 <div class="case-head">
   <h1>{{ v.customer.canonical_name }} <span class="mono muted">{{ v.invoice.number }}</span></h1>
-  {% if demo_mode() %}
+  {% if demo_mode() and can(current_user(request), "work") %}
   <form method="post" action="/cases/{{ v.case.id }}/buyer-demo" data-tour="buyer" data-play-buyer><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit">Play the buyer</button></form>
   {% endif %}
 </div>
 {% if flash %}<p class="flash" role="status">{{ flash }}</p>{% endif %}
+{% set user = current_user(request) %}
+<div class="owner-row">
+  <p>Owner: <strong>{{ owner.name if owner else "nobody yet" }}</strong></p>
+  {% if can(user, "sensitive") %}
+  <form method="post" action="/cases/{{ v.case.id }}/owner" class="row"><input type="hidden" name="csrf" value="{{ csrf }}">
+    <select name="owner" aria-label="Give this case to"><option value="">Nobody</option>{% for p in colleagues %}<option value="{{ p.id }}"{% if owner and owner.id == p.id %} selected{% endif %}>{{ p.name }}</option>{% endfor %}</select>
+    <button type="submit" class="secondary">Save owner</button></form>
+  {% elif can(user, "work") and (not owner or owner.id == user.id) %}
+  <form method="post" action="/cases/{{ v.case.id }}/owner"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="owner" value="{{ '' if owner else user.id }}"><button type="submit" class="secondary">{{ "Release this case" if owner else "Take this case" }}</button></form>
+  {% endif %}
+</div>
 <div class="rail-box" data-tour="rail" data-case="{{ v.case.id }}">
   {{ rail(v.stage) }}
   <button type="button" class="link" data-rail-replay>Replay this run</button>
@@ -18,6 +29,21 @@
   <div>
     <div data-refresh="/cases/{{ v.case.id }}/panels">{% include "_case_panels.html" %}</div>
 
+    <section class="panel" id="notes">
+      <h2>Team notes <span class="muted">Not shown to the buyer</span></h2>
+      {% for n in notes %}
+      <article class="note"><p class="muted"><strong>{{ n.name }}</strong>, {{ n.at|ist }}</p><p class="note-body">{{ n.body }}</p></article>
+      {% else %}<p class="muted">No notes yet.</p>{% endfor %}
+      {% if request.session.get("demo") %}<p class="muted">Writing notes is off in the public demo, because everyone would see them.</p>
+      {% elif can(user, "work") %}
+      <form method="post" action="/cases/{{ v.case.id }}/notes"><input type="hidden" name="csrf" value="{{ csrf }}">
+        <label for="note-body">Add a note for colleagues</label>
+        <textarea id="note-body" name="body" rows="3" maxlength="{{ note_max }}" required></textarea>
+        <p><button type="submit" class="secondary">Add note</button></p></form>
+      {% endif %}
+    </section>
+
+    {% if can(user, "work") %}
     <section class="panel" id="links">
       <h2>Buyer page link</h2>
       {% if new_link %}
@@ -32,10 +58,11 @@
         <form method="post" action="/cases/{{ v.case.id }}/link/{{ l.token_sha256 }}/revoke"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="warn" type="submit">Revoke</button></form>{% endif %}</td></tr>{% endfor %}
       </tbody></table>
       {% endif %}
-      {% if v.promise and v.promise.status == "active" %}
+      {% if v.promise and v.promise.status == "active" and can(user, "sensitive") %}
       <form method="post" action="/cases/{{ v.case.id }}/payment-link"><input type="hidden" name="csrf" value="{{ csrf }}"><button type="submit" class="secondary">Create a test-mode payment link for the next instalment</button></form>
       {% endif %}
     </section>
+    {% endif %}
   </div>
 
   <aside class="rules-side panel" aria-label="Rule table">

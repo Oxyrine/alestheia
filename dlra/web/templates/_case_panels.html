@@ -119,7 +119,7 @@
 <section class="panel">
   <h2>Cards</h2>
   {% for c in v.cards.values() %}
-  <p id="card-{{ c.id }}"><span class="badge {{ 'refused' if c.status == 'open' else '' }}">{{ c.status }}</span> <strong>{{ c.kind }}</strong>{% if c.rule_id %} <code>{{ c.rule_id }}</code>{% endif %}: {{ c.reason }}{% if c.status == "open" %} <a href="/ops#{{ c.id }}">Decide this card</a>{% endif %}</p>
+  <p id="card-{{ c.id }}"><span class="badge {{ 'refused' if c.status == 'open' else '' }}">{{ c.status }}</span> <strong>{{ c.kind }}</strong>{% if c.rule_id %} <code>{{ c.rule_id }}</code>{% endif %}: {{ c.reason }}{% if c.status == "open" %} <a href="/ops#{{ c.id }}">Open this card</a>{% elif c.decided_at %} <span class="muted">Decided by {{ names.get(c.decided_by, "the supplier") }}, {{ c.decided_at|ist }}.{% if c.note and not request.session.get("demo") %} Note: {{ c.note }}{% endif %}</span>{% endif %}</p>
   {% else %}<p class="muted">No cards.</p>{% endfor %}
 </section>
 

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Your account{% endblock %}
+{% block content %}
+{% set user = current_user(request) %}
+<div class="narrow">
+  <h1>{{ user.name }}</h1>
+  {% if flash %}<p class="flash" role="status">{{ flash }}</p>{% endif %}
+  <p>{{ user.email }}<br><strong>{{ user.role|capitalize }}</strong>. {{ roles[user.role] }}</p>
+  {% if request.session.get("demo") %}
+  <p class="muted">This is a fictional person. Names and passwords cannot be changed in the public demo.</p>
+  {% else %}
+  <section>
+    <h2>Name shown to colleagues</h2>
+    <form method="post" action="/account/name">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label for="name">Name</label>
+      <input id="name" name="name" value="{{ user.name }}" required maxlength="80" autocomplete="name">
+      {% if name_error %}<p class="error" role="alert">{{ name_error }}</p>{% endif %}
+      <p><button type="submit" class="secondary">Save name</button></p>
+    </form>
+  </section>
+  <section>
+    <h2>Change password</h2>
+    <form method="post" action="/account/password">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      {% for id, label, auto in [("current", "Current password", "current-password"), ("password", "New password, at least 10 characters", "new-password")] %}
+      <label for="{{ id }}">{{ label }}</label>
+      <div class="password-row">
+        <input id="{{ id }}" name="{{ id }}" type="password" autocomplete="{{ auto }}" required{% if id == "password" %} minlength="10" maxlength="200"{% endif %}>
+        <button type="button" class="secondary" data-toggle-password="{{ id }}" aria-pressed="false" aria-label="Show {{ label|lower }}">Show</button>
+      </div>
+      {% endfor %}
+      {% if password_error %}<p class="error" role="alert">{{ password_error }}</p>{% endif %}
+      <p><button type="submit">Change password</button></p>
+    </form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

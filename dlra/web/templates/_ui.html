@@ -4,7 +4,7 @@
   <span class="sr-only">{{ stage.label }}{% if stage.gate == 'shut' %}; the rules refused at least one action{% endif %}.</span>
   <ol aria-hidden="true">
     {% for name in ["Inbox", "Reading", "Diagnosis", "Rule gate"] %}<li class="stop-{{ loop.index0 }}">{{ name }}</li>{% endfor %}
-    <li class="stop-4">{{ "Your card" if stage.who == "you" else "Done" }}</li>
+    <li class="stop-4">{{ "Open card" if stage.who == "you" else "Done" }}</li>
   </ol>
   <span class="track" aria-hidden="true"><span class="token"></span></span>
 </div>
@@ -32,4 +32,11 @@
     <button type="button" data-tour-next>Next</button>
   </div>
 </aside>
+{% endmacro %}
+
+{# Whose cases to show. `owner` is the current choice: "", "mine" or "none". #}
+{% macro owner_filter(path, owner) %}
+<nav class="filter" aria-label="Whose cases">
+  {% for value, label in [("", "Everyone"), ("mine", "Mine"), ("none", "No owner")] %}<a href="{{ path }}{% if value %}?owner={{ value }}{% endif %}"{% if owner == value %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}
+</nav>
 {% endmacro %}

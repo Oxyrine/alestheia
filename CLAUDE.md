@@ -49,6 +49,11 @@ LLM_OFFLINE=1 uv run python -m eval.run --system all --set main && uv run python
 - Model badge: `llm.model_state(mode)` (live / exhausted / replay / off) is the only source for what pages say.
 - Public demo: `DEMO_MODE=1` lets anyone into the dashboard through `/demo`. It must keep mail, payment links and
   uploads off (`tests/test_demo_mode.py`). Never add an action with an outside effect without a demo guard.
+- People: `web/accounts.py` (storage, its own SQLite file) and `web/auth.py` (`PERMISSIONS`, `ROUTINE_CARDS`, `require`). Every new
+  write route names its permission with `auth.require("...")` and gets a row in `LEAST` in `tests/test_accounts.py`. A new card kind
+  needs a manager until it is added to `ROUTINE_CARDS`. A demo session opens only the demo team's file (`auth.team`); never open
+  `app.state.staff_accounts` for one, and add `auth.not_in_demo` to anything that stores typed text others will see.
+  `cards.decided_by` holds a user id (or `api`); pages turn it into a name.
 - Live tools: `/tools` (`web/routes_tools.py`) lets a demo visitor run one Crustdata and one Olostep lookup. It is the one outside
   effect the demo allows, because it only reads: a result is shown and never stored on a case. It spends the owner's credits, so
   `PER_VISITOR` and `PER_DAY` cap it. Keep both caps, and never wire a lookup result into a case without going through `policy`.

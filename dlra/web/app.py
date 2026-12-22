@@ -24,9 +24,10 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from dlra import about, api, demo, events, llm, mailer, scheduler, service
 from dlra.db import SCHEMA_VERSION, connect, schema_version
+from dlra.draft import supplier
 from dlra.integrations import razorpay
 from dlra.policy import load_policy
-from dlra.web import auth, routes_buyer, routes_dashboard, routes_tools, views
+from dlra.web import accounts, auth, routes_buyer, routes_dashboard, routes_people, routes_tools, views
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -93,6 +94,18 @@ def create_app(
         Path(db_path).unlink(missing_ok=True)
         seed_demo(db_path, policy, mode)
 
+    staff_accounts, demo_accounts = accounts.staff_path(db_path), accounts.demo_path(db_path)
+    if auth.configured_hash():
+        with accounts.opened(staff_accounts) as conn:
+            accounts.create_first_admin(conn, "Admin", os.environ.get("ADMIN_EMAIL") or supplier()["email"],
+                                        auth.configured_hash(), clock())
+    if auth.demo_mode():
+        accounts.seed_demo(demo_accounts, clock())
+
+    def reset_demo() -> None:
+        seed_demo(db_path, policy, mode)
+        accounts.seed_demo(demo_accounts, clock())
+
     @asynccontextmanager
     async def lifespan(_: FastAPI):
         jobs = scheduler.start(db_path, deps, mailer.send) if run_scheduler else None
@@ -102,6 +115,7 @@ def create_app(
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None,
                   title="Diagnosis-Locked Receivables Agent")
+    app.state.staff_accounts, app.state.demo_accounts = staff_accounts, demo_accounts
     production = bool(os.environ.get("RENDER") or os.environ.get("BASE_URL", "").startswith("https://"))
     app.add_middleware(SessionMiddleware, secret_key=os.environ.get("SESSION_SECRET") or secrets.token_urlsafe(32),
                        session_cookie="dlra_session", same_site="lax", https_only=production, max_age=8 * 3600)
@@ -110,7 +124,8 @@ def create_app(
     templates.env.filters.update(inr=views.inr, ist=views.ist, rule_text=views.safe_rule_text)
     templates.env.globals.update(test_mode=razorpay.test_mode, model_state=lambda: llm.model_state(mode),
                                  model_badges=llm.MODEL_BADGES, model_titles=MODEL_TITLES, mode=mode, mode_label=MODES[mode],
-                                 demo_mode=auth.demo_mode, mascot=about.mascot, wordmark=about.wordmark)
+                                 demo_mode=auth.demo_mode, mascot=about.mascot, wordmark=about.wordmark,
+                                 current_user=auth.current_user, can=auth.can, card_permission=auth.card_permission)
 
     async def db():  # async so the connection is made on the handler's thread
         conn = connect(db_path)
@@ -121,8 +136,8 @@ def create_app(
 
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     app.include_router(api.build_router(db_path, deps, clock=clock))
-    app.include_router(routes_dashboard.build(templates, db, deps, clock,
-                                              reset=lambda: seed_demo(db_path, policy, mode)))
+    app.include_router(routes_dashboard.build(templates, db, deps, clock, reset=reset_demo))
+    app.include_router(routes_people.build(templates, clock))
     app.include_router(routes_buyer.build(templates, db, deps, clock, docs_dir, upload_dir))
     app.include_router(routes_tools.build(templates))
 
@@ -151,6 +166,11 @@ def create_app(
         finally:
             conn.close()
         return {"ok": True, "duplicate": stored is None}
+
+    @app.exception_handler(auth.Denied)
+    async def denied(request: Request, error: auth.Denied):
+        return templates.TemplateResponse(request, "denied.html", {"csrf": auth.csrf_token(request),
+                                                                   "message": str(error)}, status_code=403)
 
     @app.get("/healthz")
     async def healthz():

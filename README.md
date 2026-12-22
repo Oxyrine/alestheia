@@ -257,6 +257,7 @@ Reliability evidence on synthetic data, not proof of recovering money from actua
 | Reading the ledger, PDFs, emails, bank statement, buyer reports and signals | Built and tested |
 | Model extraction with quote grounding, diagnosis with code-computed confidence, drafting with lints | Built and tested with a stand-in model; needs an API key for real answers |
 | Supplier dashboard, Ops card stack, buyer page | Built and tested |
+| Staff accounts, roles, case owners, team notes, activity log | Built and tested |
 | Evaluation generator, runner, baselines, metrics, report, freeze | Built and tested; real results need a model run |
 | Razorpay test mode (payment links, signed webhook) | Built and tested without live keys |
 | Crustdata, Olostep | Clients and fixtures; the demo uses the frozen fixtures |
@@ -287,7 +288,7 @@ Reliability evidence on synthetic data, not proof of recovering money from actua
 | `dlra/diagnose.py` | Rule signals plus the model's proposal; confidence from a fixed table |
 | `dlra/draft.py` | Model drafts checked for tone, leaked limits and length; hand-written templates as fallback |
 | `dlra/demo.py` | The six demo cases from `data/demo/`, through the real pipeline |
-| `dlra/web/` | Dashboard, Ops cards, buyer page, Razorpay webhook |
+| `dlra/web/` | Dashboard, Ops cards, staff accounts and roles, buyer page, Razorpay webhook |
 | `dlra/integrations/` | Razorpay (test mode), Crustdata, Olostep |
 | `eval/` | Test set generator, runner, baselines, metrics, report, freeze |
 
@@ -310,15 +311,43 @@ uv run python -m scripts.render_rules_md      # rebuild the rule table above
 
 Nothing is emailed unless `MAIL_MODE=smtp`, and then only to `.example` addresses.
 
+## People and roles
+
+Each person has their own login, and every decision keeps the name of the person who made it. Every role can read the
+whole workspace; what it can change differs:
+
+| | Viewer | Accountant | Manager | Admin |
+| --- | --- | --- | --- | --- |
+| Read cases, cards, rules, events, results and team notes | yes | yes | yes | yes |
+| Write team notes, take a free case, create buyer links, use the live tools | | yes | yes | yes |
+| Decide routine cards: payment matching, unclear diagnosis, held or uncertain messages, missed promises, disputes | | yes | yes | yes |
+| Decide a changed contact address, concession, reissued invoice, formal notice or distress review; close a dispute; create payment links; assign any case | | | yes | yes |
+| Add and remove people, change roles, read the activity log | | | | yes |
+
+1. Run `python -m dlra.web.auth`, put the result in `SUPPLIER_PASSWORD_HASH` and your address in `ADMIN_EMAIL`, and
+   start the app. This creates the first admin, once; later changes to these variables do nothing.
+2. On **People**, add a colleague and send them the one-time link. They choose their own password. The app does not
+   email the link.
+3. When someone leaves, choose **Remove access**. They are logged out at once, their cases become free, and their name
+   stays in the history.
+
+If the only admin is locked out, run `uv run python -m dlra.web.accounts reset their@email` on the server.
+
+Accounts, case owners, notes and the activity log live in their own SQLite file, so a demo reset or a rebuilt case
+database does not touch them. Team notes are never evidence: neither the model nor the rules nor the buyer sees them.
+Demo visitors get four fictional colleagues from a separate file and can view the site as each role. `/api` and the MCP
+tools use `OPS_TOKEN`, sit outside the roles and can decide any card, so give that token to nobody who should not.
+There is no two-factor login yet; add it before using this with confidential data on a public address.
+
 ## Deploy
 
 `render.yaml` describes a Render web service. The database is kept across restarts and is built from `data/demo/`
 (replaying the six cases) only when the file is missing, was made by an older schema, or `RESET_ON_BOOT=1`; mail only
 logs. Render's free plan has no persistent disk and wipes the file when the service sleeps, so the hosted demo starts
-fresh after each sleep; mount a disk at `DB_PATH` on a paid plan to keep it. Several workers may share the file: the
+fresh after each sleep; mount a disk on a paid plan and put `DB_PATH` on it to keep it. The same goes for staff accounts: without a disk, only the first admin comes back after a restart. Several workers may share the file: the
 outbox claims each message before sending it, a crash mid-send raises a card instead of resending, and case runs hold
-a lease that a dead process gives up after 15 minutes. `/about` and `/healthz` are public, `/b/...` needs a buyer link, the dashboard needs the supplier
-password and `/api` needs `OPS_TOKEN`. Every page and `/healthz` say what the model is really doing, and **TEST MODE**
+a lease that a dead process gives up after 15 minutes. `/about` and `/healthz` are public, `/b/...` needs a buyer link, the dashboard needs a staff
+login and `/api` needs `OPS_TOKEN`. Every page and `/healthz` say what the model is really doing, and **TEST MODE**
 shows whenever the Razorpay key is a test key:
 
 | Badge | Meaning |
@@ -331,7 +360,9 @@ shows whenever the Razorpay key is a test key:
 | Variable | What it does |
 | --- | --- |
 | `OPS_TOKEN` | Required for the API and the MCP tools. Render generates it. |
-| `SUPPLIER_PASSWORD_HASH` | The dashboard login, from `python -m dlra.web.auth`. Without it nobody can log in. |
+| `SUPPLIER_PASSWORD_HASH` | The first admin's password, from `python -m dlra.web.auth`. Used once, when there are no accounts. |
+| `ADMIN_EMAIL` | The first admin's login. Defaults to the address in `config/supplier.yaml`. |
+| `ACCOUNTS_DB_PATH` | Where staff accounts live. Defaults to a file beside `DB_PATH`, such as `demo-accounts.db`. |
 | `SESSION_SECRET` | Signs the session cookie and the buyer-page form tokens. Render generates it. |
 | `DEMO_MODE` | `1` opens the dashboard to anyone through `/demo`, with a guided tour. Mail must stay in `log` mode; payment links and uploads are off. Visitors share one set of synthetic data, which they can reset. |
 | `DB_PATH`, `RESET_ON_BOOT` | Where the SQLite file lives (default `demo.db`). `RESET_ON_BOOT=1` rebuilds the demo data at every boot. |

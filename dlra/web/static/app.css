@@ -396,6 +396,33 @@ main > .refusal { margin-bottom: 1.25rem; }
 @keyframes rise { from { transform: translateY(1.25rem); opacity: 0.3; } }
 @keyframes stamp { from { transform: scale(1.6); opacity: 0; } }
 
+/* people, owners and notes */
+.bar .who { display: grid; line-height: 1.15; color: var(--white); text-decoration: none; font-weight: 700; }
+.bar .who span { font-size: 0.78rem; font-weight: 500; }
+.bar .who:hover, .bar .who[aria-current="page"] { text-decoration: underline; }
+.view-as { display: flex; align-items: center; gap: 0.5rem; }
+.view-as label { margin: 0; }
+.view-as select { min-width: 0; }
+.filter { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.25rem 0; }
+.filter a { padding: 0.4rem 0.85rem; border: 1px solid var(--accent); border-radius: 3px; text-decoration: none; }
+.filter a:hover { background: var(--raised-2); }
+.filter a[aria-current="true"] { background: var(--accent); color: var(--on-fill); }
+.owner-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 1rem; }
+.owner-row p, .owner-row form { margin: 0; }
+.note { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.note p { margin: 0; }
+.note-body { white-space: pre-wrap; overflow-wrap: anywhere; }
+.needs { margin: 0; padding-top: 0.75rem; border-top: 1px dashed var(--line); }
+.narrow { max-width: 30rem; }
+.narrow section { margin-top: 2rem; }
+.people-table form.row { margin: 0; flex-wrap: nowrap; }
+.people-table .row select { min-width: 8rem; }
+.people-table .confirm { display: none; }
+.people-table .confirm.open { display: block; margin-top: 0.6rem; }
+.people-more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); gap: 2rem 4rem; margin-top: 2.5rem; }
+.people-more form p, .narrow form p, #notes form p { margin-top: 0.9rem; }
+.roles dt { font-weight: 700; }
+.roles dd { margin: 0 0 0.75rem; }
 @media (max-width: 1100px) {
   .case-grid { grid-template-columns: minmax(0, 1fr); }
   .rules-side { position: static; max-height: none; }
