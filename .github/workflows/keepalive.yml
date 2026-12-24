@@ -1,5 +1,6 @@
 # Render's free plan sleeps after 15 idle minutes, so the first visitor waits about 30 seconds.
-# This pings the site every 10 minutes during working hours (03:00-13:50 UTC, 08:30-19:20 IST).
+# This asks for a ping every 10 minutes during working hours (03:00-13:50 UTC, 08:30-19:20 IST), but GitHub
+# skips most of them (about 2 runs a day in Dec 2026), so it cannot keep the site awake on its own.
 # Not 24/7 on purpose: a free workspace has 750 instance hours a month, shared by every free service in it.
 # Stop it with: gh workflow disable keepalive. GitHub also pauses scheduled runs after 60 days without a push.
 name: keepalive
@@ -11,6 +12,8 @@ permissions: {}
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 12
     steps:
-      - run: curl --fail --silent --show-error --retry 3 --retry-delay 20 --max-time 90 https://alestheia.onrender.com/healthz
+      # /about, not /healthz: while the site slept (24 Dec 2026), Render answered /healthz with 429/502 and never woke
+      # it; /about woke it in 27 seconds. The long retry window outlasts Render's limit on wake-ups.
+      - run: curl --fail --silent --show-error --output /dev/null --retry 10 --retry-delay 30 --retry-max-time 480 --max-time 90 https://alestheia.onrender.com/about
